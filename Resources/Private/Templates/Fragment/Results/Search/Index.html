@@ -1,0 +1,9 @@
+{namespace s=Dla\Find\ViewHelpers}
+{namespace dla=Dla\DlaOpacNg\ViewHelpers}
+<f:comment>
+    Fragment der Instant Search (Seitentyp 2026120401, siehe setup.ts): Trefferzahl und
+    Trefferspalte ohne Facetten. Relevante Namen und Werke kommen mit dem Facetten-Fragment. Fehlermeldungen
+    (Form/QueryError, in der ganzen Seite über dem Suchformular) stehen hier am Anfang der Trefferspalte.
+</f:comment>
+<template data-instant-region="count" data-numfound="{results.numfound}"><f:render partial="Components/ResultCount" arguments="{_all}"/></template>
+<template data-instant-region="results"><f:render partial="Form/QueryError" arguments="{_all}"/><f:render partial="Search/ResultColumn" arguments="{_all}"/></template>

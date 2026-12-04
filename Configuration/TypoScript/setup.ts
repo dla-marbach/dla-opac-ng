@@ -31,6 +31,8 @@ page.includeJSFooter.dla_mediaplayer = EXT:dla_opac_ng/Resources/Public/JavaScri
 page.includeJSFooter.autocomplete = EXT:dla_opac_ng/Resources/Public/JavaScript/autocomplete.js
 page.includeJSFooter.dla_opac_ng = EXT:dla_opac_ng/Resources/Public/JavaScript/dla-opac-ng.js
 page.includeJSFooter.decisiontree = EXT:dla_opac_ng/Resources/Public/JavaScript/decisiontree.js
+# Instant Search, nur aktiv mit plugin.tx_find.settings.instantSearch = 1 (siehe unten)
+page.includeJSFooter.instant_search = EXT:dla_opac_ng/Resources/Public/JavaScript/instant-search.js
 
 # Generell wird die gesamte Konfiguration in "plugin.tx_find" gebündelt
 plugin.tx_find {
@@ -46,6 +48,11 @@ plugin.tx_find {
     settings {
 
         dataserviceUrl = https://dataservice.dla-marbach.de/
+
+        # Instant Search: Trefferliste und Facetten ohne Neuladen der Seite austauschen
+        # (Resources/Public/JavaScript/instant-search.js). Einschalten über die Umgebungsvariable
+        # opacInstantSearch=1 (siehe Bedingung am Ende dieser Datei).
+        instantSearch = 0
 
         # Optionale URL zum Datendienst. Wird als Icon-Link unterhalb der Format-Buttons angezeigt.
         dataserviceInfoUrl = https://www.dla-marbach.de/katalog/datendienst/
@@ -1486,3 +1493,36 @@ config {
 [END]
 
 page.config.contentObjectExceptionHandler = 0
+
+# Instant Search: Fragmente der Trefferliste als eigene Seitentypen der Seite mit dem Such-Plugin
+# (z.B. /find?type=2026120401&tx_find_find[q][default]=Kafka). Gerendert werden dieselben Partials wie in der
+# Trefferliste, jeweils in <template data-instant-region="…">-Blöcken, die das JavaScript austauscht.
+# Die Seitentypen stehen auch in Classes/Middleware/InstantFragmentMiddleware.php (PAGE_TYPES) und
+# Resources/Public/JavaScript/instant-search.js.
+#  - 2026120401: Trefferliste ohne Facetten (Solr zählt keine Facetten, schnell)
+#  - 2026120402: Facetten und Relevante Namen und Werke ohne Treffer (rows=0)
+tx_find_instant_results = PAGE
+tx_find_instant_results {
+    typeNum = 2026120401
+    10 < tt_content.find_find.20
+    10.settings.fragment = results
+    10.view.templateRootPaths.20 = EXT:dla_opac_ng/Resources/Private/Templates/Fragment/Results/
+    config {
+        disableAllHeaderCode = 1
+        additionalHeaders {
+            10.header = Content-Type: text/html; charset=utf-8
+            20.header = X-Robots-Tag: noindex, nofollow
+        }
+    }
+}
+
+tx_find_instant_facets < tx_find_instant_results
+tx_find_instant_facets {
+    typeNum = 2026120402
+    10.settings.fragment = facets
+    10.view.templateRootPaths.20 = EXT:dla_opac_ng/Resources/Private/Templates/Fragment/Facets/
+}
+
+[getenv("opacInstantSearch") == "1"]
+plugin.tx_find.settings.instantSearch = 1
+[END]

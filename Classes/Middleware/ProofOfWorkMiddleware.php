@@ -75,6 +75,15 @@ class ProofOfWorkMiddleware implements MiddlewareInterface
             }
         }
 
+        // Fragmente der Instant Search werden per fetch() geladen und können die Prüfung nicht anzeigen:
+        // kurze Antwort mit 403, das JavaScript löst die Prüfung dann über die Trefferliste
+        if (InstantFragmentMiddleware::isFragmentRequest($request)) {
+            return new HtmlResponse('Proof of work required', 403, [
+                'Cache-Control' => 'no-store',
+                'X-Robots-Tag' => 'noindex, nofollow',
+            ]);
+        }
+
         return $this->createChallengePage($request);
     }
 

@@ -7,7 +7,10 @@ namespace Dla\DlaOpacNg\Tests\Unit\Middleware;
 use Dla\DlaOpacNg\Middleware\ProofOfWorkMiddleware;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
+use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Server\RequestHandlerInterface;
+use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 class ProofOfWorkMiddlewareTest extends UnitTestCase
@@ -18,7 +21,7 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        foreach (['campusRanges', 'sandboxRanges', 'staffRanges'] as $envName) {
+        foreach (['campusRanges', 'sandboxRanges', 'staffRanges', 'opacPowEnabled'] as $envName) {
             $this->previousEnv[$envName] = getenv($envName);
         }
         $this->setEnvironmentVariable('campusRanges', '10.0.0.0/8');
@@ -100,6 +103,40 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
         ]);
 
         self::assertFalse($this->invokeIsWhitelistedIp($request));
+    }
+
+    /**
+     * Fragmente der Instant Search werden per fetch() geladen: ohne gültiges Cookie kurze Antwort mit 403
+     * statt der Seite mit der Sicherheitsprüfung, die Anfrage erreicht TYPO3 nicht.
+     */
+    #[Test]
+    public function fragmentRequestWithoutCookieIsRejectedWith403(): void
+    {
+        $this->setEnvironmentVariable('opacPowEnabled', '1');
+        $request = (new ServerRequest('http://example.org/find', 'GET', 'php://input', [], ['REMOTE_ADDR' => '203.0.113.5']))
+            ->withQueryParams(['type' => '2026120401', 'tx_find_find' => ['q' => ['default' => 'Kafka']]]);
+
+        $handler = $this->createMock(RequestHandlerInterface::class);
+        $handler->expects(self::never())->method('handle');
+
+        $response = (new ProofOfWorkMiddleware())->process($request, $handler);
+
+        self::assertSame(403, $response->getStatusCode());
+        self::assertSame('no-store', $response->getHeaderLine('Cache-Control'));
+    }
+
+    #[Test]
+    public function fragmentRequestIsPassedThroughWhenProofOfWorkIsDisabled(): void
+    {
+        $this->setEnvironmentVariable('opacPowEnabled', '0');
+        $request = (new ServerRequest('http://example.org/find', 'GET', 'php://input', [], ['REMOTE_ADDR' => '203.0.113.5']))
+            ->withQueryParams(['type' => '2026120401', 'tx_find_find' => ['q' => ['default' => 'Kafka']]]);
+
+        $response = $this->createMock(ResponseInterface::class);
+        $handler = $this->createMock(RequestHandlerInterface::class);
+        $handler->expects(self::once())->method('handle')->willReturn($response);
+
+        self::assertSame($response, (new ProofOfWorkMiddleware())->process($request, $handler));
     }
 
     private function createRequestWithServerParams(array $serverParams): ServerRequestInterface&MockObject

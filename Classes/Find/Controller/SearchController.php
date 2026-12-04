@@ -146,7 +146,10 @@ class SearchController extends ActionController
             $defaultResultSet = $defaultQuery['results'] ?? null;
 
             // redirect to detail if only one item found and search is configured to redirect
-            if ($defaultResultSet !== null && $defaultResultSet->getNumFound() === 1) {
+            // (nicht in den Fragmenten der Instant Search: dort bleibt der einzelne Treffer in der Liste)
+            if ($defaultResultSet !== null && $defaultResultSet->getNumFound() === 1
+                && '' === (string)($this->settings['fragment'] ?? '')
+            ) {
                 $firstDocId = $defaultResultSet->getData()['response']['docs'][0]['id'] ?? null;
                 $redirectQueries = [];
                 if ($this->settings['redirectAllOneHitToDetail']) {

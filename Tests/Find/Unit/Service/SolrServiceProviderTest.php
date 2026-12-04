@@ -210,6 +210,48 @@ class SolrServiceProviderTest extends UnitTestCase
         self::assertSame(50, $facets[20]['fetchMaximum']);
     }
 
+    public static function fragmentProvider(): array
+    {
+        return [
+            'Seite' => ['', true, true],
+            'Fragment Trefferliste' => [SolrServiceProvider::FRAGMENT_RESULTS, false, true],
+            'Fragment Facetten' => [SolrServiceProvider::FRAGMENT_FACETS, true, false],
+        ];
+    }
+
+    /**
+     * Fragmente der Instant Search: Die Trefferliste kommt ohne Facetten, die Facetten ohne Treffer und
+     * ohne Highlighting. Filter aus aktiven Facetten gelten immer.
+     */
+    #[Test]
+    #[DataProvider('fragmentProvider')]
+    public function createQueryForArgumentsBuildsFragmentQueries(string $fragment, bool $facets, bool $results)
+    {
+        $fixture = $this->getMockBuilder(SolrServiceProvider::class)
+            ->onlyMethods([
+                'createQuery', 'queryComponentsForQueryParameters', 'addFacetFilters', 'addFacetQueries',
+                'setFields', 'setRange', 'setSortOrder', 'addHighlighting',
+            ])
+            ->disableOriginalConstructor()
+            ->getMock();
+        $query = new Query();
+        $this->injectProperty($fixture, 'query', $query);
+        $this->injectProperty($fixture, 'settings', ['fragment' => $fragment]);
+        $fixture->method('queryComponentsForQueryParameters')->willReturn(['Kafka']);
+        $fixture->expects(self::once())->method('addFacetFilters')->willReturn([]);
+        $fixture->expects(self::exactly($facets ? 1 : 0))->method('addFacetQueries');
+        foreach (['setFields', 'setRange', 'setSortOrder', 'addHighlighting'] as $method) {
+            $fixture->expects(self::exactly($results ? 1 : 0))->method($method);
+        }
+
+        $this->invokeProtected($fixture, 'createQueryForArguments', [['q' => ['default' => 'Kafka']]]);
+
+        if (!$results) {
+            self::assertSame(0, $query->getRows());
+            self::assertSame(['id'], $query->getFields());
+        }
+    }
+
     /**
      * Beginn der Zeitleiste: kleinster Wert per Sortierung des ersten Treffers (ohne Treffer ohne Wert),
      * ohne Highlighting und Facetten der Trefferliste.

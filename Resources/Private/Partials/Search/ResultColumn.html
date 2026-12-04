@@ -1,0 +1,98 @@
+{namespace s=Dla\Find\ViewHelpers}
+{namespace dla=Dla\DlaOpacNg\ViewHelpers}
+{namespace v=FluidTYPO3\vhs\ViewHelpers}
+<f:comment>
+    Inhalt der Trefferspalte: Pager, Sortierung, Relevante Namen und Werke, Trefferliste.
+    Verwendet von Search/Index.html und dem Fragment der Trefferliste (Instant Search).
+</f:comment>
+<div class="ctg-pager-actions">
+    <f:render partial="Pager/ListPager" arguments="{_all}"/>
+
+    <f:if condition="{f:count(subject:config.sortOptions.menu)} > 1">
+        <div class="ctg-pager-aside">
+            <f:translate key="LLL:{settings.languageRootPath}locallang-form.xml:input.sort"/>
+            <f:form.select name="sort" additionalAttributes='{data-id:"c{config.uid}-sortSelect",data-sort:"1"}' value="{config.sortOptions.selected}">
+                <f:for each="{config.sortOptions.menu}" as="sort" key="key" iteration="iterator">
+                    <f:form.select.option value="{key}">
+                        <f:translate key="sortby.{sort}" extensionName="dla_opac_ng" default="{sort}"/>
+                    </f:form.select.option>
+                </f:for>
+            </f:form.select>
+        </div>
+
+        <f:for each="{config.sortOptions.menu}" as="sortOption" key="key" iteration="iterator">
+<span
+        id="sortUri{iterator.index}"
+        style="display:none;"
+        uri='<f:uri.action
+  addQueryString="untrusted"
+  arguments="{sort:'{key}'}"
+            argumentsToBeExcludedFromQueryString="{0:'{config.prefixID}[page]',1:'tx_find_find[controller]',2:'tx_find_find[action]',3:'cHash'}"
+            section="{settings.jumpToID}"
+           >
+            </f:uri.action>'></span>
+        </f:for>
+    </f:if>
+
+    <f:if condition="{f:count(subject:settings.paging.menu)} > 1">
+
+        <f:for each="{settings.paging.menu}" as="pagingOption" key="key" iteration="iterator">
+            <span
+                id="pagingUri{iterator.index}"
+                style="display:none;"
+                uri='<f:uri.action
+                addQueryString="untrusted"
+                arguments="{count:'{key}'}"
+                argumentsToBeExcludedFromQueryString="{0:'{config.prefixID}[page]',1:'tx_find_find[controller]',2:'tx_find_find[action]',3:'cHash'}"
+                section="{settings.jumpToID}"
+               >
+                </f:uri.action>'>
+            </span>
+        </f:for>
+    </f:if>
+</div>
+
+<!-- begin results -->
+
+<!-- normdata -->
+
+<f:comment>Relevante Namen und Werke: im Fragment der Trefferliste leer, kommt mit dem Facetten-Fragment</f:comment>
+<div class="ctg-featured-normdata" data-instant-target="normdata">
+    <f:if condition="{settings.fragment} != 'results'">
+        <f:render partial="Display/List/FeaturedNormdata" arguments="{_all}"/>
+    </f:if>
+</div>
+
+<!-- normdata end -->
+
+<f:if condition="{results.documents -> f:count()} != 0">
+    <f:then>
+        <ol id="c{config.uid}-resultList" class="ctg-result-list" start="{config.counterStart}">
+            <f:for each="{results.documents}" as="document">
+                <f:render partial="Display/Result" arguments="{_all}"/>
+            </f:for>
+
+        </ol>
+    </f:then>
+    <f:else>
+        <f:render partial="Display/Static/NoHitMessage" arguments="{_all}"/>
+    </f:else>
+</f:if>
+
+<!-- end results -->
+
+<div class="ctg-pager-actions">
+    <f:render partial="Pager/ListPager" arguments="{_all}"/>
+    <f:comment>
+        <f:if condition="{f:count(subject:config.resultCountOptions.menu)} > 1">
+            <div class="ctg-pager-aside">
+                <f:translate key="LLL:{settings.languageRootPath}locallang-form.xml:input.count"/>
+                <f:form.select id="c{config.uid}-resultCountSelect" name="count" options="{config.resultCountOptions.menu}" value="{config.resultCountOptions.selected}"/>
+            </div>
+        </f:if>
+    </f:comment>
+    <div class="ctg-pager-aside">
+        <f:translate key="LLL:{settings.languageRootPath}locallang-form.xml:input.count"/>
+        <f:form.select id="c{config.uid}-resultCountSelect" class="dlaResultCountSelect" name="count" options="{config.resultCountOptions.menu}" value="{config.resultCountOptions.selected}"/>
+    </div>
+</div>

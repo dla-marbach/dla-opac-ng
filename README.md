@@ -115,6 +115,22 @@ task solr:stop solr:start
 
 Einmalig für einen Aufruf geht auch `task solr:start SOLR_UPSTREAM=…` (hat Vorrang vor `.devfiles/.env.local`).
 
+## Instant Search
+
+Die Trefferliste kann Treffer und Facetten ohne Neuladen der Seite austauschen (Eingabe im Suchfeld, Facetten,
+Blättern, Sortierung). Eingeschaltet wird das über die Umgebungsvariable `opacInstantSearch=1`
+(TypoScript `plugin.tx_find.settings.instantSearch`); in der Entwicklungsumgebung ist sie in
+[.devfiles/.env](.devfiles/.env) gesetzt (nach Änderungen `task web:start` und `task cache`).
+
+- [Resources/Public/JavaScript/instant-search.js](Resources/Public/JavaScript/instant-search.js) lädt zwei
+  Fragmente der Seite mit dem Such-Plugin: Seitentyp `2026120401` (Trefferzahl und Trefferliste, ohne Facetten)
+  und danach `2026120402` (Facetten und Relevante Namen und Werke, ohne Treffer), siehe
+  [Configuration/TypoScript/setup.ts](Configuration/TypoScript/setup.ts).
+- Ohne Proof-of-Work-Cookie antworten die Fragmente mit 403, bei Solr-Fehlern mit 503; das JavaScript lädt dann
+  die Seite normal.
+- Während des Nachladens trägt `#content-area` das Attribut `aria-busy="true"` (für Tests: darauf warten statt
+  auf `networkidle`).
+
 ## Tests
 
 ### Playwright

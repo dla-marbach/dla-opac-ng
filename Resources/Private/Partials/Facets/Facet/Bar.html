@@ -37,7 +37,9 @@
         var countValues = ["{countDocuments}", "{countDocuments}", "{countDocuments}", "{countDocuments}", "{countDocuments}"];
     </f:format.raw>
 
-    $.each($('.facetList ul li a:nth-child(2)'), function (key, value) {
+    // nur die Facettenwerte direkt vor diesem Skript (nicht aktive Facetten oder andere Facetten, z.B. nach dem
+    // Austausch der Facettenspalte durch die Instant Search)
+    $.each($(document.currentScript).prevAll('.facetList').first().find('ul li a:nth-child(2)'), function (key, value) {
         var item = $(value);
         var percentage = Math.round((chartValues[key] / countValues[0]) * 100);
         if (percentage == 0) {

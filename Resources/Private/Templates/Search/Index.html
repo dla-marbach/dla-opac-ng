@@ -36,7 +36,7 @@
 
             <div class="row ctg-info-actions">
                 <div class="small-6 column">
-                    <div class="ctg-info-text">
+                    <div class="ctg-info-text" {f:if(condition: settings.instantSearch, then: 'aria-live="polite"') -> f:format.raw()}>
                         <f:render partial="Components/ResultCount" arguments="{_all}"/>
                     </div>
                 </div>
@@ -77,129 +77,13 @@
             </div></f:comment>
 
             <!--TYPO3SEARCH_begin-->
-            <div class="row ctg-follow-content" id="content-area">
+            <div class="row ctg-follow-content" id="content-area" {f:if(condition: settings.instantSearch, then: 'data-instant-search="1"') -> f:format.raw()}>
                 <section class="small-9 column ctg-content-column">
-                    <div class="ctg-pager-actions">
-                        <f:render partial="Pager/ListPager" arguments="{_all}"/>
-
-                        <f:if condition="{f:count(subject:config.sortOptions.menu)} > 1">
-                            <div class="ctg-pager-aside">
-                                <f:translate key="LLL:{settings.languageRootPath}locallang-form.xml:input.sort"/>
-                                <f:form.select name="sort" additionalAttributes='{data-id:"c{config.uid}-sortSelect",data-sort:"1"}' value="{config.sortOptions.selected}">
-                                    <f:for each="{config.sortOptions.menu}" as="sort" key="key" iteration="iterator">
-                                        <f:form.select.option value="{key}">
-                                            <f:translate key="sortby.{sort}" extensionName="dla_opac_ng" default="{sort}"/>
-                                        </f:form.select.option>
-                                    </f:for>
-                                </f:form.select>
-                            </div>
-
-                            <f:for each="{config.sortOptions.menu}" as="sortOption" key="key" iteration="iterator">
-                    <span
-                            id="sortUri{iterator.index}"
-                            style="display:none;"
-                            uri='<f:uri.action
-                      addQueryString="untrusted"
-                      arguments="{sort:'{key}'}"
-                                argumentsToBeExcludedFromQueryString="{0:'{config.prefixID}[page]',1:'tx_find_find[controller]',2:'tx_find_find[action]',3:'cHash'}"
-                                section="{settings.jumpToID}"
-                               >
-                                </f:uri.action>'></span>
-                            </f:for>
-                        </f:if>
-
-                        <f:if condition="{f:count(subject:settings.paging.menu)} > 1">
-
-                            <f:for each="{settings.paging.menu}" as="pagingOption" key="key" iteration="iterator">
-                                <span
-                                    id="pagingUri{iterator.index}"
-                                    style="display:none;"
-                                    uri='<f:uri.action
-                                    addQueryString="untrusted"
-                                    arguments="{count:'{key}'}"
-                                    argumentsToBeExcludedFromQueryString="{0:'{config.prefixID}[page]',1:'tx_find_find[controller]',2:'tx_find_find[action]',3:'cHash'}"
-                                    section="{settings.jumpToID}"
-                                   >
-                                    </f:uri.action>'>
-                                </span>
-                            </f:for>
-                        </f:if>
-                    </div>
-
-                    <!-- begin results -->
-
-                    <!-- normdata -->
-
-                    <f:render partial="Display/List/FeaturedNormdata" arguments="{_all}"/>
-
-                    <!-- normdata end -->
-
-                    <f:if condition="{results.documents -> f:count()} != 0">
-                        <f:then>
-                            <ol id="c{config.uid}-resultList" class="ctg-result-list" start="{config.counterStart}">
-                                <f:for each="{results.documents}" as="document">
-                                    <f:render partial="Display/Result" arguments="{_all}"/>
-                                </f:for>
-
-                            </ol>
-                        </f:then>
-                        <f:else>
-                            <f:render partial="Display/Static/NoHitMessage" arguments="{_all}"/>
-                        </f:else>
-                    </f:if>
-
-                    <!-- end results -->
-
-                    <div class="ctg-pager-actions">
-                        <f:render partial="Pager/ListPager" arguments="{_all}"/>
-                        <f:comment>
-                            <f:if condition="{f:count(subject:config.resultCountOptions.menu)} > 1">
-                                <div class="ctg-pager-aside">
-                                    <f:translate key="LLL:{settings.languageRootPath}locallang-form.xml:input.count"/>
-                                    <f:form.select id="c{config.uid}-resultCountSelect" name="count" options="{config.resultCountOptions.menu}" value="{config.resultCountOptions.selected}"/>
-                                </div>
-                            </f:if>
-                        </f:comment>
-                        <div class="ctg-pager-aside">
-                            <f:translate key="LLL:{settings.languageRootPath}locallang-form.xml:input.count"/>
-                            <f:form.select id="c{config.uid}-resultCountSelect" class="dlaResultCountSelect" name="count" options="{config.resultCountOptions.menu}" value="{config.resultCountOptions.selected}"/>
-                        </div>
-                    </div>
+                    <f:render partial="Search/ResultColumn" arguments="{_all}"/>
                 </section>
 
                 <aside class="small-3 column ctg-facet-colum">
-
-                    <f:render partial="Display/List/ActiveFacets" arguments="{_all}"/>
-
-                    <f:render partial="Facets/Facets" arguments="{_all}"/>
-
-                    <f:render partial="Display/Static/RightColumn" arguments="{_all}"/>
-
-                    <section class="ctg-facet-other">
-                        <h3><f:translate key='Andere Fundorte' extensionName='dla_opac_ng'/><a title="<f:translate key='schließen' extensionName='dla_opac_ng'/>"><span class="icon bel-pfeil-o01"></span></a></h3>
-                        <ul>
-                            <li>
-                                <a href="https://fernleihe.boss.bsz-bw.de/Bsz/saveIsil/DE-Mar1" title="">
-                                <span class="icon bel-link03"></span>
-                                </a>
-                                <a href="https://fernleihe.boss.bsz-bw.de/Bsz/saveIsil/DE-Mar1" title="">
-                                    <f:translate key='Fernleihe' extensionName='dla_opac_ng'/>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="http://kalliope.staatsbibliothek-berlin.de/de/search.html?q={arguments.q.default -> f:format.urlencode()}" title="">
-                                    <span class="icon bel-link03"></span>
-                                </a>
-                                <a href="http://kalliope.staatsbibliothek-berlin.de/de/search.html?q={arguments.q.default -> f:format.urlencode()}" title="">Kalliope</a>
-                            </li>
-                            <li>
-                                <a href="https://de.wikipedia.org/wiki/{arguments.q.default -> f:format.urlencode()}" title="">
-                                    <span class="icon bel-link03"></span>
-                                </a>
-                                <a href="https://de.wikipedia.org/wiki/{arguments.q.default}" title="">Wikipedia</a>
-                            </li>
-                        </ul>
-                    </section>
+                    <f:render partial="Search/FacetColumn" arguments="{_all}"/>
                 </aside>
             </div>
             <!--TYPO3SEARCH_end-->

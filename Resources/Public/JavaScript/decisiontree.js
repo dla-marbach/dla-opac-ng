@@ -8,7 +8,8 @@ $( document ).ready(function() {
 
     //var roleFacetParameter = 'tx_find_find[facet][filterAuthorityRole_mv]';
 
-    $('.decisiontree').click(function(event) {
+    // delegiert, damit der Handler auch nach dem Austausch der Facetten durch die Instant Search greift
+    $(document).on('click', '.decisiontree', function(event) {
         event.preventDefault();
         var currentElement = $(this);
 

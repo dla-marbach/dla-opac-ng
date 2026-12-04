@@ -17,25 +17,30 @@ $(document).ready(function(){
     initDatepickerExtSearch();
 });
 
-$(document).ready(function(){
-    $("[data-facet-toggle]").click(function(){
-        $(this).closest(".ctg-facet").find(".facetList").toggle();
-        $(this).find(".icon").toggleClass("bel-pfeil-u01 bel-pfeil-o01");
-    });
+// Seitenwechsel innerhalb der Trefferliste (Sortierung, Trefferzahl); übernimmt bei aktiver
+// Instant Search (instant-search.js) den Austausch ohne Neuladen der Seite
+function dlaNavigate(uri) {
+    if (window.DlaInstantSearch && window.DlaInstantSearch.navigate(uri)) {
+        return;
+    }
+    window.location.href = uri;
+}
+
+// Handler für Trefferliste und Facetten per Delegation, damit sie auch nach dem Austausch durch die
+// Instant Search greifen
+$(document).on('click', '[data-facet-toggle]', function(){
+    $(this).closest(".ctg-facet").find(".facetList").toggle();
+    $(this).find(".icon").toggleClass("bel-pfeil-u01 bel-pfeil-o01");
 });
 
-$(document).ready(function(){
-    $("[data-details-toggle]").click(function(){
-        $(this).closest(".ctg-ri-actions").siblings(".ctg-ri-details").toggle();
-        $(this).find(".icon").toggleClass("bel-pfeil-u01 bel-pfeil-o01");
-    });
+$(document).on('click', '[data-details-toggle]', function(){
+    $(this).closest(".ctg-ri-actions").siblings(".ctg-ri-details").toggle();
+    $(this).find(".icon").toggleClass("bel-pfeil-u01 bel-pfeil-o01");
 });
 
-$(document).ready(function(){
-    $("[data-sort]").change(function(){
-        var uri = $(document).find("#sortUri"+$(this).find(":selected").index()).attr('uri');
-        $(location).attr('href',uri);
-    });
+$(document).on('change', '[data-sort]', function(){
+    var uri = $(document).find("#sortUri"+$(this).find(":selected").index()).attr('uri');
+    dlaNavigate(uri);
 });
 
 $(document).ready(function(){
@@ -61,19 +66,17 @@ $(document).ready(function(){
     });
 });
 
-$(document).ready(function(){
-    $('.dla-toggle-facets').on('click', function(e){
-        e.preventDefault();
-        var containingList = $(this).parents('ul')[0];
-        if ($(this).hasClass('dla-toggle-facets-collapsed')) {
-            jQuery('.hidden', containingList).slideDown(300);
-            $(this).html($(this).data('translate-show-less'));
-        } else {
-            jQuery('.hidden', containingList).slideUp(300);
-            $(this).html($(this).data('translate-show-all'));
-        }
-        $(this).toggleClass('dla-toggle-facets-collapsed');
-    });
+$(document).on('click', '.dla-toggle-facets', function(e){
+    e.preventDefault();
+    var containingList = $(this).parents('ul')[0];
+    if ($(this).hasClass('dla-toggle-facets-collapsed')) {
+        jQuery('.hidden', containingList).slideDown(300);
+        $(this).html($(this).data('translate-show-less'));
+    } else {
+        jQuery('.hidden', containingList).slideUp(300);
+        $(this).html($(this).data('translate-show-all'));
+    }
+    $(this).toggleClass('dla-toggle-facets-collapsed');
 });
 
 $(document).ready(function(){
@@ -110,12 +113,9 @@ $(document).ready(function(){
     });
 
 
-    $('.dlaResultCountSelect').change(function (event) {
-        //$('#countHidden').val($(this).val());
-        //$("form").submit();
+    $(document).on('change', '.dlaResultCountSelect', function (event) {
         var uri = $(document).find("#pagingUri"+$(this).find(":selected").index()).attr('uri');
-        $(location).attr('href',uri);
-
+        dlaNavigate(uri);
     });
 
     $('.order-button').click(function (event) {
@@ -1193,8 +1193,8 @@ $(document).ready(function () {
         $('.watchlist-container').toggle();
     });
 
-    // Add document to watchlist
-    $('.add-watchlist-button').on('click', function () {
+    // Add document to watchlist (delegiert, siehe Instant Search)
+    $(document).on('click', '.add-watchlist-button', function () {
         var docId = $(this).data('docid');
         addToWatchlist(docId);
         updateCounter();

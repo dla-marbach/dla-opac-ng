@@ -1,0 +1,8 @@
+{namespace s=Dla\Find\ViewHelpers}
+{namespace dla=Dla\DlaOpacNg\ViewHelpers}
+<f:comment>
+    Fragment der Instant Search (Seitentyp 2026120402, siehe setup.ts): Facettenspalte und Relevante Namen
+    und Werke, ohne Treffer.
+</f:comment>
+<template data-instant-region="facets"><f:render partial="Search/FacetColumn" arguments="{_all}"/></template>
+<template data-instant-region="normdata"><f:render partial="Display/List/FeaturedNormdata" arguments="{_all}"/></template>

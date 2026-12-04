@@ -110,10 +110,17 @@
         goTo(0);
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
-        var slideshows = document.querySelectorAll('[data-dla-slideshow]');
+    function init(root) {
+        var slideshows = (root || document).querySelectorAll('[data-dla-slideshow]');
         for (var i = 0; i < slideshows.length; i++) {
             initSlideshow(slideshows[i]);
         }
+    }
+
+    // für nachgeladene Inhalte (Instant Search)
+    window.DlaSlideshow = { init: init };
+
+    document.addEventListener('DOMContentLoaded', function () {
+        init(document);
     });
 })();

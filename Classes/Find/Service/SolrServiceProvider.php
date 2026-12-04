@@ -43,6 +43,12 @@ use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
  */
 class SolrServiceProvider extends AbstractServiceProvider
 {
+    /** Fragment der Instant Search: nur Trefferliste (ohne Facetten) */
+    public const FRAGMENT_RESULTS = 'results';
+
+    /** Fragment der Instant Search: nur Facetten und Relevante Namen und Werke (ohne Treffer) */
+    public const FRAGMENT_FACETS = 'facets';
+
     protected ?string $action = null;
 
     protected array $configuration = [];
@@ -825,13 +831,23 @@ class SolrServiceProvider extends AbstractServiceProvider
         $this->setConfigurationValue('query', $queryParameters);
         $this->setConfigurationValue('queryString', $queryString);
 
-        $this->setFields($arguments);
-        $this->setRange($arguments);
-        $this->setSortOrder($arguments);
-
-        $this->addHighlighting($arguments);
         $this->setConfigurationValue('activeFacets', $this->addFacetFilters($arguments));
-        $this->addFacetQueries();
+
+        // Fragmente der Instant Search (settings.fragment, siehe Seitentypen in setup.ts): Die Trefferliste
+        // kommt ohne Facetten, die Facetten ohne Treffer, damit die Trefferliste nicht auf das Zählen wartet.
+        $fragment = (string)($this->settings['fragment'] ?? '');
+        if (self::FRAGMENT_FACETS === $fragment) {
+            $this->query->setFields(['id']);
+            $this->query->setStart(0)->setRows(0);
+        } else {
+            $this->setFields($arguments);
+            $this->setRange($arguments);
+            $this->setSortOrder($arguments);
+            $this->addHighlighting($arguments);
+        }
+        if (self::FRAGMENT_RESULTS !== $fragment) {
+            $this->addFacetQueries();
+        }
     }
 
     /**
