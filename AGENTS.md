@@ -42,7 +42,7 @@ In anderen Umgebungen (z.B. Claude Code in der Cloud) ist nichts vorbereitet. `t
 
 Ein echter Solr ist für Agenten nicht erreichbar. Instanz (Port 8984) und PHPUnit-Tests fragen stattdessen den Mock-Server `Tests/Fixtures/Solr/MockSolrServer.php` ab, der aufgezeichnete Antworten aus `Tests/Fixtures/Solr/cassettes/` liefert. Unbekannte Anfragen beantwortet er mit HTTP 404 und protokolliert sie in `Tests/Fixtures/Solr/missing-requests.log`. Seiten mit nicht aufgezeichneten Solr-Anfragen schlagen daher fehl; Bestandsübersicht, Systematik (Datenbank) und Backend funktionieren immer.
 
-Cassetten können nur mit Solr-Tunnel aufgenommen werden (`task solr:record`, `task test:php:record`, `Tests/Fixtures/Solr/recorder.php`, siehe README). **Cassetten nie von Hand erstellen oder ändern.** Fehlen Cassetten für neue Tests, die benötigten Szenarien in `recorder.php` ergänzen und im PR darauf hinweisen, dass sie aufgenommen werden müssen.
+Cassetten können nur mit Zugriff auf den echten Solr (Tunnel oder `SOLR_UPSTREAM`) aufgenommen werden (`task solr:record`, `task test:php:record`, `Tests/Fixtures/Solr/recorder.php`, siehe README). **Cassetten nie von Hand erstellen oder ändern.** Fehlen Cassetten für neue Tests, die benötigten Szenarien in `recorder.php` ergänzen und im PR darauf hinweisen, dass sie aufgenommen werden müssen.
 
 ## Konventionen
 
