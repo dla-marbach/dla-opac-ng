@@ -1,0 +1,1254 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/select",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Kafka Prozess",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv",
+            "sort": "display asc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.q": "((display:(Kafka Prozess) OR displayAddition1:(Kafka Prozess) OR displayAddition2:(Kafka Prozess) OR displayName:(Kafka Prozess)))",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef",
+            "facet.field": [
+                "{!key=Digital}filterDigital",
+                "{!key=Medientypen}filterType_mv",
+                "{!key=FormUndInhalt}filterFormContent_mv",
+                "{!key=Medium}filterMedium_mv",
+                "{!key=Personen}filterAuthority_mv",
+                "{!key=Thema}filterSubject_mv",
+                "{!key=Sprache}filterLanguage_mv",
+                "{!key=Ort}filterLocation_mv",
+                "{!key=Sammlung}filterCollection_mv",
+                "{!key=Datenbestand}filterSource",
+                "{!key=Bibliographie}filterBibliography_mv",
+                "{!key=entities}searchEntity_id_mv"
+            ],
+            "f.filterDigital.facet.sort": "count",
+            "f.filterDigital.facet.limit": "50",
+            "f.filterDigital.facet.mincount": "1",
+            "f.filterType_mv.facet.sort": "count",
+            "f.filterType_mv.facet.limit": "50",
+            "f.filterType_mv.facet.mincount": "1",
+            "f.filterFormContent_mv.facet.sort": "count",
+            "f.filterFormContent_mv.facet.limit": "50",
+            "f.filterFormContent_mv.facet.mincount": "1",
+            "f.filterFormContent_mv.facet.missing": "true",
+            "f.filterMedium_mv.facet.sort": "count",
+            "f.filterMedium_mv.facet.limit": "50",
+            "f.filterMedium_mv.facet.mincount": "1",
+            "f.filterMedium_mv.facet.missing": "true",
+            "f.filterAuthority_mv.facet.sort": "count",
+            "f.filterAuthority_mv.facet.limit": "50",
+            "f.filterAuthority_mv.facet.mincount": "1",
+            "facet.range": "{!key=Zeit}filterDateRange_mv",
+            "f.filterDateRange_mv.facet.range.start": "NOW/YEAR-116YEARS",
+            "f.filterDateRange_mv.facet.range.end": "NOW/DAY+1YEAR",
+            "f.filterDateRange_mv.facet.range.gap": "+2YEAR",
+            "f.filterSubject_mv.facet.sort": "count",
+            "f.filterSubject_mv.facet.limit": "50",
+            "f.filterSubject_mv.facet.mincount": "1",
+            "f.filterSubject_mv.facet.missing": "true",
+            "facet.query": [
+                "{!key=Woche ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-7DAYS TO NOW/DAY+1DAY]",
+                "{!key=Monat ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1MONTH TO NOW/DAY+1DAY]",
+                "{!key=Quartal ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-3MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Halbjahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-6MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Jahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1YEAR TO NOW/DAY+1DAY]"
+            ],
+            "f.filterLanguage_mv.facet.sort": "count",
+            "f.filterLanguage_mv.facet.limit": "50",
+            "f.filterLanguage_mv.facet.mincount": "1",
+            "f.filterLocation_mv.facet.sort": "count",
+            "f.filterLocation_mv.facet.limit": "50",
+            "f.filterLocation_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.sort": "count",
+            "f.filterCollection_mv.facet.limit": "50",
+            "f.filterCollection_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.missing": "true",
+            "f.filterSource.facet.sort": "count",
+            "f.filterSource.facet.limit": "50",
+            "f.filterSource.facet.mincount": "1",
+            "f.filterSource.facet.missing": "true",
+            "f.filterBibliography_mv.facet.sort": "count",
+            "f.filterBibliography_mv.facet.limit": "50",
+            "f.filterBibliography_mv.facet.mincount": "1",
+            "f.filterBibliography_mv.facet.missing": "true",
+            "f.searchEntity_id_mv.facet.sort": "count",
+            "f.searchEntity_id_mv.facet.limit": "2",
+            "f.searchEntity_id_mv.facet.mincount": "1",
+            "facet": "true"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 691,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "displayAddition1": "Erschienen in: Jahrbuch der Deutschen Schillergesellschaft : internationales Organ für neuere deutsche Literatur. - 41 (1997). - Seite 399-427",
+                        "display": "\"Blinde Parabel\" oder Bildungsroman? : zur Struktur von Franz Kafkas \"Proceß\"-Fragment",
+                        "id": "AK00077955",
+                        "displayName": "Neumann, Gerhard (1934-2017)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Annali / Istituto Universitario Orientale di Napoli. - Studi tedeschi. - 24 (1981), studi tedeschi 3, Seite 465-508",
+                        "display": "\"Con oscillazioni maggiori e minori\" : Paradossi narrativi nel 'Processo' di Kafka. [Franz Kafka, 'Der Prozeß']",
+                        "id": "AK00712940",
+                        "displayName": "Zagari, Luciano",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: [Euphorion <Heidelberg>] Euphorion : Zeitschrift für Literaturgeschichte. - 92 (1998), 1. - Seite 1-23",
+                        "display": "\"Das Klarste ist das Gesetz. Es sagt sich nicht in Worten.\" : Ernst Weiß' Roman \"Die Feuerprobe\" ; eine Interpretation im Kontext von Weiß' Kritik an Kafkas \"Proceß\"",
+                        "id": "AK00070326",
+                        "displayName": "Müller, Hans-Harald; Tatzel, Armin",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "\"Der Prozess\" : Kafkas Roman wird 100",
+                        "id": "AK01453469",
+                        "displayName": "Stahl, Sabine; Ott, Felicitas (1964-)",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Baden-Baden : SWR, 2014 - 11 Blatt"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Kafka-Nachlese. - (1988), Seite 227-247",
+                        "display": "\"Der Prozess\" gegen Franz Kafka : Georg Lukácś' Auseinandersetzung mit der Avantgarde (Kafka, Musil, Thomans Mann, Döblin)",
+                        "id": "AK01568282",
+                        "displayName": "Lichtmann, Tamás (1949-)",
+                        "displayAddition2": "Döblin-Bibliographie",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Annali / Istituto Universitario Orientale di Napoli. - Studi tedeschi. - 25 (1982), studi tedeschi 1/2, Seite 189-212",
+                        "display": "\"Die Splitter des Staunens\" : [Elias] Canetti über [Franz] Kafka und [Hermann] Broch. [Vor allem zu 'Der andere Prozeß. Kafkas Briefe an Felice' und 'Hermann Broch. Rede zum 50. Geburtstag']",
+                        "id": "AK00660406",
+                        "displayName": "Zagari, Luciano",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "\"Ein Buch muß die Axt sein für das gefrorene Meer in uns\" : Franz Kafkas Romane \"Der Prozeß\" und \"Das Schloß\"",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00200344",
+                        "displayName": "Thomassen, Christa",
+                        "displayAddition1": "Mainz : C.-P.-Verl., 2002 - VI, 93 Seiten"
+                    },
+                    {
+                        "display": "\"El proceso\" : (1926) : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK01823309",
+                        "displayName": "Tucholsky, Kurt (1890-1935); Uzcanga Meinecke, Francisco (1966-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: La eternidad de un día : clásicos del periodismo literario alemán (1823-1934) - Primera edición : [Textsammlung (Anthologie u.a.m.)]. - (2016), Seite 226-232"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Theater heute : die Theaterzeitschrift. - 24 (1983), H.12, Seite 11-13",
+                        "display": "\"Frohsinn, mein Junge!\" Dieter Dorn inszeniert 'Der neue Prozeß' von Peter Weiss [nach dem Roman 'Der Prozeß' von Franz Kafka. Besprechung der Inszenierung] : [Rezension]",
+                        "id": "AK00713498",
+                        "displayName": "Stoessel, Marleen",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Zeitschrift für deutsche Philologie : ZfdPh. - 124 (2005), 4. - Seite 499-519",
+                        "display": "\"Geltung ohne Bedeutung\" : zur Architektonik des Gesetzes bei Franz Kafka und Giorgio Agamben",
+                        "id": "AK00287830",
+                        "displayName": "Lüdemann, Susanne",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Germanisch-romanische Monatsschrift : GRM. - N.F. 74 (2024), 3. - Seite 327-340",
+                        "display": "\"In limine\" : Ritus, Weiblichkeit und klassische Symbolik in Kafkas \"Der Prozess\"",
+                        "id": "AK01839097",
+                        "displayName": "Vetturelli, Alida",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Sinn und Form : Beiträge zur Literatur. - 48 (1996), 5. - Seite 773-780",
+                        "display": "\"Jeder Mensch trägt ein Zimmer in sich\" : Architektonische Bezüge in [Franz] Kafkas [Roman 'Der] Prozeß'. [Gezeigt auch an weiteren Werken Kafkas]",
+                        "id": "AK00712354",
+                        "displayName": "Jakob, Michael",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Études germaniques : revue trimestrielle de la Société des Études Germaniques. - 3 (1948), Seite 49-63",
+                        "display": "\"Le Procès\" [Der Prozess] de Kafka",
+                        "id": "AK00712883",
+                        "displayName": "Dauvin, René",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "\"Maskeraden des Auslands\" : Lektüren zu Franz Kafkas \"Process\" - 1. Aufl.",
+                        "website_url_mv": [
+                            "http://d-nb.info/1011689014/04",
+                            "http://deposit.d-nb.de/cgi-bin/dokserv?id=3790073&prov=M&dok%5Fvar=1&dok%5Fext=htm"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01239321",
+                        "website_description_mv": [
+                            "Inhaltsverzeichnis",
+                            "Inhaltstext"
+                        ],
+                        "displayName": "Ries, Wiebrecht; Emrich, Hinderk M. (1943-); Emrich, Hinderk M. (1943-)",
+                        "displayAddition1": "Berlin : Elfenbein, 2011 - 183 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: German life and letters. - NS 14(1961), Seite 165-169",
+                        "display": "\"Null and void\" : An interpretation of the significance of the court in Franz Kafka's Der Prozess",
+                        "id": "AK00712890",
+                        "displayName": "Wilson, A. K.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Revue des langues vivantes. - 36 (1970), Seite 289-294",
+                        "display": "\"Theonomus\" Homiletics Vor dem Gesetz : Franz Kafka und Paul Tillich. [Zum \"Prozess\"]",
+                        "id": "AK00712912",
+                        "displayName": "Diller, Edward (1925-1985)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Was bleibt von Franz Kafka? : Positionsbestimmung ; Kafka-Symposium, Wien 1983 : [Konferenzschrift]. - (1985), Seite 79-91. (Schriftenreihe der Franz-Kafka-Gesellschaft. 1.)",
+                        "display": "\"Tintorelli\", Modell für eine Kafka-Deutung? : [Zu Franz Kafkas Roman 'Der Prozeß']",
+                        "id": "AK00712953",
+                        "displayName": "Nicolai, Ralf R.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "\"Verbannung\" als Lebensform : Koordinaten eines literarischen Exils in Franz Kafkas \"Trilogie der Einsamkeit\"",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00191355",
+                        "displayName": "Schwarz, Sandra",
+                        "displayAddition1": "Tübingen : Niemeyer, 1996 - VIII, 275 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Deutsche Vierteljahrsschrift für Literaturwissenschaft und Geistesgeschichte : DVJS. - 90 (2016), 3. - Seite 415-434",
+                        "display": "\"Vor dem Gesetz\" sind alle Staatsbürger gleich? : Rechtsgrundsatz und Gesetzesfiktion in Kafkas Türhüter-Legende",
+                        "id": "AK01549444",
+                        "displayName": "Bergengruen, Maximilian (1971-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Franz Kafka, Romane und Erzählungen. - (1994), Seite 98-145. (Reclams Universal-Bibliothek. Nr 8811: Interpretationen.)",
+                        "display": "'Der Proceß' : [Zu dem Roman 'Der Proceß' von Franz Kafka]",
+                        "id": "AK00712966",
+                        "displayName": "Robertson, Ritchie",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "BI00031490",
+                        "display": "8 Illustrationen zu 'Franz Kafka: Der Prozess' [Zeichnung]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus",
+                            "campus",
+                            "campus",
+                            "campus",
+                            "campus",
+                            "campus",
+                            "campus",
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20241204-806",
+                            "D20241204-807",
+                            "D20241204-808",
+                            "D20241204-809",
+                            "D20241204-810",
+                            "D20241204-811",
+                            "D20241204-812",
+                            "D20241204-813"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-806.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-807.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-808.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-809.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-810.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-811.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-812.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-813.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01565987",
+                            "MM01565988",
+                            "MM01565989",
+                            "MM01565990",
+                            "MM01565991",
+                            "MM01565992",
+                            "MM01565993",
+                            "MM01565994"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-806.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-807.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-808.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-809.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-810.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-811.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-812.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-813.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1950",
+                        "displayAddition2": "Inventarnummer: B 2018.0113/1-8",
+                        "displayName": "Rabitz, Hellmuth (1903-1987)",
+                        "filterDigital": true,
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: The unknown distance : from consciousness to conscience ; Goethe to Camus. - (1972), Seite 208-241",
+                        "display": "A Case of Conscience: : [Franz] Kafka's \"The Trial\", [Hermann] Hesse's \"Steppenwolf\" and [Albert] Camus's \"The Fall\"",
+                        "id": "AK00541516",
+                        "displayName": "Engelberg, Edward",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Monatshefte für deutschen Unterricht, deutsche Sprache und Literatur : official organ of the German Section of the Modern Language Association of the Central West and South. - 73 (1981), Seite 63-66",
+                        "display": "A Lilith Figure in [Franz] Kafka's 'Prozeß'",
+                        "id": "AK00712937",
+                        "displayName": "Kauf, Robert (1922-1981)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "A complete contextual concordance to Franz Kafka, Der Prozess : with alphabetical and reverse word indexes, a ranking list of frequencies and several indexes of word categories (base forms)",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00689279",
+                        "displayName": "Speidel, Walter; Kafka, Franz (1883-1924)",
+                        "displayAddition1": "Leeds : Maney, 1978 - XXIII, 1004 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Modern language notes : MLN. - 84 (1969), Seite 798-799",
+                        "display": "A note on the structure of Kafka's Der Prozess",
+                        "id": "AK00712909",
+                        "displayName": "Handler, Gary",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    }
+                ]
+            },
+            "facet_counts": {
+                "facet_queries": {
+                    "Woche": 0,
+                    "Monat": 0,
+                    "Quartal": 0,
+                    "Halbjahr": 2,
+                    "Jahr": 4
+                },
+                "facet_fields": {
+                    "Digital": [
+                        "true",
+                        13
+                    ],
+                    "Medientypen": [
+                        "Gedrucktes",
+                        592,
+                        "Normdaten",
+                        39,
+                        "Audio",
+                        29,
+                        "Video",
+                        14,
+                        "Handschriften",
+                        10,
+                        "Bilder und Objekte",
+                        7
+                    ],
+                    "FormUndInhalt": [
+                        "Aufsatz",
+                        272,
+                        "Prosa",
+                        129,
+                        "Rezension",
+                        49,
+                        "Hochschulschrift",
+                        48,
+                        "Übersetzung, fremdsprachig",
+                        38,
+                        "Dramatisches",
+                        14,
+                        "Lesung",
+                        14,
+                        "Sonstige Texte",
+                        14,
+                        "Rundfunkfeature",
+                        12,
+                        "Rundfunkmanuskript",
+                        11,
+                        "Theaterprogramm",
+                        10,
+                        "Hörspiel",
+                        9,
+                        "Oper",
+                        8,
+                        "Sonderdruck",
+                        8,
+                        "Werke, Teilausgabe",
+                        8,
+                        "Aufsatzsammlung",
+                        7,
+                        "Film",
+                        7,
+                        "Schulbuch",
+                        5,
+                        "Ausstellungskatalog",
+                        4,
+                        "Faksimile",
+                        4,
+                        "Bühnenmanuskript",
+                        3,
+                        "Gespräch / Interview",
+                        3,
+                        "Rede / Vortrag",
+                        3,
+                        "Verschiedenes",
+                        3,
+                        "Anthologie",
+                        2,
+                        "Brief",
+                        2,
+                        "Comic",
+                        2,
+                        "Druckgrafik",
+                        2,
+                        "Fotografie",
+                        2,
+                        "Graphic Novel",
+                        2,
+                        "Hörbuch",
+                        2,
+                        "Konferenzschrift",
+                        2,
+                        "Lied",
+                        2,
+                        "Roman",
+                        2,
+                        "Zeichnung",
+                        2,
+                        "Abschrift",
+                        1,
+                        "Antiquariatskatalog",
+                        1,
+                        "Autobiografisches",
+                        1,
+                        "Bibliografie",
+                        1,
+                        "Bucheinlagen",
+                        1,
+                        "Collage",
+                        1,
+                        "Diskussion",
+                        1,
+                        "Erzählung",
+                        1,
+                        "Hörspielmanuskript",
+                        1,
+                        "Literatursendung",
+                        1,
+                        "Musikalia",
+                        1,
+                        "Pressendruck",
+                        1,
+                        "Reprint",
+                        1,
+                        "Sammlung",
+                        1,
+                        "Widmung",
+                        1,
+                        null,
+                        128
+                    ],
+                    "Medium": [
+                        "Buch",
+                        296,
+                        "Beitrag",
+                        272,
+                        "Buchumschlag",
+                        25,
+                        "Audio-CD",
+                        20,
+                        "Audiodatei",
+                        7,
+                        "CD-ROM",
+                        6,
+                        "Video-DVD",
+                        5,
+                        "Videokassette",
+                        5,
+                        "Audiokassette",
+                        3,
+                        "Mehrteiliges Werk",
+                        3,
+                        "Zeitschriftenheft",
+                        3,
+                        "Medienkombination",
+                        2,
+                        "Mikroform",
+                        2,
+                        "Videodatei",
+                        2,
+                        "E-Book",
+                        1,
+                        "Noten",
+                        1,
+                        "Schallplatte",
+                        1,
+                        null,
+                        79
+                    ],
+                    "Personen": [
+                        "Kafka, Franz (1883-1924)",
+                        613,
+                        "Weiss, Peter (1916-1982)",
+                        22,
+                        "Brod, Max (1884-1968)",
+                        13,
+                        "Canetti, Elias (1905-1994)",
+                        13,
+                        "Bauer, Felice (1887-1960)",
+                        10,
+                        "Pasley, Malcolm (1926-2004)",
+                        10,
+                        "Einem, Gottfried von (1918-1996)",
+                        9,
+                        "Musil, Robert (1880-1942)",
+                        9,
+                        "Goethe, Johann Wolfgang von (1749-1832)",
+                        8,
+                        "Mann, Thomas (1875-1955)",
+                        8,
+                        "Döblin, Alfred (1878-1957)",
+                        7,
+                        "Eschweiler, Christian",
+                        7,
+                        "Kleist, Heinrich von (1777-1811)",
+                        7,
+                        "Blacher, Boris (1903-1975)",
+                        6,
+                        "Broch, Hermann (1886-1951)",
+                        6,
+                        "Cramer, Heinz von (1924-2009)",
+                        6,
+                        "Deutsches Literaturarchiv Marbach (2005-)",
+                        6,
+                        "Kracauer, Siegfried (1889-1966)",
+                        6,
+                        "Schnabel, Ernst (1913-1986)",
+                        6,
+                        "Sebald, Winfried Georg (1944-2001)",
+                        6,
+                        "Sokel, Walter H.",
+                        6,
+                        "Camus, Albert (1913-1960)",
+                        5,
+                        "Celan, Paul (1920-1970)",
+                        5,
+                        "Schiller-Nationalmuseum und Deutsches Literaturarchiv <Marbach, Neckar> (1955-2005)",
+                        5,
+                        "Wagenbach, Klaus (1930-2021)",
+                        5,
+                        "Welles, Orson (1915-1985)",
+                        5,
+                        "Franz Kafka: Der Proceß. Die Handschrift redet <1990, Marbach, Neckar>",
+                        4,
+                        "Gide, André (1869-1951)",
+                        4,
+                        "Hermsdorf, Klaus (1929-2006)",
+                        4,
+                        "Kudszus, Winfried",
+                        4,
+                        "Kurz, Gerhard (1943-)",
+                        4,
+                        "Müller, Michael",
+                        4,
+                        "Nicolai, Ralf R.",
+                        4,
+                        "Rilke, Rainer Maria (1875-1926)",
+                        4,
+                        "Tucholsky, Kurt (1890-1935)",
+                        4,
+                        "Watfe, Ibrahim",
+                        4,
+                        "Ausstellung Der Ganze Prozess <2013 - 2014, Marbach am Neckar>",
+                        3,
+                        "Balint, Benjamin Z. (1976-)",
+                        3,
+                        "Barrault, Jean-Louis (1910-1994)",
+                        3,
+                        "Barth, Robert",
+                        3,
+                        "Begley, Louis (1933-)",
+                        3,
+                        "Beicken, Peter (1943-)",
+                        3,
+                        "Brecht, Bertolt (1898-1956)",
+                        3,
+                        "Brück, Martin",
+                        3,
+                        "Butler, Eliza M. (1885-1959)",
+                        3,
+                        "Diekhans, Johannes (1954-)",
+                        3,
+                        "Dostoevskij, Fëdor M. (1821-1881)",
+                        3,
+                        "Ferk, Janko (1958-)",
+                        3,
+                        "Feuerlicht, Ignace",
+                        3,
+                        "Glass, Philip (1937-)",
+                        3
+                    ],
+                    "Thema": [
+                        "Kafka, Franz (1883-1924)",
+                        510,
+                        "Kafka, Franz <1883-1924>. Der Prozess (Roman : 1925)",
+                        453,
+                        "Erzählende Prosa / Einzelne Werke",
+                        327,
+                        "Kafka, Franz <1883-1924>. Das Schloss (Roman : 1926)",
+                        48,
+                        "Sekundärliteratur (nicht weiter differenziert)",
+                        45,
+                        "Andere Bearbeitungen / Einzelne Werke",
+                        44,
+                        "Der Autor im Schulunterricht / Einzelne Werke",
+                        33,
+                        "Kafka, Franz <1883-1924>. Der Verschollene (Roman : 1927)",
+                        27,
+                        "Werk / Einzelne Themen, Motive",
+                        26,
+                        "Wirkungsgeschichte / Aufführungen, Veranstaltungen und Rezitationen auf der Textgrundlage des Autors / Einzelne Werke",
+                        21,
+                        "Werk / Allgemeine Darstellungen",
+                        18,
+                        "Bildungswelt, Weltbild / Einzelne Personen",
+                        15,
+                        "Dramatisches / Einzelne Werke",
+                        12,
+                        "Erzählende Prosa / Einzelnes",
+                        11,
+                        "Verfilmungen / Einzelne Werke",
+                        11,
+                        "Werkvergleiche",
+                        11,
+                        "Bauer, Felice (1887-1960)",
+                        10,
+                        "Beziehungen / Familie und Zeitgenossen / Einzelne Personen und Gruppen",
+                        10,
+                        "Vertonungen / Einzelne Werke",
+                        10,
+                        "Weiss, Peter (1916-1982)",
+                        10,
+                        "Briefe / Personen, Gruppen, Institutionen",
+                        9,
+                        "Wirkung auf Personen, Gruppen, Institutionen / Einzelne",
+                        9,
+                        "Ausstellungen",
+                        8,
+                        "Canetti, Elias (1905-1994)",
+                        8,
+                        "Mann, Thomas (1875-1955)",
+                        8,
+                        "Musil, Robert (1880-1942)",
+                        8,
+                        "Sachtexte / Einzelne Werke",
+                        8,
+                        "Deutsche Literaturwissenschaft / Einzelne Themen, Probleme",
+                        7,
+                        "Einzelne Ausstellungen zur deutschen Literatur",
+                        7,
+                        "Goethe, Johann Wolfgang von (1749-1832)",
+                        7,
+                        "Kafka, Franz <1883-1924>. Vor dem Gesetz (Erzählung : 1915)",
+                        7,
+                        "Kleist, Heinrich von (1777-1811)",
+                        7,
+                        "Nachschlagewerke, Verzeichnisse, Nachlaßberichte u.ä.",
+                        7,
+                        "Bildungswelt, Weltbild / Einzelne Begriffe",
+                        6,
+                        "Broch, Hermann (1886-1951)",
+                        6,
+                        "Canetti, Elias <1905-1994>. Der andere Prozeß (Essay : 1968)",
+                        6,
+                        "Deutsche Literaturwissenschaft / Einzelne Themen bei einzelnen Autoren",
+                        6,
+                        "Döblin, Alfred (1878-1957)",
+                        6,
+                        "Forschung / Prinzipien und Methoden",
+                        6,
+                        "Textkritik, Editionen / Einzelne Werke",
+                        6,
+                        "Weiss, Peter <1916-1982>. Der Prozeß : Stück in zwei Akten nach dem gleichnamigen Roman von Franz Kafka (Roman)",
+                        6,
+                        "Wirkungsgeschichte / Illustrationen / Einzelne Werke",
+                        6,
+                        "Camus, Albert (1913-1960)",
+                        5,
+                        "Deutsches Literaturarchiv Marbach",
+                        5,
+                        "Dokumente",
+                        5,
+                        "Döblin, Alfred <1878-1957>. Die Romane von Franz Kafka",
+                        5,
+                        "Einzelne Begriffe aus Ästhetik, Poetik, Stilistik und Rhetorik",
+                        5,
+                        "Handschriften",
+                        5,
+                        "Kafka, Franz <1883-1924>. Das Urteil (Erzählung : 1913)",
+                        5,
+                        "Kafka, Franz <1883-1924>. Die Verwandlung (Erzählung : 1915)",
+                        5,
+                        null,
+                        161
+                    ],
+                    "Sprache": [
+                        "Deutsch",
+                        353,
+                        "Englisch",
+                        41,
+                        "Italienisch",
+                        15,
+                        "Französisch",
+                        14,
+                        "Spanisch",
+                        12,
+                        "Russisch",
+                        5,
+                        "Arabisch",
+                        4,
+                        "Polnisch",
+                        4,
+                        "Niederländisch",
+                        3,
+                        "Portugiesisch",
+                        3,
+                        "Schwedisch",
+                        3,
+                        "Tschechisch",
+                        3,
+                        "Katalanisch",
+                        1,
+                        "Kroatisch",
+                        1,
+                        "Norwegisch",
+                        1,
+                        "Rumänisch",
+                        1,
+                        "Ungarisch",
+                        1
+                    ],
+                    "Ort": [
+                        "Frankfurt am Main",
+                        43,
+                        "Berlin",
+                        39,
+                        "München",
+                        24,
+                        "Stuttgart",
+                        16,
+                        "Bern",
+                        15,
+                        "Hamburg",
+                        15,
+                        "Paris",
+                        14,
+                        "Wien",
+                        14,
+                        "New York",
+                        11,
+                        "Köln",
+                        8,
+                        "Würzburg",
+                        8,
+                        "Düsseldorf",
+                        7,
+                        "London",
+                        7,
+                        "Basel",
+                        6,
+                        "Leipzig",
+                        6,
+                        "S.l.",
+                        6,
+                        "Braunschweig",
+                        5,
+                        "Heidelberg",
+                        5,
+                        "Madrid",
+                        5,
+                        "Marbach am Neckar",
+                        5,
+                        "New York, NY",
+                        5,
+                        "Barcelona",
+                        4,
+                        "Bonn",
+                        4,
+                        "Göttingen",
+                        4,
+                        "Hallbergmoos",
+                        4,
+                        "Milano",
+                        4,
+                        "Paderborn",
+                        4,
+                        "Ditzingen",
+                        3,
+                        "Frankfurt",
+                        3,
+                        "Hollfeld",
+                        3,
+                        "Mainz",
+                        3,
+                        "Prag",
+                        3,
+                        "Roma",
+                        3,
+                        "Tübingen",
+                        3,
+                        "Weilerswist",
+                        3,
+                        "Zürich",
+                        3,
+                        "Amsterdam",
+                        2,
+                        "Baden-Baden",
+                        2,
+                        "Bruxelles",
+                        2,
+                        "Erlangen",
+                        2,
+                        "Frankfurt a. M.",
+                        2,
+                        "Husum/Nordsee",
+                        2,
+                        "Lund",
+                        2,
+                        "Marburg",
+                        2,
+                        "Marburg <Lahn>",
+                        2,
+                        "Moskva",
+                        2,
+                        "Münster",
+                        2,
+                        "Oxford",
+                        2,
+                        "Vienna",
+                        2,
+                        "Wiesbaden",
+                        2
+                    ],
+                    "Sammlung": [
+                        "G:Sebald, W. G. (Bibliothek des Autors)",
+                        5,
+                        "G:Tucholsky-Archiv (Marbacher Forschungsbibliothek)",
+                        4,
+                        "A:Kafka, Franz",
+                        3,
+                        "G:Celan, Paul (Bibliothek des Autors)",
+                        3,
+                        "G:Pinthus, Kurt (Bibliothek des Autors)",
+                        3,
+                        "G:Jünger, Ernst (Bibliothek des Autors / Wilflinger Bestand)",
+                        2,
+                        "G:Kracauer, Siegfried (Bibliothek des Autors)",
+                        2,
+                        "A:Genazino, Wilhelm",
+                        1,
+                        "A:Kafka, Franz/Zylberberg",
+                        1,
+                        "A:Sheppard, Richard",
+                        1,
+                        "A:Sokel, Walter H.",
+                        1,
+                        "C:Sebald, Winfried Georg",
+                        1,
+                        "D:Merkur",
+                        1,
+                        "G:Badenhop, Wilhelm (Sammlung / Literatur des 20. Jahrhunderts)",
+                        1,
+                        "G:Binder, Hartmut I (Prag und Quellen)",
+                        1,
+                        "G:Bovenschen, Silvia (Teilbibliothek der Autorin)",
+                        1,
+                        "G:Celan, Paul (Bibliothek des Autors)|Virtuelle Titelaufnahmen",
+                        1,
+                        "G:Döblin, Alfred (Teilbibliothek des Autors)",
+                        1,
+                        "G:Glück, Franz (Sammlerbibliothek)",
+                        1,
+                        "G:Goll, Claire und Yvan (Teilbibliothek der Autoren)",
+                        1,
+                        "H:Goethe-Institut Amsterdam/Bild- und Tonträger",
+                        1,
+                        null,
+                        658
+                    ],
+                    "Datenbestand": [
+                        "Bibliotheksmaterialien",
+                        623,
+                        "Werke",
+                        26,
+                        "Nachlässe und Spezialsammlungen",
+                        13,
+                        "Systematikketten",
+                        12,
+                        "Handschriften Einzelnachweise",
+                        9,
+                        "Bilder und Objekte",
+                        7,
+                        "Orte und Sachbegriffe",
+                        1,
+                        null,
+                        0
+                    ],
+                    "Bibliographie": [
+                        "Döblin-Bibliographie",
+                        6,
+                        "Kracauer-Bibliographie",
+                        2,
+                        null,
+                        683
+                    ],
+                    "entities": [
+                        "PE00001005",
+                        623,
+                        "AK00032987",
+                        559
+                    ]
+                },
+                "facet_ranges": {
+                    "Zeit": {
+                        "counts": [
+                            "1910-01-01T00:00:00Z",
+                            0,
+                            "1912-01-01T00:00:00Z",
+                            1,
+                            "1914-01-01T00:00:00Z",
+                            2,
+                            "1916-01-01T00:00:00Z",
+                            0,
+                            "1918-01-01T00:00:00Z",
+                            0,
+                            "1920-01-01T00:00:00Z",
+                            0,
+                            "1922-01-01T00:00:00Z",
+                            0,
+                            "1924-01-01T00:00:00Z",
+                            8,
+                            "1926-01-01T00:00:00Z",
+                            6,
+                            "1928-01-01T00:00:00Z",
+                            0,
+                            "1930-01-01T00:00:00Z",
+                            0,
+                            "1932-01-01T00:00:00Z",
+                            2,
+                            "1934-01-01T00:00:00Z",
+                            2,
+                            "1936-01-01T00:00:00Z",
+                            1,
+                            "1938-01-01T00:00:00Z",
+                            0,
+                            "1940-01-01T00:00:00Z",
+                            0,
+                            "1942-01-01T00:00:00Z",
+                            0,
+                            "1944-01-01T00:00:00Z",
+                            0,
+                            "1946-01-01T00:00:00Z",
+                            6,
+                            "1948-01-01T00:00:00Z",
+                            2,
+                            "1950-01-01T00:00:00Z",
+                            13,
+                            "1952-01-01T00:00:00Z",
+                            7,
+                            "1954-01-01T00:00:00Z",
+                            3,
+                            "1956-01-01T00:00:00Z",
+                            6,
+                            "1958-01-01T00:00:00Z",
+                            8,
+                            "1960-01-01T00:00:00Z",
+                            6,
+                            "1962-01-01T00:00:00Z",
+                            16,
+                            "1964-01-01T00:00:00Z",
+                            13,
+                            "1966-01-01T00:00:00Z",
+                            13,
+                            "1968-01-01T00:00:00Z",
+                            16,
+                            "1970-01-01T00:00:00Z",
+                            16,
+                            "1972-01-01T00:00:00Z",
+                            14,
+                            "1974-01-01T00:00:00Z",
+                            10,
+                            "1976-01-01T00:00:00Z",
+                            20,
+                            "1978-01-01T00:00:00Z",
+                            16,
+                            "1980-01-01T00:00:00Z",
+                            21,
+                            "1982-01-01T00:00:00Z",
+                            27,
+                            "1984-01-01T00:00:00Z",
+                            16,
+                            "1986-01-01T00:00:00Z",
+                            19,
+                            "1988-01-01T00:00:00Z",
+                            24,
+                            "1990-01-01T00:00:00Z",
+                            25,
+                            "1992-01-01T00:00:00Z",
+                            24,
+                            "1994-01-01T00:00:00Z",
+                            19,
+                            "1996-01-01T00:00:00Z",
+                            18,
+                            "1998-01-01T00:00:00Z",
+                            28,
+                            "2000-01-01T00:00:00Z",
+                            16,
+                            "2002-01-01T00:00:00Z",
+                            21,
+                            "2004-01-01T00:00:00Z",
+                            22,
+                            "2006-01-01T00:00:00Z",
+                            22,
+                            "2008-01-01T00:00:00Z",
+                            20,
+                            "2010-01-01T00:00:00Z",
+                            23,
+                            "2012-01-01T00:00:00Z",
+                            19,
+                            "2014-01-01T00:00:00Z",
+                            17,
+                            "2016-01-01T00:00:00Z",
+                            26,
+                            "2018-01-01T00:00:00Z",
+                            12,
+                            "2020-01-01T00:00:00Z",
+                            5,
+                            "2022-01-01T00:00:00Z",
+                            12,
+                            "2024-01-01T00:00:00Z",
+                            19,
+                            "2026-01-01T00:00:00Z",
+                            1
+                        ],
+                        "gap": "+2YEAR",
+                        "start": "1910-01-01T00:00:00Z",
+                        "end": "2028-01-01T00:00:00Z"
+                    }
+                },
+                "facet_intervals": [],
+                "facet_heatmaps": []
+            },
+            "highlighting": {
+                "AK00077955": [],
+                "AK00712940": {
+                    "display": [
+                        "\"Con oscillazioni maggiori e minori\" : Paradossi narrativi nel 'Processo' di \\ueeeeKafka\\ueeef. [Franz \\ueeeeKafka\\ueeef, 'Der \\ueeeeProzeß\\ueeef']"
+                    ]
+                },
+                "AK00070326": [],
+                "AK01453469": [],
+                "AK01568282": {
+                    "display": [
+                        "\"Der \\ueeeeProzess\\ueeef\" gegen Franz \\ueeeeKafka\\ueeef : Georg Lukácś' Auseinandersetzung mit der Avantgarde (\\ueeeeKafka\\ueeef, Musil, Thomans Mann, Döblin)"
+                    ]
+                },
+                "AK00660406": {
+                    "display": [
+                        "\"Die Splitter des Staunens\" : [Elias] Canetti über [Franz] \\ueeeeKafka\\ueeef und [Hermann] Broch. [Vor allem zu 'Der andere \\ueeeeProzeß\\ueeef. Kafkas Briefe an Felice' und 'Hermann Broch. "
+                    ]
+                },
+                "AK00200344": [],
+                "AK01823309": [],
+                "AK00713498": {
+                    "display": [
+                        "Dieter Dorn inszeniert 'Der neue \\ueeeeProzeß\\ueeef' von Peter Weiss [nach dem Roman 'Der \\ueeeeProzeß\\ueeef' von Franz \\ueeeeKafka\\ueeef. "
+                    ]
+                },
+                "AK00287830": [],
+                "AK01839097": [],
+                "AK00712354": [],
+                "AK00712883": {
+                    "display": [
+                        "\"Le Procès\" [Der \\ueeeeProzess\\ueeef] de \\ueeeeKafka\\ueeef"
+                    ]
+                },
+                "AK01239321": [],
+                "AK00712890": [],
+                "AK00712912": {
+                    "display": [
+                        "\"Theonomus\" Homiletics Vor dem Gesetz : Franz \\ueeeeKafka\\ueeef und Paul Tillich. [Zum \"\\ueeeeProzess\\ueeef\"]"
+                    ]
+                },
+                "AK00712953": {
+                    "display": [
+                        "\"Tintorelli\", Modell für eine \\ueeeeKafka\\ueeef-Deutung? : [Zu Franz Kafkas Roman 'Der \\ueeeeProzeß\\ueeef']"
+                    ]
+                },
+                "AK00191355": [],
+                "AK01549444": [],
+                "AK00712966": [],
+                "BI00031490": {
+                    "display": [
+                        "8 Illustrationen zu 'Franz \\ueeeeKafka\\ueeef: Der \\ueeeeProzess\\ueeef' [Zeichnung]"
+                    ]
+                },
+                "AK00541516": [],
+                "AK00712937": [],
+                "AK00689279": {
+                    "display": [
+                        "A complete contextual concordance to Franz \\ueeeeKafka\\ueeef, Der \\ueeeeProzess\\ueeef : with alphabetical and reverse word indexes, a ranking list of frequencies and several indexes of word categories (base forms)"
+                    ]
+                },
+                "AK00712909": []
+            }
+        }
+    }
+}

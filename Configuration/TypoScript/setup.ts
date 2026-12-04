@@ -1242,6 +1242,8 @@ plugin.tx_find {
                 field = filterLanguageType_mv
                 query = filterLanguageType_mv:("%s")
                 hidden = 1
+                # nur Filter (Entscheidungsbaum lädt die Werte per Ajax), keine Zählung in Solr
+                filterOnly = 1
             }
 
             #50 {
@@ -1272,6 +1274,8 @@ plugin.tx_find {
                 field = filterLocationType_mv
                 query = filterLocationType_mv:("%s")
                 hidden = 1
+                # nur Filter (Entscheidungsbaum lädt die Werte per Ajax), keine Zählung in Solr
+                filterOnly = 1
             }
 
             53 {
@@ -1336,6 +1340,8 @@ plugin.tx_find {
                 field = filterAuthorityRole_mv
                 query = filterAuthorityRole_mv:("%s")
                 hidden = 1
+                # nur Filter (Entscheidungsbaum lädt die Werte per Ajax), keine Zählung in Solr
+                filterOnly = 1
             }
 
             90 {
@@ -1344,6 +1350,8 @@ plugin.tx_find {
                 field = filterAuthorityRelation_mv
                 query = filterAuthorityRelation_mv:("%s")
                 hidden = 1
+                # nur Filter (Entscheidungsbaum lädt die Werte per Ajax), keine Zählung in Solr
+                filterOnly = 1
             }
 
             # Facette zur Selektion der beiden relevantesten Normdatentreffern zum aktuellen Trefferset
