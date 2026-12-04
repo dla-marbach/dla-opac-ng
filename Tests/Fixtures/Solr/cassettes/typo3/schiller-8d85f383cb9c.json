@@ -1,0 +1,39 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/select",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "schiller",
+            "start": "0",
+            "rows": "1",
+            "fl": "filterDatePoint_mv",
+            "sort": "field(filterDatePoint_mv,min) asc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "NOT filterType_mv:(\"Gedrucktes\")",
+                "filterDatePoint_mv:[* TO *]"
+            ]
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 10812,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "filterDatePoint_mv": [
+                            "0192-04-17T00:00:00Z",
+                            "2012-05-11T00:00:00Z"
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}

@@ -100,6 +100,11 @@ class SearchController extends ActionController
             'config' => $this->searchProvider->getConfiguration(),
         ]);
 
+        // Solr nicht erreichbar: Status 503 statt einer leeren Detailseite mit 200
+        if (null !== ($detail['error'] ?? null)) {
+            return $this->htmlResponse()->withStatus(503);
+        }
+
         return $this->htmlResponse();
     }
 
@@ -169,6 +174,11 @@ class SearchController extends ActionController
 
             CoreArrayUtility::mergeRecursiveWithOverrule($viewValues, $defaultQuery);
             $this->view->assignMultiple($viewValues);
+
+            // Solr nicht erreichbar: Trefferliste mit Fehlermeldung, aber Status 503 (Monitoring, Suchmaschinen)
+            if (null !== ($defaultQuery['error'] ?? null)) {
+                return $this->htmlResponse()->withStatus(503);
+            }
         }
         return $this->htmlResponse();
     }
