@@ -76,4 +76,17 @@ class FacetUriViewHelperTest extends UnitTestCase
             ])
         );
     }
+
+    #[Test]
+    public function parametersOfOtherExtensionsAndTheirCHashAreKept(): void
+    {
+        // cHash aus getBase(), berechnet nur über die Parameter anderer Extensions
+        $query = ['tx_other' => ['item' => '5'], 'cHash' => 'abc123', 'tx_find_find' => ['q' => ['default' => 'Kafka']]];
+
+        self::assertSame(
+            '/find?tx_find_find%5Bcontroller%5D=Search&tx_find_find%5Bfacet%5D%5BSprache%5D%5BDeutsch%5D=1'
+            . '&tx_find_find%5Bq%5D%5Bdefault%5D=Kafka&tx_other%5Bitem%5D=5&cHash=abc123',
+            FacetUriViewHelper::buildUri('/find', $query, ['facetID' => 'Sprache', 'facetTerm' => 'Deutsch'])
+        );
+    }
 }

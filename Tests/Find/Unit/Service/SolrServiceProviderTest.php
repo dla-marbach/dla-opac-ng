@@ -32,6 +32,7 @@ use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 use Dla\Find\Service\SolrServiceProvider;
 use Solarium\Client;
+use Solarium\Exception\HttpException;
 use Solarium\QueryType\Select\Query\Query;
 use Solarium\QueryType\Select\Result\Document;
 use Solarium\QueryType\Select\Result\Result;
@@ -53,6 +54,25 @@ class SolrServiceProviderTest extends UnitTestCase
             ->onlyMethods([])
             ->disableOriginalConstructor()
             ->getMock();
+    }
+
+    public static function solrErrorProvider(): array
+    {
+        return [
+            'ungültige Suchanfrage' => [new HttpException('Bad Request', 400), false],
+            'keine Verbindung (cURL 7)' => [new HttpException('HTTP request failed', 7), true],
+            'Timeout (cURL 28)' => [new HttpException('HTTP request failed', 28), true],
+            'Serverfehler' => [new HttpException('Internal Server Error', 500), true],
+            'Core fehlt' => [new HttpException('Not Found', 404), true],
+            'andere Exception' => [new \RuntimeException('kaputt', 400), true],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('solrErrorProvider')]
+    public function isUnavailableErrorDistinguishesInvalidQueries(\Throwable $exception, bool $unavailable): void
+    {
+        self::assertSame($unavailable, SolrServiceProvider::isUnavailableError($exception));
     }
 
     #[Test]

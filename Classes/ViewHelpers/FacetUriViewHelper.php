@@ -17,6 +17,10 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
  * schneller: Seitenpfad und aktuelle Parameter werden nur einmal pro Anfrage ermittelt, je Facettenwert wird
  * nur noch die Query zusammengesetzt (bei großen Treffermengen mehrere hundert Links pro Seite).
  *
+ * Parameter anderer Extensions in der aktuellen URL werden wie bei typolink einmal durch den Router der Site
+ * geleitet (Route-Enhancer, cHash). Die Parameter des Such-Plugins kommen danach hinzu; sie sind von der
+ * cHash-Berechnung ausgeschlossen (ext_localconf.php), der cHash bleibt deshalb gültig.
+ *
  * Beispiele:
  *   {dla:facetUri(facetID:'Sprache', facetTerm:'Deutsch', section:settings.jumpToID)}
  *   {dla:facetUri(facetID:'Sprache', facetTerm:'Deutsch', modifier:'not')}
@@ -26,7 +30,7 @@ class FacetUriViewHelper extends AbstractViewHelper
 {
     private const PREFIX = 'tx_find_find';
 
-    /** @var array<string, array{path: string, query: array}> Seitenpfad und Parameter je Anfrage */
+    /** @var array<string, array{path: string, query: array}> Seitenpfad und Parameter je Anfrage (Cache) */
     private static array $baseCache = [];
 
     public function initializeArguments(): void
@@ -53,13 +57,15 @@ class FacetUriViewHelper extends AbstractViewHelper
     /**
      * Setzt die URL aus Seitenpfad und aktuellen Parametern zusammen.
      *
-     * @param array $query Parameter der aktuellen Anfrage
+     * @param array $query Parameter der aktuellen Anfrage; ein cHash muss zu den Parametern anderer Extensions
+     *                     passen (siehe getBase()) und wird ans Ende gestellt
      * @param array $arguments Argumente des ViewHelpers (facetID, facetTerm, activeFacets, mode, modifier, section)
      */
     public static function buildUri(string $path, array $query, array $arguments): string
     {
         $facetID = (string)$arguments['facetID'];
         $facetTerm = (string)($arguments['facetTerm'] ?? '');
+        $cHash = (string)($query['cHash'] ?? '');
         // wie s:find.facetLinkArguments: zurück auf Seite 1, Controller und Action wie von Extbase gesetzt
         unset($query[self::PREFIX]['page'], $query[self::PREFIX]['action'], $query['cHash']);
 
@@ -79,6 +85,9 @@ class FacetUriViewHelper extends AbstractViewHelper
         $query[self::PREFIX]['controller'] = 'Search';
         $query = self::clean($query);
         self::sortRecursive($query);
+        if ('' !== $cHash) {
+            $query['cHash'] = $cHash;
+        }
 
         $uri = $path . '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
         $section = (string)($arguments['section'] ?? '');
@@ -88,6 +97,9 @@ class FacetUriViewHelper extends AbstractViewHelper
 
     /**
      * Seitenpfad und Parameter der aktuellen Anfrage, wie sie typolink mit addQueryString="untrusted" verwendet.
+     *
+     * Die Parameter anderer Extensions werden durch den Router der Site geleitet: Route-Enhancer greifen, ein
+     * nötiger cHash wird neu berechnet. Die Parameter des Such-Plugins bleiben unverändert.
      *
      * @return array{path: string, query: array}|null
      */
@@ -102,13 +114,19 @@ class FacetUriViewHelper extends AbstractViewHelper
         $key = $site->getIdentifier() . '|' . $routing->getPageId() . '|' . serialize($query);
 
         if (!isset(self::$baseCache[$key])) {
-            $path = (string)$site->getRouter()->generateUri(
+            $foreign = $query;
+            unset($foreign[self::PREFIX], $foreign['cHash'], $foreign['id']);
+            $uri = $site->getRouter()->generateUri(
                 $routing->getPageId(),
-                ['_language' => $request->getAttribute('language')],
+                array_merge($foreign, ['_language' => $request->getAttribute('language')]),
                 '',
                 RouterInterface::ABSOLUTE_PATH
             );
-            self::$baseCache[$key] = ['path' => $path, 'query' => $query];
+            parse_str($uri->getQuery(), $routedQuery);
+            if (isset($query[self::PREFIX])) {
+                $routedQuery[self::PREFIX] = $query[self::PREFIX];
+            }
+            self::$baseCache[$key] = ['path' => $uri->getPath(), 'query' => $routedQuery];
         }
 
         return self::$baseCache[$key];

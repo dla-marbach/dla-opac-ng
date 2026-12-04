@@ -94,6 +94,18 @@ class SolrServiceProvider extends AbstractServiceProvider
         ];
     }
 
+    /**
+     * Ist Solr nicht erreichbar oder überlastet (Verbindungsfehler, Timeout, Serverfehler)? false bei einer
+     * ungültigen Suchanfrage (HTTP 400), die Solr selbst abgelehnt hat.
+     *
+     * Der Code der HttpException ist bei Verbindungsfehlern die cURL-Fehlernummer (z.B. 7 keine Verbindung,
+     * 28 Timeout), sonst der HTTP-Status der Solr-Antwort.
+     */
+    public static function isUnavailableError(\Throwable $exception): bool
+    {
+        return !$exception instanceof HttpException || 400 !== $exception->getCode();
+    }
+
     public function getDocumentById(string $id): array
     {
         $arguments = $this->getRequestArguments();
