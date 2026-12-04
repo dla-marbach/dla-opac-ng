@@ -71,10 +71,11 @@ jobs:
       - name: Install test environment
         run: task install
 
+      # Node 24 wie im Devcontainer: Playwright 1.56 hängt unter Node 26 beim Entpacken von Chromium
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 'lts/*'
+          node-version: '24'
 
       # Playwright-Abhängigkeiten und Chromium, damit `task test` ohne Netzwerkzugriff läuft
       - name: Install Playwright
