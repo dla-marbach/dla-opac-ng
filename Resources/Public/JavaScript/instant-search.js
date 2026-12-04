@@ -152,9 +152,12 @@
         }
     }
 
-    /** Parameter tx_find_find[…] der URL als verschachteltes Objekt */
+    /**
+     * Parameter tx_find_find[…] der URL als verschachteltes Objekt. Alle Objekte ohne Prototyp, damit Schlüssel wie
+     * __proto__ aus der URL nicht Object.prototype verändern.
+     */
     function pluginArguments(url) {
-        var result = {};
+        var result = Object.create(null);
         url.searchParams.forEach(function (value, key) {
             if (key.indexOf(PREFIX + '[') !== 0) {
                 return;
@@ -168,7 +171,7 @@
                     target[part] = value;
                 } else {
                     if (typeof target[part] !== 'object' || target[part] === null) {
-                        target[part] = {};
+                        target[part] = Object.create(null);
                     }
                     target = target[part];
                 }
@@ -183,7 +186,8 @@
             return;
         }
         var args = pluginArguments(url);
-        var query = {q: args.q || {}};
+        var query = Object.create(null);
+        query.q = args.q || Object.create(null);
         ['facet', 'count', 'sort'].forEach(function (key) {
             if (typeof args[key] !== 'undefined') {
                 query[key] = args[key];
@@ -195,7 +199,7 @@
     /** Medientyp-Reiter über dem Suchfeld als aktiv markieren (sonst nur beim Laden der Seite gesetzt) */
     function updateTabs(url) {
         var args = pluginArguments(url);
-        var facets = args.facet || {};
+        var facets = args.facet || Object.create(null);
         var anyActive = false;
         Object.keys(TABS).forEach(function (id) {
             var facet = facets[TABS[id][0]];
@@ -210,6 +214,17 @@
     }
 
     function applyResults(doc, url) {
+        // Fehlermeldung der Suche (Form/QueryError.html in Page/Standard.html) ersetzen oder leeren
+        var errorTarget = document.querySelector('[data-instant-target="error"]');
+        if (errorTarget) {
+            var error = region(doc, 'error');
+            if (error) {
+                errorTarget.replaceChildren(error);
+            } else {
+                errorTarget.replaceChildren();
+            }
+        }
+
         var countTemplate = doc.querySelector('template[data-instant-region="count"]');
         var count = region(doc, 'count');
         if (count) {
@@ -220,6 +235,9 @@
 
         var results = region(doc, 'results');
         var column = area.querySelector('.ctg-content-column');
+        if (column) {
+            column.inert = false;
+        }
         if (results && column) {
             // Relevante Namen und Werke bis zum Facetten-Fragment stehen lassen
             var oldNormdata = column.querySelector('[data-instant-target="normdata"]');
@@ -250,6 +268,9 @@
             aside.replaceChildren(facets);
             restoreFacetState(aside);
         }
+        if (aside) {
+            aside.inert = false;
+        }
         var normdata = region(doc, 'normdata');
         var target = area.querySelector('[data-instant-target="normdata"]');
         if (normdata && target) {
@@ -270,6 +291,13 @@
                 .toggleClass('bel-pfeil-o01', facetOpen[id])
                 .toggleClass('bel-pfeil-u01', !facetOpen[id]);
         });
+    }
+
+    function setInert(selector, inert) {
+        var element = area.querySelector(selector);
+        if (element) {
+            element.inert = inert;
+        }
     }
 
     function updateHistory(url, mode) {
@@ -301,6 +329,9 @@
 
         area.classList.add('instant-loading', 'instant-loading-facets');
         area.setAttribute('aria-busy', 'true');
+        // Veraltete Spalten bis zum Austausch sperren (Maus und Tastatur): Links darin enthalten die vorherige Suche
+        setInert('.ctg-content-column', true);
+        setInert('.ctg-facet-colum', true);
 
         fetchFragment(url, RESULTS_TYPE, signal).then(function (doc) {
             var countTemplate = doc.querySelector('template[data-instant-region="count"]');
@@ -312,6 +343,10 @@
             shownNumfound = countTemplate ? countTemplate.getAttribute('data-numfound') : null;
             updateHistory(url, mode);
             historyUpdated = true;
+            if (options.typing) {
+                // erst nach dem pushState: weitere Eingaben ersetzen diesen Eintrag
+                typingPushed = true;
+            }
             shownKey = urlKey(url);
             pendingUrl = null;
             pendingOptions = null;
@@ -401,8 +436,9 @@
     /**
      * @param {string} historyMode push|replace
      * @param {boolean} single bei genau einem Treffer die Detailansicht öffnen (nicht beim Tippen)
+     * @param {boolean} typing Suche während der Eingabe
      */
-    function search(historyMode, single) {
+    function search(historyMode, single, typing) {
         window.clearTimeout(typingTimer);
         var url = searchUrl();
         if (path(url) !== path(window.location)) {
@@ -419,14 +455,13 @@
             }
             return;
         }
-        load(url, {history: historyMode, single: single});
+        load(url, {history: historyMode, single: single, typing: !!typing});
     }
 
     function searchWhileTyping() {
         window.clearTimeout(typingTimer);
         typingTimer = window.setTimeout(function () {
-            search(typingPushed ? 'replace' : 'push', false);
-            typingPushed = true;
+            search(typingPushed ? 'replace' : 'push', false, true);
         }, TYPING_DELAY);
     }
 
@@ -465,6 +500,12 @@
                     url.searchParams.delete(key);
                 });
                 url.searchParams.set(query.name || PREFIX + '[q][default]', query.value);
+                // ebenso die aktuelle Trefferzahl pro Seite (wie Form.html beim Laden der Seite)
+                var count = new URL((pendingUrl || window.location).href).searchParams.get(PREFIX + '[count]');
+                url.searchParams.delete(PREFIX + '[count]');
+                if (count !== null) {
+                    url.searchParams.set(PREFIX + '[count]', count);
+                }
             }
             if (!isListUrl(url)) {
                 return;
@@ -515,20 +556,25 @@
             }
         });
 
-        // Suchvorschlag ohne Normdaten übernommen (setzt nur den Text, ohne input-Ereignis)
-        $(document).on('click', '.token-input-dropdown li', function () {
+        // Suchvorschlag ohne Normdaten übernommen: jquery.tokeninput.js setzt bei mousedown nur den Text, ohne
+        // input-Ereignis, und entfernt danach die Einträge. Deshalb vorher in der Capture-Phase erfassen.
+        document.addEventListener('mousedown', function (event) {
+            if (event.button !== 0 || !event.target.closest || !event.target.closest('.token-input-dropdown li')) {
+                return;
+            }
             window.setTimeout(function () {
                 if (!extendedSearchActive()) {
                     searchWhileTyping();
                 }
             }, 0);
-        });
+        }, true);
 
         window.addEventListener('popstate', function () {
             var url = new URL(window.location.href);
             url.hash = '';
-            // z.B. Zurück über einen Anker derselben Trefferliste
-            if (urlKey(url) === shownKey) {
+            // z.B. Zurück über einen Anker derselben Trefferliste; läuft noch eine andere Anfrage, wird sie durch
+            // load() abgelöst
+            if (urlKey(url) === shownKey && !pendingUrl) {
                 return;
             }
             if (!isListUrl(url) || !syncFormWithUrl(url)) {
