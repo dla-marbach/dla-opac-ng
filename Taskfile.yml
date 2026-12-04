@@ -2,6 +2,9 @@
 
 version: '3'
 
+# Lokale Einstellungen, nicht versioniert (z.B. SOLR_UPSTREAM, siehe README)
+dotenv: ['.devfiles/.env.local']
+
 vars:
   # TYPO3-Hauptversion der Instanz (12, 13 oder 14), Standard wie im Produktivsystem: task install TYPO3_VERSION=14
   TYPO3_VERSION: '{{.TYPO3_VERSION | default "12"}}'
@@ -13,8 +16,9 @@ vars:
   PHP:
     sh: command -v php{{.PHP_VERSION}} || command -v php || echo php
   COMPOSER: '{{.PHP}} $(command -v composer)'
-  # Solr-Tunnel (echter Solr) und Solr-Mock-Server (SOLR_HOST der TYPO3-Instanz, siehe .devfiles/.env)
-  SOLR_PORT: '8983'
+  # Echter Solr (Voreinstellung: Tunnel auf Port 8983, sonst SOLR_UPSTREAM in .devfiles/.env.local) und
+  # Solr-Mock-Server (SOLR_HOST der TYPO3-Instanz, siehe .devfiles/.env)
+  SOLR_UPSTREAM: '{{.SOLR_UPSTREAM | default "http://127.0.0.1:8983"}}'
   SOLR_MOCK_PORT: '8984'
 
 env:
@@ -207,7 +211,7 @@ tasks:
         [ ! -f /run/php/typo3-php-fpm.pid ] || $SUDO /bin/kill "$(cat /run/php/typo3-php-fpm.pid)" 2>/dev/null || true
 
   solr:start:
-    desc: starte den Solr-Mock-Server für die TYPO3-Instanz (reicht an den echten Solr durch, solange der Tunnel auf Port 8983 besteht)
+    desc: starte den Solr-Mock-Server für die TYPO3-Instanz (reicht an den echten Solr unter SOLR_UPSTREAM durch, solange er erreichbar ist)
     vars:
       MODE: '{{.MODE | default "proxy"}}'
     cmds:
@@ -217,9 +221,9 @@ tasks:
           exit 0
         fi
         {{if eq .MODE "record"}}
-        export SOLR_RECORD_BASE=http://127.0.0.1:{{.SOLR_PORT}}
+        export SOLR_RECORD_BASE={{.SOLR_UPSTREAM}}
         {{else}}
-        export SOLR_PROXY_BASE=http://127.0.0.1:{{.SOLR_PORT}}
+        export SOLR_PROXY_BASE={{.SOLR_UPSTREAM}}
         {{end}}
         export SOLR_RECORD_DIR=typo3 PHP_CLI_SERVER_WORKERS=4
         # über bash starten, damit der Server nach dem Ende von task weiterläuft
@@ -233,7 +237,7 @@ tasks:
         echo "Solr-Mock-Server ({{.MODE}}) läuft auf Port {{.SOLR_MOCK_PORT}} (Log: /tmp/solr-mock.log)"
 
   solr:record:
-    desc: starte den Solr-Mock-Server im Aufnahmemodus (fehlende Antworten vom Tunnel auf Port 8983 als Cassetten speichern)
+    desc: starte den Solr-Mock-Server im Aufnahmemodus (fehlende Antworten vom echten Solr unter SOLR_UPSTREAM als Cassetten speichern)
     cmds:
       - task: solr:stop
       - task: solr:start
@@ -290,10 +294,10 @@ tasks:
       - '{{.PHP}} vendor/bin/phpunit -c Tests/phpunit.xml {{.CLI_ARGS}}'
 
   test:php:record:
-    desc: PHPUnit-Tests gegen den echten Solr ausführen und fehlende Solr-Cassetten aufzeichnen (Solr-Tunnel nötig)
+    desc: PHPUnit-Tests gegen den echten Solr ausführen und fehlende Solr-Cassetten aufzeichnen (echter Solr unter SOLR_UPSTREAM nötig)
     cmds:
       - task: test:php:install
-      - 'SOLR_RECORD_BASE=http://127.0.0.1:{{.SOLR_PORT}} {{.PHP}} vendor/bin/phpunit -c Tests/phpunit.xml {{.CLI_ARGS}}'
+      - 'SOLR_RECORD_BASE={{.SOLR_UPSTREAM}} {{.PHP}} vendor/bin/phpunit -c Tests/phpunit.xml {{.CLI_ARGS}}'
 
   test:
     desc: Playwright-Test ausführen

@@ -12,7 +12,8 @@ TYPO3 12.4.
 Die Entwicklungsumgebung (Ubuntu 24.04) wird mit [Task](https://taskfile.dev) eingerichtet ([Taskfile.yml](Taskfile.yml)):
 PHP 8.3, Composer, Apache (mit PHP-FPM) und MariaDB (wie im Produktivsystem 11.8, sonst die Version der
 Distribution) werden per `apt` installiert, eine bereits auf Port 3306 laufende Datenbank wird verwendet.
-In einem Codespace geschieht das automatisch ([.devcontainer/startup.sh](.devcontainer/startup.sh)), sonst mit:
+In einem Codespace und lokal im Devcontainer (VS Code mit Docker, „Reopen in Container“) geschieht das automatisch
+([.devcontainer/startup.sh](.devcontainer/startup.sh)), sonst mit:
 
 ```
 task install
@@ -21,7 +22,7 @@ task install
 | Task | |
 |---|---|
 | `task install` | PHP/Composer/Apache/MariaDB installieren (falls nötig), TYPO3 in `t3example/` aufsetzen, Extension einbinden und starten; andere TYPO3-Version als 12 mit `task install TYPO3_VERSION=13` bzw. `TYPO3_VERSION=14` |
-| `task start` / `task stop` | MariaDB, Solr-Mock-Server, PHP-FPM und Apache starten bzw. Solr-Mock-Server, PHP-FPM und Apache stoppen (MariaDB läuft weiter); im Codespace startet `task start` automatisch |
+| `task start` / `task stop` | MariaDB, Solr-Mock-Server, PHP-FPM und Apache starten bzw. Solr-Mock-Server, PHP-FPM und Apache stoppen (MariaDB läuft weiter); im Codespace und Devcontainer startet `task start` automatisch |
 | `task cache` | TYPO3-Cache leeren, nötig nach Änderungen z.B. an TypoScript, `Configuration/Services.yaml` oder `ext_localconf.php` |
 | `task reinstall` | TYPO3-Instanz und Datenbank löschen und neu aufsetzen, z.B. `task reinstall TYPO3_VERSION=14` für eine andere TYPO3-Version |
 
@@ -68,17 +69,19 @@ die dauerhaft im Repository liegen. So funktionieren Instanz und Tests auch ohne
 und Claude), allerdings nur für bereits aufgezeichnete Anfragen. Unbekannte Anfragen beantwortet er mit HTTP 404
 und protokolliert sie in `Tests/Fixtures/Solr/missing-requests.log`.
 
-Die TYPO3-Instanz nutzt den Mock-Server auf Port 8984 (`task start`). Besteht ein [Tunnel](#tunnel-zum-solr) zum
-echten Solr auf `127.0.0.1:8983`, reicht er alle Anfragen unverändert dorthin durch (Antwort-Header
-`X-Solr-Mock: proxy`), ohne dass umgeschaltet werden muss. Die PHPUnit-Tests starten einen eigenen Mock-Server.
+Die TYPO3-Instanz nutzt den Mock-Server auf Port 8984 (`task start`). Ist der
+[echte Solr erreichbar](#zugriff-auf-den-echten-solr), reicht er alle Anfragen unverändert dorthin durch
+(Antwort-Header `X-Solr-Mock: proxy`), ohne dass umgeschaltet werden muss. Die PHPUnit-Tests starten einen eigenen
+Mock-Server.
 
 ### Cassetten aufnehmen
 
-Neue Cassetten lassen sich nur bei bestehendem Tunnel aufnehmen; anschließend die neuen Dateien committen.
+Neue Cassetten lassen sich nur mit [Zugriff auf den echten Solr](#zugriff-auf-den-echten-solr) aufnehmen;
+anschließend die neuen Dateien committen.
 
 | Befehl | Ablage in `cassettes/` | Inhalt |
 |---|---|---|
-| `php Tests/Fixtures/Solr/recorder.php [szenario ...]` | `*.json` | Szenarien (Pfad + Query-Parameter) aus [recorder.php](Tests/Fixtures/Solr/recorder.php), ohne Argumente alle |
+| `php Tests/Fixtures/Solr/recorder.php [szenario ...]` | `*.json` | Szenarien (Pfad + Query-Parameter) aus [recorder.php](Tests/Fixtures/Solr/recorder.php), ohne Argumente alle; ohne Tunnel mit vorangestelltem `SOLR_RECORD_BASE=http://<solr-host>:8983` |
 | `task test:php:record` | `subqueries/` | fehlende Anfragen beim Ausführen der PHPUnit-Tests, v.a. Unterabfragen der Partials (`dla:countFromSolr`, `dla:fromSolr`) |
 | `task solr:record` | `typo3/` | fehlende Anfragen der TYPO3-Instanz beim Aufruf im Browser bzw. mit Playwright; danach mit `task solr:stop solr:start` zurückwechseln |
 
@@ -89,14 +92,28 @@ Hinweise:
 * Nach Änderungen an den `queryFields` in [Configuration/TypoScript/setup.ts](Configuration/TypoScript/setup.ts) den
   Ordner `subqueries/` vorher löschen, damit keine veralteten Cassetten zurückbleiben.
 
-### Tunnel zum Solr
+### Zugriff auf den echten Solr
 
-Der Tunnel wird vom lokalen PC aus (mit aktiver VPN-Verbindung zum DLA-Testsystem) per GitHub CLI
+Der Solr-Server ist nur im DLA-Netz bzw. per VPN erreichbar; `<solr-host>` steht im Folgenden für seine Adresse.
+Mock-Server und `task test:php:record` fragen den echten Solr unter `SOLR_UPSTREAM` ab (Standard:
+`http://127.0.0.1:8983`, also ein Tunnel auf Port 8983).
+
+**Codespace:** Der Tunnel wird vom lokalen PC aus (mit aktiver VPN-Verbindung) per GitHub CLI
 [gh](https://cli.github.com) in den Codespace aufgebaut und endet dort auf `127.0.0.1:8983`:
 
 ```
-gh codespace ssh -- -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -R 127.0.0.1:8983:serene.dla-marbach.de:8983
+gh codespace ssh -- -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -R 127.0.0.1:8983:<solr-host>:8983
 ```
+
+**Lokaler Devcontainer:** Der Container nutzt die VPN-Verbindung des Rechners, ein Tunnel ist nicht nötig. Die
+Adresse in der nicht versionierten Datei `.devfiles/.env.local` eintragen und den Mock-Server neu starten:
+
+```
+echo 'SOLR_UPSTREAM=http://<solr-host>:8983' > .devfiles/.env.local
+task solr:stop solr:start
+```
+
+Einmalig für einen Aufruf geht auch `task solr:start SOLR_UPSTREAM=…` (hat Vorrang vor `.devfiles/.env.local`).
 
 ## Tests
 
