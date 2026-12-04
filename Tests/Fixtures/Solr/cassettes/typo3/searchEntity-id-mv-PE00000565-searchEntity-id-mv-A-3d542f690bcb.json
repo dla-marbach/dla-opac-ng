@@ -1,0 +1,918 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/select",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "searchEntity_id_mv:PE00000565 searchEntity_id_mv:AK00049913",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "filterType_mv:(\"Gedrucktes\")"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.q": "((display:(searchEntity_id_mv:PE00000565 searchEntity_id_mv:AK00049913) OR displayAddition1:(searchEntity_id_mv:PE00000565 searchEntity_id_mv:AK00049913) OR displayAddition2:(searchEntity_id_mv:PE00000565 searchEntity_id_mv:AK00049913) OR displayName:(searchEntity_id_mv:PE00000565 searchEntity_id_mv:AK00049913)))",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef",
+            "facet.field": [
+                "{!key=Digital}filterDigital",
+                "{!key=Medientypen}filterType_mv",
+                "{!key=FormUndInhalt}filterFormContent_mv",
+                "{!key=Medium}filterMedium_mv",
+                "{!key=Personen}filterAuthority_mv",
+                "{!key=Thema}filterSubject_mv",
+                "{!key=Sprache}filterLanguage_mv",
+                "{!key=Ort}filterLocation_mv",
+                "{!key=Sammlung}filterCollection_mv",
+                "{!key=Datenbestand}filterSource",
+                "{!key=Bibliographie}filterBibliography_mv",
+                "{!key=entities}searchEntity_id_mv"
+            ],
+            "f.filterDigital.facet.sort": "count",
+            "f.filterDigital.facet.limit": "50",
+            "f.filterDigital.facet.mincount": "1",
+            "f.filterType_mv.facet.sort": "count",
+            "f.filterType_mv.facet.limit": "50",
+            "f.filterType_mv.facet.mincount": "1",
+            "f.filterFormContent_mv.facet.sort": "count",
+            "f.filterFormContent_mv.facet.limit": "50",
+            "f.filterFormContent_mv.facet.mincount": "1",
+            "f.filterFormContent_mv.facet.missing": "true",
+            "f.filterMedium_mv.facet.sort": "count",
+            "f.filterMedium_mv.facet.limit": "50",
+            "f.filterMedium_mv.facet.mincount": "1",
+            "f.filterMedium_mv.facet.missing": "true",
+            "f.filterAuthority_mv.facet.sort": "count",
+            "f.filterAuthority_mv.facet.limit": "50",
+            "f.filterAuthority_mv.facet.mincount": "1",
+            "facet.range": "{!key=Zeit}filterDateRange_mv",
+            "f.filterDateRange_mv.facet.range.start": "NOW/YEAR-65YEARS",
+            "f.filterDateRange_mv.facet.range.end": "NOW/DAY+1YEAR",
+            "f.filterDateRange_mv.facet.range.gap": "+1YEAR",
+            "f.filterSubject_mv.facet.sort": "count",
+            "f.filterSubject_mv.facet.limit": "50",
+            "f.filterSubject_mv.facet.mincount": "1",
+            "f.filterSubject_mv.facet.missing": "true",
+            "facet.query": [
+                "{!key=Woche ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-7DAYS TO NOW/DAY+1DAY]",
+                "{!key=Monat ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1MONTH TO NOW/DAY+1DAY]",
+                "{!key=Quartal ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-3MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Halbjahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-6MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Jahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1YEAR TO NOW/DAY+1DAY]"
+            ],
+            "f.filterLanguage_mv.facet.sort": "count",
+            "f.filterLanguage_mv.facet.limit": "50",
+            "f.filterLanguage_mv.facet.mincount": "1",
+            "f.filterLocation_mv.facet.sort": "count",
+            "f.filterLocation_mv.facet.limit": "50",
+            "f.filterLocation_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.sort": "count",
+            "f.filterCollection_mv.facet.limit": "50",
+            "f.filterCollection_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.missing": "true",
+            "f.filterSource.facet.sort": "count",
+            "f.filterSource.facet.limit": "50",
+            "f.filterSource.facet.mincount": "1",
+            "f.filterSource.facet.missing": "true",
+            "f.filterBibliography_mv.facet.sort": "count",
+            "f.filterBibliography_mv.facet.limit": "50",
+            "f.filterBibliography_mv.facet.mincount": "1",
+            "f.filterBibliography_mv.facet.missing": "true",
+            "f.searchEntity_id_mv.facet.sort": "count",
+            "f.searchEntity_id_mv.facet.limit": "2",
+            "f.searchEntity_id_mv.facet.mincount": "1",
+            "facet": "true"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 74,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "display": "Friedrich Dürrenmatt : die Physiker - Dr. 5 : [Schulbuch]",
+                        "id": "AK00363520",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Apel, Markus; Diekhans, Johannes (1954-)",
+                        "displayAddition1": "Paderborn : Schöningh, [20]10 - 102 Seiten"
+                    },
+                    {
+                        "display": "Friedrich Dürrenmatt, Die Physiker",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00001643",
+                        "displayName": "Ritter, Alexander",
+                        "displayAddition1": "Stuttgart : Reclam, 1991 - 243 Seiten"
+                    },
+                    {
+                        "display": "Erläuterungen zu Friedrich Dürrenmatt, Der Besuch der alten Dame, Die Physiker - 17., neu bearb. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00049914",
+                        "displayName": "Neis, Edgar",
+                        "displayAddition1": "Hollfeld/Obfr. : Bange, 1994 - 110 Seiten"
+                    },
+                    {
+                        "display": "Friedrich Dürrenmatt, Die Physiker - 1. Aufl.",
+                        "website_url_mv": [
+                            "http://www.bsz-bw.de/cgi-bin/ekz.cgi?SWB05371917"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00050388",
+                        "website_description_mv": [
+                            "Rezension"
+                        ],
+                        "displayName": "Möller, Hans-Martin",
+                        "displayAddition1": "München : Mentor-Verl., 1996 - 64 Seiten"
+                    },
+                    {
+                        "display": "Lektürehilfen Friedrich Dürrenmatt \"Die Physiker\" - 3. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00084953",
+                        "displayName": "Eisenbeis, Manfred (1936-2014)",
+                        "displayAddition1": "Stuttgart ; Dresden : Klett-Verl. für Wissen und Bildung, 1995 - 114 Seiten"
+                    },
+                    {
+                        "display": "Die Physiker : eine Komödie in 2 Akten",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00818878",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990)",
+                        "displayAddition1": "Zürich : Verl. der Arche, 1962 - 71 Seiten",
+                        "item_provenance_mv": [
+                            false,
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Die Physiker",
+                        "id": "AK00818879",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Erni, Hans",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Lausanne : Gonin, 1969 - 112 Seiten"
+                    },
+                    {
+                        "displayAddition1": "London : Grant & Cutler, 1994 - 116 Seiten",
+                        "display": "Dürrenmatt: Der Besuch der alten Dame and Die Physiker",
+                        "id": "AK00819233",
+                        "displayName": "Whitton, Kenneth S.",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Friedrich Dürrenmatt, Die Physiker : Interpretation - 2. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00819236",
+                        "displayName": "Keller, Oskar",
+                        "displayAddition1": "München : Oldenbourg, 1970 - 92 Seiten"
+                    },
+                    {
+                        "display": "Dokumente zu Friedrich Dürrenmatt \"Die Physiker\" - 1. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00819237",
+                        "displayName": "Plett, Peter",
+                        "displayAddition1": "Stuttgart : Klett, 1972 - 65 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Hollfeld : Beyer, 1974 - 96 Seiten",
+                        "display": "Dürrenmatt: Der Richter und seine Henker. Die Physiker",
+                        "id": "AK00819238",
+                        "displayName": "Schüler, Volker",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Friedrich Dürrenmatt, Die Physiker - 1. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00819239",
+                        "displayName": "Knapp, Gerhard P.",
+                        "displayAddition1": "Frankfurt am Main ; Berlin ; München : Diesterweg, 1979 - 59 Seiten"
+                    },
+                    {
+                        "display": "Friedrich Dürrenmatt, \"Die Physiker\" : Materialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00819240",
+                        "displayName": "Arnold, Heinz Ludwig (1940-2011)",
+                        "displayAddition1": "Stuttgart : Klett, 1980 - 45 Seiten"
+                    },
+                    {
+                        "display": "Friedrich Dürrenmatt, Die Physiker : Interpretation - 6., überarb. u. erg. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00819241",
+                        "displayName": "Keller, Oskar",
+                        "displayAddition1": "München : Oldenbourg, 1988 - 108 Seiten"
+                    },
+                    {
+                        "display": "Die Physiker : Eine Komödie in 2 Akten",
+                        "id": "AK00810027",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: [Spectaculum / Moderne Theaterstücke] Spectaculum : [Textsammlung (Anthologie u.a.m.)]. - 7 (1964), Seite 103-47"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Theater-Schriften und Reden. - [1].. - (1966), Seite 175-194",
+                        "display": "[Zu seinen Dramen : Romulus. Ein Engel kommt nach Babylon. Besuch der alten Dame. Frank V. Physiker]",
+                        "id": "AK00810196",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Der Deutschunterricht : Beiträge zu seiner Praxis und wissenschaftlichen Grundlegung. - 30 (1978), H.2, Seite 67-78",
+                        "display": "Zur Funktion des Komischen bei Friedrich Dürrenmatt und Peter Hacks : [Als Beispiele dienen die Stücke 'Die Physiker' von Dürrenmatt und 'Moritz Tassow' von Hacks]",
+                        "id": "AK00810238",
+                        "displayName": "Schleyer, Winfried",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Der Deutschunterricht : Beiträge zu seiner Praxis und wissenschaftlichen Grundlegung. - 28 (1976), H.6, Seite 86-96",
+                        "display": "Die Travestie der Tragödie in \"Friedrich] Dürrenmatts \"Der Besuch der alten Dame\" und \"Die Physiker\" : [Aufsatz]",
+                        "id": "AK00810304",
+                        "displayName": "Durzak, Manfred (1938-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Einspruch : Zeitschrift der Autoren. - 5 (1991), H.25, Seite 49-51",
+                        "display": "Zwei Seiten [Friedrich] Dürrenmatts <1962/63> : [Je eine Rezension zu den Stücken 'Die Physiker' und 'Herkules und der Stall des Augias' aus den Jahren 1962 und 1963. Von] Alexander J. Seiler",
+                        "id": "AK00810320",
+                        "displayName": "Seiler, Alexander J. (1928-2018)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Zeitwende : Kultur, Kirche, Zeitgeschehen. - 33 (1962), Seite 283-284",
+                        "display": "[Zur Uraufführung von Friedrich Dürrenmatts \"Die Physiker\" in Zürich]",
+                        "id": "AK00810381",
+                        "displayName": "Beckmann, Heinz",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Wort und Wahrheit : Zeitschrift für Religion und Kultur. - 17(1962), Seite 563-566",
+                        "display": "Beifall für Dürrenmatt? : [Zu Dürrenmatt, Die Physiker. Zürich 1962.]",
+                        "id": "AK00810382",
+                        "displayName": "Hübner, Paul",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Theater heute : die Theaterzeitschrift. - 3(1962),H.4, Seite 5-7",
+                        "display": "Die Welt als Irrenhaus : Dürrenmatts \"Physiker\" in Zürich uraufgeführt",
+                        "id": "AK00810383",
+                        "displayName": "Kaiser, Joachim (1928-2017)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Theater heute : die Theaterzeitschrift. - 3(1962),H.12, Seite 11-15",
+                        "display": "Mit dem Irrsinn leben? : Anläßlich mehrerer Aufführungen von Dürrenmatts \"Physikern\"",
+                        "id": "AK00810384",
+                        "displayName": "Wendt, Ernst (1937-1986)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Der Literat : Fachzeitschrift für Literatur und Kunst. - 6 (1963) Seite 27",
+                        "display": "Die verstümmelten\"Physiker\" : (In Ungarn sind auch die Übersetzer nicht frei. [Zu F. Dürrenmatt, Die Physiker in ungar. Übertragung.])",
+                        "id": "AK00810385",
+                        "displayName": "Mérai, Tibor",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Pamphlet und Bekenntnis : Aufsätze und Reden. - (1968), Seite 352-356",
+                        "display": "Dürrenmatt und die Physiker : [Zu dem Drama]",
+                        "id": "AK00810386",
+                        "displayName": "Muschg, Walter",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    }
+                ]
+            },
+            "facet_counts": {
+                "facet_queries": {
+                    "Woche": 0,
+                    "Monat": 0,
+                    "Quartal": 0,
+                    "Halbjahr": 0,
+                    "Jahr": 0
+                },
+                "facet_fields": {
+                    "Digital": [],
+                    "Medientypen": [
+                        "Gedrucktes",
+                        74
+                    ],
+                    "FormUndInhalt": [
+                        "Aufsatz",
+                        41,
+                        "Rezension",
+                        9,
+                        "Dramatisches",
+                        4,
+                        "Schulbuch",
+                        2,
+                        "Comic",
+                        1,
+                        "Hochschulschrift",
+                        1,
+                        "Rundfunkfeature",
+                        1,
+                        "Rundfunkmanuskript",
+                        1,
+                        "Übersetzung, fremdsprachig",
+                        1,
+                        null,
+                        24
+                    ],
+                    "Medium": [
+                        "Beitrag",
+                        41,
+                        "Buch",
+                        32,
+                        null,
+                        1
+                    ],
+                    "Personen": [
+                        "Dürrenmatt, Friedrich (1921-1990)",
+                        74,
+                        "Brecht, Bertolt (1898-1956)",
+                        6,
+                        "Keller, Oskar",
+                        3,
+                        "Kipphardt, Heinar (1922-1982)",
+                        3,
+                        "Knapp, Gerhard P.",
+                        3,
+                        "Apel, Markus",
+                        2,
+                        "Diekhans, Johannes (1954-)",
+                        2,
+                        "Eisenbeis, Manfred (1936-2014)",
+                        2,
+                        "Lehnert, Herbert",
+                        2,
+                        "Müller, Joachim",
+                        2,
+                        "Neis, Edgar",
+                        2,
+                        "Reuter, Stephan (1967-)",
+                        2,
+                        "Zuckmayer, Carl (1896-1977)",
+                        2,
+                        "Arnold, Heinz Ludwig (1940-2011)",
+                        1,
+                        "Barz, André",
+                        1,
+                        "Beckmann, Heinz",
+                        1,
+                        "Blech, Hans Christian (1915-1993)",
+                        1,
+                        "Bräse, Veronika (1969-)",
+                        1,
+                        "Celan, Paul (1920-1970)",
+                        1,
+                        "Durzak, Manfred (1938-)",
+                        1,
+                        "Döring, Mirka",
+                        1,
+                        "Dörr, Volker C. (1966-)",
+                        1,
+                        "Erni, Hans",
+                        1,
+                        "Frisch, Max (1911-1991)",
+                        1,
+                        "Glauser, Friedrich (1896-1938)",
+                        1,
+                        "Gottwald, Benjamin (1987-)",
+                        1,
+                        "Grimm, Gunter (1945-)",
+                        1,
+                        "Großkreutz, Verena (1964-)",
+                        1,
+                        "Hacks, Peter (1928-2003)",
+                        1,
+                        "Helbling, Robert E.",
+                        1,
+                        "Hübner, Paul",
+                        1,
+                        "Ihering, Herbert (1888-1977)",
+                        1,
+                        "Jhering, Herbert",
+                        1,
+                        "Jung, Serena (1985-)",
+                        1,
+                        "Kaiser, Joachim (1928-2017)",
+                        1,
+                        "Kempf, Franz R.",
+                        1,
+                        "Knopf, Jan (1944-)",
+                        1,
+                        "Komiya, Kozo",
+                        1,
+                        "Kralicek, Wolfgang (1965-)",
+                        1,
+                        "Kraus, Karl (1874-1936)",
+                        1,
+                        "Kruntorad, Paul (1935-2006)",
+                        1,
+                        "Kügler, Hans",
+                        1,
+                        "Ladenthin, Volker (1953-)",
+                        1,
+                        "Leis, Mario (1963-)",
+                        1,
+                        "Lessing, Gotthold Ephraim (1729-1781)",
+                        1,
+                        "Linzer, Martin",
+                        1,
+                        "Massberg, Uwe",
+                        1,
+                        "Matzkowski, Bernd (1952-)",
+                        1,
+                        "Mendes Dos Santos, Giselda",
+                        1,
+                        "Muschg, Walter",
+                        1
+                    ],
+                    "Thema": [
+                        "Dürrenmatt, Friedrich (1921-1990)",
+                        66,
+                        "Dürrenmatt, Friedrich <1921-1990>. Die Physiker (Drama : 1962)",
+                        66,
+                        "Dramatisches / Einzelne Werke",
+                        46,
+                        "Der Autor im Schulunterricht / Einzelne Werke",
+                        14,
+                        "Brecht, Bertolt (1898-1956)",
+                        6,
+                        "Dürrenmatt, Friedrich <1921-1990>. Der Besuch der alten Dame (Drama : 1955)",
+                        6,
+                        "Brecht, Bertolt <1898-1956>. Leben des Galilei (Drama : 1955)",
+                        5,
+                        "Wirkungsgeschichte / Aufführungen, Veranstaltungen und Rezitationen auf der Textgrundlage des Autors / Einzelne Werke",
+                        5,
+                        "Sekundärliteratur (nicht weiter differenziert)",
+                        4,
+                        "Kipphardt, Heinar (1922-1982)",
+                        3,
+                        "Deutsche Literaturwissenschaft / Einzelne Themen, Probleme",
+                        2,
+                        "Dramatisches / Allgemeines",
+                        2,
+                        "Dramatisches / Einzelnes",
+                        2,
+                        "Dürrenmatt, Friedrich <1921-1990>. Ein Engel kommt nach Babylon (Drama : 1953)",
+                        2,
+                        "Dürrenmatt, Friedrich <1921-1990>. Romulus der Große (Drama : 1958)",
+                        2,
+                        "Zuckmayer, Carl (1896-1977)",
+                        2,
+                        "Andere Bearbeitungen / Einzelne Werke",
+                        1,
+                        "Beziehungen / Einzelne Länder und Orte",
+                        1,
+                        "Beziehungen / Familie und Zeitgenossen / Einzelne Personen und Gruppen",
+                        1,
+                        "Biographie",
+                        1,
+                        "Brecht, Bertolt <1898-1956>. Der kaukasische Kreidekreis (Drama : 1949)",
+                        1,
+                        "Deutsche Literatur 1910-1945 / Drama / Einzelne Themen",
+                        1,
+                        "Deutsche Literatur 1945-1989 / Drama / Einzelne Themen",
+                        1,
+                        "Drama / Einzelne Themen",
+                        1,
+                        "Drama / Theorie / Allgemeines",
+                        1,
+                        "Dürrenmatt, Friedrich <1921-1990>. Der Richter und sein Henker (Roman : 1952)",
+                        1,
+                        "Dürrenmatt, Friedrich <1921-1990>. Frank der Fünfte : Komödie einer Privatbank (Drama : 1958)",
+                        1,
+                        "Dürrenmatt, Friedrich <1921-1990>. Herkules und der Stall des Augias (Drama : 1963)",
+                        1,
+                        "Erzählende Prosa / Einzelne Werke",
+                        1,
+                        "Frisch, Max (1911-1991)",
+                        1,
+                        "Frisch, Max <1911-1991>. Andorra (Drama : 1961)",
+                        1,
+                        "Glauser, Friedrich (1896-1938)",
+                        1,
+                        "Hacks, Peter (1928-2003)",
+                        1,
+                        "Kraus, Karl (1874-1936)",
+                        1,
+                        "Kraus, Karl <1874-1936>. Die letzten Tage der Menschheit (Drama : 1922)",
+                        1,
+                        "Lessing, Gotthold Ephraim (1729-1781)",
+                        1,
+                        "Lessing, Gotthold Ephraim <1729-1781>. Emilia Galotti (Drama : 1772)",
+                        1,
+                        "Lessing, Gotthold Ephraim <1729-1781>. Hamburgische Dramaturgie (1767-1769)",
+                        1,
+                        "Müller, Heiner (1929-1995)",
+                        1,
+                        "Müller, Heiner <1929-1995>. Germania Tod in Berlin (Drama : 1977)",
+                        1,
+                        "Münsingen <Kanton Bern>",
+                        1,
+                        "Physiker",
+                        1,
+                        "Psychische Störung",
+                        1,
+                        "Sachtexte / Einzelne Werke",
+                        1,
+                        "Schiller, Friedrich von (1759-1805)",
+                        1,
+                        "Schiller, Friedrich von <1759-1805>. Die Verschwörung des Fiesco zu Genua (Drama : 1783)",
+                        1,
+                        "Schimmelpfennig, Roland (1967-)",
+                        1,
+                        "Schimmelpfennig, Roland <1967->. 100 Songs (Drama : 2018)",
+                        1,
+                        "Soyfer, Jura (1912-1939)",
+                        1,
+                        "Theater / Geschichte / Einzelne Orte",
+                        1,
+                        null,
+                        8
+                    ],
+                    "Sprache": [
+                        "Deutsch",
+                        38,
+                        "Französisch",
+                        1,
+                        "Portugiesisch",
+                        1
+                    ],
+                    "Ort": [
+                        "München",
+                        6,
+                        "Stuttgart",
+                        6,
+                        "Hollfeld",
+                        3,
+                        "Frankfurt am Main",
+                        2,
+                        "Lausanne",
+                        2,
+                        "Paderborn",
+                        2,
+                        "Zürich",
+                        2,
+                        "Berlin",
+                        1,
+                        "Bielefeld",
+                        1,
+                        "Braunschweig",
+                        1,
+                        "Ditzingen",
+                        1,
+                        "Dresden",
+                        1,
+                        "Hallbergmoos",
+                        1,
+                        "Hollfeld/Obfr.",
+                        1,
+                        "Kempen",
+                        1,
+                        "London",
+                        1,
+                        "Münsingen <Kanton Bern>",
+                        1,
+                        "New York",
+                        1,
+                        "São Paulo",
+                        1,
+                        "USA",
+                        1,
+                        "Waldau <Bern>",
+                        1,
+                        "Wien",
+                        1
+                    ],
+                    "Sammlung": [
+                        "G:Celan, Paul (Bibliothek des Autors)",
+                        1,
+                        null,
+                        73
+                    ],
+                    "Datenbestand": [
+                        "Bibliotheksmaterialien",
+                        74,
+                        null,
+                        0
+                    ],
+                    "Bibliographie": [
+                        "Schiller-Bibliographie vorgesehen",
+                        1,
+                        null,
+                        73
+                    ],
+                    "entities": [
+                        "AK00049913",
+                        74,
+                        "PE00000565",
+                        74
+                    ]
+                },
+                "facet_ranges": {
+                    "Zeit": {
+                        "counts": [
+                            "1961-01-01T00:00:00Z",
+                            0,
+                            "1962-01-01T00:00:00Z",
+                            7,
+                            "1963-01-01T00:00:00Z",
+                            3,
+                            "1964-01-01T00:00:00Z",
+                            1,
+                            "1965-01-01T00:00:00Z",
+                            3,
+                            "1966-01-01T00:00:00Z",
+                            1,
+                            "1967-01-01T00:00:00Z",
+                            0,
+                            "1968-01-01T00:00:00Z",
+                            1,
+                            "1969-01-01T00:00:00Z",
+                            3,
+                            "1970-01-01T00:00:00Z",
+                            3,
+                            "1971-01-01T00:00:00Z",
+                            0,
+                            "1972-01-01T00:00:00Z",
+                            1,
+                            "1973-01-01T00:00:00Z",
+                            1,
+                            "1974-01-01T00:00:00Z",
+                            2,
+                            "1975-01-01T00:00:00Z",
+                            0,
+                            "1976-01-01T00:00:00Z",
+                            1,
+                            "1977-01-01T00:00:00Z",
+                            0,
+                            "1978-01-01T00:00:00Z",
+                            2,
+                            "1979-01-01T00:00:00Z",
+                            1,
+                            "1980-01-01T00:00:00Z",
+                            2,
+                            "1981-01-01T00:00:00Z",
+                            0,
+                            "1982-01-01T00:00:00Z",
+                            2,
+                            "1983-01-01T00:00:00Z",
+                            1,
+                            "1984-01-01T00:00:00Z",
+                            1,
+                            "1985-01-01T00:00:00Z",
+                            1,
+                            "1986-01-01T00:00:00Z",
+                            1,
+                            "1987-01-01T00:00:00Z",
+                            0,
+                            "1988-01-01T00:00:00Z",
+                            1,
+                            "1989-01-01T00:00:00Z",
+                            0,
+                            "1990-01-01T00:00:00Z",
+                            0,
+                            "1991-01-01T00:00:00Z",
+                            5,
+                            "1992-01-01T00:00:00Z",
+                            0,
+                            "1993-01-01T00:00:00Z",
+                            0,
+                            "1994-01-01T00:00:00Z",
+                            2,
+                            "1995-01-01T00:00:00Z",
+                            1,
+                            "1996-01-01T00:00:00Z",
+                            3,
+                            "1997-01-01T00:00:00Z",
+                            0,
+                            "1998-01-01T00:00:00Z",
+                            1,
+                            "1999-01-01T00:00:00Z",
+                            1,
+                            "2000-01-01T00:00:00Z",
+                            1,
+                            "2001-01-01T00:00:00Z",
+                            0,
+                            "2002-01-01T00:00:00Z",
+                            2,
+                            "2003-01-01T00:00:00Z",
+                            0,
+                            "2004-01-01T00:00:00Z",
+                            1,
+                            "2005-01-01T00:00:00Z",
+                            1,
+                            "2006-01-01T00:00:00Z",
+                            0,
+                            "2007-01-01T00:00:00Z",
+                            0,
+                            "2008-01-01T00:00:00Z",
+                            0,
+                            "2009-01-01T00:00:00Z",
+                            0,
+                            "2010-01-01T00:00:00Z",
+                            1,
+                            "2011-01-01T00:00:00Z",
+                            1,
+                            "2012-01-01T00:00:00Z",
+                            1,
+                            "2013-01-01T00:00:00Z",
+                            3,
+                            "2014-01-01T00:00:00Z",
+                            0,
+                            "2015-01-01T00:00:00Z",
+                            3,
+                            "2016-01-01T00:00:00Z",
+                            0,
+                            "2017-01-01T00:00:00Z",
+                            0,
+                            "2018-01-01T00:00:00Z",
+                            2,
+                            "2019-01-01T00:00:00Z",
+                            1,
+                            "2020-01-01T00:00:00Z",
+                            0,
+                            "2021-01-01T00:00:00Z",
+                            2,
+                            "2022-01-01T00:00:00Z",
+                            0,
+                            "2023-01-01T00:00:00Z",
+                            0,
+                            "2024-01-01T00:00:00Z",
+                            2,
+                            "2025-01-01T00:00:00Z",
+                            1,
+                            "2026-01-01T00:00:00Z",
+                            0,
+                            "2027-01-01T00:00:00Z",
+                            0
+                        ],
+                        "gap": "+1YEAR",
+                        "start": "1961-01-01T00:00:00Z",
+                        "end": "2028-01-01T00:00:00Z"
+                    }
+                },
+                "facet_intervals": [],
+                "facet_heatmaps": []
+            },
+            "highlighting": {
+                "AK00363520": [],
+                "AK00001643": [],
+                "AK00049914": [],
+                "AK00050388": [],
+                "AK00084953": [],
+                "AK00818878": [],
+                "AK00818879": [],
+                "AK00819233": [],
+                "AK00819236": [],
+                "AK00819237": [],
+                "AK00819238": [],
+                "AK00819239": [],
+                "AK00819240": [],
+                "AK00819241": [],
+                "AK00810027": [],
+                "AK00810196": [],
+                "AK00810238": [],
+                "AK00810304": [],
+                "AK00810320": [],
+                "AK00810381": [],
+                "AK00810382": [],
+                "AK00810383": [],
+                "AK00810384": [],
+                "AK00810385": [],
+                "AK00810386": []
+            }
+        }
+    }
+}

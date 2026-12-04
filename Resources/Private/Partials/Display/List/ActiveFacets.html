@@ -56,43 +56,26 @@
                 </f:for>
 
                 <f:for each="{config.facets}" as="facetInfo" key="facetKey">
-                    <f:if condition="{facetInfo.hidden}!=1 || {facetInfo.id} == 'filterAuthorityRelation_mv' || {facetInfo.id} == 'filterAuthorityRole_mv' || {facetInfo.id} == 'filterLanguageType_mv' || {facetInfo.id} == 'filterLocationType_mv'">
-                        <v:variable.set value="{s:data.valueForKey(array:results.components.facetset.facets, key:facetInfo.id)}" name="facetData" />
-                        <f:for each="{facetData.values}" as="itemCount" key="facetTerm" iteration="iterator">
-                            <f:if condition="{facetTerm} == ''">
-                                <v:variable.set value="{facetInfo.labelMissing}" name="facetTerm" />
-                            </f:if>
-                            <f:if condition="{s:find.facetIsActive(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets)}">
-                                <f:comment><hr class="active-facet-hr"/></f:comment>
-                                <li>
-                                    <f:link.action
-                                            addQueryString="untrusted"
-                                            argumentsToBeExcludedFromQueryString="{s:find.facetLinkArguments(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets, mode:'remove')}"
-                                            section="{settings.jumpToID}"
-                                            class=""
-                                            title="{f:translate(key:'remove filter %s', extensionName:'dla_opac_ng', arguments:{0:facetTerm})}" additionalAttributes="{rel: 'nofollow'}">
-                                        <span class="icon bel-ende01"></span>
-                                        <f:if condition="{facetTerm} == 'true'">
-                                            <f:then>
-                                                {facetInfo.text}
-                                            </f:then>
-                                            <f:else>
-                                                <f:if condition="{facetInfo.id}=='filterAuthorityRelation_mv' || {facetInfo.id}=='filterAuthorityRole_mv' || {facetInfo.id} == 'filterLanguageType_mv' || {facetInfo.id} == 'filterLocationType_mv'">
-                                                    <f:then>
-                                                        <dla:activeFacet text="{facetTerm}" function="decisionTree" as="output"/>
-                                                        {output}
-                                                    </f:then>
-                                                    <f:else>
-                                                        {facetTerm}
-                                                    </f:else>
-                                                </f:if>
-                                            </f:else>
-                                        </f:if>
-
-                                    </f:link.action>
-                                </li>
-                            </f:if>
-                        </f:for>
+                    <f:if condition="{facetInfo.filterOnly} == 1">
+                        <f:then>
+                            <f:comment>Facetten nur zum Filtern werden in Solr nicht gezählt: aktive Filter direkt anzeigen (Ausschlüsse siehe oben)</f:comment>
+                            <f:for each="{config.activeFacets.{facetInfo.id}}" as="activeFacet" key="facetTerm">
+                                <f:if condition="{activeFacet.modifier} != 'not'">
+                                    <f:render section="activeFacet" arguments="{facetInfo: facetInfo, facetTerm: facetTerm, config: config, settings: settings}"/>
+                                </f:if>
+                            </f:for>
+                        </f:then>
+                        <f:else if="{facetInfo.hidden}!=1">
+                            <v:variable.set value="{s:data.valueForKey(array:results.components.facetset.facets, key:facetInfo.id)}" name="facetData" />
+                            <f:for each="{facetData.values}" as="itemCount" key="facetTerm" iteration="iterator">
+                                <f:if condition="{facetTerm} == ''">
+                                    <v:variable.set value="{facetInfo.labelMissing}" name="facetTerm" />
+                                </f:if>
+                                <f:if condition="{s:find.facetIsActive(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets)}">
+                                    <f:render section="activeFacet" arguments="{facetInfo: facetInfo, facetTerm: facetTerm, config: config, settings: settings}"/>
+                                </f:if>
+                            </f:for>
+                        </f:else>
                     </f:if>
                 </f:for>
                 <f:if condition="{config.activeFacets.Zeit}">
@@ -155,3 +138,28 @@
         </div>
     </section>
 </f:if>
+
+<f:section name="activeFacet">
+    <li>
+        <f:link.action
+                addQueryString="untrusted"
+                argumentsToBeExcludedFromQueryString="{s:find.facetLinkArguments(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets, mode:'remove')}"
+                section="{settings.jumpToID}"
+                class=""
+                title="{f:translate(key:'remove filter %s', extensionName:'dla_opac_ng', arguments:{0:facetTerm})}" additionalAttributes="{rel: 'nofollow'}">
+            <span class="icon bel-ende01"></span>
+            <f:if condition="{facetTerm} == 'true'">
+                <f:then>
+                    {facetInfo.text}
+                </f:then>
+                <f:else if="{facetInfo.id}=='filterAuthorityRelation_mv' || {facetInfo.id}=='filterAuthorityRole_mv' || {facetInfo.id} == 'filterLanguageType_mv' || {facetInfo.id} == 'filterLocationType_mv'">
+                    <dla:activeFacet text="{facetTerm}" function="decisionTree" as="output"/>
+                    {output}
+                </f:else>
+                <f:else>
+                    {facetTerm}
+                </f:else>
+            </f:if>
+        </f:link.action>
+    </li>
+</f:section>

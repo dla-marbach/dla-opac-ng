@@ -162,6 +162,31 @@ class SolrServiceProviderTest extends UnitTestCase
         self::assertSame('NOW/YEAR-28YEARS', $start('2027-01-01T00:00:00Z'));
     }
 
+    /**
+     * Facetten mit filterOnly = 1 werden nicht in Solr gezählt, bleiben aber in der Konfiguration
+     * (für Filterabfragen und die Anzeige aktiver Facetten).
+     */
+    #[Test]
+    public function addFacetQueriesSkipsFilterOnlyFacets()
+    {
+        $query = new Query();
+        $this->injectProperty($this->fixture, 'query', $query);
+        $this->injectProperty($this->fixture, 'settings', [
+            'facetDefaults' => ['fetchMinimum' => 1, 'fetchMaximum' => 50, 'sortOrder' => 'count'],
+            'facets' => [
+                10 => ['id' => 'Sprache', 'field' => 'filterLanguage_mv'],
+                20 => ['id' => 'filterLanguageType_mv', 'field' => 'filterLanguageType_mv', 'hidden' => 1, 'filterOnly' => 1],
+            ],
+        ]);
+
+        $this->invokeProtected($this->fixture, 'addFacetQueries', []);
+
+        self::assertSame(['Sprache'], array_keys($query->getFacetSet()->getFacets()));
+        $facets = $this->fixture->getConfiguration()['facets'];
+        self::assertSame('filterLanguageType_mv', $facets[20]['id']);
+        self::assertSame(50, $facets[20]['fetchMaximum']);
+    }
+
     private function injectProperty(object $object, string $property, $value): void
     {
         $reflection = new \ReflectionProperty($object, $property);

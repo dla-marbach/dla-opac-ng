@@ -347,6 +347,12 @@ class SolrServiceProvider extends AbstractServiceProvider
                         $facet = array_merge($this->settings['facetDefaults'], $facet);
                         $facetConfiguration[$key] = $facet;
 
+                        // Facetten nur zum Filtern (filterOnly = 1): Die Konfiguration bleibt für Filter und aktive
+                        // Facetten erhalten, Solr zählt die Werte aber nicht (spart bei großen Treffermengen Zeit)
+                        if (1 === (int)($facet['filterOnly'] ?? 0)) {
+                            continue;
+                        }
+
                         $queryForFacet = null;
                         if (array_key_exists('facetQuery', $facet)) {
                             $queryForFacet = $facetSet->createFacetMultiQuery($facetID);
