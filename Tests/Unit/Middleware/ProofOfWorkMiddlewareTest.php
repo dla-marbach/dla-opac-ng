@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Dla\DlaOpacNg\Tests\Unit\Middleware;
 
 use Dla\DlaOpacNg\Middleware\ProofOfWorkMiddleware;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Http\Message\ResponseInterface;
@@ -109,12 +110,23 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
      * Fragmente der Instant Search werden per fetch() geladen: ohne gültiges Cookie kurze Antwort mit 403
      * statt der Seite mit der Sicherheitsprüfung, die Anfrage erreicht TYPO3 nicht.
      */
+    public static function fragmentRequestProvider(): array
+    {
+        return [
+            'Treffer mit Suchanfrage' => [['type' => '2026120401', 'tx_find_find' => ['q' => ['default' => 'Kafka']]]],
+            'Facetten mit Suchanfrage' => [['type' => '2026120402', 'tx_find_find' => ['q' => ['default' => 'Kafka']]]],
+            'Treffer ohne Parameter des Such-Plugins' => [['type' => '2026120401']],
+            'Facetten ohne Parameter des Such-Plugins' => [['type' => '2026120402']],
+        ];
+    }
+
     #[Test]
-    public function fragmentRequestWithoutCookieIsRejectedWith403(): void
+    #[DataProvider('fragmentRequestProvider')]
+    public function fragmentRequestWithoutCookieIsRejectedWith403(array $queryParams): void
     {
         $this->setEnvironmentVariable('opacPowEnabled', '1');
         $request = (new ServerRequest('http://example.org/find', 'GET', 'php://input', [], ['REMOTE_ADDR' => '203.0.113.5']))
-            ->withQueryParams(['type' => '2026120401', 'tx_find_find' => ['q' => ['default' => 'Kafka']]]);
+            ->withQueryParams($queryParams);
 
         $handler = $this->createMock(RequestHandlerInterface::class);
         $handler->expects(self::never())->method('handle');

@@ -62,7 +62,10 @@
             </div>
 
                         <section class="ctg-hd-search">
+                                <f:comment>Facetten mit fixed = 1, die als versteckte Felder unten mitgesendet werden (für instant-search.js)</f:comment>
+                                <f:variable name="fixedFacetIds"><f:for each="{settings.facets}" as="fixedFacet"><f:if condition="{fixedFacet.fixed}">{fixedFacet.id} </f:if></f:for></f:variable>
                                 <form method="get"
+                                            data-fixed-facets="{fixedFacetIds -> f:spaceless()}"
                                             action="{f:uri.action(pageUid: settings.indexPageUid, action: 'index', controller: 'Search', extensionName: 'Find', pluginName: 'Find', section: settings.jumpToID)}"
                                             class="searchForm {f:if(condition:config.extendedSearch, then:'search-extended', else:'search-simple')}">
 

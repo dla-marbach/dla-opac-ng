@@ -51,7 +51,9 @@ class ProofOfWorkMiddleware implements MiddlewareInterface
         ServerRequestInterface $request,
         RequestHandlerInterface $handler
     ): ResponseInterface {
-        if (!$this->isSearchResultRequest($request)) {
+        // Fragmente der Instant Search auch ohne Parameter des Such-Plugins prüfen (sie führen trotzdem eine
+        // Suche aus)
+        if (!$this->isSearchResultRequest($request) && !InstantFragmentMiddleware::isFragmentRequest($request)) {
             return $handler->handle($request);
         }
 

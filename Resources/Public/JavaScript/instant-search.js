@@ -318,6 +318,10 @@
      */
     function load(url, options) {
         var mode = options.history || 'push';
+        // eine noch ausstehende Tipp-Suche würde diese Navigation (z.B. Zurück auf Seite 2) wieder ablösen
+        if (!options.typing) {
+            window.clearTimeout(typingTimer);
+        }
         pendingUrl = url;
         pendingOptions = options;
         if (controller) {
@@ -465,6 +469,30 @@
         }, TYPING_DELAY);
     }
 
+    /**
+     * Versteckte Facettenfelder des Suchformulars (Form.html: Medientyp-Reiter und Facetten mit fixed = 1) an die
+     * aktuelle Trefferliste anpassen, bevor das Formular normal abgeschickt wird (erweiterte Suche). Sie werden
+     * beim Laden der Seite erzeugt und wären nach einem Wechsel per Instant Search veraltet.
+     */
+    function syncFormFacets(form) {
+        var ids = ['Medientypen', 'MedientypenHidden', 'DatenbestandHidden']
+            .concat(($(form).attr('data-fixed-facets') || '').split(/\s+/).filter(Boolean));
+        var isFormFacet = function (key) {
+            return ids.some(function (id) {
+                return key.indexOf(PREFIX + '[facet][' + id + '][') === 0;
+            });
+        };
+        $(form).find('input[type="hidden"]').filter(function () {
+            return isFormFacet(this.name || '');
+        }).remove();
+        var current = new URL((pendingUrl || window.location).href);
+        current.searchParams.forEach(function (value, key) {
+            if (isFormFacet(key)) {
+                $('<input type="hidden">').attr('name', key).val('1').prependTo(form);
+            }
+        });
+    }
+
     function extendedSearchActive() {
         return $('.extended-search').is(':visible');
     }
@@ -526,6 +554,8 @@
         // Suchformular
         $(document).on('submit', '.searchForm', function (event) {
             if (extendedSearchActive()) {
+                // normales Absenden, mit den Facetten der aktuellen Trefferliste
+                syncFormFacets(this);
                 return;
             }
             event.preventDefault();
