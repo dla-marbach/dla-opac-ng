@@ -16,9 +16,9 @@
     <f:then>
         <form method="get"
               action="{f:uri.action(pageUid: settings.listPageId, action: 'index', controller: 'Search', extensionName: 'Find', pluginName: 'Find', section: settings.jumpToID)}"
-              class="searchForm {f:if(condition:config.extendedSearch, then:'search-extended', else:'search-simple')}">
+              class="searchForm search-simple">
 
-            <div class="ctg-hd-search-form {f:if(condition: '{arguments.extended}==1', then: 'hidden')}">
+            <div class="ctg-hd-search-form">
                 <div class="ctg-search-autocomplete">
 
 

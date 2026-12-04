@@ -1,15 +1,22 @@
 <?php
 namespace Dla\DlaOpacNg\Controller;
 
+use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Core\Http\RedirectResponse;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 
+/**
+ * Frühere Startseite des Katalogs (Plugin DlaStart). Mit der Instant Search beginnt die Suche direkt auf der
+ * Trefferliste (alle Datensätze, Treffer schon während der Eingabe): Das Plugin leitet dorthin weiter, damit
+ * Lesezeichen und Links auf die Startseite weiter funktionieren. Suchparameter (tx_find_find) bleiben erhalten.
+ */
 class StartController extends \Dla\Find\Controller\SearchController
 {
 
     public function initializeAction(): void
     {
         $settings = $this->configurationManager->getConfiguration(
-            \TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface::CONFIGURATION_TYPE_FULL_TYPOSCRIPT,
+            ConfigurationManagerInterface::CONFIGURATION_TYPE_FULL_TYPOSCRIPT,
             'find',
             'find'
         );
@@ -17,20 +24,16 @@ class StartController extends \Dla\Find\Controller\SearchController
         $this->settings = $settings['plugin.']['tx_find.']['settings.'];
     }
 
-    /**
-     * Start Action.
-     */
-    public function startAction()
+    public function startAction(): ResponseInterface
     {
-        $queryParams = $this->request->getQueryParams();
-        $findParams = $queryParams['tx_find_find'] ?? [];
-        $formFacets = is_array($findParams) ? ($findParams['facet'] ?? []) : [];
+        $findParams = $this->request->getQueryParams()['tx_find_find'] ?? [];
 
-        $this->view->assign(
-            'formFacets',
-            is_array($formFacets) ? array_filter($formFacets, 'is_array') : []
-        );
+        $uri = $this->uriBuilder->reset()
+            ->setTargetPageUid((int)($this->settings['indexPageUid'] ?? 0))
+            ->setArguments(is_array($findParams) && [] !== $findParams ? ['tx_find_find' => $findParams] : [])
+            ->setCreateAbsoluteUri(true)
+            ->build();
 
-        return $this->htmlResponse();
+        return new RedirectResponse($uri, 301);
     }
 }

@@ -1,0 +1,422 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Kafka Prozess",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 708,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "filterDigital": true,
+                        "display": "Der ganze Prozess : Ausstellungseröffnung : [Vortrag, Rede]",
+                        "website_url_mv": [
+                            "http://www.dichterlesen.net/veranstaltungen/ausstellungseroeffnung-der-ganze-prozess-2228/"
+                        ],
+                        "id": "AK01359271",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "filterMedium_mv": [
+                            "Audiodatei"
+                        ],
+                        "website_description_mv": [
+                            "Veranstaltung bei \"Dichterlesen.net\" nachhören"
+                        ],
+                        "displayName": "Begley, Louis (1933-); Raulff, Ulrich (1950-)",
+                        "digitalObject_display_mv": [
+                            "tts-fr-423-m01-s01-t01-v01.wav"
+                        ],
+                        "displayAddition1": "Marbach am Neckar : Dt. Literaturarchiv, 2013 - 77 Min.",
+                        "digitalObject_id_mv": [
+                            "MM01505639"
+                        ]
+                    },
+                    {
+                        "display": "Kulturwelt. - 2013.11.08. \"Der ganze Prozess\" : die Kafka-Ausstellung im Literaturmuseum der Moderne ; [Interview mit Heike Gfrereis] : [Gespräch, Interview]",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "id": "AK01359276",
+                        "filterMedium_mv": [
+                            "Audiodatei"
+                        ],
+                        "displayName": "Knopf, Barbara; Gfrereis, Heike (1968-)",
+                        "digitalObject_display_mv": [
+                            "tts-f-2532-m01-s01-t01-v01.mp2"
+                        ],
+                        "displayAddition1": "[München] : BR, [München] : BR, [2013] - 9 Min.",
+                        "digitalObject_id_mv": [
+                            "MM01505370"
+                        ]
+                    },
+                    {
+                        "display": "Der ganze Prozess : 33 Nahaufnahmen von Kafkas Manuskript ; [erscheint zur gleichnamigen Ausstellung \"Der ganze Prozess\", Literaturmuseum der Moderne, Marbach am Neckar, 7. November bis 9. Februar 2014] : [Aufsatzsammlung]",
+                        "id": "AK01358916",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Gfrereis, Heike (1968-); Begley, Louis (1933-); Alt, Peter-André (1960-); Literaturmuseum der Moderne (2006-)",
+                        "displayAddition1": "Marbach am Neckar : Dt. Schillerges., 2013 - 99 Seiten"
+                    },
+                    {
+                        "display": "Der Prozess : Roman",
+                        "id": "AK00195720",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Berlin : Aufbau-Taschenbuch-Verl., 1995 - 236 Seiten"
+                    },
+                    {
+                        "display": "Der Prozess : Roman",
+                        "id": "AK00039196",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Erzählungen - 1. Aufl. : [Werke Sammlung].. - Berlin : Rütten & Loening, 1965 - 821 Seiten; Seite 239-451"
+                    },
+                    {
+                        "display": "Der Prozeß - Belegex.",
+                        "id": "AK01208811",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "München : PersonalNovel, 2010 - 213 Seiten"
+                    },
+                    {
+                        "display": "Der Prozess : Roman",
+                        "id": "AK01807032",
+                        "website_description_mv": [
+                            "Inhaltstext",
+                            "Inhaltsverzeichnis"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=353fc51aa77b42c4936f26aa6a03916e&prov=M&dok_var=1&dok_ext=htm",
+                            "https://d-nb.info/1285984293/04"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Frankfurt am Main : FISCHER Taschenbuch, © 2023 - 301 Seiten"
+                    },
+                    {
+                        "display": "Der Prozess - 1. Auflage",
+                        "id": "AK01863073",
+                        "website_description_mv": [
+                            "Inhaltstext"
+                        ],
+                        "website_url_mv": [
+                            "https://deposit.dnb.de/cgi-bin/dokserv?id=c88ff37f4c9b4a7da54cbaf6ffaa74d9"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Hamburg : Nikol Verlag, 2025 - 280 Seiten"
+                    },
+                    {
+                        "display": "Der Prozeß : Roman - 1. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00216959",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "displayAddition1": "Berlin : Aufbau-Taschenbuch-Verl., 2003 - 265 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Literaturclub. - 2002.06.04. : [Literatursendung]. - (2002)",
+                        "display": "Franz Kafka: Der Prozess : [Rezension]",
+                        "id": "AK00128068",
+                        "filterMedium_mv": [
+                            "Videokassette",
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "display": "Der Prozess : Roman - 1. Aufl.",
+                        "id": "AK00578619",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Leipzig : Reclam, 1987 - 228 Seiten"
+                    },
+                    {
+                        "display": "Der Prozess : Roman - 1. Auflage",
+                        "website_url_mv": [
+                            "https://services.dnb.de/plus/idn/1348797010/blurb"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK01870127",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltstext"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "displayAddition1": "Embrach : Prong Press, August 2026 - 356 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Die Weltbühne : Wochenschrift für Politik, Kunst, Wirtschaft. - 22,I (1926), Seite 383-386",
+                        "display": "Der Prozeß : [Über Franz Kafkas \"Prozeß\"]",
+                        "id": "AK00712880",
+                        "displayName": "Tucholsky, Kurt (1890-1935)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Der Prozeß : Roman - 61. - 100. Tsd.",
+                        "id": "AK00578617",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Frankfurt am Main [u.a.] : Fischer-Bücherei, 1960 - 170 Seiten"
+                    },
+                    {
+                        "display": "[Der Prozess, Ausz.] Fahrt zur Mutter",
+                        "id": "AK00715689",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Die Sammlung : literarische Monatsschrift. - 1 (1933), Seite 77-79"
+                    },
+                    {
+                        "display": "[Der Prozeß, Manuskript, Ausz.] Franz Kafkas Handschrift : Anfang des Schlußkapitels aus dem Roman \"Ein Prozeß\"",
+                        "id": "AK00713726",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Athena. - 2 (1947/48), H. 7, Seite 42"
+                    },
+                    {
+                        "display": "Der Prozeß : Roman",
+                        "id": "AK00402686",
+                        "displayName": "Kafka, Franz (1883-1924); Brod, Max (1884-1968)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Stuttgart ; Hamburg ; München : Dt. Bücherbund, [1983] - 354 Seiten"
+                    },
+                    {
+                        "displayAddition1": "[Wien] : Hoerbuch.cc, 2004 - 6 CDs (360 Min.)",
+                        "display": "Der Prozess : [Lesung]",
+                        "id": "AK00174340",
+                        "displayName": "Kafka, Franz (1883-1924); Geringer, Thomas",
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "[München] : VCL Communications, 2007 - 7 CDs (522 Min.)",
+                        "display": "Der Prozess : [Lesung]",
+                        "id": "AK01270120",
+                        "displayName": "Kafka, Franz (1883-1924); Gabor, Karlheinz",
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "display": "Der Prozess : Roman",
+                        "id": "AK00402710",
+                        "displayName": "Kafka, Franz (1883-1924); Brod, Max (1884-1968)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "[Frankfurt am Main] : S. Fischer, 1986 - 230 Seiten"
+                    },
+                    {
+                        "display": "Der Prozess : Roman",
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=15c6cbae7feb4ef4b603dc49ffc2573e&prov=M&dok_var=1&dok_ext=htm"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK01808915",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltstext"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Müller, Michael (1950-)",
+                        "displayAddition1": "Ditzingen : Reclam, 2023 - 263 Seiten"
+                    },
+                    {
+                        "display": "Der Prozess : Roman - 22. - 26. Tsd., Lizenzausg.",
+                        "id": "AK00980009",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Frankfurt am Main : S. Fischer, 1958 - 325 Seiten"
+                    },
+                    {
+                        "display": "Der Prozeß : Roman - 1. Aufl. dieser Ausg.",
+                        "id": "AK00243634",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Frankfurt am Main : Suhrkamp, 2005 - 278 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Romane des 20. Jahrhunderts. - 1. : [Aufsatzsammlung]. - (1993), Seite 101-127",
+                        "display": "Franz Kafka: : 'Der Prozeß'",
+                        "id": "AK00711479",
+                        "displayName": "Müller, Michael",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Geist und Ursprung : zur modernen Literatur : [Aufsatzsammlung]. - (1954), Seite 12-18",
+                        "display": "Der Symbolische Prozess [Kafka]",
+                        "id": "AK00711928",
+                        "displayName": "Hohoff, Curt (1913-2010)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK01359271": [],
+                "AK01359276": {
+                    "display": [
+                        "Kulturwelt. - 2013.11.08. \"Der ganze \\ueeeeProzess\\ueeef\" : die \\ueeeeKafka\\ueeef-Ausstellung im Literaturmuseum der Moderne ; [Interview mit Heike Gfrereis] : [Gespräch, Interview]"
+                    ]
+                },
+                "AK01358916": [],
+                "AK00195720": [],
+                "AK00039196": [],
+                "AK01208811": [],
+                "AK01807032": [],
+                "AK01863073": [],
+                "AK00216959": [],
+                "AK00128068": {
+                    "display": [
+                        "Franz \\ueeeeKafka\\ueeef: Der \\ueeeeProzess\\ueeef : [Rezension]"
+                    ]
+                },
+                "AK00578619": [],
+                "AK01870127": [],
+                "AK00712880": [],
+                "AK00578617": [],
+                "AK00715689": [],
+                "AK00713726": [],
+                "AK00402686": [],
+                "AK00174340": [],
+                "AK01270120": [],
+                "AK00402710": [],
+                "AK01808915": [],
+                "AK00980009": [],
+                "AK00243634": [],
+                "AK00711479": {
+                    "display": [
+                        "Franz \\ueeeeKafka\\ueeef: : 'Der \\ueeeeProzeß\\ueeef'"
+                    ]
+                },
+                "AK00711928": {
+                    "display": [
+                        "Der Symbolische \\ueeeeProzess\\ueeef [\\ueeeeKafka\\ueeef]"
+                    ]
+                }
+            }
+        }
+    }
+}

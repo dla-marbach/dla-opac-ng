@@ -2,7 +2,6 @@
 @import 'EXT:dla_opac_ng/Configuration/TypoScript/Find/setup.typoscript'
 
 # CSS
-page.includeCSS.datetimepicker = EXT:dla_opac_ng/Resources/Public/CSS/jquery.datetimepicker.css
 page.includeCSS.jquery-ui = EXT:dla_opac_ng/Resources/Public/CSS/jquery-ui/jquery-ui.min.css
 page.includeCSS.nouislider = EXT:dla_opac_ng/Resources/Public/CSS/nouislider.css
 page.includeCSS.opac-ng = EXT:dla_opac_ng/Resources/Public/CSS/opac-ng.css
@@ -20,7 +19,6 @@ page.includeJS.chart = EXT:dla_opac_ng/Resources/Public/JavaScript/Chart-2.7.2.m
 page.includeJS.find = EXT:dla_opac_ng/Resources/Public/JavaScript/find.js
 
 # Weitere JavaScript-Bibliotheken im Footer laden
-page.includeJSFooter.datetimepicker = EXT:dla_opac_ng/Resources/Public/JavaScript/jquery.datetimepicker.min.js
 page.includeJSFooter.tokeninput = EXT:dla_opac_ng/Resources/Public/JavaScript/jquery.tokeninput.js
 page.includeJSFooter.jscookie = EXT:dla_opac_ng/Resources/Public/JavaScript/js.cookie.min.js
 page.includeJSFooter.jspdf = EXT:dla_opac_ng/Resources/Public/JavaScript/jspdf.min.js
@@ -31,7 +29,7 @@ page.includeJSFooter.dla_mediaplayer = EXT:dla_opac_ng/Resources/Public/JavaScri
 page.includeJSFooter.autocomplete = EXT:dla_opac_ng/Resources/Public/JavaScript/autocomplete.js
 page.includeJSFooter.dla_opac_ng = EXT:dla_opac_ng/Resources/Public/JavaScript/dla-opac-ng.js
 page.includeJSFooter.decisiontree = EXT:dla_opac_ng/Resources/Public/JavaScript/decisiontree.js
-# Instant Search, nur aktiv mit plugin.tx_find.settings.instantSearch = 1 (siehe unten)
+# Instant Search: Trefferliste und Facetten ohne Neuladen der Seite austauschen (nur auf der Trefferliste aktiv)
 page.includeJSFooter.instant_search = EXT:dla_opac_ng/Resources/Public/JavaScript/instant-search.js
 
 # Generell wird die gesamte Konfiguration in "plugin.tx_find" gebündelt
@@ -48,11 +46,6 @@ plugin.tx_find {
     settings {
 
         dataserviceUrl = https://dataservice.dla-marbach.de/
-
-        # Instant Search: Trefferliste und Facetten ohne Neuladen der Seite austauschen
-        # (Resources/Public/JavaScript/instant-search.js). Einschalten über die Umgebungsvariable
-        # opacInstantSearch=1 (siehe Bedingung am Ende dieser Datei).
-        instantSearch = 0
 
         # Optionale URL zum Datendienst. Wird als Icon-Link unterhalb der Format-Buttons angezeigt.
         dataserviceInfoUrl = https://www.dla-marbach.de/katalog/datendienst/
@@ -1511,7 +1504,3 @@ tx_find_instant_facets {
     10.settings.fragment = facets
     10.view.templateRootPaths.20 = EXT:dla_opac_ng/Resources/Private/Templates/Fragment/Facets/
 }
-
-[getenv("opacInstantSearch") == "1"]
-plugin.tx_find.settings.instantSearch = 1
-[END]

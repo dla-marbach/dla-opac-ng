@@ -1,8 +1,7 @@
 /**
  * Instant Search für die Trefferliste.
  *
- * Aktiv nur, wenn #content-area das Attribut data-instant-search trägt (TypoScript
- * plugin.tx_find.settings.instantSearch, gesetzt über die Umgebungsvariable opacInstantSearch=1).
+ * Aktiv auf der Trefferliste (#content-area mit dem Attribut data-instant-search, Templates/Search/Index.html).
  *
  * Statt die ganze Seite neu zu laden, werden Trefferliste und Facetten über zwei Fragment-Seitentypen
  * nachgeladen (siehe Configuration/TypoScript/setup.ts, tx_find_instant_results und tx_find_instant_facets):
@@ -13,8 +12,7 @@
  * Abgefangen werden:
  *   - Links in Treffer- und Facettenspalte, die auf die Trefferliste dieser Seite führen (Facetten, Blättern)
  *   - Sortierung und Trefferzahl pro Seite (über dlaNavigate in dla-opac-ng.js)
- *   - das einfache Suchformular: Absenden, Eingabe (verzögert), Hinzufügen/Entfernen von Namen und Werken
- *   - die Reiter für den Medientyp über dem Suchfeld
+ *   - das Suchformular: Absenden, Eingabe (verzögert), Hinzufügen/Entfernen von Namen und Werken, Leeren
  * Bei Fehlern (z.B. 403 ohne Proof-of-Work-Cookie, Solr nicht erreichbar) wird die Seite normal geladen.
  */
 (function ($) {
@@ -38,19 +36,12 @@
     var typingTimer = null;
     // Während einer Eingabe nur einen History-Eintrag anlegen, danach ersetzen
     var typingPushed = false;
+    // Facetten passen nicht zur angezeigten Trefferliste (Fehler beim Nachladen während der Eingabe)
+    var facetsStale = false;
     // Von Hand auf- oder zugeklappte Facetten (id => sichtbar), bleiben beim Austausch erhalten
     var facetOpen = {};
     // Trennzeichen der Namen und Werke im Suchfeld, wie tokenDelimiter in jquery.tokeninput.js
     var TOKEN_DELIMITER = ' ';
-
-    // Medientyp-Reiter über dem Suchfeld und die Facette, die sie jeweils aktiv markiert (siehe Form.html)
-    var TABS = {
-        gedrucktes: ['Medientypen', 'Gedrucktes'],
-        handschriften: ['Medientypen', 'Handschriften'],
-        picsandobjects: ['Medientypen', 'Bilder und Objekte'],
-        audio: ['MedientypenHidden', 'Video'],
-        normdaten: ['DatenbestandHidden', null]
-    };
 
     /** Pfad ohne abschließenden Schrägstrich (/find/ und /find sind dieselbe Seite) */
     function path(url) {
@@ -70,7 +61,7 @@
             }
             if (key.indexOf(PREFIX + '[') !== 0) {
                 other = true;
-            } else if (/^tx_find_find\[(id|extended|extSearch|underlyingQuery)\]/.test(key)) {
+            } else if (/^tx_find_find\[(id|underlyingQuery)\]/.test(key)) {
                 other = true;
             } else if (key === PREFIX + '[action]' && value !== 'index') {
                 other = true;
@@ -196,23 +187,6 @@
         window.underlyingQuery = query;
     }
 
-    /** Medientyp-Reiter über dem Suchfeld als aktiv markieren (sonst nur beim Laden der Seite gesetzt) */
-    function updateTabs(url) {
-        var args = pluginArguments(url);
-        var facets = args.facet || Object.create(null);
-        var anyActive = false;
-        Object.keys(TABS).forEach(function (id) {
-            var facet = facets[TABS[id][0]];
-            var active = !!facet && (TABS[id][1] === null ? Object.keys(facet).length > 0 : !!facet[TABS[id][1]]);
-            anyActive = anyActive || active;
-            $('#' + id).toggleClass('ctg-hd-active', active);
-        });
-        var hiddenActive = ['Medientypen', 'MedientypenHidden', 'DatenbestandHidden'].some(function (id) {
-            return facets[id] && Object.keys(facets[id]).length > 0;
-        });
-        $('#gesamtbestand').toggleClass('ctg-hd-active', !hiddenActive && !anyActive);
-    }
-
     function applyResults(doc, url) {
         // Fehlermeldung der Suche (Form/QueryError.html in Page/Standard.html) ersetzen oder leeren
         var errorTarget = document.querySelector('[data-instant-target="error"]');
@@ -251,7 +225,6 @@
         }
 
         updateUnderlyingQuery(url);
-        updateTabs(url);
         if (typeof markWatchlistButtons === 'function') {
             markWatchlistButtons();
         }
@@ -364,6 +337,7 @@
                 return;
             }
             applyFacets(doc);
+            facetsStale = false;
             area.classList.remove('instant-loading-facets');
             area.removeAttribute('aria-busy');
         }).catch(function (error) {
@@ -375,6 +349,21 @@
             // z.B. Proof of Work erforderlich oder Fehler im Solr: Seite normal laden
             if (window.console) {
                 window.console.warn('Instant Search: ' + error.message);
+            }
+            if (options.typing) {
+                // Während der Eingabe die Seite nicht neu laden (Eingaben gingen verloren): Die bisherigen Treffer
+                // bleiben stehen, beim Absenden lädt die Seite dann normal mit Fehlermeldung. Passen die Facetten
+                // nicht mehr zu den Treffern, bleiben sie gesperrt.
+                area.classList.remove('instant-loading');
+                area.removeAttribute('aria-busy');
+                setInert('.ctg-content-column', false);
+                if (historyUpdated) {
+                    facetsStale = true;
+                } else {
+                    area.classList.remove('instant-loading-facets');
+                    setInert('.ctg-facet-colum', false);
+                }
+                return;
             }
             if (historyUpdated || mode === 'none') {
                 window.location.replace(url.href);
@@ -450,7 +439,8 @@
             return;
         }
         var current = pendingUrl || new URL(window.location.href);
-        if (urlKey(url) === urlKey(current)) {
+        var same = urlKey(url) === urlKey(current);
+        if (same && !(facetsStale && !pendingUrl)) {
             // Absenden derselben Suche: nur noch prüfen, ob sie genau einen Treffer hat
             if (single && pendingOptions && pendingUrl) {
                 pendingOptions.single = true;
@@ -459,7 +449,8 @@
             }
             return;
         }
-        load(url, {history: historyMode, single: single, typing: !!typing});
+        // dieselbe Suche mit veralteten Facetten: neu laden, ohne weiteren History-Eintrag
+        load(url, {history: same ? 'replace' : historyMode, single: single, typing: !!typing});
     }
 
     function searchWhileTyping() {
@@ -467,34 +458,6 @@
         typingTimer = window.setTimeout(function () {
             search(typingPushed ? 'replace' : 'push', false, true);
         }, TYPING_DELAY);
-    }
-
-    /**
-     * Versteckte Facettenfelder des Suchformulars (Form.html: Medientyp-Reiter und Facetten mit fixed = 1) an die
-     * aktuelle Trefferliste anpassen, bevor das Formular normal abgeschickt wird (erweiterte Suche). Sie werden
-     * beim Laden der Seite erzeugt und wären nach einem Wechsel per Instant Search veraltet.
-     */
-    function syncFormFacets(form) {
-        var ids = ['Medientypen', 'MedientypenHidden', 'DatenbestandHidden']
-            .concat(($(form).attr('data-fixed-facets') || '').split(/\s+/).filter(Boolean));
-        var isFormFacet = function (key) {
-            return ids.some(function (id) {
-                return key.indexOf(PREFIX + '[facet][' + id + '][') === 0;
-            });
-        };
-        $(form).find('input[type="hidden"]').filter(function () {
-            return isFormFacet(this.name || '');
-        }).remove();
-        var current = new URL((pendingUrl || window.location).href);
-        current.searchParams.forEach(function (value, key) {
-            if (isFormFacet(key)) {
-                $('<input type="hidden">').attr('name', key).val('1').prependTo(form);
-            }
-        });
-    }
-
-    function extendedSearchActive() {
-        return $('.extended-search').is(':visible');
     }
 
     function bind() {
@@ -507,40 +470,17 @@
             if (!link || link.target || link.hasAttribute('download') || link.getAttribute('href').charAt(0) === '#') {
                 return;
             }
-            var inColumns = area.contains(link);
-            var tab = !inColumns && (TABS.hasOwnProperty(link.id) || link.id === 'gesamtbestand');
-            if (!inColumns && !tab) {
+            if (!area.contains(link)) {
                 return;
             }
             var url = new URL(link.href, window.location.href);
             url.hash = '';
-            if (tab) {
-                // Reiter wurden beim Laden der Seite mit der damaligen Suchanfrage erzeugt: Suchanfrage aus dem
-                // Suchfeld übernehmen
-                var query = queryFromForm();
-                var remove = [];
-                url.searchParams.forEach(function (value, key) {
-                    if (key.indexOf(PREFIX + '[q]') === 0) {
-                        remove.push(key);
-                    }
-                });
-                remove.forEach(function (key) {
-                    url.searchParams.delete(key);
-                });
-                url.searchParams.set(query.name || PREFIX + '[q][default]', query.value);
-                // ebenso die aktuelle Trefferzahl pro Seite (wie Form.html beim Laden der Seite)
-                var count = new URL((pendingUrl || window.location).href).searchParams.get(PREFIX + '[count]');
-                url.searchParams.delete(PREFIX + '[count]');
-                if (count !== null) {
-                    url.searchParams.set(PREFIX + '[count]', count);
-                }
-            }
             if (!isListUrl(url)) {
                 return;
             }
             event.preventDefault();
             typingPushed = false;
-            load(url, {history: 'push', scroll: inColumns && !!link.closest('.ctg-pager-actions'), single: true});
+            load(url, {history: 'push', scroll: !!link.closest('.ctg-pager-actions'), single: true});
         });
 
         // Auf- und Zuklappen einer Facette merken (nach dem Handler in dla-opac-ng.js)
@@ -553,11 +493,6 @@
 
         // Suchformular
         $(document).on('submit', '.searchForm', function (event) {
-            if (extendedSearchActive()) {
-                // normales Absenden, mit den Facetten der aktuellen Trefferliste
-                syncFormFacets(this);
-                return;
-            }
             event.preventDefault();
             // jquery.tokeninput.js hängt beim Absenden den Text an das versteckte Feld an und sperrt weitere
             // Absendungen: beides zurücksetzen, die Anfrage wird hier aus Token und Text gebildet
@@ -571,19 +506,13 @@
             search('push', true);
         });
 
-        $(document).on('input', '.searchForm .token-input-input-token input', function () {
-            if (!extendedSearchActive()) {
-                searchWhileTyping();
-            }
-        });
+        $(document).on('input', '.searchForm .token-input-input-token input', searchWhileTyping);
 
-        // Namen und Werke hinzugefügt oder entfernt (jquery.tokeninput.js löst change am versteckten Feld aus);
-        // keine Detailansicht bei einem Treffer, meist wird weitergetippt
+        // Namen und Werke hinzugefügt oder entfernt (jquery.tokeninput.js löst change am versteckten Feld aus),
+        // Suchfeld geleert (dla-opac-ng.js); keine Detailansicht bei einem Treffer, meist wird weitergetippt
         $(document).on('change', '.searchForm .inputType-text', function () {
-            if (!extendedSearchActive()) {
-                typingPushed = false;
-                search('push', false);
-            }
+            typingPushed = false;
+            search('push', false);
         });
 
         // Suchvorschlag ohne Normdaten übernommen: jquery.tokeninput.js setzt bei mousedown nur den Text, ohne
@@ -592,11 +521,7 @@
             if (event.button !== 0 || !event.target.closest || !event.target.closest('.token-input-dropdown li')) {
                 return;
             }
-            window.setTimeout(function () {
-                if (!extendedSearchActive()) {
-                    searchWhileTyping();
-                }
-            }, 0);
+            window.setTimeout(searchWhileTyping, 0);
         }, true);
 
         window.addEventListener('popstate', function () {

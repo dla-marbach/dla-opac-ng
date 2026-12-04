@@ -1,0 +1,455 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Kafka Prozess",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv",
+            "sort": "filterDatePoint_mv asc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 708,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "BF00011350",
+                        "display": "Z:Kafka, Franz - [Zeitungsausschnittsammlung der Mediendokumentation]",
+                        "displayAddition1": "145 Mappen",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMultipart": true,
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Mediendokumentation.\nE-Mail: mediendokumentation@dla-marbach.de"
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Kafka, Franz: Der Proceß [Prosa]",
+                        "displayAddition2": "A:Kafka, Franz - [Bestand, Sammlung]",
+                        "id": "HS00213991",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]",
+                        "digitalObject_display_mv": [
+                            "HS00213991"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00213991/?media_access=public&media_thumbnail=HS00213991_0003.tif&media_license=CC0"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "1914 - 1915",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00213991/files/images/HS00213991_0003.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01568870"
+                        ]
+                    },
+                    {
+                        "display": "Kafka, Franz (1883-1924). Vor dem Gesetz (Erzählung : 1915)",
+                        "id": "AK00085236",
+                        "website_description_mv": [
+                            "Wikipedia; Stand: 27.08.2020",
+                            "Wikisource; Stand: 27.08.2020"
+                        ],
+                        "website_url_mv": [
+                            "https://de.wikipedia.org/w/index.php?title=Vor_dem_Gesetz&oldid=204578625",
+                            "https://de.wikisource.org/w/index.php?title=Vor_dem_Gesetz&oldid=3107452"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterType_mv": [
+                            "Normdaten"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "displayAddition1": "1915"
+                    },
+                    {
+                        "display": "Der Prozess : Roman",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00402680",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Brod, Max (1884-1968)",
+                        "displayAddition1": "Berlin : Verlag Die Schmiede, 1925 - 411 Seiten"
+                    },
+                    {
+                        "display": "Kafka, Franz (1883-1924). Der Prozess (Roman : 1925)",
+                        "id": "AK00032987",
+                        "website_description_mv": [
+                            "Wikipedia; Stand: 22.10.2019",
+                            "Wikisource; Stand: 28.08.2020",
+                            "␣"
+                        ],
+                        "website_url_mv": [
+                            "https://de.wikipedia.org/wiki/Der_Process",
+                            "https://de.wikisource.org/wiki/Der_Prozess",
+                            "https://www.wikidata.org/wiki/Q36097"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterType_mv": [
+                            "Normdaten"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "displayAddition1": "1925"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Die Literatur : Monatsschrift für Literaturfreunde. - 28 (1925-26), Seite 399-402",
+                        "display": "Phantasten. [Über...Franz Kafka: Der Prozeß...] : [Rezension]",
+                        "id": "AK00712879",
+                        "displayName": "Poritzky, Jakob Elias (1876-1935)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Das Tagebuch. - 6 (1925), Seite 460-63",
+                        "display": "Kafkas letztes Werk : [Der Prozess]",
+                        "id": "AK00680965",
+                        "displayName": "Haas, Willy (1891-1973)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Die Literatur : Monatsschrift für Literaturfreunde. - 28 (1925-26), Seite 399-401",
+                        "display": "Phantasten. [Über Franz Kafka: Der Prozeß; Gustav Meyrink: Goldmachergeschichten; Albert Schneider: Der Einsiedler und sein Schicksal; A.de Nora: Das Tal des Willens; Fritz Brehmer: Odyssee in Oldstadt Adolf Paul: Frau Sybrecht und die drei Hühnerdiebe; Georg von der Gabelantz: Masken des Satans; Peter Riedl: Peter Schlemihls zweite wundersame Geshhich : [Rezension]",
+                        "id": "AK00601728",
+                        "displayName": "Poritzky, Jakob Elias (1876-1935)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Kracauer, Siegfried (1889-1966). Rezension von: Franz Kafka, der Prozess (Rezension : 1925)",
+                        "id": "AK01670269",
+                        "displayName": "Kracauer, Siegfried (1889-1966)",
+                        "filterType_mv": [
+                            "Normdaten"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "displayAddition1": "1925"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Frankfurter Zeitung und Handelsblatt : Frankfurter Handelszeitung ; Neue Frankfurter Zeitung. - 70 (1925), 816 vom 1.11.1925, Seite 6",
+                        "display": "[Rezension von: Franz Kafka, der Prozess] : [Rezension]",
+                        "id": "AK01670273",
+                        "displayName": "Kracauer, Siegfried (1889-1966)",
+                        "displayAddition2": "Kracauer-Bibliographie",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!"
+                    },
+                    {
+                        "display": "[Rezension von: Franz Kafka, der Prozess] : [Rezension]",
+                        "id": "AK01670275",
+                        "displayName": "Kracauer, Siegfried (1889-1966)",
+                        "displayAddition2": "Kracauer-Bibliographie",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "displayAddition1": "Erschienen in: Frankfurter Zeitung und Handelsblatt : Frankfurter Handelszeitung ; Neue Frankfurter Zeitung. - 70 (1925), Wochenblatt Nr. 45 vom 5.11.1925, Seite 13"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Die Weltbühne : Wochenschrift für Politik, Kunst, Wirtschaft. - 22,I (1926), Seite 383-386",
+                        "display": "Der Prozeß : [Über Franz Kafkas \"Prozeß\"]",
+                        "id": "AK00712880",
+                        "displayName": "Tucholsky, Kurt (1890-1935)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Brief an Peter Panter [d.i.Kurt Tucholsky] [Über den Aufsatz über Franz Kafka \"Der Prozess\"] : [Brief(e)]",
+                        "id": "AK00712881",
+                        "displayName": "Tucholsky, Kurt (1890-1935); Hardt, Ludwig (1886-1947)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Die Weltbühne : Wochenschrift für Politik, Kunst, Wirtschaft. - 22,I (1926), Seite 545-546"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Zeitwende : Kultur, Kirche, Zeitgeschehen. - 2,II (1926), Seite 94-100",
+                        "display": "Erzählende Literatur. [Zu Knut Hamsun, Segen der Erde; Arnold Ulitz, Barbaren; Franz Kafka, Der Prozeß; Hermann Stehr, Peter Brindeisener; Julius Meyer-Gräfe, Vincent; E.G.Kolbenheyer, Paracelsus; Gustav Renker, Volk ohne Heimat; Albrecht Schaeffer, Prisma.] : [Rezension]",
+                        "id": "AK00622439",
+                        "displayName": "Stoessl, Otto (1875-1936)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "filterDigital": true,
+                        "display": "Formen der Erzählung. [u.a. Jakob Wassermann: Der Aufruhr um den Junker Ernst; Eduard Stucken:Larion Wilhelm Schäfer: Huldreich Zwingli; Arnold Ulitz: Barbaren; Hans Grimm: Volk ohne Raum; Adolf von Hatzfeld: Die Lemmige; Jakob Haringer: Das Räuber märchen; Friedrich Schnack: Sebastian im Wald; Josef Ponten: Die letzte Reise; Franz Kafka: Der Prozeß; Leonhard Frank: Novellen; Otto Flake:Villa U.S.A.;Arnold Zweig: Der Regenbogen.] : [Rezension]",
+                        "id": "AK00629936",
+                        "website_description_mv": [
+                            "Volltext Rundschau Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.munzinger.de/document/271926120621"
+                        ],
+                        "displayName": "Wiegler, Paul (1878-1949)",
+                        "displayAddition2": "Volltext Rundschau Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Neue Rundschau. - 37 (1926) Bd.2, Seite 621-632"
+                    },
+                    {
+                        "display": "Franz Kafka, Der Prozess. Berlin 1925. [Rezension von:] Der Prozess : Roman / Franz Kafka : [Rezension]",
+                        "id": "AK00712882",
+                        "displayName": "Peuckert, Will-Erich (1895-1969)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: [Deutsche Rundschau <Berlin>] Deutsche Rundschau. - Bd 210 (1927), Seite 103-104"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Die literarische Welt : unabhängiges Organ für das deutsche Schrifttum. - 3 (1927), 9 vom 4.3.1927, Seite 1",
+                        "display": "Die Romane von Franz Kafka",
+                        "id": "AK00666193",
+                        "displayName": "Döblin, Alfred (1878-1957)",
+                        "displayAddition2": "Döblin-Bibliographie",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "[Der Prozess, Ausz.] Fahrt zur Mutter",
+                        "id": "AK00715689",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Die Sammlung : literarische Monatsschrift. - 1 (1933), Seite 77-79"
+                    },
+                    {
+                        "display": "Le procès : (Der Prozess) : [Übersetzung deutschspr. Literatur]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK01806965",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Groethuysen, Bernhard (1880-1946); Vialatte, Alexandre (1901-1971); Paulhan, Jean (1884-1968)",
+                        "displayAddition1": "[Paris] : Gallimard, 1933 - 283 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Kracauer, Siegfried (1889-1966). L' Univers de Franz Kafka (Rezension : 1934)",
+                        "id": "AK01707133",
+                        "displayName": "Kracauer, Siegfried (1889-1966)",
+                        "filterType_mv": [
+                            "Normdaten"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "displayAddition1": "1934"
+                    },
+                    {
+                        "display": "Gesammelte Schriften. - 3. Der Prozess : Roman",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK01323832",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Brod, Max (1884-1968)",
+                        "displayAddition1": "Prag : Mercy, 1935 - 286 Seiten"
+                    },
+                    {
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "display": "The trial - First American edition : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK01769814",
+                        "displayName": "Kafka, Franz (1883-1924); Muir, Willa; Muir, Edwin; Salter, Georg (1897-1967); Brod, Max (1884-1968)",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "displayAddition1": "New York : Alfred A. Knopf, 1937 - 296 Seiten"
+                    },
+                    {
+                        "display": "Franz Kafka : eine Biographie ; (Erinnerungen und Dokumente) - 2. Aufl.",
+                        "id": "AK00402625",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Brod, Max (1884-1968)",
+                        "displayAddition1": "New York : Schocken, 1946 - 287 Seiten",
+                        "item_provenance_mv": [
+                            false,
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Der Prozess - 4. Ausg.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00402682",
+                        "displayName": "Kafka, Franz (1883-1924); Brod, Max (1884-1968)",
+                        "displayAddition1": "New York : Schocken, 1946 - 328 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Gesammelte Schriften. - 3. Der Prozess - 3. Ausg.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK01323821",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Brod, Max (1884-1968)",
+                        "displayAddition1": "New York : Schocken, 1946 - 287 Seiten",
+                        "item_provenance_mv": [
+                            false,
+                            true
+                        ]
+                    }
+                ]
+            },
+            "highlighting": {
+                "BF00011350": [],
+                "HS00213991": [],
+                "AK00085236": [],
+                "AK00402680": [],
+                "AK00032987": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924). Der \\ueeeeProzess\\ueeef (Roman : 1925)"
+                    ]
+                },
+                "AK00712879": {
+                    "display": [
+                        "Phantasten. [Über...Franz \\ueeeeKafka\\ueeef: Der \\ueeeeProzeß\\ueeef...] : [Rezension]"
+                    ]
+                },
+                "AK00680965": [],
+                "AK00601728": {
+                    "display": [
+                        "Phantasten. [Über Franz \\ueeeeKafka\\ueeef: Der \\ueeeeProzeß\\ueeef; Gustav Meyrink: Goldmachergeschichten; Albert Schneider: Der Einsiedler und sein Schicksal; A.de Nora: Das Tal des Willens; Fritz Brehmer: Odyssee in Oldstadt Adolf Paul: Frau Sybrecht und die drei Hühnerdiebe; Georg von der Gabelantz: Masken des Satans; Peter Riedl: Peter Schlemihls zweite wundersame Geshhich : [Rezension]"
+                    ]
+                },
+                "AK01670269": {
+                    "display": [
+                        "Kracauer, Siegfried (1889-1966). Rezension von: Franz \\ueeeeKafka\\ueeef, der \\ueeeeProzess\\ueeef (Rezension : 1925)"
+                    ]
+                },
+                "AK01670273": {
+                    "display": [
+                        "[Rezension von: Franz \\ueeeeKafka\\ueeef, der \\ueeeeProzess\\ueeef] : [Rezension]"
+                    ]
+                },
+                "AK01670275": {
+                    "display": [
+                        "[Rezension von: Franz \\ueeeeKafka\\ueeef, der \\ueeeeProzess\\ueeef] : [Rezension]"
+                    ]
+                },
+                "AK00712880": [],
+                "AK00712881": {
+                    "display": [
+                        "Brief an Peter Panter [d.i.Kurt Tucholsky] [Über den Aufsatz über Franz \\ueeeeKafka\\ueeef \"Der \\ueeeeProzess\\ueeef\"] : [Brief(e)]"
+                    ]
+                },
+                "AK00622439": {
+                    "display": [
+                        "[Zu Knut Hamsun, Segen der Erde; Arnold Ulitz, Barbaren; Franz \\ueeeeKafka\\ueeef, Der \\ueeeeProzeß\\ueeef; Hermann Stehr, Peter Brindeisener; Julius Meyer-Gräfe, Vincent; E.G.Kolbenheyer, Paracelsus; Gustav Renker, Volk ohne Heimat; Albrecht Schaeffer, Prisma.] : [Rezension]"
+                    ]
+                },
+                "AK00629936": {
+                    "display": [
+                        "Jakob Wassermann: Der Aufruhr um den Junker Ernst; Eduard Stucken:Larion Wilhelm Schäfer: Huldreich Zwingli; Arnold Ulitz: Barbaren; Hans Grimm: Volk ohne Raum; Adolf von Hatzfeld: Die Lemmige; Jakob Haringer: Das Räuber märchen; Friedrich Schnack: Sebastian im Wald; Josef Ponten: Die letzte Reise; Franz \\ueeeeKafka\\ueeef: Der \\ueeeeProzeß\\ueeef; Leonhard Frank: Novellen; Otto Flake:Villa U.S.A.;Arnold Zweig: Der Regenbogen.] : [Rezension]"
+                    ]
+                },
+                "AK00712882": {
+                    "display": [
+                        "Franz \\ueeeeKafka\\ueeef, Der \\ueeeeProzess\\ueeef. Berlin 1925. [Rezension von:] Der \\ueeeeProzess\\ueeef : Roman / Franz \\ueeeeKafka\\ueeef : [Rezension]"
+                    ]
+                },
+                "AK00666193": [],
+                "AK00715689": [],
+                "AK01806965": [],
+                "AK01707133": [],
+                "AK01323832": [],
+                "AK01769814": [],
+                "AK00402625": [],
+                "AK00402682": [],
+                "AK01323821": []
+            }
+        }
+    }
+}

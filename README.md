@@ -117,19 +117,30 @@ Einmalig für einen Aufruf geht auch `task solr:start SOLR_UPSTREAM=…` (hat Vo
 
 ## Instant Search
 
-Die Trefferliste kann Treffer und Facetten ohne Neuladen der Seite austauschen (Eingabe im Suchfeld, Facetten,
-Blättern, Sortierung). Eingeschaltet wird das über die Umgebungsvariable `opacInstantSearch=1`
-(TypoScript `plugin.tx_find.settings.instantSearch`); in der Entwicklungsumgebung ist sie in
-[.devfiles/.env](.devfiles/.env) gesetzt (nach Änderungen `task web:start` und `task cache`).
+Die Trefferliste tauscht Treffer und Facetten ohne Neuladen der Seite aus: schon während der Eingabe im Suchfeld,
+bei Facetten, Blättern, Sortierung und Trefferzahl pro Seite. Ohne Suchbegriff zeigt sie alle Datensätze. Ohne
+JavaScript funktioniert die Suche wie gewohnt mit Seitenaufrufen.
 
+- Solr: Trefferlisten verwenden den Request-Handler `/instant` (Relevanzranking, Wortanfänge, Synonyme und
+  ausgeschlossene vertrauliche Datensätze sind dort fest eingestellt, siehe `config/solr/solrconfig.xml` in
+  dla-opac-transform). TYPO3 übergibt den Text im Suchfeld unverändert als `q` (keine Feldsyntax, kein Maskieren);
+  ausgewählte Namen und Werke aus der Autovervollständigung (`searchEntity_id_mv:<ID>`) und die übrigen Suchfelder
+  aus `queryFields` (z.B. Verknüpfungen der Detailansicht) kommen als `fq`, siehe
+  `SolrServiceProvider::createQueryForArguments()`.
 - [Resources/Public/JavaScript/instant-search.js](Resources/Public/JavaScript/instant-search.js) lädt zwei
   Fragmente der Seite mit dem Such-Plugin: Seitentyp `2026120401` (Trefferzahl und Trefferliste, ohne Facetten)
   und danach `2026120402` (Facetten und Relevante Namen und Werke, ohne Treffer), siehe
   [Configuration/TypoScript/setup.ts](Configuration/TypoScript/setup.ts).
 - Ohne Proof-of-Work-Cookie antworten die Fragmente mit 403, bei Solr-Fehlern mit 503; das JavaScript lädt dann
-  die Seite normal.
+  die Seite normal. Schlägt das Nachladen während der Eingabe fehl, bleibt die bisherige Trefferliste stehen.
 - Während des Nachladens trägt `#content-area` das Attribut `aria-busy="true"` (für Tests: darauf warten statt
   auf `networkidle`).
+- Eine neue Suche behält die ausgewählten Facetten; „alle Filter zurücksetzen“ entfernt sie, das X im Suchfeld
+  leert nur den Suchbegriff.
+- Die frühere Startseite (Plugin DlaStart) leitet mit 301 auf die Trefferliste weiter, Suchparameter bleiben
+  erhalten. Redaktionelle Inhalte (z.B. wichtige Hinweise, Linklisten) gehören auf die Seite der Trefferliste.
+  Vorfilter über dem Suchfeld und die Expertensuche entfallen: Einschränkungen über die Facetten, IDs und
+  Signaturen direkt im Suchfeld.
 
 ## Tests
 
@@ -193,7 +204,7 @@ Für eine TYPO3-Version, bei der das nicht mehr genügt, muss der Dump manuell n
 3. Menü Page: Neue Seite auf Start ziehen und `Katalog` nennen
 
   * Katalog anklicken und "Create new content" auswählen
-  * Reiter Plugins: "DlaStart" auswählen
+  * Reiter Plugins: "DlaStart" auswählen (leitet auf die Seite `Find` weiter, siehe [Instant Search](#instant-search))
   * Speichern
   * Kontextmenü im Seitenbaum für diese Seite aufrufen und Enable auswählen
 

@@ -1,0 +1,408 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Hyperio",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "filterType_mv:(\"Gedrucktes\")"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 890,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "display": "Miniaturbücher des Hyperion-Verlages : Titelverzeichnis und Preiskatalog",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00248446",
+                        "displayName": "Fritsch, Heinz; Sammlerkreis Miniaturbuch (1994-)",
+                        "displayAddition1": "Stuttgart : Sammlerkreis Miniaturbuch, 2005 - 66 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Die literarische Welt : unabhängiges Organ für das deutsche Schrifttum. - 1 (1925),Nr.8, Seite 3",
+                        "display": "Theater : Rudolf Beers Karriere",
+                        "id": "AK01144377",
+                        "displayName": "Hyperion",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Manuskripte <Graz> : Zeitschrift für Literatur, Kunst, Kritik. - 48 (2008), 180. - Seite 63",
+                        "display": "Hyperions Schicksalslied",
+                        "id": "AK00699754",
+                        "displayName": "Hölderlin, Friedrich (1770-1843)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "BF00016323",
+                        "display": "Z:Hyperion (4n2) - [Zeitungsausschnittsammlung der Mediendokumentation]",
+                        "displayAddition1": "1 Mappe",
+                        "displayName": "Hyperion <Zeitschrift, München> (1908-1910)",
+                        "filterMultipart": true,
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Mediendokumentation.\nE-Mail: mediendokumentation@dla-marbach.de"
+                    },
+                    {
+                        "display": "Hyperion-Almanach : auf das Jahr ...",
+                        "id": "AK00364268",
+                        "filterMedium_mv": [
+                            "Zeitschrift"
+                        ],
+                        "usageRestrictionNote": "Bitte wählen Sie über den Reiter 'Details' ein Heft oder einen Band aus (über den Link Enthaltene Bände und Hefte).",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "München : Hyperion-Verl. Hans von Weber, 1910 - 1911 nachgewiesen."
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Traditions and transitions : studies in honor of Harold Jantz : [Festschrift]. - (1972), Seite 177-193",
+                        "display": "Symbolic Extensions of the Hyperion-Myth",
+                        "id": "AK00450040",
+                        "displayName": "MacClain, William H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Hyperion-Bücherei : Bibliographie - Stand: Mai 1995",
+                        "id": "AK00191488",
+                        "displayName": "Frankenstein, Manfred",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Berlin : Frankenstein, 1995 - 178 Seiten"
+                    },
+                    {
+                        "display": "Friedrich Hölderlin, Werkausgaben, Hyperion : Buchausstellung : Museum Ehingen, Spitalkapelle, 15. Oktober - 29. November 2020 : Begleitheft : [Ausstellungskatalog]",
+                        "id": "AK01765431",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Frei, Walter",
+                        "displayAddition1": "Ehingen (Donau) : Stadt Ehingen, Kulturamt, 2020 - 55 Seiten"
+                    },
+                    {
+                        "display": "Orthodoxie : [Übersetzung ins Deutsche]",
+                        "id": "AK00980149",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Chesterton, Gilbert K. (1874-1936)",
+                        "displayAddition1": "München : Hyperion-Verlag Hans von Weber, 1909 - 225 Seiten"
+                    },
+                    {
+                        "display": "Hyperion-Almanach : auf das Jahr .... - (1910)",
+                        "id": "AK00487497",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Zeitschriftenheft"
+                        ],
+                        "displayName": "Rilke, Rainer Maria (1875-1926)",
+                        "displayAddition1": "München : Hyperion-Verl., 1910 - XVI, 224 Seiten",
+                        "item_provenance_mv": [
+                            false,
+                            true,
+                            true,
+                            false
+                        ]
+                    },
+                    {
+                        "usageRestrictionNote": "Bitte wählen Sie über den Reiter 'Details' ein Heft oder einen Band aus (über den Link Enthaltene Bände und Hefte).",
+                        "id": "AK01636185",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Koper : Hyperion",
+                        "display": "Edicija Hyperion",
+                        "filterMedium_mv": [
+                            "Reihe"
+                        ]
+                    },
+                    {
+                        "usageRestrictionNote": "Bitte wählen Sie über den Reiter 'Details' ein Heft oder einen Band aus (über den Link Enthaltene Bände und Hefte).",
+                        "id": "AK00273311",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Freiburg im Breisgau : Hyperion-Verl.",
+                        "display": "Hyperion-Bücherei",
+                        "filterMedium_mv": [
+                            "Reihe"
+                        ]
+                    },
+                    {
+                        "display": "Entwicklungsgeschichte des Stils - Barock",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01766926",
+                        "displayName": "Schlieffen, Anna von (1875-); Schlieffen, Anna von (1875-)",
+                        "displayAddition1": "München : Hyperionverlag, 1921-, München : Hyperionverlag, 1923 - 303 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Entwicklungsgeschichte des Stils - Die Romanische Periode",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01766906",
+                        "displayName": "Schlieffen, Anna von (1875-); Schlieffen, Anna von (1875-)",
+                        "displayAddition1": "München : Hyperionverlag, 1921-, München : Hyperionverlag, 1921 - 114 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Entwicklungsgeschichte des Stils - Gotik und Frührenaissance",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01766914",
+                        "displayName": "Schlieffen, Anna von (1875-); Schlieffen, Anna von (1875-)",
+                        "displayAddition1": "München : Hyperionverlag, 1921-, München : Hyperionverlag, 1921 - 127 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Entwicklungsgeschichte des Stils - Rokoko und Empire",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01766932",
+                        "displayName": "Schlieffen, Anna von (1875-); Schlieffen, Anna von (1875-)",
+                        "displayAddition1": "München : Hyperionverlag, 1921-, München : Hyperionverlag, 1923 - 260 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Entwicklungsgeschichte des Stils - Frühchristliche Antike und Völkerwanderungskunst",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01766910",
+                        "displayName": "Schlieffen, Anna von (1875-); Schlieffen, Anna von (1875-)",
+                        "displayAddition1": "München : Hyperionverlag, 1921-, München : Hyperionverlag, 1921 - 90 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Entwicklungsgeschichte des Stils - Nordische Reformationskunst : 1500 - 1600",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01766913",
+                        "displayName": "Schlieffen, Anna von (1875-); Schlieffen, Anna von (1875-)",
+                        "displayAddition1": "München : Hyperionverlag, 1921-, München : Hyperionverlag, 1922 - 164 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Entwicklungsgeschichte des Stils - Italienische Renaissance : 1500 - 1600",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01766920",
+                        "displayName": "Schlieffen, Anna von (1875-); Schlieffen, Anna von (1875-)",
+                        "displayAddition1": "München : Hyperionverlag, 1921-, München : Hyperionverlag, 1922 - 148 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Ein Epilog : Hyperions Ende. [Gedicht.]",
+                        "id": "AK00530161",
+                        "displayName": "Geiger, Benno (1882-1965)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Hyperion : eine Zweimonatschrift. - 2,III (1910), Seite 181-187"
+                    },
+                    {
+                        "display": "Gavarni : der Mensch und das Werk. - Erster Band.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01766556",
+                        "displayName": "Goncourt, Edmond Huot de (1822-1896); Goncourt, Jules de (1830-1870); Goncourt, Edmond Huot de (1822-1896); Goncourt, Jules de (1830-1870)",
+                        "displayAddition1": "Berlin : Hyperionverlag, 19XX-, Berlin : Hyperionverlerlag, [1919] - 263 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Gavarni : der Mensch und das Werk. - Zweiter Band.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01766563",
+                        "displayName": "Goncourt, Edmond Huot de (1822-1896); Goncourt, Jules de (1830-1870); Goncourt, Edmond Huot de (1822-1896); Goncourt, Jules de (1830-1870)",
+                        "displayAddition1": "Berlin : Hyperionverlag, 19XX-, Berlin : Hyperionverlag, [1919] - 189 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Hölderlin-Jahrbuch. - 1969/70, Seite 158-194",
+                        "display": "\"Hyperion\" als Nationalepos in Prosa : [Friedrich Hölderlin, Hyperion]",
+                        "id": "AK01107828",
+                        "displayName": "Link, Jürgen",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Die Frau im 18. Jahrhundert. - Zweiter Band.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltsverzeichnis"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01766576",
+                        "website_url_mv": [
+                            "http://d-nb.info/1000059839/04"
+                        ],
+                        "displayName": "Goncourt, Edmond Huot de (1822-1896); Goncourt, Jules de (1830-1870); Goncourt, Edmond Huot de (1822-1896); Goncourt, Jules de (1830-1870)",
+                        "displayAddition1": "München : Hyperionverlag, 1920, München : Hyperionverlag, 1920 - 273 Seiten , 35 Tafeln",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Entwicklungsgeschichte des Stils - Die klassische Kunst der Antike",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01766886",
+                        "displayName": "Schlieffen, Anna von (1875-); Schlieffen, Anna von (1875-)",
+                        "displayAddition1": "München : Hyperionverlag, 1921-, München : Hyperionverlag, 1921 - 102, 24 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK00248446": [],
+                "AK01144377": [],
+                "AK00699754": [],
+                "BF00016323": [],
+                "AK00364268": [],
+                "AK00450040": [],
+                "AK00191488": [],
+                "AK01765431": [],
+                "AK00980149": [],
+                "AK00487497": [],
+                "AK01636185": [],
+                "AK00273311": [],
+                "AK01766926": [],
+                "AK01766906": [],
+                "AK01766914": [],
+                "AK01766932": [],
+                "AK01766910": [],
+                "AK01766913": [],
+                "AK01766920": [],
+                "AK00530161": [],
+                "AK01766556": [],
+                "AK01766563": [],
+                "AK01107828": [],
+                "AK01766576": [],
+                "AK01766886": []
+            }
+        }
+    }
+}

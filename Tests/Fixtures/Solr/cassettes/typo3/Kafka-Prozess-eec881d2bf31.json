@@ -1,0 +1,396 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Kafka Prozess",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv",
+            "sort": "display desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 708,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "displayAddition1": "Liberec : Severočeské Nakl., 1968 - 70 Seiten",
+                        "display": "Švihova aféra a Kafkův Proces : příspěvek k interpretaci zdrojů Kafkova díla",
+                        "id": "AK00333479",
+                        "displayName": "Nuska, Bohumil",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Über \"Der Proceß\" von Franz Kafka : Vortrag vor den Geiseln im Seminarium \"Beekvliet\"  in Sint-Michielsgestel, im Juni 1942 : [Vortrag, Rede]",
+                        "id": "AK01833875",
+                        "displayName": "Vestdijk, Simon (1898-1971); Malkus, Heidi; Jankowiak, Gaby; Kurz, Gerhard (1943-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Neue Rundschau. - 135 (2024), 1 : Kafka, Kafka, Kafka, Kafka, Kafka : [Aufsatzsammlung]. - Seite 5-17"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Arcadia : international journal of literary culture. - 14 (1979), Seite 148-159",
+                        "display": "Ödipus und Josef K. Zur aristotelischen Tragödientheorie : ['König Ödipus' von Sophokles verglichen mit Franz Kafkas Roman 'Der Prozeß']",
+                        "id": "AK00459475",
+                        "displayName": "Dönt, Eugen (1939-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "al- ¯A̲t¯ar al-k¯amila : maʿa tafs¯ir¯at. - 3. al- ʿ¯Alam ka-mạhkama. al- Mụh¯akama : riw¯aya - ạt-̣Tabʿa ar-r¯abiʿa [4. endgültige Auflage]",
+                        "website_url_mv": [
+                            "https://d-nb.info/117301277x/04"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK01800751",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltsverzeichnis"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Watfe, Ibrahim",
+                        "displayAddition1": "Dimašq [Damaskus] : Manš¯ur¯at Wạtf¯i, 2014-, 2017 - 479 Seiten"
+                    },
+                    {
+                        "display": "[The trial] Franz Kafka's The trial : a graphic novel - 1. publ. : [Übersetzung deutschspr. Literatur]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK01361534",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Mairowitz, David Z. (1943-); Montellier, Chantal (1947-); Kafka, Franz (1883-1924)",
+                        "displayAddition1": "London : Self Made Hero, c 2008 - 127 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Franz Kafka : Symposium 1983. - (1985), Seite 201-214",
+                        "display": "[Schuldfrage und Sinnfrage] Schuld- und Sinnfrage in [Franz] Kafkas [Roman 'Der] Prozeß'",
+                        "id": "AK00712952",
+                        "displayName": "Kraus, Wolfgang (1924-1998)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "[Sammlung]",
+                        "id": "AK00078437",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "CD-ROM",
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Deutsche Literatur von Lessing bis Kafka : [Textsammlung (Anthologie u.a.m.)]. - (1997)"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Frankfurter Zeitung und Handelsblatt : Frankfurter Handelszeitung ; Neue Frankfurter Zeitung. - 70 (1925), 816 vom 1.11.1925, Seite 6",
+                        "display": "[Rezension von: Franz Kafka, der Prozess] : [Rezension]",
+                        "id": "AK01670273",
+                        "displayName": "Kracauer, Siegfried (1889-1966)",
+                        "displayAddition2": "Kracauer-Bibliographie",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!"
+                    },
+                    {
+                        "display": "[Rezension von: Franz Kafka, der Prozess] : [Rezension]",
+                        "id": "AK01670275",
+                        "displayName": "Kracauer, Siegfried (1889-1966)",
+                        "displayAddition2": "Kracauer-Bibliographie",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "displayAddition1": "Erschienen in: Frankfurter Zeitung und Handelsblatt : Frankfurter Handelszeitung ; Neue Frankfurter Zeitung. - 70 (1925), Wochenblatt Nr. 45 vom 5.11.1925, Seite 13"
+                    },
+                    {
+                        "display": "[Ohne Titel]",
+                        "id": "AK00822112",
+                        "displayName": "Schnabel, Ernst (1913-1986)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Der Prozeß. - (1965)"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Jahrbuch des Wiener Goethe-Vereins. - 86-88 (1982-84), Seite 301-312",
+                        "display": "[Johann Wolfgang von] Goethes [Roman] 'Die Wahlverwandtschaften' und [Franz] Kafkas [Roman] 'Der Prozeß' : Vorüberlegungen zu einem Vergleich. [Vortrag, gehalten im Juni 1982 an der Universität Trier]",
+                        "id": "AK00711983",
+                        "displayName": "Oellers, Norbert (1936-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Festschrift für Lauri Seppänen zum 60.  Geburtstag : [Festschrift]. - (1984), Seite 251-263",
+                        "display": "[Franz] Kafkas [Erzählung 'Die] Verwandlung' - Interpretation als Prozess",
+                        "id": "AK00713149",
+                        "displayName": "Heino, Aarre",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Was bleibt von Franz Kafka? : Positionsbestimmung ; Kafka-Symposium, Wien 1983 : [Konferenzschrift]. - (1985), Seite 63-78. (Schriftenreihe der Franz-Kafka-Gesellschaft. 1.)",
+                        "display": "[Franz] Kafkas Roman 'Der Prozeß' : Das Janusgedicht einer Dichtung",
+                        "id": "AK00712951",
+                        "displayName": "Born, Jürgen",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Probleme der Moderne : Studien zur deutschen Literatur von Nietzsche bis Brecht ; Festschrift für Walter Sokel : [Festschrift]. - (1983), Seite 343-368",
+                        "display": "[Franz] Kafkas 'Prozeß' und seine Richter : Zur Debatte [Bertolt] Brecht - [Walter] Benjamin und Benjamin - [Gershom] Scholem",
+                        "id": "AK00649284",
+                        "displayName": "Beicken, Peter (1943-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Literatur und Recht : literarische Rechtsfälle von der Antike bis in die Gegenwart; [Kolloquium der Akademie der Wissenschaften in Göttingen im Februar 1995] : [Konferenzschrift]. - (1996), Seite 325-340",
+                        "display": "[Franz] Kafkas 'Der Prozeß' und die Krise des modernen Rechts",
+                        "id": "AK00712969",
+                        "displayName": "Ziolkowski, Theodore (1932-2020)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Literatur und Recht : literarische Rechtsfälle von der Antike bis in die Gegenwart; [Kolloquium der Akademie der Wissenschaften in Göttingen im Februar 1995] : [Konferenzschrift]. - (1996), Seite 341-355",
+                        "display": "[Franz] Kafkas 'Der Prozeß' : Ein Versuch aus der Sicht des Juristen",
+                        "id": "AK00712968",
+                        "displayName": "Schmidhäuser, Eberhard",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Études germaniques : revue trimestrielle de la Société des Études Germaniques. - 39 (1984), Seite 175-193",
+                        "display": "[Franz] Kafkas 'Der Prozess' : Ironie, Deutungszwang, Scham und Spiel",
+                        "id": "AK00712949",
+                        "displayName": "Sokel, Walter H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Monatshefte für deutschen Unterricht, deutsche Sprache und Literatur : official organ of the German Section of the Modern Language Association of the Central West and South. - 65 (1973), Seite 341-350",
+                        "display": "[Franz] Kafka's Hapless Pilgrims and [Günter] Grass's Scurrilous Dwarf : Notes on Representative Figures in the Anti-Bildungsroman. [Goethe, Wilhelm Meister; Kafka, Der Prozeß, Das Schloß Amerika; Grass, Die Blechtrommel]",
+                        "id": "AK00461647",
+                        "displayName": "Miles, David H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Monatshefte für deutschen Unterricht, deutsche Sprache und Literatur : official organ of the German Section of the Modern Language Association of the Central West and South. - 65 (1973), Seite 341-350",
+                        "display": "[Franz] Kafka's Hapless Pilgrims and [Günter] Grass's Scurilous Dwarf : Notes on Repressentative Figures in the Anti-Bildungsroman. [Goethe, Wilhelm Meister; Kafka, Der Prozeß, Das Schloß Amerika; Grass, Die Blechtrommel]",
+                        "id": "AK00712486",
+                        "displayName": "Miles, David H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Sprache und Literatur : Festschrift für Arval L. Streadbeck zum 65. Geburtstag : [Festschrift]. - (1981), Seite 173-182",
+                        "display": "[Franz] Kafka's Art of Exposition in the First Chapter of 'Der Prozeß'",
+                        "id": "AK00712939",
+                        "displayName": "Russ, Colin",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Oxford German studies. - 18/19 (1989-90), Seite 109-118",
+                        "display": "[Franz] Kafka's 'Der Process' : What the manuscript can tell us",
+                        "id": "AK00712964",
+                        "displayName": "Pasley, Malcolm (1926-2004)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Comparative literature : CL ; the official journal of the American Comparative Literature Association. - 32 (1980), Seite 168-183",
+                        "display": "[Franz] Kafka and the [Mendel] Beiliss Affair : [Möglicher Einfluß auf die Entstehung von 'Das Urteil' durch den antisemitischen Prozeß gegen Beiliss zwischen 1911-1913]",
+                        "id": "AK00712162",
+                        "displayName": "Band, Arnold J.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Wirkendes Wort : deutsche Sprache und Literatur in Forschung und Lehre. - 41 (1991), Seite 145-148",
+                        "display": "[Franz Kafka, Werke] Franz Kafka, Schriften, Tagebücher, Briefe. Kritische Ausgabe. Hrsg. von Jürgen Born [u.a.] Frankfurt a.M. 1982ff. Der Prozeß. Hrsg. von Malcolm Pasley. Frankfurt a.M. 1990; Tagebücher. Hrsg. von Hans-Gerd Koch [u.a.] Frankfurt a.M. 1990 : [Rezension]",
+                        "id": "AK00716021",
+                        "displayName": "Plachta, Bodo (1956-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: The Kafka debate : new perspectives for our time. - (1977), Seite 396-417",
+                        "display": "[Franz Kafka's] \"The Trial/The Castle\": : Towards an Analytical Comparison",
+                        "id": "AK00712922",
+                        "displayName": "Sheppard, Richard (1944-2022)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "[Einem, Gottfried von <1918-1996>. Der Prozeß (Oper : 1952)] Der Prozess : opera in two acts op. 14",
+                        "id": "AK01885191",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "displayName": "Einem, Gottfried von (1918-1996); Blacher, Boris (1903-1975); Cramer, Heinz von (1924-2009); Gillett, Robert (1960-); Werner, Anne-Fleur; Grassauer, Alexander (1996-); Kobéra, Walter (1956-); Herheim, Stefan (1970-); Klangforum <Wien>",
+                        "displayAddition1": "Berlin : Heliane Media & Consulting, © 2025 - 1 DVD-Video (100 min)"
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK00333479": [],
+                "AK01833875": [],
+                "AK00459475": [],
+                "AK01800751": [],
+                "AK01361534": [],
+                "AK00712952": [],
+                "AK00078437": [],
+                "AK01670273": {
+                    "display": [
+                        "[Rezension von: Franz \\ueeeeKafka\\ueeef, der \\ueeeeProzess\\ueeef] : [Rezension]"
+                    ]
+                },
+                "AK01670275": {
+                    "display": [
+                        "[Rezension von: Franz \\ueeeeKafka\\ueeef, der \\ueeeeProzess\\ueeef] : [Rezension]"
+                    ]
+                },
+                "AK00822112": [],
+                "AK00711983": [],
+                "AK00713149": [],
+                "AK00712951": [],
+                "AK00649284": [],
+                "AK00712969": [],
+                "AK00712968": [],
+                "AK00712949": [],
+                "AK00461647": {
+                    "display": [
+                        "[Franz] Kafka's Hapless Pilgrims and [Günter] Grass's Scurrilous Dwarf : Notes on Representative Figures in the Anti-Bildungsroman. [Goethe, Wilhelm Meister; \\ueeeeKafka\\ueeef, Der \\ueeeeProzeß\\ueeef, Das Schloß Amerika; Grass, Die Blechtrommel]"
+                    ]
+                },
+                "AK00712486": {
+                    "display": [
+                        "[Franz] Kafka's Hapless Pilgrims and [Günter] Grass's Scurilous Dwarf : Notes on Repressentative Figures in the Anti-Bildungsroman. [Goethe, Wilhelm Meister; \\ueeeeKafka\\ueeef, Der \\ueeeeProzeß\\ueeef, Das Schloß Amerika; Grass, Die Blechtrommel]"
+                    ]
+                },
+                "AK00712939": [],
+                "AK00712964": [],
+                "AK00712162": {
+                    "display": [
+                        "[Franz] \\ueeeeKafka\\ueeef and the [Mendel] Beiliss Affair : [Möglicher Einfluß auf die Entstehung von 'Das Urteil' durch den antisemitischen \\ueeeeProzeß\\ueeef gegen Beiliss zwischen 1911-1913]"
+                    ]
+                },
+                "AK00716021": {
+                    "display": [
+                        "[Franz \\ueeeeKafka\\ueeef, Werke] Franz \\ueeeeKafka\\ueeef, Schriften, Tagebücher, Briefe. Kritische Ausgabe. "
+                    ]
+                },
+                "AK00712922": [],
+                "AK01885191": []
+            }
+        }
+    }
+}
