@@ -84,7 +84,9 @@ plugin.tx_find {
                 class = autocomplete
                 type = Text
                 # Suchtext ohne Maskierung als q an den Solr-Handler /instant (SolrServiceProvider::SEARCH_HANDLER),
-                # ausgewählte Namen und Werke (searchEntity_id_mv:<ID>) als fq
+                # ausgewählte Namen und Werke (searchEntity_id_mv:<ID>) als fq. query nur noch für den Export
+                # über den Datendienst (buildDataserviceQuery in dla-opac-ng.js)
+                query = %s
             }
             # {0:'parent_id_mv:(\'{id}\') AND parent_type_mv:(\'Einzelbestandteil \/ unselbständiges Werk\')', 1:1}
             96 {
