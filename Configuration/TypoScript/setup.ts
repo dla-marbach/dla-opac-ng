@@ -81,8 +81,8 @@ plugin.tx_find {
         redirectAllOneHitToDetail = 1
 
         # Der Abschnitt "queryFields" definiert die zur Verfügung stehenden Suchfelder.
-        # Der Index "0" beschreibt den Standardsuchschlitz, weitere Indizes können zusätzliche
-        # Suchfelder (z.B. für eine erweiterte Suche) beinhalten.
+        # Der Index "0" beschreibt den Standardsuchschlitz, weitere Indizes zusätzliche Suchfelder, die als
+        # Filter (fq) wirken (z.B. Verknüpfungen der Detailansicht).
         # Zur Erläuterung der Parameter siehe die typo3-find-Dokumentation auf GitHub.
         queryFields {
             0 {
@@ -90,16 +90,8 @@ plugin.tx_find {
                 id = default
                 class = autocomplete
                 type = Text
-                query = %s
-                # schaltet die Maskierung von Steuerzeichen auf den Modus 2 um.
-                # Gemeinsam mit escapechar werden dann die entsprechenden Zeichen maskiert
-                noescape = 2
-                escapechar < plugin.tx_find.settings.escapechar
-                replaceAfterEscape {
-                    1 {
-                        searchEntity_id_mv\: = searchEntity_id_mv:
-                    }
-                }
+                # Suchtext ohne Maskierung als q an den Solr-Handler /instant (SolrServiceProvider::SEARCH_HANDLER),
+                # ausgewählte Namen und Werke (searchEntity_id_mv:<ID>) als fq
             }
             # {0:'parent_id_mv:(\'{id}\') AND parent_type_mv:(\'Einzelbestandteil \/ unselbständiges Werk\')', 1:1}
             96 {
@@ -1063,9 +1055,6 @@ plugin.tx_find {
                     f2 = displayAddition2
                     f3 = displayName
                 }
-                query = (display:(%1$s) OR displayAddition1:(%1$s) OR displayAddition2:(%1$s) OR displayName:(%1$s))
-                useQueryTerms = 1
-                useFacetTerms = 0
             }
         }
 

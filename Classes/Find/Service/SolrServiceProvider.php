@@ -49,6 +49,15 @@ class SolrServiceProvider extends AbstractServiceProvider
     /** Fragment der Instant Search: nur Facetten und Relevante Namen und Werke (ohne Treffer) */
     public const FRAGMENT_FACETS = 'facets';
 
+    /**
+     * Solr-Handler für Trefferlisten (solrconfig.xml in dla-opac-transform): Relevanzranking (qf, boost) ist dort fest
+     * vorgegeben, Feldsyntax im Suchtext abgeschaltet. TYPO3 übergibt nur den Suchtext als q, alles andere als fq.
+     */
+    public const SEARCH_HANDLER = 'instant';
+
+    /** Ausgewählte Namen und Werke im Suchschlitz (Autovervollständigung, jquery.tokeninput.js) */
+    private const ENTITY_TOKEN_PATTERN = '/(?<![\\w:])searchEntity_id_mv:(\\w+)/';
+
     protected ?string $action = null;
 
     protected array $configuration = [];
@@ -527,91 +536,7 @@ class SolrServiceProvider extends AbstractServiceProvider
         if ($highlightConfig && $highlightConfig['fields'] && count($highlightConfig['fields']) > 0) {
             $highlight = $this->query->getHighlighting();
 
-            // Configure highlight queries.
-            if (isset($highlightConfig['query'])) {
-                $queryWords = [];
-                if (!empty($highlightConfig['useQueryTerms']) && array_key_exists('q', $arguments) && is_array($arguments['q'])) {
-                    $queryParameters = $arguments['q'];
-                    foreach ($this->settings['queryFields'] as $fieldInfo) {
-                        $fieldID = $fieldInfo['id'] ?? null;
-                        if (!$fieldID || !array_key_exists($fieldID, $queryParameters)) {
-                            continue;
-                        }
-
-                        $queryArguments = $queryParameters[$fieldID];
-                        $hasValue = is_array($queryArguments) ? [] !== array_filter($queryArguments) : '' !== trim((string) $queryArguments);
-                        if (!$hasValue) {
-                            continue;
-                        }
-
-                            $queryTerms = null;
-                            if (is_array($queryArguments) && array_key_exists(
-                                'alternate',
-                                $queryArguments
-                            ) && array_key_exists('queryAlternate', $fieldInfo)
-                            ) {
-                                if (array_key_exists('term', $queryArguments)) {
-                                    $queryTerms = $queryArguments['term'];
-                                }
-                            } else {
-                                $queryTerms = $queryArguments;
-                            }
-
-                            if (!is_array($queryTerms)) {
-                                $queryTerms = [$queryTerms];
-                            }
-
-                            foreach ($queryTerms as $queryTerm) {
-                                if (empty($fieldInfo['noescape'])) {
-                                    if (!empty($fieldInfo['phrase'])) {
-                                        $queryTerm = $this->query->getHelper()->escapePhrase($queryTerm);
-                                    } else {
-                                        $queryTerm = $this->query->getHelper()->escapeTerm($queryTerm);
-                                    }
-                                } elseif (2 === (int) $fieldInfo['noescape']) {
-                                    $chars = explode(',', $fieldInfo['escapechar']);
-                                    foreach ($chars as $char) {
-                                        $queryTerm = str_replace($char, '\\'.$char, $queryTerm);
-                                    }
-
-                                    if (!empty($fieldInfo['replaceAfterEscape'])) {
-                                        foreach ($fieldInfo['replaceAfterEscape'] as $values) {
-                                            foreach ($values as $find => $replace) {
-                                                if ('boost' === $find) {
-                                                    continue;
-                                                }
-                                                $queryTerm = str_replace($find, $replace, $queryTerm);
-                                            }
-                                        }
-                                    }
-                                }
-
-                                $queryWords[] = $queryTerm;
-                            }
-                    }
-                }
-
-                $queryWords = array_filter($queryWords);
-
-                if (!empty($highlightConfig['useFacetTerms'])) {
-                    foreach ($this->getActiveFacets($arguments) as $facets) {
-                        foreach (array_keys($facets) as $facetTerm) {
-                            $queryWords[] = $this->query->getHelper()->escapePhrase($facetTerm);
-                        }
-                    }
-                }
-
-                $queryComponents = [];
-                foreach ($queryWords as $queryWord) {
-                    $queryComponents[] = '('.sprintf($highlightConfig['query'], $queryWord).')';
-                }
-
-                $queryString = implode(' OR ', $queryComponents);
-                if ('' !== $queryString) {
-                    $highlight->setQuery($queryString);
-                }
-            }
-
+            // Hervorgehoben werden die Wörter des Suchtexts (q des Handlers /instant, ohne eigene hl.q).
             // Configure highlight fields.
             $highlight->addFields(implode(',', $highlightConfig['fields']));
 
@@ -823,13 +748,29 @@ class SolrServiceProvider extends AbstractServiceProvider
             }
         }
 
-        $queryComponents = $this->queryComponentsForQueryParameters($queryParameters);
-        $queryString = implode(' '.Query::QUERY_OPERATOR_AND.' ', $queryComponents);
+        // Handler /instant: Suchtext des Suchschlitzes als q, ausgewählte Namen und Werke sowie alle übrigen Suchfelder
+        // (z.B. Verknüpfungen der Detailansicht wie detail_werke_all) als fq, die Lucene-Syntax dort bleibt gültig.
+        $this->query->setHandler(self::SEARCH_HANDLER);
+        $mainFieldID = (string)($this->settings['queryFields'][0]['id'] ?? 'default');
+        [$searchText, $entityIDs] = self::splitSearchText(
+            is_string($queryParameters[$mainFieldID] ?? null) ? $queryParameters[$mainFieldID] : ''
+        );
+        $filterParameters = array_diff_key($queryParameters, [$mainFieldID => true]);
+        $filterComponents = [] !== $filterParameters ? $this->queryComponentsForQueryParameters($filterParameters) : [];
+        foreach ($entityIDs as $entityID) {
+            $filterComponents['entity-'.$entityID] = 'searchEntity_id_mv:'.$this->query->getHelper()->escapeTerm($entityID);
+        }
+        foreach ($filterComponents as $key => $filterComponent) {
+            $this->query->createFilterQuery('query-'.$key)->setQuery($filterComponent);
+        }
+        $queryFilter = implode(' '.Query::QUERY_OPERATOR_AND.' ', $filterComponents);
 
-        $this->query->setQuery($queryString);
+        $this->query->setQuery($searchText);
 
         $this->setConfigurationValue('query', $queryParameters);
-        $this->setConfigurationValue('queryString', $queryString);
+        // Für Unterabfragen mit denselben Treffern (Decisiontree-Facetten): Suchtext und Filter getrennt
+        $this->setConfigurationValue('queryString', $searchText);
+        $this->setConfigurationValue('queryFilter', $queryFilter);
 
         $this->setConfigurationValue('activeFacets', $this->addFacetFilters($arguments));
 
@@ -1101,6 +1042,23 @@ class SolrServiceProvider extends AbstractServiceProvider
         }
 
         return $assignments;
+    }
+
+    /**
+     * Zerlegt die Eingabe im Suchschlitz in den Suchtext (q des Handlers /instant) und die IDs der ausgewählten
+     * Namen und Werke (fq). Am Ende stehende Operatoren (während der Eingabe von »Kafka OR …«) entfallen, sonst
+     * sucht edismax nach dem Wort »OR«.
+     *
+     * @return array{0: string, 1: list<string>}
+     */
+    public static function splitSearchText(string $input): array
+    {
+        preg_match_all(self::ENTITY_TOKEN_PATTERN, $input, $matches);
+        $searchText = (string)preg_replace(self::ENTITY_TOKEN_PATTERN, ' ', $input);
+        $searchText = (string)preg_replace('/(?:\\s+(?:AND|OR|NOT|&&|\\|\\|))+\\s*$/u', '', ' '.$searchText);
+        $searchText = trim((string)preg_replace('/\\s+/u', ' ', $searchText));
+
+        return [$searchText, array_values(array_unique($matches[1]))];
     }
 
     /**

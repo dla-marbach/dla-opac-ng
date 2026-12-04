@@ -7,6 +7,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Dla\DlaOpacNg\Service\SolrConnection;
+use Dla\Find\Service\SolrServiceProvider;
 use TYPO3\CMS\Core\Http\JsonResponse;
 
 class Decisiontree implements MiddlewareInterface
@@ -38,20 +39,25 @@ class Decisiontree implements MiddlewareInterface
             return new JsonResponse([]);
         }
 
-        if ($activeFacets) {
-            $query = $query . ' AND ' . $activeFacets;
+        // Dieselben Treffer wie die Trefferliste (SolrServiceProvider::createQueryForArguments): Suchtext als q
+        // des Handlers /instant, Suchfilter (ausgewählte Namen und Werke, Verknüpfungen) und Facetten als fq
+        $filters = ['NOT source:(AU OR MM)'];
+        foreach ([(string)($queryParams['filter'] ?? ''), (string)$activeFacets] as $filter) {
+            if (trim($filter) !== '') {
+                $filters[] = $filter;
+            }
         }
 
         $output = [];
 
         // Get relations
         foreach (array_filter([$relationField1, $relationField2], static fn(string $field): bool => $field !== '') as $relationField) {
-            $json = $this->solrConnection->request('select', [
+            $json = $this->solrConnection->request(SolrServiceProvider::SEARCH_HANDLER, [
                 'facet.field' => $relationField,
                 'facet' => 'on',
                 'facet.mincount' => 1,
                 'facet.prefix' => $prefix,
-                'fq' => 'NOT source:(AU OR MM)',
+                'fq' => $filters,
                 'q' => $query,
                 'rows' => 0,
             ]);

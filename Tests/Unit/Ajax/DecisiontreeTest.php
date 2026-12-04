@@ -11,7 +11,7 @@ use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 /**
  * Tests the Decisiontree middleware against a local Solr mock server replaying
- * recorded real-world facet responses (see Tests/Fixtures/Solr/cassettes/decisiontree-*.json).
+ * recorded real-world facet responses (Solr handler /instant, see Tests/Fixtures/Solr/cassettes/subqueries/).
  */
 class DecisiontreeTest extends UnitTestCase
 {
@@ -54,6 +54,29 @@ class DecisiontreeTest extends UnitTestCase
 
         self::assertCount(1, $output);
         self::assertContains('Goethe, Johann Wolfgang von (1749-1832)␝Über', $output[0]);
+    }
+
+    /**
+     * Wie die Trefferliste (Handler /instant): Suchtext als q, ausgewählte Namen und Werke (filter) und aktive
+     * Facetten als fq. Hier ohne Suchtext alle Datensätze mit Goethe als ausgewähltem Namen.
+     */
+    #[Test]
+    public function searchFilterAndActiveFacetsRestrictTheCounts(): void
+    {
+        $output = $this->processRequest([
+            'q' => '',
+            'filter' => 'searchEntity_id_mv:PE00000863',
+            'activeFacets' => 'filterLanguage_mv:"Deutsch"',
+            'p' => 'Goethe, Johann Wolfgang von (1749-1832)␝',
+            'decisiontree' => '1',
+            'relation1' => 'filterAuthorityRelation_mv',
+        ]);
+
+        self::assertCount(1, $output);
+        self::assertContains('Goethe, Johann Wolfgang von (1749-1832)␝Über', $output[0]);
+        foreach (array_filter($output[0], 'is_string') as $value) {
+            self::assertStringStartsWith('Goethe, Johann Wolfgang von (1749-1832)', $value);
+        }
     }
 
     #[Test]

@@ -94,7 +94,7 @@
                    data-field1="{facetInfo.relationField1}"
                    data-field2="{facetInfo.relationField2}"
                    data-fieldOrigin="{facetInfo.id}"
-                   data-url="?decisiontree=1&q={config.queryString}&p={facetTerm}␝&activeFacets={activeFacetsParams}&relation1={facetInfo.relationField1}&relation2={facetInfo.relationField2}">
+                   data-url="?decisiontree=1&q={config.queryString -> f:format.urlencode()}&filter={config.queryFilter -> f:format.urlencode()}&p={facetTerm -> f:format.urlencode()}%E2%90%9D&activeFacets={activeFacetsParams -> f:format.urlencode()}&relation1={facetInfo.relationField1}&relation2={facetInfo.relationField2}">
                     {facetTerm} <em>({itemCount})</em>
                     <f:link.action
                             addQueryString="untrusted"
