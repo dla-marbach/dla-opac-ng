@@ -18,7 +18,9 @@ on:
 
 jobs:
   copilot-setup-steps:
-    runs-on: ubuntu-latest
+    # Fest auf 24.04: task install installiert PHP-FPM per apt (php8.3-*), das es in neueren Ubuntu-Versionen
+    # (ubuntu-latest ist 26.04) nicht mehr gibt
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       contents: read
