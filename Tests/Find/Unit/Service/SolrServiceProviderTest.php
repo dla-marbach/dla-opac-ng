@@ -31,7 +31,11 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 use Dla\Find\Service\SolrServiceProvider;
+use Solarium\Client;
+use Solarium\Exception\HttpException;
 use Solarium\QueryType\Select\Query\Query;
+use Solarium\QueryType\Select\Result\Document;
+use Solarium\QueryType\Select\Result\Result;
 
 /**
  * Solr ServiceProvider Test.
@@ -50,6 +54,25 @@ class SolrServiceProviderTest extends UnitTestCase
             ->onlyMethods([])
             ->disableOriginalConstructor()
             ->getMock();
+    }
+
+    public static function solrErrorProvider(): array
+    {
+        return [
+            'ungültige Suchanfrage' => [new HttpException('Bad Request', 400), false],
+            'keine Verbindung (cURL 7)' => [new HttpException('HTTP request failed', 7), true],
+            'Timeout (cURL 28)' => [new HttpException('HTTP request failed', 28), true],
+            'Serverfehler' => [new HttpException('Internal Server Error', 500), true],
+            'Core fehlt' => [new HttpException('Not Found', 404), true],
+            'andere Exception' => [new \RuntimeException('kaputt', 400), true],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('solrErrorProvider')]
+    public function isUnavailableErrorDistinguishesInvalidQueries(\Throwable $exception, bool $unavailable): void
+    {
+        self::assertSame($unavailable, SolrServiceProvider::isUnavailableError($exception));
     }
 
     #[Test]
@@ -185,6 +208,39 @@ class SolrServiceProviderTest extends UnitTestCase
         $facets = $this->fixture->getConfiguration()['facets'];
         self::assertSame('filterLanguageType_mv', $facets[20]['id']);
         self::assertSame(50, $facets[20]['fetchMaximum']);
+    }
+
+    /**
+     * Beginn der Zeitleiste: kleinster Wert per Sortierung des ersten Treffers (ohne Treffer ohne Wert),
+     * ohne Highlighting und Facetten der Trefferliste.
+     */
+    #[Test]
+    public function getMinimumValueSortsByMinimumOfMultivaluedField()
+    {
+        $baseQuery = new Query();
+        $baseQuery->setQuery('Kafka')->setRows(25)->addSort('score', Query::SORT_DESC);
+        $baseQuery->getHighlighting()->setFields(['display']);
+        $baseQuery->getFacetSet()->createFacetField('Sprache')->setField('filterLanguage_mv');
+
+        $result = $this->createMock(Result::class);
+        $result->method('getDocuments')->willReturn([
+            new Document(['filterDatePoint_mv' => ['1920-01-01T00:00:00Z', '1814-01-01T00:00:00Z']]),
+        ]);
+        $client = $this->createMock(Client::class);
+        $client->expects(self::once())->method('select')->with(self::callback(
+            static fn (Query $query): bool => $query->getRows() === 1
+                && $query->getSorts() === ['field(filterDatePoint_mv,min)' => Query::SORT_ASC]
+                && $query->getFields() === ['filterDatePoint_mv']
+                && $query->getFilterQuery('minimumValueExists')?->getQuery() === 'filterDatePoint_mv:[* TO *]'
+                && $query->getComponent(Query::COMPONENT_HIGHLIGHTING) === null
+                && $query->getComponent(Query::COMPONENT_FACETSET) === null
+        ))->willReturn($result);
+        $this->injectProperty($this->fixture, 'connection', $client);
+
+        self::assertSame('1814-01-01T00:00:00Z', $this->invokeProtected($this->fixture, 'getMinimumValue', [$baseQuery, 'filterDatePoint_mv']));
+        // Basisabfrage unverändert
+        self::assertSame(25, $baseQuery->getRows());
+        self::assertNotNull($baseQuery->getComponent(Query::COMPONENT_HIGHLIGHTING));
     }
 
     private function injectProperty(object $object, string $property, $value): void

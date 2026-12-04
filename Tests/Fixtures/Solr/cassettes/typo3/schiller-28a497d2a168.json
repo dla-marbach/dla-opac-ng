@@ -1,0 +1,39 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/select",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "schiller",
+            "start": "0",
+            "rows": "1",
+            "fl": "filterDatePoint_mv",
+            "sort": "field(filterDatePoint_mv,min) asc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "filterAuthorityRole_mv:(\"Schiller, Friedrich von (1759-1805)␝Verfasser/Urheber\")",
+                "filterLanguageType_mv:(\"Deutsch␝Original\")",
+                "filterDatePoint_mv:[* TO *]"
+            ]
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 6016,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "filterDatePoint_mv": [
+                            "1772-04-21T00:00:00Z"
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}

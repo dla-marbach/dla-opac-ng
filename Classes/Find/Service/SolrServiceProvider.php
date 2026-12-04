@@ -55,8 +55,9 @@ class SolrServiceProvider extends AbstractServiceProvider
 
     public function connect()
     {
+        // Ohne Ping vorab: Er kostete bei jeder Suche eine zusätzliche Solr-Anfrage. Ist Solr nicht erreichbar,
+        // fangen getDefaultQuery() und getDocumentById() den Fehler ab.
         $this->setConnection(GeneralUtility::makeInstance(SolrConnection::class)->getClient());
-        $this->testConnection();
     }
 
     public function getConfiguration(): array
@@ -91,6 +92,18 @@ class SolrServiceProvider extends AbstractServiceProvider
             'results' => $resultSet,
             'error' => $error,
         ];
+    }
+
+    /**
+     * Ist Solr nicht erreichbar oder überlastet (Verbindungsfehler, Timeout, Serverfehler)? false bei einer
+     * ungültigen Suchanfrage (HTTP 400), die Solr selbst abgelehnt hat.
+     *
+     * Der Code der HttpException ist bei Verbindungsfehlern die cURL-Fehlernummer (z.B. 7 keine Verbindung,
+     * 28 Timeout), sonst der HTTP-Status der Solr-Antwort.
+     */
+    public static function isUnavailableError(\Throwable $exception): bool
+    {
+        return !$exception instanceof HttpException || 400 !== $exception->getCode();
     }
 
     public function getDocumentById(string $id): array
@@ -329,8 +342,8 @@ class SolrServiceProvider extends AbstractServiceProvider
      */
     protected function addFacetQueries(): void
     {
+        // Basis für die Abfrage des ältesten Datums (Beginn der Zeitleiste), bevor die Facetten hinzukommen
         $statsquery = clone $this->query;
-        $statsquery->setStart(0)->setRows(0);
 
         $facetConfiguration = $this->settings['facets'];
 
@@ -383,16 +396,7 @@ class SolrServiceProvider extends AbstractServiceProvider
                                         $statsField = $facet['statsfield'];
 
                                         try {
-                                            $stats = $statsquery->getStats();
-                                            $stats->createField($statsField);
-
-                                            $resultset = $this->connection->select($statsquery);
-
-                                            $statsResult = $resultset->getStats();
-                                            $minValue = $statsResult->getResult($statsField)->getMin();
-                                            #seems not be used
-                                            #$maxValue = $statsResult->getResult($statsField)->getMax();
-
+                                            $minValue = $this->getMinimumValue($statsquery, $statsField);
                                         } catch (HttpException $exception) {
                                             // preset to year 0, if stats query faild
                                             $minValue = '0000-01-01';
@@ -449,6 +453,28 @@ class SolrServiceProvider extends AbstractServiceProvider
         }
 
         $this->setConfigurationValue('facets', $facetConfiguration);
+    }
+
+    /**
+     * Kleinster Wert eines (mehrwertigen) Datumsfelds in der Treffermenge, für den Beginn der Zeitleiste.
+     *
+     * Per Sortierung des ersten Treffers statt mit der Stats-Komponente: Solr muss dann nicht alle Werte
+     * auswerten, bei großen Treffermengen etwa dreimal schneller (Solr 10, *:* 433 -> 178 ms, Marbach
+     * 133 -> 47 ms). Treffer ohne Wert werden wie bei Stats ignoriert.
+     */
+    protected function getMinimumValue(Query $baseQuery, string $field): ?string
+    {
+        $query = clone $baseQuery;
+        $query->removeComponent(Query::COMPONENT_HIGHLIGHTING);
+        $query->removeComponent(Query::COMPONENT_FACETSET);
+        $query->setStart(0)->setRows(1)->setFields([$field])->clearSorts()
+            ->addSort('field(' . $field . ',min)', Query::SORT_ASC);
+        $query->createFilterQuery('minimumValueExists')->setQuery($field . ':[* TO *]');
+
+        $document = $this->connection->select($query)->getDocuments()[0] ?? null;
+        $values = $document !== null ? (array)($document->getFields()[$field] ?? []) : [];
+
+        return [] === $values ? null : (string)min($values);
     }
 
     /**
@@ -1017,6 +1043,7 @@ class SolrServiceProvider extends AbstractServiceProvider
                     'exception' => LoggerUtility::exceptionToArray($httpException),
                 ]
             );
+            $assignments['error'] = ['solr' => $httpException];
         }
 
         return $assignments;
@@ -1054,6 +1081,7 @@ class SolrServiceProvider extends AbstractServiceProvider
                     'exception' => LoggerUtility::exceptionToArray($httpException),
                 ]
             );
+            $assignments['error'] = ['solr' => $httpException];
         }
 
         return $assignments;
@@ -1326,12 +1354,6 @@ class SolrServiceProvider extends AbstractServiceProvider
             $defaultQueryOperator = $this->settings['defaultQueryOperator'];
             $this->query->setQueryDefaultOperator($defaultQueryOperator);
         }
-    }
-
-    private function testConnection(): void
-    {
-        $ping = $this->connection->createPing();
-        $this->connection->ping($ping);
     }
 
 //    /*

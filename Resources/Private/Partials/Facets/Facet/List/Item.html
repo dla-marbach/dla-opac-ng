@@ -1,4 +1,5 @@
 {namespace s=Dla\Find\ViewHelpers}
+{namespace dla=Dla\DlaOpacNg\ViewHelpers}
 <f:comment>
   Creates a facet list item with a link to select or deselect the facet
   depending on its current status.
@@ -33,55 +34,24 @@
                 </f:then>
             </f:if>
 
+            <f:comment>Links per dla:facetUri statt f:link.action (schneller bei mehreren hundert Facettenwerten)</f:comment>
             <f:if condition="{s:find.facetIsActive(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets)}">
                 <f:then>
-                    <f:link.action
-                            addQueryString="untrusted"
-                            argumentsToBeExcludedFromQueryString="{s:find.facetLinkArguments(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets, mode:'remove')}"
-                            section="{settings.jumpToID}"
-                            class=""
-                            title="{f:translate(key:'remove filter %s', extensionName:'dla_opac_ng', arguments:{0:facetTerm})}" additionalAttributes="{rel: 'nofollow'}">
-                        <span class="icon bel-ok01"></span>
-                    </f:link.action>
-
-                    <f:link.action
-                            addQueryString="untrusted"
-                            argumentsToBeExcludedFromQueryString="{s:find.facetLinkArguments(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets, mode:'remove')}"
-                            section="{settings.jumpToID}"
-                            class=""
-                            title="{f:translate(key:'remove filter %s', extensionName:'dla_opac_ng', arguments:{0:facetTerm})}" additionalAttributes="{rel: 'nofollow'}">
-                        <f:translate
+                    <f:variable name="facetUri" value="{dla:facetUri(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets, mode:'remove', section:settings.jumpToID)}"/>
+                    <f:variable name="facetTitle" value="{f:translate(key:'remove filter %s', extensionName:'dla_opac_ng', arguments:{0:facetTerm})}"/>
+                    <a href="{facetUri}" class="" title="{facetTitle}" rel="nofollow"><span class="icon bel-ok01"></span></a>
+                    <a href="{facetUri}" class="" title="{facetTitle}" rel="nofollow"><f:translate
                                 key="LLL:{settings.languageRootPath}locallang-facets.xml:facet.{facetInfo.id}.{facetTermDisplay}"
-                                default="{facetTermDisplay}"/><em>({itemCount})</em>
-                    </f:link.action>
+                                default="{facetTermDisplay}"/><em>({itemCount})</em></a>
                 </f:then>
                 <f:else>
-                    <f:link.action
-                            addQueryString="untrusted"
-                            arguments="{s:find.facetLinkArguments(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets)}"
-                          argumentsToBeExcludedFromQueryString="{0:'{config.prefixID}[page]',1:'tx_find_find[controller]',2:'tx_find_find[action]',3:'cHash'}"
-                            section="{settings.jumpToID}"
-                            class="facetAdd internal" additionalAttributes="{rel: 'nofollow'}">
-                        <span class="icon bel-kreis01"></span>
-                    </f:link.action>
-                    <f:link.action
-                            addQueryString="untrusted"
-                            arguments="{s:find.facetLinkArguments(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets)}"
-                          argumentsToBeExcludedFromQueryString="{0:'{config.prefixID}[page]',1:'tx_find_find[controller]',2:'tx_find_find[action]',3:'cHash'}"
-                            section="{settings.jumpToID}"
-                            class="facetAdd facetText internal" additionalAttributes="{rel: 'nofollow'}">
-                        <f:translate
+                    <f:variable name="facetUri" value="{dla:facetUri(facetID:facetInfo.id, facetTerm:facetTerm, section:settings.jumpToID)}"/>
+                    <a href="{facetUri}" class="facetAdd internal" rel="nofollow"><span class="icon bel-kreis01"></span></a>
+                    <a href="{facetUri}" class="facetAdd facetText internal" rel="nofollow"><f:translate
                                 key="LLL:{settings.languageRootPath}locallang-facets.xml:facet.{facetInfo.id}.{facetTermDisplay}"
-                                default="{facetTermDisplay}"/><em>({itemCount})</em>
-                    </f:link.action>
-
+                                default="{facetTermDisplay}"/><em>({itemCount})</em></a>
                     <f:if condition="{facetInfo.reverseFacet}">
-                        <f:link.action
-                                addQueryString="untrusted"
-                                arguments="{s:find.facetLinkArguments(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets, modifier:'not')}"
-                          argumentsToBeExcludedFromQueryString="{0:'{config.prefixID}[page]',1:'tx_find_find[controller]',2:'tx_find_find[action]',3:'cHash'}"
-                                section="{settings.jumpToID}"
-                                class="facetExclude facetRemoveIcon hide-text" additionalAttributes="{rel: 'nofollow'}"><span class="icon bel-verboten"></span></f:link.action>
+                        <a href="{dla:facetUri(facetID:facetInfo.id, facetTerm:facetTerm, modifier:'not', section:settings.jumpToID)}" class="facetExclude facetRemoveIcon hide-text" rel="nofollow"><span class="icon bel-verboten"></span></a>
                     </f:if>
                 </f:else>
             </f:if>

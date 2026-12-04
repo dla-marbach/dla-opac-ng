@@ -4,6 +4,10 @@
 
   * query error: present a link that re-runs the query after escaping the parameters for fields with noescape = 1.
   * timeout: note the timeout condition and suggest to rerun the query (are we lucky?) or use a simpler one.
+  * otherwise (e.g. Solr not reachable): general note that the search is currently unavailable.
+
+  The code of the Solarium HttpException is the HTTP status of the Solr response or the cURL error number
+  (28: timeout), see SolrServiceProvider::isUnavailableError().
 </f:comment>
 <f:if condition="{error.solr}">
   <section class="error">
@@ -37,8 +41,15 @@
         </f:link.action>
       </s:data.newArray>
     </f:if>
-    <f:if condition="{error.solr.code} == 0">
-      <f:translate key="Your query took too long." extensionName="dla_opac_ng"/>
+    <f:if condition="{error.solr.code} != 400">
+      <f:if condition="{error.solr.code} == 0 || {error.solr.code} == 28">
+        <f:then>
+          <f:translate key="Your query took too long." extensionName="dla_opac_ng"/>
+        </f:then>
+        <f:else>
+          <f:translate key="search.unavailable" extensionName="dla_opac_ng"/>
+        </f:else>
+      </f:if>
     </f:if>
   </section>
 </f:if>

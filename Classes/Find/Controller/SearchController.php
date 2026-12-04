@@ -32,6 +32,7 @@ namespace Dla\Find\Controller;
 use Dla\DlaOpacNg\Utility\PageRecordUtility;
 use Psr\Http\Message\ResponseInterface;
 use Dla\Find\Service\ServiceProviderInterface;
+use Dla\Find\Service\SolrServiceProvider;
 use Dla\Find\Utility\ArrayUtility;
 use Dla\Find\Utility\FrontendUtility;
 use Dla\Find\Utility\SearchLimitUtility;
@@ -99,6 +100,11 @@ class SearchController extends ActionController
             'arguments' => $arguments,
             'config' => $this->searchProvider->getConfiguration(),
         ]);
+
+        // Solr nicht erreichbar: Status 503 statt einer leeren Detailseite mit 200
+        if (self::isSolrUnavailable($detail)) {
+            return $this->htmlResponse()->withStatus(503);
+        }
 
         return $this->htmlResponse();
     }
@@ -169,6 +175,12 @@ class SearchController extends ActionController
 
             CoreArrayUtility::mergeRecursiveWithOverrule($viewValues, $defaultQuery);
             $this->view->assignMultiple($viewValues);
+
+            // Solr nicht erreichbar: Trefferliste mit Fehlermeldung, aber Status 503 (Monitoring, Suchmaschinen).
+            // Eine ungültige Suchanfrage bleibt bei 200, die Meldung dazu steht in Form/QueryError.html.
+            if (self::isSolrUnavailable($defaultQuery)) {
+                return $this->htmlResponse()->withStatus(503);
+            }
         }
         return $this->htmlResponse();
     }
@@ -343,5 +355,16 @@ class SearchController extends ActionController
         $this->searchProvider = GeneralUtility::makeInstance($connectionConfiguration['provider'], $activeConnection,
             $this->settings);
         $this->searchProvider->connect();
+    }
+
+    /**
+     * Fehler im Ergebnis von getDefaultQuery()/getDocumentById(), weil Solr nicht erreichbar ist (nicht wegen
+     * einer ungültigen Suchanfrage)?
+     */
+    private static function isSolrUnavailable(array $result): bool
+    {
+        $exception = $result['error']['solr'] ?? null;
+
+        return $exception instanceof \Throwable && SolrServiceProvider::isUnavailableError($exception);
     }
 }
