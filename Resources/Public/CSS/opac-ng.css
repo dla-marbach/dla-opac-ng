@@ -127,7 +127,7 @@ section.active-facets a:hover {
     box-sizing: border-box;
 }
 
-.watchlist-container h1 {
+.watchlist-container h2 {
     margin: 0 0 0.75rem;
     padding-right: 2.5rem;
     font-size: 1.4rem;
@@ -328,10 +328,10 @@ ul.rolerelation li {
     margin-left: -.5rem;
 }
 
-.rolerelation hr {
+/* Trennlinie zwischen den beiden Unterfeldern (als li, in ul ist kein hr erlaubt) */
+.ctg-facet ul.rolerelation li.rolerelation-separator {
     margin: .35rem 0 .35rem -.5rem;
-    border-width: 1px 0 0;
-    border-color: #dadada;
+    border-top: 1px solid #dadada;
 }
 
 a.activeFacet {

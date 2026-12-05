@@ -26,15 +26,39 @@ function dlaNavigate(uri, options) {
 $(document).on('click', '[data-facet-toggle]', function(){
     $(this).closest(".ctg-facet").find(".facetList").toggle();
     $(this).find(".icon").toggleClass("bel-pfeil-u01 bel-pfeil-o01");
+    markFacetToggles($(this).closest(".ctg-facet"));
+});
+
+/** Zustand der Aufklapp-Schalter (aria-expanded) aus der Sichtbarkeit der Werteliste */
+function markFacetToggles(root) {
+    $(root || document).find('[data-facet-toggle]').addBack('[data-facet-toggle]').each(function () {
+        var list = $(this).closest('.ctg-facet').find('.facetList').first();
+        $(this).attr('aria-expanded', String(list.length > 0 && list.css('display') !== 'none'));
+    });
+}
+$(function () {
+    markFacetToggles();
+});
+$(document).on('dla:facets-updated', function (event) {
+    markFacetToggles(event.target);
+});
+
+// Schalter ohne href (role="button") wie Schaltflächen mit Enter und Leertaste bedienen
+$(document).on('keydown', '[role="button"]:not(button, [href])', function (event) {
+    if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        $(this).trigger('click');
+    }
 });
 
 $(document).on('click', '[data-details-toggle]', function(){
-    $(this).closest(".ctg-ri-actions").siblings(".ctg-ri-details").toggle();
+    var details = $(this).closest(".ctg-ri-actions").siblings(".ctg-ri-details").toggle();
     $(this).find(".icon").toggleClass("bel-pfeil-u01 bel-pfeil-o01");
+    $(this).attr('aria-expanded', String(details.is(':visible')));
 });
 
 $(document).on('change', '[data-sort]', function(){
-    var uri = $(document).find("#sortUri"+$(this).find(":selected").index()).attr('uri');
+    var uri = $(document).find("#sortUri"+$(this).find(":selected").index()).attr('data-uri');
     dlaNavigate(uri);
 });
 
@@ -120,7 +144,7 @@ $(document).ready(function(){
 
 
     $(document).on('change', '.dlaResultCountSelect', function (event) {
-        var uri = $(document).find("#pagingUri"+$(this).find(":selected").index()).attr('uri');
+        var uri = $(document).find("#pagingUri"+$(this).find(":selected").index()).attr('data-uri');
         dlaNavigate(uri);
     });
 

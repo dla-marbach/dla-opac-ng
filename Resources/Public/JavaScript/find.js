@@ -27,10 +27,10 @@ var tx_find = (function () {
       container = jQuery('.tx_find');
 
       if (jQuery.ui && jQuery.ui.autocomplete) {
-        // Set up jQuery UI Autocomplete search fields with the autocompleteURL attribute.
-        jQuery('.fieldContainer input[autocompleteURL!=""]', container).autocomplete({
+        // Set up jQuery UI Autocomplete search fields with the data-autocomplete-url attribute.
+        jQuery('.fieldContainer input[data-autocomplete-url!=""]', container).autocomplete({
           source: function (request, returnSuggestions) {
-            var autocompleteURL = this.element.attr('autocompleteURL');
+            var autocompleteURL = this.element.attr('data-autocomplete-url');
             if (autocompleteURL) {
               var term = request.term.toLowerCase();
               autocompleteURL = autocompleteURL.replace(/%25%25%25%25/g, function () { return term; });
@@ -72,7 +72,7 @@ var tx_find = (function () {
   var facetChosenSelect = function (event, data) {
     var term = data.selected;
     var jArticle = jQuery(this).parents('article');
-    var jLI = jQuery("li[value='" + term + "']");
+    var jLI = jQuery("li[data-value='" + term + "']");
     if (jLI.length === 1) {
       jQuery('a', jLI)[0].click();
     }

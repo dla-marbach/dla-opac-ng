@@ -78,6 +78,10 @@ function activateNormdataAutocomplete() {
                 return li;
             }
         });
+        // das sichtbare Eingabefeld legt jquery.tokeninput.js an: Beschriftung vom ursprünglichen Feld übernehmen
+        $(".inputType-text").each(function () {
+            $('#token-input-' + this.id).attr('aria-label', this.getAttribute('aria-label'));
+        });
     });
 }
 

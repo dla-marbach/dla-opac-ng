@@ -21,6 +21,41 @@ catalog - search
     width: 50%;
 }
 
+/* Hauptüberschrift (h1) der Start- und Trefferseite: sieht aus wie der Link darin */
+.ctg-catalog-title-heading {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-transform: inherit;
+}
+
+/* Titel auf der Detailseite (h1) und Login der Bestellung (h2) im bisherigen Aussehen
+   (spezifischer als .tx_find .detail h1 in find.css) */
+.detail .ctg-ri-text h1.ctg-detail-title {
+    width: auto;
+    max-width: none;
+    margin: .2rem 0 .5rem;
+    font-size: 1.125rem;
+}
+
+.order-overlay h2 {
+    margin: .2rem 0 1em;
+    font-size: 1.375rem;
+}
+
+@media only screen and (min-width: 64.063rem) {
+    .detail .ctg-ri-text h1.ctg-detail-title {
+        font-size: 1.25rem;
+    }
+
+    .order-overlay h2 {
+        font-size: 1.625rem;
+    }
+}
+
 .ctg-hd-meta-menu {
     display: table-cell;
     text-align: right;
@@ -90,7 +125,7 @@ catalog - search
 }
 
 .ctg-hd-search-form input {
-    width: calc(100% - 180px);
+    width: calc(100% - 4.5rem);
     display: inline-block;
     border-radius: 5px 0 0 5px !important;
     height: 3rem !important;
@@ -103,12 +138,12 @@ catalog - search
 
 .ctg-hd-search-form button {
     border-radius: 0 5px 5px 0;
-    width: 180px;
+    width: 4.5rem;
     border-top: 1px solid #aeaeae;
     background-color: #b61f24 !important;
     color: #fff !important;
     margin: 0;
-    padding: 0.5rem 0.5rem 0.5rem 0;
+    padding: 0;
     height: 3rem;
     font-size: 100%;
     text-decoration: none;
@@ -120,7 +155,7 @@ catalog - search
 
 .ctg-hd-search-form button .icon {
     font-size: 3rem !important;
-    margin-right: 1.8rem;
+    margin-right: 0;
 }
 
 .ctg-hd-addon ul {
@@ -250,7 +285,7 @@ li.ctg-search-term a:hover {
 .ctg-search-autocomplete-button {
     display: table-cell;
     vertical-align: bottom;
-    width: 180px;
+    width: 4.5rem;
 }
 
 /*----------------------------------------------------------------------
@@ -1450,7 +1485,7 @@ figure.ctg-header li.token-input-token > span:last-child:hover { background: #b6
 figure.ctg-header li.token-input-selected-token { border-color: #b61f24; background: #fff; }
 figure.ctg-header li.token-input-input-token { flex: 1 1 10rem; min-width: 10rem; }
 figure.ctg-header .ctg-hd-search-form li.token-input-input-token input { width: 100% !important; }
-/* "Jetzt suchen" füllt den Suchschlitz ganz aus (.ctg-hd-search-form oben: Abstand im Formular, graue Linie am Button) */
+/* Der Such-Button füllt den Suchschlitz ganz aus (.ctg-hd-search-form oben: Abstand im Formular, graue Linie am Button) */
 figure.ctg-header .ctg-hd-search-form { padding-top: 0; }
 figure.ctg-header .ctg-hd-search-form button[type="submit"] { border-top: 0; }
 figure.ctg-header .ctg-search-autocomplete { height: auto; }

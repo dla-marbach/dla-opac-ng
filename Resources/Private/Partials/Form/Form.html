@@ -13,15 +13,24 @@
         <figure class="ctg-header ctg-header-follow">
             <section class="ctg-hd-meta">
                 <div class="ctg-catalog-title">
-                    <f:link.page pageUid="{f:if(condition: settings.mainPageUid, then: settings.mainPageUid, else: settings.indexPageUid)}">
-                        <span class="icon bel-haus"></span>
-                        <strong>
-                            <f:translate key='Kallías' extensionName='dla_opac_ng'/>
-                        </strong>
-                        <span class="kallias">
-                            – <f:translate key='der Online-Katalog des Deutschen Literaturarchivs Marbach' extensionName='dla_opac_ng'/>
-                        </span>
-                    </f:link.page>
+                    <f:comment>Name auch auf schmalen Bildschirmen, wo nur das Icon sichtbar ist</f:comment>
+                    <f:variable name="catalogTitle">{f:translate(key:'Kallías', extensionName:'dla_opac_ng')} – {f:translate(key:'der Online-Katalog des Deutschen Literaturarchivs Marbach', extensionName:'dla_opac_ng')}</f:variable>
+                    <f:variable name="catalogLink">
+                        <f:link.page pageUid="{f:if(condition: settings.mainPageUid, then: settings.mainPageUid, else: settings.indexPageUid)}" aria-label="{catalogTitle}">
+                            <span class="icon bel-haus"></span>
+                            <strong>
+                                <f:translate key='Kallías' extensionName='dla_opac_ng'/>
+                            </strong>
+                            <span class="kallias">
+                                – <f:translate key='der Online-Katalog des Deutschen Literaturarchivs Marbach' extensionName='dla_opac_ng'/>
+                            </span>
+                        </f:link.page>
+                    </f:variable>
+                    <f:comment>Hauptüberschrift der Start- und Trefferseite; auf der Detailseite ist es der Titel des Datensatzes</f:comment>
+                    <f:if condition="{document}">
+                        <f:then>{catalogLink -> f:format.raw()}</f:then>
+                        <f:else><h1 class="ctg-catalog-title-heading">{catalogLink -> f:format.raw()}</h1></f:else>
+                    </f:if>
                 </div>
                 <div class="ctg-hd-meta-menu">
                     <ul>
@@ -41,13 +50,13 @@
             </section>
 
             <div class="watchlist-container hidden">
-                <div class="watchlist-close"><a href=""><span class="bel-ende03"></span></a></div>
-                <h1><f:translate key='Merkliste' extensionName='dla_opac_ng'/></h1>
+                <div class="watchlist-close"><a href="#" title="{f:translate(key:'schließen', extensionName:'dla_opac_ng')}" aria-label="{f:translate(key:'schließen', extensionName:'dla_opac_ng')}"><span class="bel-ende03" aria-hidden="true"></span></a></div>
+                <h2><f:translate key='Merkliste' extensionName='dla_opac_ng'/></h2>
                 <div id="watchlist-entries">
                     <div class="watchlist-actions">
-                        <a class="ctg-button watchlist-export-dataservice" data-dataservice-url="{settings.dataserviceUrl}" data-download-hint="{f:translate(key:'dataservice.download_hint', extensionName:'dla_opac_ng')}" data-more-info-text="{f:translate(key:'dataservice.more_info', extensionName:'dla_opac_ng')}" data-info-url="{settings.dataserviceInfoUrl}" title="CSV Export via Datendienst"><span class="icon bel-postin"></span></a>
-                        <a class="ctg-button watchlist-print" title="drucken"><span class="icon bel-drucker"></span></a>
-                        <a class="ctg-button watchlist-delall" title="Alle Einträge löschen"><span class="icon bel-ende01"></span></a>
+                        <a class="ctg-button watchlist-export-dataservice" role="button" tabindex="0" data-dataservice-url="{settings.dataserviceUrl}" data-download-hint="{f:translate(key:'dataservice.download_hint', extensionName:'dla_opac_ng')}" data-more-info-text="{f:translate(key:'dataservice.more_info', extensionName:'dla_opac_ng')}" data-info-url="{settings.dataserviceInfoUrl}" title="CSV Export via Datendienst"><span class="icon bel-postin"></span></a>
+                        <a class="ctg-button watchlist-print" role="button" tabindex="0" title="drucken"><span class="icon bel-drucker"></span></a>
+                        <a class="ctg-button watchlist-delall" role="button" tabindex="0" title="Alle Einträge löschen"><span class="icon bel-ende01"></span></a>
                     </div>
 
                     <ul id="watchlist-list">
@@ -76,10 +85,11 @@
                                                                 <input type="text"
                                                                              id="c{config.uid}-field-{settings.queryFields.0.id}"
                                                                              class="inputType-text"
+                                                                             aria-label="{f:translate(key:'search.input', extensionName:'dla_opac_ng')}"
                                                                              name="tx_find_find[q][{settings.queryFields.0.id}]"
                                                                              value="{f:if(condition:hasAlternate, then:queryParameter.term, else:queryParameter)}"
                                                                              placeholder="{f:translate(key:'LLL:{settings.languageRootPath}locallang-form.xml:input.{settings.queryFields.0.id}.placeholder')}"
-                                                                             autocompleteURL="{f:if(condition: '{settings.queryFields.0.autocomplete}==1', then: '{f:uri.action(arguments:{dictionary:fieldInfo.autocompleteDictionary, q:\'%%%%\'}, action:\'suggest\', pageType:\'1369315139\', format:\'data\')}', else: '')}" />
+                                                                             data-autocomplete-url="{f:if(condition: '{settings.queryFields.0.autocomplete}==1', then: '{f:uri.action(arguments:{dictionary:fieldInfo.autocompleteDictionary, q:\'%%%%\'}, action:\'suggest\', pageType:\'1369315139\', format:\'data\')}', else: '')}" />
                                                         </f:alias>
                         </div>
                         <div class="ctg-search-autocomplete-button">
@@ -88,10 +98,7 @@
                             </f:link.page>
                         </div>
                         <div class="ctg-search-autocomplete-button">
-                            <button type="submit">
-                                <span class="icon bel-lupe"></span>
-                                <f:translate key='Jetzt suchen' extensionName='dla_opac_ng'/>
-                            </button>
+                            <button type="submit" title="{f:translate(key:'search.submit', extensionName:'dla_opac_ng')}" aria-label="{f:translate(key:'search.submit', extensionName:'dla_opac_ng')}"><span class="icon bel-lupe" aria-hidden="true"></span></button>
                         </div>
                     </div>
                 </form>

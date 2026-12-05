@@ -54,7 +54,7 @@
                         <f:then>
                             <h3>
                                 <f:translate key='search.facet.{facetInfo.id}' extensionName='dla_opac_ng' default="{facetInfo.label}"/>
-                                <a title="<f:translate key='schließen' extensionName='dla_opac_ng'/>" data-facet-toggle="1">
+                                <a title="<f:translate key='schließen' extensionName='dla_opac_ng'/>" data-facet-toggle="1" role="button" tabindex="0" aria-label="{f:translate(key:'search.facet.toggle', extensionName:'dla_opac_ng')}">
                                     <f:if condition="{facetOpen}">
                                         <f:then><span class="icon bel-pfeil-o01"></span></f:then>
                                         <f:else><span class="icon bel-pfeil-u01"></span></f:else>
@@ -66,7 +66,7 @@
                             <h3>
                                 <f:translate key='search.facet.{facetInfo.id}' extensionName='dla_opac_ng' default="{facetInfo.label}"/>
                                 <f:comment><f:translate key="LLL:{settings.languageRootPath}locallang-facets.xml:facet.{facetInfo.id}" default="{facetInfo.id}"/></f:comment>
-                                <a title="<f:translate key='schließen' extensionName='dla_opac_ng'/>" data-facet-toggle="1">
+                                <a title="<f:translate key='schließen' extensionName='dla_opac_ng'/>" data-facet-toggle="1" role="button" tabindex="0" aria-label="{f:translate(key:'search.facet.toggle', extensionName:'dla_opac_ng')}">
                                     <f:if condition="{facetOpen}">
                                         <f:then><span class="icon bel-pfeil-o01"></span></f:then>
                                         <f:else><span class="icon bel-pfeil-u01"></span></f:else>
@@ -89,7 +89,7 @@
                                                 argumentsToBeExcludedFromQueryString="{s:find.facetLinkArguments(facetID:item.id, facetTerm:item.term, activeFacets:config.activeFacets, mode:'remove')}"
                                                 section="{settings.jumpToID}"
                                                 class=""
-                                                title="{f:translate(key:'remove filter %s', extensionName:'dla_opac_ng', arguments:{0:item.term})}" additionalAttributes="{rel: 'nofollow'}">
+                                                title="{f:translate(key:'remove filter %s', extensionName:'dla_opac_ng', arguments:{0:item.term})}" additionalAttributes="{rel: 'nofollow'}" aria-hidden="true" tabindex="-1">
                                             <span class="icon bel-verboten"></span>
                                         </f:link.action>
 

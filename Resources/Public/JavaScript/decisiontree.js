@@ -23,7 +23,7 @@
 
     /** Wert des Baums, Parameter für "Alle" und Felder der Unterwerte (data-field1/2) */
     function treeInfo(link) {
-        var value = String(link.closest('li').attr('value'));
+        var value = String(link.closest('li').attr('data-value'));
         return {
             value: value,
             origin: parameter(link.data('fieldorigin'), value),
@@ -39,7 +39,8 @@
         if (term !== undefined) {
             attributes['data-completefacet'] = term;
         }
-        var icon = $('<a>', attributes).toggleClass('activeFacet', active)
+        // der Kreis wiederholt nur den Textlink daneben: für Screenreader und Tastatur ausgeblendet
+        var icon = $('<a>', $.extend({'aria-hidden': 'true', tabindex: '-1'}, attributes)).toggleClass('activeFacet', active)
             .append($('<span>').addClass('icon ' + (active ? 'bel-ok01' : 'bel-kreis01')));
         var text = $('<a>', attributes).toggleClass('activeFacet', active)
             .append(document.createTextNode(label + ' '))
@@ -87,7 +88,7 @@
                         url.searchParams.append(key, '1');
                     }
                     if (index === 1 && i === 0) {
-                        list.append('<hr>');
+                        list.append('<li class="rolerelation-separator" aria-hidden="true"></li>');
                     }
                     list.append(item(url.href, term.split(SEPARATOR)[1] || term, values[i + 1], active, term));
                 }

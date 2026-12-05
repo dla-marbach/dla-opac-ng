@@ -59,6 +59,10 @@
                 }
             });
 
+            // Regler wie die Jahresfelder benennen
+            slider.querySelectorAll('.noUi-handle').forEach(function (handle, index) {
+                handle.setAttribute('aria-label', (index ? tillinput : frominput).getAttribute('aria-label'));
+            });
             // initial output: aktive Auswahl (Jahresfelder vorbelegt) oder ganzer Zeitraum
             if (frominput.value) {
                 jQuery(".noUi-connect").addClass("noUi-connect-active");
@@ -155,13 +159,13 @@
         <f:if condition="{rangeActive}">
             <f:then>
                 <f:for each="{s:data.valueForKey(array:config.activeFacets, key:facetInfo.id)}" as="termInfo" key="term">
-                    <span><input type="text" id="from-histogramm-{facetInfo.id}" class="histogram-slider-input" value="{s:format.regexp(match:'/RANGE ([0-9]*) TO ([0-9]*)/', replace:'\1', string:term)}"></span>
-                    <span><input type="text" id="till-histogramm-{facetInfo.id}" class="histogram-slider-input histogram-input-right" value="{s:format.regexp(match:'/RANGE ([0-9]*) TO ([0-9]*)/', replace:'\2', string:term)}"></span>
+                    <span><input type="text" id="from-histogramm-{facetInfo.id}" aria-label="{f:translate(key:'search.facet.range.from', extensionName:'dla_opac_ng')}" inputmode="numeric" class="histogram-slider-input" value="{s:format.regexp(match:'/RANGE ([0-9]*) TO ([0-9]*)/', replace:'\1', string:term)}"></span>
+                    <span><input type="text" id="till-histogramm-{facetInfo.id}" aria-label="{f:translate(key:'search.facet.range.to', extensionName:'dla_opac_ng')}" inputmode="numeric" class="histogram-slider-input histogram-input-right" value="{s:format.regexp(match:'/RANGE ([0-9]*) TO ([0-9]*)/', replace:'\2', string:term)}"></span>
                 </f:for>
             </f:then>
             <f:else>
-                <span><input type="text" id="from-histogramm-{facetInfo.id}" class="histogram-slider-input"></span>
-                <span><input type="text" id="till-histogramm-{facetInfo.id}" class="histogram-slider-input histogram-input-right"></span>
+                <span><input type="text" id="from-histogramm-{facetInfo.id}" aria-label="{f:translate(key:'search.facet.range.from', extensionName:'dla_opac_ng')}" inputmode="numeric" class="histogram-slider-input"></span>
+                <span><input type="text" id="till-histogramm-{facetInfo.id}" aria-label="{f:translate(key:'search.facet.range.to', extensionName:'dla_opac_ng')}" inputmode="numeric" class="histogram-slider-input histogram-input-right"></span>
             </f:else>
         </f:if>
     </div>
@@ -217,7 +221,4 @@
             }
         });
     </script>
-
-
-    </ul>
 </div>
