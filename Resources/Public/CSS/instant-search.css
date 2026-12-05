@@ -306,33 +306,9 @@ figure.ctg-header .ctg-search-autocomplete { height: auto; }
 #content-area[data-instant-search] .ctg-facet-colum { padding-left: 1.5rem; }
 #content-area[data-instant-search] .ctg-facet { padding: .9rem 1rem .4rem 0; border-bottom: 0; }
 
-#content-area[data-instant-search] .ctg-result-item { border-bottom-color: #ececec; }
-#content-area[data-instant-search] .ctg-result-item .ctg-ri-icon { width: 44px; padding: .65rem 0 .5rem .5rem; }
-#content-area[data-instant-search] .ctg-result-item .ctg-ri-icon .icon { font-size: 2.1rem !important; }
-#content-area[data-instant-search] .ctg-result-item .ctg-ri-text { width: auto; padding: .55rem 1rem .6rem .75rem; }
-#content-area[data-instant-search] .ctg-result-item .ctg-ri-text h2 { margin: 0 0 .15rem; font-size: 1.1rem; line-height: 1.3; }
-#content-area[data-instant-search] .ctg-result-item .ctg-ri-text p { color: #444; font-size: .9rem; line-height: 1.35; }
-#content-area[data-instant-search] .ctg-result-item .ctg-ri-text p:empty { display: none; }
-#content-area[data-instant-search] .ctg-result-item .ctg-ri-actions { width: 1%; padding: 0; white-space: nowrap; }
-#content-area[data-instant-search] .ctg-result-item .ctg-ri-actions ul { display: flex; gap: 4px; margin: .55rem .5rem 0 0; }
-#content-area[data-instant-search] .ctg-result-item .ctg-ri-actions li { display: block; margin: 0; padding: 0; }
-/* Icon mittig im Button (als Inline-Block lag darunter noch die Grundlinie der Zeile: unten mehr Rand als oben) */
-#content-area[data-instant-search] .ctg-result-item .ctg-ri-actions .ctg-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    padding: .25rem .4rem;
-    border: 0;
-    box-shadow: none;
-    background: transparent;
-    color: #444;
-    line-height: 1;
-}
-#content-area[data-instant-search] .ctg-result-item .ctg-ri-actions .ctg-button:hover { background: #eee; }
-#content-area[data-instant-search] .ctg-result-item .ctg-ri-actions .ctg-button .icon { font-size: 1rem; }
+/* Treffer im bisherigen Design (catalog.css) */
 
-/* Normdaten: grauer Hintergrund ohne Rahmen, Merken und Aufklappen wie bei den übrigen Treffern */
+/* Normdaten: grauer Hintergrund ohne Rahmen */
 #content-area[data-instant-search] .ctg-result-item.ctg-result-normdata { margin: 0; border: 0; border-bottom: 1px solid #fff; background: #ececec; }
 #content-area[data-instant-search] .ctg-result-item.ctg-result-normdata:hover { background: #e4e4e4; }
 
