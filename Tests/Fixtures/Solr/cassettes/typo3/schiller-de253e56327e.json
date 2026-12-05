@@ -1,0 +1,805 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "schiller",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "filterType_mv:(\"Bilder und Objekte\")"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 1180,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "BI00032137",
+                        "display": "Bildkonvolut Familie Carl von Schiller [Nachlass]",
+                        "displayAddition2": "Inventarnummer: B 2024.F",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032138",
+                        "display": "Gemäldekonvolut Familie Carl von Schiller [Gemäldekonvolut]",
+                        "displayAddition2": "Inventarnummer: B 2024.F 1",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032139",
+                        "display": "Konvolut Erinnerungsstücke Familie Carl von Schiller [Konvolut Erinnerungsstücke]",
+                        "displayAddition2": "Inventarnummer: B 2024.F 2",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032192",
+                        "display": "Graphik-Sammlung Familie Carl von Schiller [Graphik-Sammlung]",
+                        "displayAddition2": "Inventarnummer: B 2024.F 3",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00011916",
+                        "display": "Zylindersekretär aus dem Besitz von Friedrich Schiller [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "C20040305-36"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fC20040305%2fC20040305-36.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00024393"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fC20040305%2fC20040305-36.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "1789",
+                        "displayAddition2": "Inventarnummer: 5078",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00015349",
+                        "display": "Zylindersekretär aus dem Besitz von Charlotte Schiller [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20141008-111",
+                            "D20141008-118"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20141008%2fD20141008-111.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20141008%2fD20141008-118.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01513515",
+                            "MM01513516"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20141008%2fD20141008-111.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20141008%2fD20141008-118.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "spätes 18. Jh.",
+                        "displayAddition2": "Inventarnummer: 6464",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00009390",
+                        "display": "Teetisch aus Schillers Haushalt [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20110617-142",
+                            "D20110617-143"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-142.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-143.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01498403",
+                            "MM01498404"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-142.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-143.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "Um 1790",
+                        "displayAddition2": "Inventarnummer: 5080",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nDie Benutzung ist leider nicht möglich. Bei Fragen wenden Sie sich bitte an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00011915",
+                        "display": "Kommode (Modell) [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "public",
+                            "public",
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20121203-140",
+                            "D20121203-200",
+                            "D20121203-201",
+                            "D20121203-203"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20121203%2fD20121203-140.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20121203%2fD20121203-200.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20121203%2fD20121203-201.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20121203%2fD20121203-203.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01499375",
+                            "MM01499389",
+                            "MM01499390",
+                            "MM01499391"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20121203%2fD20121203-140.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20121203%2fD20121203-200.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20121203%2fD20121203-201.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20121203%2fD20121203-203.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "Mitte/späteres 18. Jh.",
+                        "displayAddition2": "Inventarnummer: 6736",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00009381",
+                        "display": "Schemel aus dem Besitz von Schillers Familie (?) [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus",
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20110617-135",
+                            "D20110617-136"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20110617%2fD20110617-135.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20110617%2fD20110617-136.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01498365",
+                            "MM01498366"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20110617%2fD20110617-135.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20110617%2fD20110617-136.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition2": "Inventarnummer: II 0006",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nDie Benutzung ist leider nicht möglich. Bei Fragen wenden Sie sich bitte an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032313",
+                        "display": "Gemäldekonvolut Familie Luise Franckh [Gemäldekonvolut]",
+                        "displayAddition2": "Inventarnummer: B 2024.G 1",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032314",
+                        "display": "Konvolut Erinnerungsstücke Familie Louise Franckh [Konvolut Erinnerungsstücke]",
+                        "displayAddition2": "Inventarnummer: B 2024.G 2",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032530",
+                        "display": "Graphik-Sammlung Familie Louise Franckh [Graphik-Sammlung]",
+                        "displayAddition2": "Inventarnummer: B 2024.G 3",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00034634",
+                        "display": "Porträt Johann Caspar Schiller [Hinterglasmalerei]",
+                        "displayAddition1": "um 1780",
+                        "displayAddition2": "Inventarnummer: 2289",
+                        "displayName": "Unbekannt",
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00018974",
+                        "display": "Sechs Stühle aus Schillers Haushalt (?) [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "public",
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20110617-178",
+                            "D20110617-179",
+                            "D20110617-189"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-178.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-179.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-189.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01498384",
+                            "MM01498385",
+                            "MM01498386"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-178.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-179.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-189.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "Um 1800",
+                        "displayAddition2": "Inventarnummer: 0664-0669",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nDie Benutzung ist leider nicht möglich. Bei Fragen wenden Sie sich bitte an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00007703",
+                        "display": "Portrait Friedrich Schiller (?) [Elfenbeinmalerei]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "public",
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20090529-64",
+                            "D20090529-92",
+                            "D20090529-98"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20090529%2fD20090529-64.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20090529%2fD20090529-92.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20090529%2fD20090529-98.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01426632",
+                            "MM01426633",
+                            "MM01426631"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20090529%2fD20090529-64.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20090529%2fD20090529-92.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20090529%2fD20090529-98.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "um 1800",
+                        "displayAddition2": "Inventarnummer: 4593",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00009385",
+                        "display": "Konsoltisch aus Schillers Haushalt (?) [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "public",
+                            "public",
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20110617-119",
+                            "D20110617-120",
+                            "D20110617-157",
+                            "D20110617-158"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-119.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-120.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-157.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-158.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01498380",
+                            "MM01498375",
+                            "MM01498382",
+                            "MM01498383"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-119.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-120.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-157.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-158.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "Um 1800",
+                        "displayAddition2": "Inventarnummer: 0485",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nDie Benutzung ist leider nicht möglich. Bei Fragen wenden Sie sich bitte an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00009389",
+                        "display": "Zwei Tische aus Schillers Haushalt [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "public",
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20110617-123",
+                            "D20110617-124",
+                            "D20110617-125"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-123.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-124.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-125.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01498409",
+                            "MM01498410",
+                            "MM01498411"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-123.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-124.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-125.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "Um 1790",
+                        "displayAddition2": "Inventarnummer: 6377, 6378",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nDie Benutzung ist leider nicht möglich. Bei Fragen wenden Sie sich bitte an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00009482",
+                        "display": "Tisch aus Schillers Haushalt (?) [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "public",
+                            "public",
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20110617-180",
+                            "D20110617-181",
+                            "D20110617-182",
+                            "D20110617-189"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-180.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-181.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-182.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-189.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01498393",
+                            "MM01498394",
+                            "MM01498395",
+                            "MM01498386"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-180.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-181.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-182.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-189.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "Um 1800",
+                        "displayAddition2": "Inventarnummer: 0673",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nDie Benutzung ist leider nicht möglich. Bei Fragen wenden Sie sich bitte an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00009484",
+                        "display": "Sitzbank aus Schillers Haushalt (?) [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20110617-190",
+                            "D20110617-191"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-190.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-191.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01498390",
+                            "MM01498391"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-190.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-191.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "Um 1800",
+                        "displayAddition2": "Inventarnummer: 0663",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nDie Benutzung ist leider nicht möglich. Bei Fragen wenden Sie sich bitte an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00009528",
+                        "display": "Vitrinenschrank [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20110617-213"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-213.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01498396"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-213.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "Um 1840",
+                        "displayAddition2": "Inventarnummer: 0676",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00009529",
+                        "display": "Wandspiegel aus Schillers Haushalt [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20110617-212"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-212.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01498392"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-212.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "Um 1800",
+                        "displayAddition2": "Inventarnummer: 0670",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00015655",
+                        "display": "Becherglas aus dem Besitz von Friedrich Schiller [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus",
+                            "campus",
+                            "campus",
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20150107-305",
+                            "D20150107-301",
+                            "D20150107-303",
+                            "D20150107-304"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20150107%2fD20150107-305.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20150107%2fD20150107-301.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20150107%2fD20150107-303.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20150107%2fD20150107-304.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01514336",
+                            "MM01514332",
+                            "MM01514334",
+                            "MM01514335"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20150107%2fD20150107-305.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20150107%2fD20150107-301.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20150107%2fD20150107-303.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20150107%2fD20150107-304.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "frühestens um 1800",
+                        "displayAddition2": "Inventarnummer: B Dep.65",
+                        "displayName": "Unbekannt",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032288",
+                        "display": "Bildkonvolut Familie Louise Franckh [Nachlass]",
+                        "displayAddition2": "Inventarnummer: B 2024.G",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00007702",
+                        "display": "Portrait Friedrich Schiller [Elfenbeinmalerei]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20080208-50",
+                            "D20250207-829"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20080208%2fD20080208-50.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20250207%2fD20250207-829.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01411687",
+                            "MM01562767"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20080208%2fD20080208-50.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20250207%2fD20250207-829.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1790er Jahre (?)",
+                        "displayAddition2": "Inventarnummer: 3317",
+                        "displayName": "Unbekannt; Michaelis, Mathias (1948-)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00034741",
+                        "display": "Porträt eines Unbekannten [Hinterglasmalerei (?)]",
+                        "displayAddition1": "um 1780 (?)",
+                        "displayAddition2": "Inventarnummer: 3339",
+                        "displayName": "Unbekannt",
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    }
+                ]
+            },
+            "highlighting": {
+                "BI00032137": {
+                    "display": [
+                        "Bildkonvolut Familie Carl von \\ueeeeSchiller\\ueeef [Nachlass]"
+                    ]
+                },
+                "BI00032138": {
+                    "display": [
+                        "Gemäldekonvolut Familie Carl von \\ueeeeSchiller\\ueeef [Gemäldekonvolut]"
+                    ]
+                },
+                "BI00032139": {
+                    "display": [
+                        "Konvolut Erinnerungsstücke Familie Carl von \\ueeeeSchiller\\ueeef [Konvolut Erinnerungsstücke]"
+                    ]
+                },
+                "BI00032192": {
+                    "display": [
+                        "Graphik-Sammlung Familie Carl von \\ueeeeSchiller\\ueeef [Graphik-Sammlung]"
+                    ]
+                },
+                "BI00011916": {
+                    "display": [
+                        "Zylindersekretär aus dem Besitz von Friedrich \\ueeeeSchiller\\ueeef [Gegenstand]"
+                    ]
+                },
+                "BI00015349": {
+                    "display": [
+                        "Zylindersekretär aus dem Besitz von Charlotte \\ueeeeSchiller\\ueeef [Gegenstand]"
+                    ]
+                },
+                "BI00009390": [],
+                "BI00011915": [],
+                "BI00009381": [],
+                "BI00032313": [],
+                "BI00032314": [],
+                "BI00032530": [],
+                "BI00034634": {
+                    "display": [
+                        "Porträt Johann Caspar \\ueeeeSchiller\\ueeef [Hinterglasmalerei]"
+                    ]
+                },
+                "BI00018974": [],
+                "BI00007703": {
+                    "display": [
+                        "Portrait Friedrich \\ueeeeSchiller\\ueeef (?) [Elfenbeinmalerei]"
+                    ]
+                },
+                "BI00009385": [],
+                "BI00009389": [],
+                "BI00009482": [],
+                "BI00009484": [],
+                "BI00009528": [],
+                "BI00009529": [],
+                "BI00015655": {
+                    "display": [
+                        "Becherglas aus dem Besitz von Friedrich \\ueeeeSchiller\\ueeef [Gegenstand]"
+                    ]
+                },
+                "BI00032288": [],
+                "BI00007702": {
+                    "display": [
+                        "Portrait Friedrich \\ueeeeSchiller\\ueeef [Elfenbeinmalerei]"
+                    ]
+                },
+                "BI00034741": []
+            }
+        }
+    }
+}

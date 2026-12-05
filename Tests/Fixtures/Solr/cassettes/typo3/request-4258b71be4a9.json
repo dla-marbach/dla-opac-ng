@@ -1,0 +1,539 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": [
+                "mySuggester",
+                "text"
+            ],
+            "suggest.q": "franz"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "mySuggester": {
+                    "franz": {
+                        "numFound": 50,
+                        "suggestions": [
+                            {
+                                "term": "Draak, Franz",
+                                "weight": 16271,
+                                "payload": "PE00002059␝Rühmkorf, Peter (1929-2008)"
+                            },
+                            {
+                                "term": "Glück, Franz (1899-1981)",
+                                "weight": 12571,
+                                "payload": "PE00063047␝Glück, Franz (1899-1981)"
+                            },
+                            {
+                                "term": "Scholz, Wilhelm Franz Johann von",
+                                "weight": 11061,
+                                "payload": "PE00035180␝Scholz, Wilhelm von (1874-1969)"
+                            },
+                            {
+                                "term": "Glaser, Erich Franz",
+                                "weight": 9153,
+                                "payload": "PE00003977␝Tucholsky, Kurt (1890-1935)"
+                            },
+                            {
+                                "term": "Kafka, Franz (1883-1924)",
+                                "weight": 8917,
+                                "payload": "PE00001005␝Kafka, Franz (1883-1924)"
+                            },
+                            {
+                                "term": "Albrecht, Franz",
+                                "weight": 6188,
+                                "payload": "PE00037392␝Steiner, Herbert (1892-1966)"
+                            },
+                            {
+                                "term": "Floris, Franz",
+                                "weight": 3533,
+                                "payload": "PE00002610␝Sahl, Hans (1902-1993)"
+                            },
+                            {
+                                "term": "Franz, J. F.",
+                                "weight": 2907,
+                                "payload": "PE00001766␝Hebbel, Friedrich (1813-1863)"
+                            },
+                            {
+                                "term": "Schubert, Franz (1797-1828)",
+                                "weight": 2779,
+                                "payload": "PE00050357␝Schubert, Franz (1797-1828)"
+                            },
+                            {
+                                "term": "Schubert, Franz Seraph Peter",
+                                "weight": 2779,
+                                "payload": "PE00050357␝Schubert, Franz (1797-1828)"
+                            },
+                            {
+                                "term": "Schubert, Franz P.",
+                                "weight": 2779,
+                                "payload": "PE00050357␝Schubert, Franz (1797-1828)"
+                            },
+                            {
+                                "term": "Schubert, Franz Peter",
+                                "weight": 2779,
+                                "payload": "PE00050357␝Schubert, Franz (1797-1828)"
+                            },
+                            {
+                                "term": "Schubert, Franz Seraph Peter",
+                                "weight": 2779,
+                                "payload": "PE00050357␝Schubert, Franz (1797-1828)"
+                            },
+                            {
+                                "term": "Tumler, Franz (1912-1998)",
+                                "weight": 2699,
+                                "payload": "PE00003529␝Tumler, Franz (1912-1998)"
+                            },
+                            {
+                                "term": "Tumler, Franz Ernest Aubert",
+                                "weight": 2699,
+                                "payload": "PE00003529␝Tumler, Franz (1912-1998)"
+                            },
+                            {
+                                "term": "Grillparzer, Franz (1791-1872)",
+                                "weight": 2554,
+                                "payload": "PE00001224␝Grillparzer, Franz (1791-1872)"
+                            },
+                            {
+                                "term": "Grillparzer, Franz Seraphicus",
+                                "weight": 2554,
+                                "payload": "PE00001224␝Grillparzer, Franz (1791-1872)"
+                            },
+                            {
+                                "term": "Grillparzer, Franz Seraphim",
+                                "weight": 2554,
+                                "payload": "PE00001224␝Grillparzer, Franz (1791-1872)"
+                            },
+                            {
+                                "term": "Walzel, Oskar Franz",
+                                "weight": 1999,
+                                "payload": "PE00063326␝Walzel, Oskar (1864-1944)"
+                            },
+                            {
+                                "term": "Werfel, Franz (1890-1945)",
+                                "weight": 1957,
+                                "payload": "PE00004764␝Werfel, Franz (1890-1945)"
+                            },
+                            {
+                                "term": "Werfel, Franz V.",
+                                "weight": 1957,
+                                "payload": "PE00004764␝Werfel, Franz (1890-1945)"
+                            },
+                            {
+                                "term": "Werfel, Franz Viktor",
+                                "weight": 1957,
+                                "payload": "PE00004764␝Werfel, Franz (1890-1945)"
+                            },
+                            {
+                                "term": "Wedekind, Franz",
+                                "weight": 1935,
+                                "payload": "PE00001415␝Wedekind, Frank (1864-1918)"
+                            },
+                            {
+                                "term": "Niembsch von Strehlenau, Nikolaus Franz",
+                                "weight": 1817,
+                                "payload": "PE00001215␝Lenau, Nikolaus (1802-1850)"
+                            },
+                            {
+                                "term": "Niembsch, Nikolaus Franz",
+                                "weight": 1817,
+                                "payload": "PE00001215␝Lenau, Nikolaus (1802-1850)"
+                            },
+                            {
+                                "term": "Strehlenau, Nikolaus Franz",
+                                "weight": 1817,
+                                "payload": "PE00001215␝Lenau, Nikolaus (1802-1850)"
+                            },
+                            {
+                                "term": "Strehlenau, Nikolaus Franz Niembsch",
+                                "weight": 1817,
+                                "payload": "PE00001215␝Lenau, Nikolaus (1802-1850)"
+                            },
+                            {
+                                "term": "Strehlenau, Nikolaus Franz von",
+                                "weight": 1817,
+                                "payload": "PE00001215␝Lenau, Nikolaus (1802-1850)"
+                            },
+                            {
+                                "term": "Strehlenau, Nikolaus Franz Niembsch von",
+                                "weight": 1817,
+                                "payload": "PE00001215␝Lenau, Nikolaus (1802-1850)"
+                            },
+                            {
+                                "term": "Niembsch von Strehlenau, Nicolaus Franz",
+                                "weight": 1817,
+                                "payload": "PE00001215␝Lenau, Nikolaus (1802-1850)"
+                            },
+                            {
+                                "term": "Strehlenau, Nicolaus Franz Niembsch von",
+                                "weight": 1817,
+                                "payload": "PE00001215␝Lenau, Nikolaus (1802-1850)"
+                            },
+                            {
+                                "term": "Von Strehlenau, Nikolaus Franz Niembsch",
+                                "weight": 1817,
+                                "payload": "PE00001215␝Lenau, Nikolaus (1802-1850)"
+                            },
+                            {
+                                "term": "Blei, Franz (1871-1942)",
+                                "weight": 1629,
+                                "payload": "PE00003388␝Blei, Franz (1871-1942)"
+                            },
+                            {
+                                "term": "Bley, Franz Karl",
+                                "weight": 1629,
+                                "payload": "PE00003388␝Blei, Franz (1871-1942)"
+                            },
+                            {
+                                "term": "Blei, Franz",
+                                "weight": 1629,
+                                "payload": "PE00003388␝Blei, Franz (1871-1942)"
+                            },
+                            {
+                                "term": "Franziscus Amadeus M. A.",
+                                "weight": 1629,
+                                "payload": "PE00003388␝Blei, Franz (1871-1942)"
+                            },
+                            {
+                                "term": "Bley, Franz",
+                                "weight": 1629,
+                                "payload": "PE00003388␝Blei, Franz (1871-1942)"
+                            },
+                            {
+                                "term": "Amadeus, Franziscus M. A.",
+                                "weight": 1629,
+                                "payload": "PE00003388␝Blei, Franz (1871-1942)"
+                            },
+                            {
+                                "term": "Schumann, Franz",
+                                "weight": 1463,
+                                "payload": "PE00050406␝Schumann, Robert (1810-1856)"
+                            },
+                            {
+                                "term": "Onkel Franz",
+                                "weight": 1346,
+                                "payload": "PE00000912␝Mühsam, Erich (1878-1934)"
+                            },
+                            {
+                                "term": "Franz, Onkel",
+                                "weight": 1346,
+                                "payload": "PE00000912␝Mühsam, Erich (1878-1934)"
+                            },
+                            {
+                                "term": "Franz Deuticke",
+                                "weight": 1096,
+                                "payload": "KS00000149␝Zsolnay"
+                            },
+                            {
+                                "term": "Steiner, Franz Baermann (1909-1952)",
+                                "weight": 1080,
+                                "payload": "PE00037384␝Steiner, Franz Baermann (1909-1952)"
+                            },
+                            {
+                                "term": "Steiner, Franz",
+                                "weight": 1080,
+                                "payload": "PE00037384␝Steiner, Franz Baermann (1909-1952)"
+                            },
+                            {
+                                "term": "Baermann Steiner, Franz",
+                                "weight": 1080,
+                                "payload": "PE00037384␝Steiner, Franz Baermann (1909-1952)"
+                            },
+                            {
+                                "term": "Geibel, Franz Emanuel August",
+                                "weight": 1079,
+                                "payload": "PE00016848␝Geibel, Emanuel (1815-1894)"
+                            },
+                            {
+                                "term": "Geibel, Franz Emanuel August von",
+                                "weight": 1079,
+                                "payload": "PE00016848␝Geibel, Emanuel (1815-1894)"
+                            },
+                            {
+                                "term": "Doderer, Franz Carl Heimito von",
+                                "weight": 1075,
+                                "payload": "PE00005744␝Doderer, Heimito von (1896-1966)"
+                            },
+                            {
+                                "term": "Doderer, Franz Carl Heimito Ritter von",
+                                "weight": 1075,
+                                "payload": "PE00005744␝Doderer, Heimito von (1896-1966)"
+                            },
+                            {
+                                "term": "Fühmann, Franz (1922-1984)",
+                                "weight": 1062,
+                                "payload": "PE00000882␝Fühmann, Franz (1922-1984)"
+                            }
+                        ]
+                    }
+                },
+                "text": {
+                    "franz": {
+                        "numFound": 50,
+                        "suggestions": [
+                            {
+                                "term": "franz",
+                                "weight": 11552084146018970,
+                                "payload": ""
+                            },
+                            {
+                                "term": "französische",
+                                "weight": 784172873906006,
+                                "payload": ""
+                            },
+                            {
+                                "term": "französischen",
+                                "weight": 772298009350712,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franziska",
+                                "weight": 481255874431852,
+                                "payload": ""
+                            },
+                            {
+                                "term": "französisch",
+                                "weight": 163873130863066,
+                                "payload": ""
+                            },
+                            {
+                                "term": "französischer",
+                                "weight": 147680133742210,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzos",
+                                "weight": 93703476672689,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzosen",
+                                "weight": 69953747562099,
+                                "payload": ""
+                            },
+                            {
+                                "term": "französisches",
+                                "weight": 53328937184687,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzobel",
+                                "weight": 52897123928130,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franziskus",
+                                "weight": 48147178106013,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzen",
+                                "weight": 44692672053563,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franze",
+                                "weight": 36272313550718,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franz.u.dt",
+                                "weight": 34760967152771,
+                                "payload": ""
+                            },
+                            {
+                                "term": "französ",
+                                "weight": 32601900869990,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franziskanische",
+                                "weight": 24181542367145,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franza",
+                                "weight": 22886102597477,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzetti",
+                                "weight": 11658957927016,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzke",
+                                "weight": 11658957927016,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzose",
+                                "weight": 11658957927016,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzi",
+                                "weight": 11227144670460,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzosenzeit",
+                                "weight": 10147611529070,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzens",
+                                "weight": 9499891644235,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzensbad",
+                                "weight": 8852171759401,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzl",
+                                "weight": 6693105476620,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzosentid",
+                                "weight": 6477198848342,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzel",
+                                "weight": 5613572335230,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzius",
+                                "weight": 5613572335230,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzis",
+                                "weight": 4749945822117,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzisca",
+                                "weight": 4102225937283,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzosenfresser",
+                                "weight": 4102225937283,
+                                "payload": ""
+                            },
+                            {
+                                "term": "französin",
+                                "weight": 4102225937283,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzoesischen",
+                                "weight": 3886319309005,
+                                "payload": ""
+                            },
+                            {
+                                "term": "französischsprachigen",
+                                "weight": 3670412680727,
+                                "payload": ""
+                            },
+                            {
+                                "term": "französischsprachige",
+                                "weight": 3454506052449,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzobels",
+                                "weight": 3238599424171,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franz.übertr",
+                                "weight": 3022692795893,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzbach",
+                                "weight": 3022692795893,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzmann",
+                                "weight": 3022692795893,
+                                "payload": ""
+                            },
+                            {
+                                "term": "französischem",
+                                "weight": 3022692795893,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzisko",
+                                "weight": 2806786167615,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franziskaner",
+                                "weight": 2590879539337,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franziskanerkloster",
+                                "weight": 2590879539337,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franziskas",
+                                "weight": 2590879539337,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzoesische",
+                                "weight": 2590879539337,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzoni",
+                                "weight": 2590879539337,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franz.von",
+                                "weight": 2374972911058,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzjosef",
+                                "weight": 2374972911058,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franzisco",
+                                "weight": 2159066282780,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franziscus",
+                                "weight": 2159066282780,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

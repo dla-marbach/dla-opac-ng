@@ -1,0 +1,1558 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "schiller",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef",
+            "facet.field": [
+                "{!key=Digital}filterDigital",
+                "{!key=Medientypen}filterType_mv",
+                "{!key=FormUndInhalt}filterFormContent_mv",
+                "{!key=Medium}filterMedium_mv",
+                "{!key=Personen}filterAuthority_mv",
+                "{!key=Thema}filterSubject_mv",
+                "{!key=Sprache}filterLanguage_mv",
+                "{!key=Ort}filterLocation_mv",
+                "{!key=Sammlung}filterCollection_mv",
+                "{!key=Datenbestand}filterSource",
+                "{!key=Bibliographie}filterBibliography_mv",
+                "{!key=entities}searchEntity_id_mv"
+            ],
+            "f.filterDigital.facet.sort": "count",
+            "f.filterDigital.facet.limit": "50",
+            "f.filterDigital.facet.mincount": "1",
+            "f.filterType_mv.facet.sort": "count",
+            "f.filterType_mv.facet.limit": "50",
+            "f.filterType_mv.facet.mincount": "1",
+            "facet.query": [
+                "{!key=local ex=facet-Zugang}digitalObject_accessLevel_mv:(campus OR sandbox)",
+                "{!key=worldwide ex=facet-Zugang}digitalObject_accessLevel_mv:public",
+                "{!key=Woche ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-7DAYS TO NOW/DAY+1DAY]",
+                "{!key=Monat ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1MONTH TO NOW/DAY+1DAY]",
+                "{!key=Quartal ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-3MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Halbjahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-6MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Jahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1YEAR TO NOW/DAY+1DAY]"
+            ],
+            "f.filterFormContent_mv.facet.sort": "count",
+            "f.filterFormContent_mv.facet.limit": "50",
+            "f.filterFormContent_mv.facet.mincount": "1",
+            "f.filterFormContent_mv.facet.missing": "true",
+            "f.filterMedium_mv.facet.sort": "count",
+            "f.filterMedium_mv.facet.limit": "50",
+            "f.filterMedium_mv.facet.mincount": "1",
+            "f.filterMedium_mv.facet.missing": "true",
+            "f.filterAuthority_mv.facet.sort": "count",
+            "f.filterAuthority_mv.facet.limit": "50",
+            "f.filterAuthority_mv.facet.mincount": "1",
+            "facet.range": "{!key=Zeit}filterDateRange_mv",
+            "f.filterDateRange_mv.facet.range.start": "NOW/YEAR-1850YEARS",
+            "f.filterDateRange_mv.facet.range.end": "NOW/DAY+1YEAR",
+            "f.filterDateRange_mv.facet.range.gap": "+37YEAR",
+            "f.filterSubject_mv.facet.sort": "count",
+            "f.filterSubject_mv.facet.limit": "50",
+            "f.filterSubject_mv.facet.mincount": "1",
+            "f.filterSubject_mv.facet.missing": "true",
+            "f.filterLanguage_mv.facet.sort": "count",
+            "f.filterLanguage_mv.facet.limit": "50",
+            "f.filterLanguage_mv.facet.mincount": "1",
+            "f.filterLocation_mv.facet.sort": "count",
+            "f.filterLocation_mv.facet.limit": "50",
+            "f.filterLocation_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.sort": "count",
+            "f.filterCollection_mv.facet.limit": "50",
+            "f.filterCollection_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.missing": "true",
+            "f.filterSource.facet.sort": "count",
+            "f.filterSource.facet.limit": "50",
+            "f.filterSource.facet.mincount": "1",
+            "f.filterSource.facet.missing": "true",
+            "f.filterBibliography_mv.facet.sort": "count",
+            "f.filterBibliography_mv.facet.limit": "50",
+            "f.filterBibliography_mv.facet.mincount": "1",
+            "f.filterBibliography_mv.facet.missing": "true",
+            "f.searchEntity_id_mv.facet.sort": "count",
+            "f.searchEntity_id_mv.facet.limit": "2",
+            "f.searchEntity_id_mv.facet.mincount": "1",
+            "facet": "true"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 43710,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "BF00012726",
+                        "display": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "displayAddition1": "63 Kästen, mit den Kryptonachlässen",
+                        "displayName": "Schiller, Friedrich von (1759-1805)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00024546",
+                        "display": "A:Schiller-Nationalmuseum - [Bestand, Archiv]",
+                        "displayName": "Schiller-Nationalmuseum (1922-1955)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00013084",
+                        "display": "A:Schiller, Friedrich von°Schiller, Carl von - [Kryptobestand, Teilnachlass]",
+                        "displayAddition1": "3 Kästen",
+                        "displayName": "Schiller, Carl von (1793-1857)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00013085",
+                        "display": "A:Schiller, Friedrich von°Schiller, Charlotte von - [Kryptobestand, Teilnachlass]",
+                        "displayAddition1": "1 Kasten",
+                        "displayName": "Schiller, Charlotte von (1766-1826)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00019269",
+                        "display": "G:Schiller-Bibliothek I / II (Teilbibliothek des Autors und seiner Familie) - [Geschlossener Bestand der Bibliothek, Teilnachlass, Spezialsammlung]",
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "Schiller (Schiller-Bibliothek I / II (Teilbibliothek des Autors und seiner Familie) Standortliste"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "pdf"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/files/dbst02/public/2024/20240222/20240222-0001.pdf?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01514986"
+                        ],
+                        "displayAddition1": "204 Bände",
+                        "displayName": "Schiller, Friedrich von (1759-1805); Schwäbischer Schillerverein (1895-1947); Deutsches Literaturarchiv Marbach. Bibliothek (2005-)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nBenutzung bedingt möglich nach vorheriger Terminabsprache. Bitte nehmen Sie Kontakt zu uns auf.\nE-Mail: bibliothek@dla-marbach.de\nTelefon: +49 7144 848 317"
+                    },
+                    {
+                        "display": "Literaturreisen - Der Main - 1. Aufl. : [Textsammlung (Anthologie u.a.m.)]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00380875",
+                        "website_description_mv": [
+                            "Rezension"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "website_url_mv": [
+                            "http://www.bsz-bw.de/cgi-bin/ekz.cgi?SWB03727365"
+                        ],
+                        "displayName": "Schiller, Doris; Schiller, Dieter",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "displayAddition1": "Stuttgart ; Dresden : Klett, 1994 - 258 Seiten",
+                        "item_provenance_mv": [
+                            true,
+                            false
+                        ]
+                    },
+                    {
+                        "id": "BI00032137",
+                        "display": "Bildkonvolut Familie Carl von Schiller [Nachlass]",
+                        "displayAddition2": "Inventarnummer: B 2024.F",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032138",
+                        "display": "Gemäldekonvolut Familie Carl von Schiller [Gemäldekonvolut]",
+                        "displayAddition2": "Inventarnummer: B 2024.F 1",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032139",
+                        "display": "Konvolut Erinnerungsstücke Familie Carl von Schiller [Konvolut Erinnerungsstücke]",
+                        "displayAddition2": "Inventarnummer: B 2024.F 2",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032192",
+                        "display": "Graphik-Sammlung Familie Carl von Schiller [Graphik-Sammlung]",
+                        "displayAddition2": "Inventarnummer: B 2024.F 3",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "display": "Maria Stuart : ein Trauerspiel",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00263183",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Schiller, Friedrich von (1759-1805)",
+                        "displayAddition1": "Stuttgart ; Tübingen : Cotta, 1846 - 201 Seiten",
+                        "item_provenance_mv": [
+                            false,
+                            true
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Führer durch die Schiller-Ausstellung des Mannheimer Altertumsvereins",
+                        "id": "AK00123951",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Mannheim : Haas, 1905 - 7 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Weimarer Beiträge : Zeitschrift für Literaturwissenschaft, Ästhetik und Kulturwissenschaften. - 23 (1977), 8, Seite 5-24",
+                        "display": "Rosa Luxemburg in der Schiller-Debatte des Jahres 1905 : zu ideologischen Grundfragen der Erbe-Rezeption in der deutschen Sozialdemokratie ; [Aufsatz]",
+                        "id": "AK00275747",
+                        "displayName": "Schiller, Dieter",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Jahrbücher zur Schiller-Stiftung",
+                        "id": "AK00276197",
+                        "displayName": "Schiller-Stiftung",
+                        "filterMedium_mv": [
+                            "Zeitschrift"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "Bitte wählen Sie über den Reiter 'Details' ein Heft oder einen Band aus (über den Link Enthaltene Bände und Hefte).",
+                        "displayAddition1": "Dresden : Kuntze, 1.1857; damit Ersch. eingest.."
+                    },
+                    {
+                        "display": "Die Schiller-Geschlechter Deutschlands mit besonderer Berücksichtigung der Schwäbischen Schiller und des Stammbaums des Dichters Friedrich von Schiller : Festschrift zum 150. Geburtstage des Dichters : [Festschrift]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00277839",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Schiller, Richard; Schiller, Friedrich von (1759-1805)",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "displayAddition1": "Stuttgart : Hoffmann, 1909 - 366 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Görlitz : Starke, 1913 - IX, 87 Seiten",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Schiller, Pappritz, Trummer, Clemens, meine vier Urgroßeltern mit ihrer Nachkommenschaft",
+                        "id": "AK00278457",
+                        "displayName": "Schiller, Richard",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: [Exil <Frankfurt, M.>] Exil : Forschung, Erkenntnisse, Ergebnisse : Migration heute. - 11 (1991), Seite 93-99",
+                        "display": "Diskussionen um den Freiheitsbegriff im englischen Exil 1944/45",
+                        "id": "AK00274405",
+                        "displayName": "Schiller, Dieter",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "BI00011916",
+                        "display": "Zylindersekretär aus dem Besitz von Friedrich Schiller [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "C20040305-36"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fC20040305%2fC20040305-36.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00024393"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fC20040305%2fC20040305-36.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "1789",
+                        "displayAddition2": "Inventarnummer: 5078",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00015349",
+                        "display": "Zylindersekretär aus dem Besitz von Charlotte Schiller [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20141008-111",
+                            "D20141008-118"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20141008%2fD20141008-111.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20141008%2fD20141008-118.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01513515",
+                            "MM01513516"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20141008%2fD20141008-111.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20141008%2fD20141008-118.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "spätes 18. Jh.",
+                        "displayAddition2": "Inventarnummer: 6464",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00009390",
+                        "display": "Teetisch aus Schillers Haushalt [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20110617-142",
+                            "D20110617-143"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-142.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-143.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01498403",
+                            "MM01498404"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-142.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-143.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "Um 1790",
+                        "displayAddition2": "Inventarnummer: 5080",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nDie Benutzung ist leider nicht möglich. Bei Fragen wenden Sie sich bitte an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Schiller, Johann Caspar: Auszug aus dem Familienregister [Dokumente]",
+                        "displayAddition2": "A:Schiller, Friedrich von°Schiller, Johann Caspar - [Kryptobestand, Teilnachlass]",
+                        "id": "HS00888909",
+                        "displayName": "Schiller, Johann Caspar (1723-1796) [Dokumentierte Person]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nNur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "1902"
+                    },
+                    {
+                        "display": "Schiller-Museum Bauerbach öffnet wieder nach umfangreicher Sanierung",
+                        "id": "AK01886320",
+                        "displayAddition2": "Schiller-Bibliographie",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Bibliotheksdienst. - 54 (2020), 9, Seite 730-732"
+                    },
+                    {
+                        "display": "[Wiedereröffnung des Schiller-Nationalmuseums]",
+                        "id": "AK01870837",
+                        "displayName": "Schöneberger, Christoph",
+                        "filterMedium_mv": [
+                            "Videodatei",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "Erschienen in: Baden-Württemberg aktuell. - [2025.10.30]. [SWR aktuell Baden-Württemberg 30.10.2025].. - [Stuttgart] : SWR, 2025 - 1 Online-Ressource (Videodatei, 29 min)"
+                    },
+                    {
+                        "display": "Wiedersehen mit Schiller - Das Schiller-Nationalmuseum neu eröffnet",
+                        "id": "AK01872835",
+                        "displayName": "Vialkowitsch, Niko",
+                        "filterMedium_mv": [
+                            "Videodatei",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "Erschienen in: [SWR Kultur 16.11.2025].. - [Stuttgart] : SWR, @ 2025 - 1 Online-Ressource (Videodatei, 30 min)"
+                    },
+                    {
+                        "display": "Das traurige Schicksal des Jakob le Brun - 2. Auflage",
+                        "displayAddition2": "Schiller-Bibliographie",
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=17c984e0df6149728819bc0cbc207c7c&prov=M&dok_var=1&dok_ext=htm",
+                            "http://www.epubli.de/shop/isbn/9783752958713",
+                            "http://www.epubli.de",
+                            "http://www.epubli.de/shop/isbn/9783752958713",
+                            "http://www.epubli.de"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01775013",
+                        "website_description_mv": [
+                            "Inhaltstext",
+                            "Inhaltstext",
+                            "Unbekannt",
+                            "Unbekannt",
+                            "Unbekannt"
+                        ],
+                        "displayName": "Schiller, Friedrich",
+                        "displayAddition1": "Berlin : epubli, 2020 - 56 Seiten"
+                    }
+                ]
+            },
+            "facet_counts": {
+                "facet_queries": {
+                    "local": 672,
+                    "worldwide": 1157,
+                    "Woche": 13,
+                    "Monat": 56,
+                    "Quartal": 131,
+                    "Halbjahr": 294,
+                    "Jahr": 512
+                },
+                "facet_fields": {
+                    "Digital": [
+                        "true",
+                        2013
+                    ],
+                    "Medientypen": [
+                        "Gedrucktes",
+                        27546,
+                        "Handschriften",
+                        8651,
+                        "Normdaten",
+                        3862,
+                        "Audio",
+                        1824,
+                        "Bilder und Objekte",
+                        1180,
+                        "Video",
+                        603,
+                        "Daten",
+                        47
+                    ],
+                    "FormUndInhalt": [
+                        "Aufsatz",
+                        13030,
+                        "Brief",
+                        6823,
+                        "Dramatisches",
+                        2441,
+                        "Lyrik",
+                        2241,
+                        "Rezension",
+                        1747,
+                        "Prosa",
+                        1298,
+                        "Sonstige Texte",
+                        1155,
+                        "Verschiedenes",
+                        1082,
+                        "Lesung",
+                        865,
+                        "Hochschulschrift",
+                        742,
+                        "Rede / Vortrag",
+                        675,
+                        "Fotografie",
+                        595,
+                        "Übersetzung, fremdsprachig",
+                        508,
+                        "Aufsatzsammlung",
+                        501,
+                        "Sonderdruck",
+                        472,
+                        "Werke, Teilausgabe",
+                        461,
+                        "Rundfunkfeature",
+                        435,
+                        "Dokument",
+                        409,
+                        "Lied",
+                        403,
+                        "Ausstellungskatalog",
+                        387,
+                        "Musikalia",
+                        372,
+                        "Rundfunkmanuskript",
+                        264,
+                        "Anthologie",
+                        242,
+                        "Konferenzschrift",
+                        196,
+                        "Werke, Gesamtausgabe",
+                        188,
+                        "Widmung",
+                        165,
+                        "Bibliografie",
+                        158,
+                        "Oper",
+                        137,
+                        "Theaterinszenierung",
+                        137,
+                        "Abbildung",
+                        121,
+                        "Gespräch / Interview",
+                        119,
+                        "Festschrift",
+                        117,
+                        "Faksimile",
+                        105,
+                        "Hörspiel",
+                        100,
+                        "Zeichnung",
+                        95,
+                        "Druckgrafik",
+                        94,
+                        "Sammlung",
+                        88,
+                        "Gegenstand",
+                        86,
+                        "Kompositionen",
+                        80,
+                        "Autobiografisches",
+                        78,
+                        "Übersetzung, deutsch",
+                        75,
+                        "Gemälde",
+                        66,
+                        "Reprint",
+                        64,
+                        "Nachlass",
+                        63,
+                        "Film",
+                        62,
+                        "Vertonung",
+                        62,
+                        "Theaterprogramm",
+                        60,
+                        "Medaille",
+                        57,
+                        "Skulptur",
+                        57,
+                        "Vertrag",
+                        57,
+                        null,
+                        11277
+                    ],
+                    "Medium": [
+                        "Buch",
+                        13477,
+                        "Beitrag",
+                        13030,
+                        "Audio-CD",
+                        1077,
+                        "Zeitschriftenheft",
+                        859,
+                        "Mehrteiliges Werk",
+                        716,
+                        "Buchumschlag",
+                        595,
+                        "Noten",
+                        452,
+                        "Videokassette",
+                        353,
+                        "Audiokassette",
+                        274,
+                        "Audiodatei",
+                        272,
+                        "Schallplatte",
+                        208,
+                        "Mikroform",
+                        196,
+                        "Zeitschriftenband",
+                        189,
+                        "Video-DVD",
+                        164,
+                        "Zeitschrift",
+                        128,
+                        "Reihe",
+                        90,
+                        "E-Book",
+                        66,
+                        "CD-ROM",
+                        62,
+                        "Tonband",
+                        59,
+                        "Videodatei",
+                        49,
+                        "Medienkombination",
+                        37,
+                        "Online-Ressource",
+                        36,
+                        "Zeitung",
+                        17,
+                        "Datenbank",
+                        11,
+                        "Filmrolle",
+                        9,
+                        "Spiel",
+                        3,
+                        "Bildliche Darstellung",
+                        2,
+                        "Karte / Plan",
+                        2,
+                        "Sonstiger Datenträger",
+                        1,
+                        null,
+                        14005
+                    ],
+                    "Personen": [
+                        "Schiller, Friedrich von (1759-1805)",
+                        22896,
+                        "Goethe, Johann Wolfgang von (1749-1832)",
+                        1849,
+                        "Schiller-Nationalmuseum und Deutsches Literaturarchiv <Marbach, Neckar> (1955-2005)",
+                        1637,
+                        "Cotta",
+                        733,
+                        "Gleichen-Russwurm, Emilie von (1804-1872)",
+                        731,
+                        "Unbekannt",
+                        668,
+                        "Schiller, Charlotte von (1766-1826)",
+                        563,
+                        "Schiller-Nationalmuseum (1922-1955)",
+                        558,
+                        "J.-G.-Cotta'sche Buchhandlung <Stuttgart> (1810-1889)",
+                        537,
+                        "Zeller, Bernhard (1919-2008)",
+                        402,
+                        "Schiller, Carl von (1793-1857)",
+                        322,
+                        "Cotta, Johann Friedrich (1764-1832)",
+                        318,
+                        "Michaelis, Mathias (1948-)",
+                        305,
+                        "Körner, Christian Gottfried (1756-1831)",
+                        303,
+                        "Deutsche Schillergesellschaft (1947-)",
+                        292,
+                        "Reinwald, Christophine (1757-1847)",
+                        278,
+                        "J. G. Cotta'sche Buchhandlung <Tübingen> (1659-1810)",
+                        271,
+                        "Hölderlin, Friedrich (1770-1843)",
+                        262,
+                        "Mörike, Eduard (1804-1875)",
+                        259,
+                        "Mann, Thomas (1875-1955)",
+                        241,
+                        "Schiller, Ernst von (1796-1841)",
+                        237,
+                        "Kleist, Heinrich von (1777-1811)",
+                        233,
+                        "Meyer, Joachim (1803-1865)",
+                        231,
+                        "Glück, Franz (1899-1981)",
+                        223,
+                        "Goethe- und Schiller-Archiv (1889-)",
+                        223,
+                        "Oellers, Norbert (1936-)",
+                        217,
+                        "Berend, Eduard (1883-1973)",
+                        185,
+                        "Gleichen-Russwurm, Alexander von (1865-1947)",
+                        184,
+                        "Hoffmann, Bernd (1957-)",
+                        184,
+                        "Hesse, Hermann (1877-1962)",
+                        170,
+                        "Wiese, Benno von (1903-1987)",
+                        169,
+                        "Schubert, Franz (1797-1828)",
+                        168,
+                        "Kant, Immanuel (1724-1804)",
+                        166,
+                        "Knebel, Karl Ludwig von (1744-1834)",
+                        161,
+                        "Lessing, Gotthold Ephraim (1729-1781)",
+                        161,
+                        "Humboldt, Wilhelm von (1767-1835)",
+                        158,
+                        "Schiller, Johann Caspar (1723-1796)",
+                        157,
+                        "Ott, Ulrich (1939-)",
+                        151,
+                        "Franckh, Louise (1766-1836)",
+                        147,
+                        "Junot, Caroline (1799-1850)",
+                        146,
+                        "Universität <Jena>",
+                        144,
+                        "Döblin, Alfred (1878-1957)",
+                        141,
+                        "Schiller, Dieter",
+                        139,
+                        "Jünger, Ernst (1895-1998)",
+                        137,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)",
+                        137,
+                        "Pfäfflin, Friedrich (1935-)",
+                        130,
+                        "Güntter, Otto (1858-1949)",
+                        123,
+                        "Wieland, Christoph Martin (1733-1813)",
+                        123,
+                        "Wolfskehl, Karl (1869-1948)",
+                        123,
+                        "Herder, Johann Gottfried (1744-1803)",
+                        122
+                    ],
+                    "Thema": [
+                        "Schiller, Friedrich von (1759-1805)",
+                        16869,
+                        "Dramatisches / Einzelne Werke",
+                        1844,
+                        "Sekundärliteratur (nicht weiter differenziert)",
+                        1832,
+                        "Wirkungsgeschichte / Aufführungen, Veranstaltungen und Rezitationen auf der Textgrundlage des Autors / Einzelne Werke",
+                        1650,
+                        "Goethe, Johann Wolfgang von (1749-1832)",
+                        1391,
+                        "Beziehungen / Familie und Zeitgenossen / Einzelne Personen und Gruppen",
+                        1324,
+                        "Person und Werk als Thema",
+                        913,
+                        "Schiller-Nationalmuseum und Deutsches Literaturarchiv <Marbach, Neckar>",
+                        834,
+                        "Bildungswelt, Weltbild / Einzelne Begriffe",
+                        722,
+                        "Lyrik / Einzelne Werke",
+                        661,
+                        "Schiller, Friedrich von <1759-1805>. Die Räuber (Drama : 1781)",
+                        614,
+                        "Wirkungsgeschichte / Verehrung / Einzelnes",
+                        597,
+                        "Wirkungsgeschichte / Würdigungen, Einschätzungen",
+                        596,
+                        "Schiller, Friedrich von <1759-1805>. Wilhelm Tell (Drama : 1804)",
+                        589,
+                        "Dokumente",
+                        561,
+                        "Erzählende Prosa / Einzelne Werke",
+                        544,
+                        "Beziehungen / Einzelne Länder und Orte",
+                        516,
+                        "Schiller, Friedrich von <1759-1805>. Wallenstein (Zusammenstellung : 1800)",
+                        516,
+                        "Schiller, Friedrich von <1759-1805>. Don Carlos (Drama : 1787)",
+                        514,
+                        "Einzelne Ausstellungen zur deutschen Literatur",
+                        502,
+                        "Umfassende Darstellungen",
+                        500,
+                        "Sachtexte / Einzelne Werke",
+                        476,
+                        "Vertonungen / Einzelne Werke",
+                        439,
+                        "Kürzere Darstellungen",
+                        408,
+                        "Schiller, Friedrich von <1759-1805>. Maria Stuart (Drama : 1801)",
+                        395,
+                        "Schiller, Friedrich von <1759-1805>. Kabale und Liebe (Drama : 1784)",
+                        394,
+                        "Werk / Einzelne Themen, Motive",
+                        393,
+                        "Wirkung auf Personen, Gruppen, Institutionen / Einzelne",
+                        385,
+                        "Feier",
+                        356,
+                        "Wirkungsgeschichte / Aufführungen, Veranstaltungen und Rezitationen auf der Textgrundlage des Autors / Allgemeines",
+                        356,
+                        "Sammelwerke",
+                        355,
+                        "Andere Bearbeitungen / Einzelne Werke",
+                        349,
+                        "Darstellungen",
+                        343,
+                        "Ausstellungen",
+                        342,
+                        "Bildungswelt, Weltbild / Einzelne Personen",
+                        334,
+                        "Dramatisches / Einzelnes",
+                        334,
+                        "Ästhetik",
+                        334,
+                        "Körperschaft ÜBER (vor 1999 erfaßt)",
+                        307,
+                        "Schriften zur Ästhetik",
+                        304,
+                        "Schiller, Friedrich von <1759-1805>. Die Jungfrau von Orleans (Drama : 1802)",
+                        301,
+                        "Lebensphasen / Einzelnes",
+                        281,
+                        "Der Autor im Schulunterricht / Einzelne Werke",
+                        274,
+                        "Dramatisches / Allgemeines",
+                        263,
+                        "Schiller, Friedrich von <1759-1805>. Über die ästhetische Erziehung des Menschen (1795)",
+                        247,
+                        "Kleist, Heinrich von (1777-1811)",
+                        234,
+                        "Hölderlin, Friedrich (1770-1843)",
+                        230,
+                        "Bilder",
+                        223,
+                        "Wirkungsgeschichte in einzelnen Ländern und Orten / Einzelne",
+                        209,
+                        "Die Stimme des Autors",
+                        208,
+                        "Mann, Thomas (1875-1955)",
+                        202,
+                        null,
+                        18128
+                    ],
+                    "Sprache": [
+                        "Deutsch",
+                        31793,
+                        "Englisch",
+                        787,
+                        "Französisch",
+                        363,
+                        "Italienisch",
+                        255,
+                        "Russisch",
+                        107,
+                        "Spanisch",
+                        89,
+                        "Polnisch",
+                        64,
+                        "Latein",
+                        55,
+                        "Portugiesisch",
+                        55,
+                        "Japanisch",
+                        54,
+                        "Ungarisch",
+                        42,
+                        "Niederländisch",
+                        36,
+                        "Türkisch",
+                        31,
+                        "Tschechisch",
+                        30,
+                        "Deutsche Dialekte",
+                        25,
+                        "Chinesisch",
+                        24,
+                        "Griechisch",
+                        24,
+                        "Schwedisch",
+                        19,
+                        "Dänisch",
+                        16,
+                        "Rumänisch",
+                        16,
+                        "Bulgarisch",
+                        12,
+                        "Altgriechisch (bis 1453)",
+                        11,
+                        "Serbokroatisch (bis 1991)",
+                        9,
+                        "Koreanisch",
+                        8,
+                        "Litauisch",
+                        8,
+                        "Serbisch",
+                        8,
+                        "mehrere Sprachen",
+                        7,
+                        "Lettisch",
+                        6,
+                        "Slowakisch",
+                        6,
+                        "Finnisch",
+                        5,
+                        "Georgisch (= Grusinisch)",
+                        5,
+                        "Norwegisch",
+                        5,
+                        "Ukrainisch",
+                        5,
+                        "Albanisch",
+                        4,
+                        "Estnisch",
+                        4,
+                        "Katalanisch",
+                        4,
+                        "Armenisch",
+                        3,
+                        "Esperanto",
+                        3,
+                        "Kroatisch",
+                        3,
+                        "Tagalog",
+                        3,
+                        "Arabisch",
+                        2,
+                        "Aserbeidschanisch",
+                        2,
+                        "Baskisch",
+                        2,
+                        "Gälisch, Schottisches Gälisch",
+                        2,
+                        "Hebräisch",
+                        2,
+                        "Mittelhochdeutsch (ca.1050-1500)",
+                        2,
+                        "Mongolisch",
+                        2,
+                        "Persisch",
+                        2,
+                        "Slowenisch",
+                        2,
+                        "Althochdeutsch (ca.750-1050)",
+                        1
+                    ],
+                    "Ort": [
+                        "Berlin",
+                        1789,
+                        "Stuttgart",
+                        1787,
+                        "Leipzig",
+                        1249,
+                        "Marbach am Neckar",
+                        1170,
+                        "Weimar",
+                        1157,
+                        "Jena",
+                        1001,
+                        "München",
+                        807,
+                        "Tübingen",
+                        537,
+                        "Wien",
+                        491,
+                        "Hamburg",
+                        390,
+                        "Greifenstein",
+                        387,
+                        "Frankfurt am Main",
+                        356,
+                        "Köln",
+                        328,
+                        "S.l.",
+                        309,
+                        "Dresden",
+                        220,
+                        "Paris",
+                        206,
+                        "London",
+                        203,
+                        "Würzburg",
+                        195,
+                        "Rudolstadt",
+                        191,
+                        "Meiningen",
+                        189,
+                        "s.l.",
+                        185,
+                        "Mannheim",
+                        183,
+                        "Zürich",
+                        159,
+                        "Heidelberg",
+                        149,
+                        "Marbach",
+                        144,
+                        "Mainz",
+                        141,
+                        "Bonn",
+                        139,
+                        "Göttingen",
+                        120,
+                        "Jerusalem",
+                        120,
+                        "Ludwigsburg",
+                        117,
+                        "New York",
+                        112,
+                        "Nürnberg",
+                        112,
+                        "Kiechlinsbergen",
+                        111,
+                        "Augsburg",
+                        108,
+                        "Bern",
+                        104,
+                        "Hannover",
+                        102,
+                        "Marbach a. N.",
+                        96,
+                        "Paderborn",
+                        93,
+                        "Baden-Baden",
+                        88,
+                        "Darmstadt",
+                        86,
+                        "Bielefeld",
+                        76,
+                        "Düsseldorf",
+                        75,
+                        "Braunschweig",
+                        70,
+                        "Solitude",
+                        65,
+                        "Breslau",
+                        61,
+                        "Ditzingen",
+                        60,
+                        "Möckmühl",
+                        58,
+                        "Bremen",
+                        57,
+                        "Frankfurt",
+                        57,
+                        "Basel",
+                        56
+                    ],
+                    "Sammlung": [
+                        "A:Schiller, Friedrich von",
+                        1306,
+                        "COTTA:Briefe",
+                        1139,
+                        "COTTA:Cotta-Archiv (Verlagsproduktion / Stiftung der Stuttgarter Zeitung)",
+                        745,
+                        "A:Schiller, Friedrich von°Gleichen-Rußwurm, Emilie von",
+                        485,
+                        "A:Schiller-Nationalmuseum",
+                        412,
+                        "COTTA:Manuskripte",
+                        235,
+                        "G:Glück, Franz (Sammlerbibliothek)",
+                        221,
+                        "G:Schiller-Bibliothek I / II (Teilbibliothek des Autors und seiner Familie)",
+                        218,
+                        "A:Schiller, Friedrich von°Schiller, Carl von",
+                        203,
+                        "G:Jean-Paul-Archiv (Bibliothek Eduard Berend)",
+                        167,
+                        "A:Schiller, Friedrich von°Schiller, Charlotte von",
+                        163,
+                        "A:Schiller, Friedrich von°Franckh, Louise",
+                        151,
+                        "A:Schiller, Friedrich von/Carlsschule",
+                        145,
+                        "A:Knebel, Karl Ludwig von",
+                        143,
+                        "A:Schiller, Friedrich von°Reinwald, Christophine",
+                        138,
+                        "G:Wolfskehl, Karl (Virtuelle Rekonstruktion des Buchbesitzes)",
+                        112,
+                        "G:Wolfskehl, Karl (Virtuelle Bibliothek Kiechlinsbergen 1937)",
+                        111,
+                        "A:Comité für die Feier des hundertjährigen Geburtstags Schillers 1859",
+                        106,
+                        "A:Schiller, Friedrich von°Schiller, Ernst von",
+                        105,
+                        "A:Schiller, Friedrich von°Junot",
+                        100,
+                        "G:Mörike, Eduard (Sammlung Fritz Kauffmann)",
+                        87,
+                        "G:Eberle, Josef",
+                        84,
+                        "G:Hesse, Hermann (Hesse-Archiv / Marbacher Bestand)",
+                        83,
+                        "G:Mörike, Eduard (Sammlung Klaus Berge)",
+                        78,
+                        "G:Jünger, Ernst (Bibliothek des Autors / Wilflinger Bestand)",
+                        67,
+                        "A:Schiller, Friedrich von°Gleichen-Rußwurm, Alexander von",
+                        66,
+                        "COTTA:Verträge",
+                        65,
+                        "A:Piper, Reinhard Verlag",
+                        64,
+                        "A:Schiller, Friedrich von°Schiller, Johann Caspar",
+                        64,
+                        "G:Pinthus, Kurt (Bibliothek des Autors)",
+                        62,
+                        "J:Gleichen-Rußwurm  (Familienarchiv)",
+                        59,
+                        "G:Mörike-Archiv (Marbacher Forschungsbibliothek)",
+                        58,
+                        "G:Kippenberg, Anton (Verleger-Bibliothek / Teilproduktion des Insel Verlags)",
+                        54,
+                        "A:Schiller, Friedrich von°Kühner <Familie>",
+                        52,
+                        "SUA:Suhrkamp/01 Verlagsleitung/Allgemeine Korrespondenz",
+                        49,
+                        "A:Schiller, Friedrich von/Kopien",
+                        48,
+                        "A:Rühmkorf, Peter",
+                        44,
+                        "A:Ackerknecht, Erwin",
+                        43,
+                        "G:Lehmann, Wilhelm",
+                        41,
+                        "A:Schiller, Friedrich von°Reinwald, Wilhelm Friedrich Hermann",
+                        38,
+                        "A:Schiller, Friedrich von/Gerstenbergksche Fälschungen",
+                        34,
+                        "A:Silcher, Friedrich",
+                        34,
+                        "A:Bense, Max",
+                        33,
+                        "A:Güntter, Otto",
+                        33,
+                        "COTTA:Korrekturen",
+                        33,
+                        "G:Koselleck, Reinhart (Historisch-politische Teilbibliothek und Sonderdruck-Sammlung)",
+                        33,
+                        "A:Schiller, Friedrich von/Faksimiles",
+                        32,
+                        "A:Scholz, Wilhelm von",
+                        31,
+                        "A:Zuckmayer, Carl",
+                        31,
+                        "A:Schiller, Friedrich von°Schiller, Friedrich Ludwig Ernst von",
+                        30,
+                        null,
+                        33099
+                    ],
+                    "Datenbestand": [
+                        "Bibliotheksmaterialien",
+                        29866,
+                        "Handschriften Einzelnachweise",
+                        8506,
+                        "Systematikketten",
+                        2161,
+                        "Bilder und Objekte",
+                        1179,
+                        "Personen",
+                        537,
+                        "Werke",
+                        536,
+                        "Körperschaften",
+                        421,
+                        "Nachlässe und Spezialsammlungen",
+                        285,
+                        "Orte und Sachbegriffe",
+                        196,
+                        "Digitale Nachschlagewerke",
+                        11,
+                        "Fachsystematik",
+                        11,
+                        "Elektronische Zeitschriftenbibliothek",
+                        1,
+                        null,
+                        0
+                    ],
+                    "Bibliographie": [
+                        "Schiller-Bibliographie vorgesehen",
+                        787,
+                        "Schiller-Bibliographie",
+                        715,
+                        "Döblin-Bibliographie",
+                        101,
+                        "Kracauer-Bibliographie",
+                        4,
+                        null,
+                        42103
+                    ],
+                    "entities": [
+                        "PE00034281",
+                        24749,
+                        "PE00000863",
+                        1881
+                    ]
+                },
+                "facet_ranges": {
+                    "Zeit": {
+                        "counts": [
+                            "0176-01-01T00:00:00Z",
+                            1,
+                            "0213-01-01T00:00:00Z",
+                            1,
+                            "0250-01-01T00:00:00Z",
+                            1,
+                            "0287-01-01T00:00:00Z",
+                            1,
+                            "0324-01-01T00:00:00Z",
+                            1,
+                            "0361-01-01T00:00:00Z",
+                            1,
+                            "0398-01-01T00:00:00Z",
+                            1,
+                            "0435-01-01T00:00:00Z",
+                            1,
+                            "0472-01-01T00:00:00Z",
+                            1,
+                            "0509-01-01T00:00:00Z",
+                            1,
+                            "0546-01-01T00:00:00Z",
+                            1,
+                            "0583-01-01T00:00:00Z",
+                            1,
+                            "0620-01-01T00:00:00Z",
+                            1,
+                            "0657-01-01T00:00:00Z",
+                            1,
+                            "0694-01-01T00:00:00Z",
+                            1,
+                            "0731-01-01T00:00:00Z",
+                            1,
+                            "0768-01-01T00:00:00Z",
+                            1,
+                            "0805-01-01T00:00:00Z",
+                            1,
+                            "0842-01-01T00:00:00Z",
+                            1,
+                            "0879-01-01T00:00:00Z",
+                            1,
+                            "0916-01-01T00:00:00Z",
+                            1,
+                            "0953-01-01T00:00:00Z",
+                            1,
+                            "0990-01-01T00:00:00Z",
+                            1,
+                            "1027-01-01T00:00:00Z",
+                            1,
+                            "1064-01-01T00:00:00Z",
+                            1,
+                            "1101-01-01T00:00:00Z",
+                            1,
+                            "1138-01-01T00:00:00Z",
+                            1,
+                            "1175-01-01T00:00:00Z",
+                            1,
+                            "1212-01-01T00:00:00Z",
+                            1,
+                            "1249-01-01T00:00:00Z",
+                            1,
+                            "1286-01-01T00:00:00Z",
+                            1,
+                            "1323-01-01T00:00:00Z",
+                            1,
+                            "1360-01-01T00:00:00Z",
+                            1,
+                            "1397-01-01T00:00:00Z",
+                            1,
+                            "1434-01-01T00:00:00Z",
+                            1,
+                            "1471-01-01T00:00:00Z",
+                            1,
+                            "1508-01-01T00:00:00Z",
+                            1,
+                            "1545-01-01T00:00:00Z",
+                            3,
+                            "1582-01-01T00:00:00Z",
+                            3,
+                            "1619-01-01T00:00:00Z",
+                            6,
+                            "1656-01-01T00:00:00Z",
+                            7,
+                            "1693-01-01T00:00:00Z",
+                            18,
+                            "1730-01-01T00:00:00Z",
+                            132,
+                            "1767-01-01T00:00:00Z",
+                            3039,
+                            "1804-01-01T00:00:00Z",
+                            2730,
+                            "1841-01-01T00:00:00Z",
+                            3380,
+                            "1878-01-01T00:00:00Z",
+                            4520,
+                            "1915-01-01T00:00:00Z",
+                            3057,
+                            "1952-01-01T00:00:00Z",
+                            10364,
+                            "1989-01-01T00:00:00Z",
+                            11256,
+                            "2026-01-01T00:00:00Z",
+                            46
+                        ],
+                        "gap": "+37YEAR",
+                        "start": "0176-01-01T00:00:00Z",
+                        "end": "2063-01-01T00:00:00Z"
+                    }
+                },
+                "facet_intervals": [],
+                "facet_heatmaps": []
+            },
+            "highlighting": {
+                "BF00012726": {
+                    "display": [
+                        "A:\\ueeeeSchiller\\ueeef, Friedrich von - [Bestand, Sammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805)"
+                    ]
+                },
+                "BF00024546": {
+                    "display": [
+                        "A:\\ueeeeSchiller\\ueeef-Nationalmuseum - [Bestand, Archiv]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef-Nationalmuseum (1922-1955)"
+                    ]
+                },
+                "BF00013084": {
+                    "display": [
+                        "A:\\ueeeeSchiller\\ueeef, Friedrich von°\\ueeeeSchiller\\ueeef, Carl von - [Kryptobestand, Teilnachlass]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Carl von (1793-1857)"
+                    ]
+                },
+                "BF00013085": {
+                    "display": [
+                        "A:\\ueeeeSchiller\\ueeef, Friedrich von°\\ueeeeSchiller\\ueeef, Charlotte von - [Kryptobestand, Teilnachlass]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Charlotte von (1766-1826)"
+                    ]
+                },
+                "BF00019269": {
+                    "display": [
+                        "G:\\ueeeeSchiller\\ueeef-Bibliothek I / II (Teilbibliothek des Autors und seiner Familie) - [Geschlossener Bestand der Bibliothek, Teilnachlass, Spezialsammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805); Schwäbischer Schillerverein (1895-1947); Deutsches Literaturarchiv Marbach. "
+                    ]
+                },
+                "AK00380875": {
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Doris; \\ueeeeSchiller\\ueeef, Dieter"
+                    ]
+                },
+                "BI00032137": {
+                    "display": [
+                        "Bildkonvolut Familie Carl von \\ueeeeSchiller\\ueeef [Nachlass]"
+                    ]
+                },
+                "BI00032138": {
+                    "display": [
+                        "Gemäldekonvolut Familie Carl von \\ueeeeSchiller\\ueeef [Gemäldekonvolut]"
+                    ]
+                },
+                "BI00032139": {
+                    "display": [
+                        "Konvolut Erinnerungsstücke Familie Carl von \\ueeeeSchiller\\ueeef [Konvolut Erinnerungsstücke]"
+                    ]
+                },
+                "BI00032192": {
+                    "display": [
+                        "Graphik-Sammlung Familie Carl von \\ueeeeSchiller\\ueeef [Graphik-Sammlung]"
+                    ]
+                },
+                "AK00263183": {
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805)"
+                    ]
+                },
+                "AK00123951": {
+                    "display": [
+                        "Führer durch die \\ueeeeSchiller\\ueeef-Ausstellung des Mannheimer Altertumsvereins"
+                    ]
+                },
+                "AK00275747": {
+                    "display": [
+                        "Rosa Luxemburg in der \\ueeeeSchiller\\ueeef-Debatte des Jahres 1905 : zu ideologischen Grundfragen der Erbe-Rezeption in der deutschen Sozialdemokratie ; [Aufsatz]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Dieter"
+                    ]
+                },
+                "AK00276197": {
+                    "display": [
+                        "Jahrbücher zur \\ueeeeSchiller\\ueeef-Stiftung"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef-Stiftung"
+                    ]
+                },
+                "AK00277839": {
+                    "display": [
+                        "Die \\ueeeeSchiller\\ueeef-Geschlechter Deutschlands mit besonderer Berücksichtigung der Schwäbischen \\ueeeeSchiller\\ueeef und des Stammbaums des Dichters Friedrich von \\ueeeeSchiller\\ueeef : Festschrift zum 150. "
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Richard; \\ueeeeSchiller\\ueeef, Friedrich von (1759-1805)"
+                    ]
+                },
+                "AK00278457": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Pappritz, Trummer, Clemens, meine vier Urgroßeltern mit ihrer Nachkommenschaft"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Richard"
+                    ]
+                },
+                "AK00274405": {
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Dieter"
+                    ]
+                },
+                "BI00011916": {
+                    "display": [
+                        "Zylindersekretär aus dem Besitz von Friedrich \\ueeeeSchiller\\ueeef [Gegenstand]"
+                    ]
+                },
+                "BI00015349": {
+                    "display": [
+                        "Zylindersekretär aus dem Besitz von Charlotte \\ueeeeSchiller\\ueeef [Gegenstand]"
+                    ]
+                },
+                "BI00009390": [],
+                "HS00888909": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Johann Caspar: Auszug aus dem Familienregister [Dokumente]"
+                    ],
+                    "displayAddition2": [
+                        "A:Schiller, Friedrich von°\\ueeeeSchiller\\ueeef, Johann Caspar - [Kryptobestand, Teilnachlass]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Johann Caspar (1723-1796) [Dokumentierte Person]"
+                    ]
+                },
+                "AK01886320": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef-Museum Bauerbach öffnet wieder nach umfangreicher Sanierung"
+                    ],
+                    "displayAddition2": [
+                        "\\ueeeeSchiller\\ueeef-Bibliographie"
+                    ]
+                },
+                "AK01870837": {
+                    "display": [
+                        "[Wiedereröffnung des \\ueeeeSchiller\\ueeef-Nationalmuseums]"
+                    ]
+                },
+                "AK01872835": {
+                    "display": [
+                        "Wiedersehen mit \\ueeeeSchiller\\ueeef - Das \\ueeeeSchiller\\ueeef-Nationalmuseum neu eröffnet"
+                    ]
+                },
+                "AK01775013": {
+                    "displayAddition2": [
+                        "\\ueeeeSchiller\\ueeef-Bibliographie"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich"
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,1067 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Kafka",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "filterType_mv:(\"Video\")"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef",
+            "facet.field": [
+                "{!key=Digital}filterDigital",
+                "{!key=Medientypen}filterType_mv",
+                "{!key=FormUndInhalt}filterFormContent_mv",
+                "{!key=Medium}filterMedium_mv",
+                "{!key=Personen}filterAuthority_mv",
+                "{!key=Thema}filterSubject_mv",
+                "{!key=Sprache}filterLanguage_mv",
+                "{!key=Ort}filterLocation_mv",
+                "{!key=Sammlung}filterCollection_mv",
+                "{!key=Datenbestand}filterSource",
+                "{!key=Bibliographie}filterBibliography_mv",
+                "{!key=entities}searchEntity_id_mv"
+            ],
+            "f.filterDigital.facet.sort": "count",
+            "f.filterDigital.facet.limit": "50",
+            "f.filterDigital.facet.mincount": "1",
+            "f.filterType_mv.facet.sort": "count",
+            "f.filterType_mv.facet.limit": "50",
+            "f.filterType_mv.facet.mincount": "1",
+            "facet.query": [
+                "{!key=local ex=facet-Zugang}digitalObject_accessLevel_mv:(campus OR sandbox)",
+                "{!key=worldwide ex=facet-Zugang}digitalObject_accessLevel_mv:public",
+                "{!key=Woche ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-7DAYS TO NOW/DAY+1DAY]",
+                "{!key=Monat ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1MONTH TO NOW/DAY+1DAY]",
+                "{!key=Quartal ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-3MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Halbjahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-6MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Jahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1YEAR TO NOW/DAY+1DAY]"
+            ],
+            "f.filterFormContent_mv.facet.sort": "count",
+            "f.filterFormContent_mv.facet.limit": "50",
+            "f.filterFormContent_mv.facet.mincount": "1",
+            "f.filterFormContent_mv.facet.missing": "true",
+            "f.filterMedium_mv.facet.sort": "count",
+            "f.filterMedium_mv.facet.limit": "50",
+            "f.filterMedium_mv.facet.mincount": "1",
+            "f.filterMedium_mv.facet.missing": "true",
+            "f.filterAuthority_mv.facet.sort": "count",
+            "f.filterAuthority_mv.facet.limit": "50",
+            "f.filterAuthority_mv.facet.mincount": "1",
+            "facet.range": "{!key=Zeit}filterDateRange_mv",
+            "f.filterDateRange_mv.facet.range.start": "NOW/YEAR-64YEARS",
+            "f.filterDateRange_mv.facet.range.end": "NOW/DAY+1YEAR",
+            "f.filterDateRange_mv.facet.range.gap": "+1YEAR",
+            "f.filterSubject_mv.facet.sort": "count",
+            "f.filterSubject_mv.facet.limit": "50",
+            "f.filterSubject_mv.facet.mincount": "1",
+            "f.filterSubject_mv.facet.missing": "true",
+            "f.filterLanguage_mv.facet.sort": "count",
+            "f.filterLanguage_mv.facet.limit": "50",
+            "f.filterLanguage_mv.facet.mincount": "1",
+            "f.filterLocation_mv.facet.sort": "count",
+            "f.filterLocation_mv.facet.limit": "50",
+            "f.filterLocation_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.sort": "count",
+            "f.filterCollection_mv.facet.limit": "50",
+            "f.filterCollection_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.missing": "true",
+            "f.filterSource.facet.sort": "count",
+            "f.filterSource.facet.limit": "50",
+            "f.filterSource.facet.mincount": "1",
+            "f.filterSource.facet.missing": "true",
+            "f.filterBibliography_mv.facet.sort": "count",
+            "f.filterBibliography_mv.facet.limit": "50",
+            "f.filterBibliography_mv.facet.mincount": "1",
+            "f.filterBibliography_mv.facet.missing": "true",
+            "f.searchEntity_id_mv.facet.sort": "count",
+            "f.searchEntity_id_mv.facet.limit": "2",
+            "f.searchEntity_id_mv.facet.mincount": "1",
+            "facet": "true"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 135,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "display": "Franz Kafka - In ungekürzter Fassung",
+                        "id": "AK00033165",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "CD-ROM"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "displayAddition1": "München : X-libris, 1996 - 1 CD-ROM"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Literaturclub. - 2002.06.04. : [Literatursendung]. - (2002)",
+                        "display": "Franz Kafka: Der Prozess : [Rezension]",
+                        "id": "AK00128068",
+                        "filterMedium_mv": [
+                            "Videokassette",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Der Prozess : Roman ; CD-ROM für PC und Mac",
+                        "id": "AK00234290",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "CD-ROM"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "[Mainz-Kostheim] : Probst, [ca. 2003] - 1 CD-ROM (152 Seiten im PDF-Format)"
+                    },
+                    {
+                        "display": "Die Verwandlung",
+                        "id": "AK00240452",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "CD-ROM",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "Erschienen in: Die Verwandlung - Ungekürzt : [Lesung]. - (2004)"
+                    },
+                    {
+                        "displayAddition1": "Bonn : Lingua Video, 2006 - 1 DVD-Video (35 Min.)",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Kafka",
+                        "id": "AK00299848",
+                        "displayName": "Hossick, Malcolm",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "display": "Die Verwandlung des Herrn Samsa : nach einer Erzählung von Franz Kafka = The Metamorphosis of Mr. Samsa : from a story by Franz Kafka",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK00229296",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Videokassette"
+                        ],
+                        "displayName": "Leaf, Caroline (1946-); Kafka, Franz (1883-1924)",
+                        "displayAddition1": "Montreal : National Film Board of Canada, 1977 - 1 Videokassette (VHS, 15 Min.)"
+                    },
+                    {
+                        "display": "Fluchtpunkt Berlin : Franz Kafkas letztes Lebensjahr",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK00229383",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Videokassette"
+                        ],
+                        "displayName": "Autze, Rajan",
+                        "displayAddition1": "[Berlin] : SFB, 1999 - 1 Videokassette (VHS, 15 Min.)"
+                    },
+                    {
+                        "display": "Ex libris : Franz Kafka auf der Galerie : [Lesung]",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK00232418",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Videokassette"
+                        ],
+                        "displayName": "Schenk, Otto (1930-2024); Kafka, Franz (1883-1924)",
+                        "displayAddition1": "[Wien] : ORF, 1994 - 1 Videokassette (VHS, 5 Min.)"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Die Blicke des Beobachters : Franz Kafka",
+                        "id": "AK00202873",
+                        "displayName": "Kranefuss, Annelen",
+                        "filterMedium_mv": [
+                            "Videokassette"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "[Köln] : WDR, 1983 - 1 Videokassette (VHS, 48 Min.)"
+                    },
+                    {
+                        "display": "Die Verwandlung : neue Software : [Lesung]",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK00000500",
+                        "filterMedium_mv": [
+                            "CD-ROM"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Jussen, Michael",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "displayAddition1": "Stuttgart : Reclam, 1997 - 1 CD-ROM"
+                    },
+                    {
+                        "display": "Ich bin Ende oder Anfang : Franz Kafka : [Vortrag, Rede]",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK00090549",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Videokassette"
+                        ],
+                        "displayName": "Jens, Walter (1923-2013)",
+                        "displayAddition1": "Baden-Baden : SWF, 1988 - 1 Videokassette (VHS, 43 Min.)"
+                    },
+                    {
+                        "display": "Bericht an eine Akademie",
+                        "id": "AK00086423",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Videokassette"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Merkatz, Karl (1930-)",
+                        "displayAddition1": "[Wien] : [ORF], [1982] - 1 Videokassette (VHS, 42 Min.)"
+                    },
+                    {
+                        "displayAddition1": "[S.l.] : Ralf Kammerer, 1999 - 1 CD-ROM",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "(Literatur) - (Architektur) : K, Versuch über Franz Kafka : [Hochschulschrift]",
+                        "id": "AK00813818",
+                        "displayName": "Kammerer, Ralf",
+                        "filterMedium_mv": [
+                            "CD-ROM"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "display": "Einführung und Ziele : Kafka und das Kafkaeske : [Vortrag, Rede]",
+                        "id": "AK00817766",
+                        "displayName": "Jahraus, Oliver",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "2005 - 1 DVD-Video (30 Min.)"
+                    },
+                    {
+                        "display": "Überblick über das Werk : Werkentstehung, Publikationsgeschichte und Editionspraxis, Kafka-Ausgaben : [Vortrag, Rede]",
+                        "id": "AK00820772",
+                        "displayName": "Jahraus, Oliver",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "2006 - 1 DVD-Video (30 Min.)"
+                    },
+                    {
+                        "display": "Leben und Werk I : [Vortrag, Rede]",
+                        "id": "AK00823830",
+                        "displayName": "Jahraus, Oliver",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "2005 - 1 DVD-Video (30 Min.)"
+                    },
+                    {
+                        "display": "Leben und Werk I : [Vortrag, Rede]",
+                        "id": "AK00826989",
+                        "displayName": "Jahraus, Oliver",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "2005 - 1 DVD-Video (30 Min.)"
+                    },
+                    {
+                        "display": "Leben und Werk II : [Vortrag, Rede]",
+                        "id": "AK00827377",
+                        "displayName": "Jahraus, Oliver",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "2005 - 1 DVD-Video (30 Min.)"
+                    },
+                    {
+                        "display": "Leben und Werk II : [Vortrag, Rede]",
+                        "id": "AK00830567",
+                        "displayName": "Jahraus, Oliver",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "2005 - 1 DVD-Video (30 Min.)"
+                    },
+                    {
+                        "display": "Leben und Werk II : [Vortrag, Rede]",
+                        "id": "AK00833630",
+                        "displayName": "Jahraus, Oliver",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "2005 - 1 DVD-Video (30 Min.)"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Der Fall K. : Film über Franz Kafka in Prag",
+                        "id": "AK00113853",
+                        "displayName": "Müller, Friedrich",
+                        "filterMedium_mv": [
+                            "Videokassette"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "[Mainz] : ZDF, 1983 - 1 Videokassette (VHS, 45 Min.)"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Literaturmarathon 2005 : 100 Bücher, 100 Jahre. - [1]. : [Lesung]. - (2005)",
+                        "display": "In der Strafkolonie : [Auszug] : [Lesung]",
+                        "id": "AK00974240",
+                        "displayName": "Kafka, Franz (1883-1924); Nottmeier, Peter",
+                        "filterMedium_mv": [
+                            "Videokassette",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "display": "Leben und Werk III : [Vortrag, Rede]",
+                        "id": "AK00954202",
+                        "displayName": "Jahraus, Oliver",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "2005 - 1 DVD-Video (30 Min.)"
+                    },
+                    {
+                        "display": "Franz Kafka",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "displayAddition1": "[München] : BR, 2010 - 1 DVD-Video (15 Min.)",
+                        "id": "AK01230252",
+                        "displayName": "Spengler, Tilman (1947-)",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Lese-Zeichen. - 2008.07.13.. - (2008)",
+                        "display": "[Franz Kafka]",
+                        "id": "AK00482311",
+                        "displayName": "Heinfeldner, Manfred",
+                        "filterMedium_mv": [
+                            "Video-DVD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    }
+                ]
+            },
+            "facet_counts": {
+                "facet_queries": {
+                    "local": 0,
+                    "worldwide": 0,
+                    "Woche": 0,
+                    "Monat": 0,
+                    "Quartal": 0,
+                    "Halbjahr": 1,
+                    "Jahr": 2
+                },
+                "facet_fields": {
+                    "Digital": [
+                        "true",
+                        1
+                    ],
+                    "Medientypen": [
+                        "Video",
+                        135
+                    ],
+                    "FormUndInhalt": [
+                        "Rundfunkfeature",
+                        31,
+                        "Film",
+                        27,
+                        "Gespräch / Interview",
+                        24,
+                        "Aufsatz",
+                        16,
+                        "Prosa",
+                        13,
+                        "Rede / Vortrag",
+                        13,
+                        "Lesung",
+                        11,
+                        "Literatursendung",
+                        8,
+                        "Rezension",
+                        6,
+                        "Computerspiel",
+                        4,
+                        "Diskussion",
+                        4,
+                        "Brief",
+                        3,
+                        "Theaterinszenierung",
+                        3,
+                        "Anthologie",
+                        2,
+                        "Sonstige Texte",
+                        2,
+                        "Abbildung",
+                        1,
+                        "Autobiografisches",
+                        1,
+                        "Hochschulschrift",
+                        1,
+                        "Lied",
+                        1,
+                        "Oper",
+                        1,
+                        "Werke, Teilausgabe",
+                        1,
+                        null,
+                        8
+                    ],
+                    "Medium": [
+                        "Video-DVD",
+                        55,
+                        "Videokassette",
+                        40,
+                        "CD-ROM",
+                        22,
+                        "Videodatei",
+                        19,
+                        "Beitrag",
+                        16,
+                        null,
+                        0
+                    ],
+                    "Personen": [
+                        "Kafka, Franz (1883-1924)",
+                        122,
+                        "Stach, Reiner (1951-)",
+                        10,
+                        "Jahraus, Oliver",
+                        8,
+                        "Scheck, Denis (1964-)",
+                        8,
+                        "Reuß, Roland (1958-)",
+                        5,
+                        "Staengle, Peter",
+                        5,
+                        "Zischler, Hanns (1947-)",
+                        5,
+                        "Brod, Max (1884-1968)",
+                        4,
+                        "Kehlmann, Daniel (1975-)",
+                        4,
+                        "Kluge, Alexander (1932-2026)",
+                        4,
+                        "Richter, Sandra (1973-)",
+                        4,
+                        "Deutsches Literaturarchiv Marbach (2005-)",
+                        3,
+                        "Kumpfmüller, Michael (1961-)",
+                        3,
+                        "Moreau, Jeanne (1928-)",
+                        3,
+                        "Perkins, Anthony (1932-1992)",
+                        3,
+                        "Sander, Klaus",
+                        3,
+                        "Schalko, David (1973-)",
+                        3,
+                        "Welles, Orson (1915-1985)",
+                        3,
+                        "Beck, Rufus (1957-)",
+                        2,
+                        "Bloch, Grete (1892-1944)",
+                        2,
+                        "Bornstein, Sagi",
+                        2,
+                        "Brecht, Bertolt (1898-1956)",
+                        2,
+                        "Bülow, Ulrich von (1963-)",
+                        2,
+                        "Carrella, Vincent Louis (1965-)",
+                        2,
+                        "Dobbs, Lem",
+                        2,
+                        "Döblin, Alfred (1878-1957)",
+                        2,
+                        "Grey, Joel",
+                        2,
+                        "Grjasnowa, Olga (1984-)",
+                        2,
+                        "Haneke, Michael (1942-)",
+                        2,
+                        "Hausmann, Esther",
+                        2,
+                        "Irons, Jeremy (1948-)",
+                        2,
+                        "Jussen, Michael",
+                        2,
+                        "Kratzert, Armin (1957-)",
+                        2,
+                        "Lovenberg, Felicitas von (1974-)",
+                        2,
+                        "Löffler, Sigrid (1942-)",
+                        2,
+                        "Merkatz, Karl (1930-)",
+                        2,
+                        "Mühe, Ulrich (1953-2007)",
+                        2,
+                        "Rilke, Rainer Maria (1875-1926)",
+                        2,
+                        "Russell, Theresa",
+                        2,
+                        "Schneider, Romy (1938-1982)",
+                        2,
+                        "Soderbergh, Steven (1963-)",
+                        2,
+                        "Vogl, Joseph",
+                        2,
+                        "Zurek, Peter",
+                        2,
+                        "Achleitner, Carl",
+                        1,
+                        "Adam, Lothar",
+                        1,
+                        "Adorf, Mario (1930-2026)",
+                        1,
+                        "Alsmann, Götz (1957-)",
+                        1,
+                        "Ankowitsch, Christian (1959-)",
+                        1,
+                        "Appleby, Philip",
+                        1,
+                        "Arnim, Gabriele von (1946-)",
+                        1
+                    ],
+                    "Thema": [
+                        "Kafka, Franz (1883-1924)",
+                        114,
+                        "Erzählende Prosa / Einzelne Werke",
+                        22,
+                        "Verfilmungen / Einzelne Werke",
+                        18,
+                        "Gespräche, Interviews",
+                        17,
+                        "Wirkungsgeschichte / Aufführungen, Veranstaltungen und Rezitationen auf der Textgrundlage des Autors / Einzelne Werke",
+                        16,
+                        "Kafka, Franz <1883-1924>. Die Verwandlung (Erzählung : 1915)",
+                        13,
+                        "Person und Werk als Thema",
+                        12,
+                        "Biographische Gesamtdarstellungen",
+                        11,
+                        "Die Stimme des Autors",
+                        11,
+                        "Kafka, Franz <1883-1924>. Der Prozess (Roman : 1925)",
+                        10,
+                        "Werk / Allgemeine Darstellungen",
+                        10,
+                        "Umfassende Darstellungen",
+                        8,
+                        "Andere Bearbeitungen / Einzelne Werke",
+                        7,
+                        "Kürzere Darstellungen",
+                        7,
+                        "Bildungswelt allgemein",
+                        6,
+                        "Kafka, Franz <1883-1924>. Das Schloss (Roman : 1926)",
+                        5,
+                        "Nachschlagewerke, Verzeichnisse, Nachlaßberichte u.ä.",
+                        5,
+                        "Ausstellungen",
+                        4,
+                        "Beziehungen / Einzelne Länder und Orte",
+                        4,
+                        "Brod, Max (1884-1968)",
+                        4,
+                        "Darstellungen",
+                        4,
+                        "Einzelne Ausstellungen zur deutschen Literatur",
+                        4,
+                        "Kafka, Franz <1883-1924>. Der Verschollene (Roman : 1927)",
+                        4,
+                        "Kafka, Franz <1883-1924>. Ein Bericht für eine Akademie (Erzählung : 1917)",
+                        4,
+                        "Briefe / Personen, Gruppen, Institutionen",
+                        3,
+                        "Deutsches Literaturarchiv Marbach",
+                        3,
+                        "Dramatisches / Einzelne Werke",
+                        3,
+                        "Kehlmann, Daniel (1975-)",
+                        3,
+                        "Kumpfmüller, Michael (1961-)",
+                        3,
+                        "Kumpfmüller, Michael <1961->. Die Herrlichkeit des Lebens (Roman : 2011)",
+                        3,
+                        "Prag",
+                        3,
+                        "Richter, Sandra (1973-)",
+                        3,
+                        "Sachtexte / Einzelne Werke",
+                        3,
+                        "Wirkungsgeschichte / Aufführungen, Veranstaltungen und Rezitationen auf der Textgrundlage des Autors / Allgemeines",
+                        3,
+                        "Bloch, Grete (1892-1944)",
+                        2,
+                        "Brecht, Bertolt (1898-1956)",
+                        2,
+                        "Döblin, Alfred (1878-1957)",
+                        2,
+                        "Döblin, Alfred <1878-1957>. Berlin Alexanderplatz (Roman : 1929)",
+                        2,
+                        "Grjasnowa, Olga (1984-)",
+                        2,
+                        "Kafka (Fernsehsendung : 2024)",
+                        2,
+                        "Kafka, Franz <1883-1924>. Brief an den Vater (1952)",
+                        2,
+                        "Rilke, Rainer Maria (1875-1926)",
+                        2,
+                        "Schalko, David (1973-)",
+                        2,
+                        "Scheck, Denis (1964-)",
+                        2,
+                        "Theater, Film, Fernsehen, Hörfunk / Einzelne Werke",
+                        2,
+                        "Andere Bearbeitungen / Allgemeines",
+                        1,
+                        "Architektur",
+                        1,
+                        "Augstein, Franziska (1964-)",
+                        1,
+                        "Ausstellung Geteilte Post. Franz Kafka an Grete Bloch <2011 - 2012, Marbach, Neckar>",
+                        1,
+                        "Ausstellung K: KafKa in KomiKs <2013, Stuttgart>",
+                        1,
+                        null,
+                        13
+                    ],
+                    "Sprache": [
+                        "Deutsch",
+                        80,
+                        "Englisch",
+                        8,
+                        "Tschechisch",
+                        2,
+                        "Französisch",
+                        1,
+                        "Italienisch",
+                        1
+                    ],
+                    "Ort": [
+                        "München",
+                        14,
+                        "Berlin",
+                        13,
+                        "Wien",
+                        10,
+                        "S.l.",
+                        8,
+                        "Stuttgart",
+                        8,
+                        "Mainz",
+                        7,
+                        "Hamburg",
+                        5,
+                        "Prag",
+                        5,
+                        "Düsseldorf",
+                        4,
+                        "Köln",
+                        4,
+                        "Marbach am Neckar",
+                        4,
+                        "Bonn",
+                        3,
+                        "Leipzig",
+                        3,
+                        "Strasbourg",
+                        3,
+                        "London",
+                        2,
+                        "Santa Monica",
+                        2,
+                        "Zürich",
+                        2,
+                        "Baden-Baden",
+                        1,
+                        "Duisburg",
+                        1,
+                        "Glarus",
+                        1,
+                        "Grünwald",
+                        1,
+                        "Ludwigsburg",
+                        1,
+                        "Mainz-Kostheim",
+                        1,
+                        "Montreal",
+                        1,
+                        "München, Wien",
+                        1,
+                        "Münster",
+                        1,
+                        "Osaka",
+                        1,
+                        "Roma",
+                        1,
+                        "Starnberg",
+                        1
+                    ],
+                    "Sammlung": [
+                        "H:Verlag Klaus Wagenbach/Bild- und Tonträger",
+                        1,
+                        null,
+                        134
+                    ],
+                    "Datenbestand": [
+                        "Bibliotheksmaterialien",
+                        135,
+                        null,
+                        0
+                    ],
+                    "Bibliographie": [
+                        null,
+                        135
+                    ],
+                    "entities": [
+                        "PE00001005",
+                        122,
+                        "AK00000493",
+                        14
+                    ]
+                },
+                "facet_ranges": {
+                    "Zeit": {
+                        "counts": [
+                            "1962-01-01T00:00:00Z",
+                            0,
+                            "1963-01-01T00:00:00Z",
+                            1,
+                            "1964-01-01T00:00:00Z",
+                            0,
+                            "1965-01-01T00:00:00Z",
+                            0,
+                            "1966-01-01T00:00:00Z",
+                            0,
+                            "1967-01-01T00:00:00Z",
+                            0,
+                            "1968-01-01T00:00:00Z",
+                            2,
+                            "1969-01-01T00:00:00Z",
+                            1,
+                            "1970-01-01T00:00:00Z",
+                            0,
+                            "1971-01-01T00:00:00Z",
+                            0,
+                            "1972-01-01T00:00:00Z",
+                            0,
+                            "1973-01-01T00:00:00Z",
+                            0,
+                            "1974-01-01T00:00:00Z",
+                            0,
+                            "1975-01-01T00:00:00Z",
+                            0,
+                            "1976-01-01T00:00:00Z",
+                            1,
+                            "1977-01-01T00:00:00Z",
+                            2,
+                            "1978-01-01T00:00:00Z",
+                            0,
+                            "1979-01-01T00:00:00Z",
+                            1,
+                            "1980-01-01T00:00:00Z",
+                            1,
+                            "1981-01-01T00:00:00Z",
+                            0,
+                            "1982-01-01T00:00:00Z",
+                            1,
+                            "1983-01-01T00:00:00Z",
+                            4,
+                            "1984-01-01T00:00:00Z",
+                            0,
+                            "1985-01-01T00:00:00Z",
+                            0,
+                            "1986-01-01T00:00:00Z",
+                            0,
+                            "1987-01-01T00:00:00Z",
+                            0,
+                            "1988-01-01T00:00:00Z",
+                            1,
+                            "1989-01-01T00:00:00Z",
+                            1,
+                            "1990-01-01T00:00:00Z",
+                            0,
+                            "1991-01-01T00:00:00Z",
+                            2,
+                            "1992-01-01T00:00:00Z",
+                            0,
+                            "1993-01-01T00:00:00Z",
+                            2,
+                            "1994-01-01T00:00:00Z",
+                            6,
+                            "1995-01-01T00:00:00Z",
+                            3,
+                            "1996-01-01T00:00:00Z",
+                            7,
+                            "1997-01-01T00:00:00Z",
+                            3,
+                            "1998-01-01T00:00:00Z",
+                            1,
+                            "1999-01-01T00:00:00Z",
+                            5,
+                            "2000-01-01T00:00:00Z",
+                            5,
+                            "2001-01-01T00:00:00Z",
+                            4,
+                            "2002-01-01T00:00:00Z",
+                            3,
+                            "2003-01-01T00:00:00Z",
+                            3,
+                            "2004-01-01T00:00:00Z",
+                            19,
+                            "2005-01-01T00:00:00Z",
+                            12,
+                            "2006-01-01T00:00:00Z",
+                            3,
+                            "2007-01-01T00:00:00Z",
+                            4,
+                            "2008-01-01T00:00:00Z",
+                            6,
+                            "2009-01-01T00:00:00Z",
+                            10,
+                            "2010-01-01T00:00:00Z",
+                            3,
+                            "2011-01-01T00:00:00Z",
+                            10,
+                            "2012-01-01T00:00:00Z",
+                            2,
+                            "2013-01-01T00:00:00Z",
+                            1,
+                            "2014-01-01T00:00:00Z",
+                            5,
+                            "2015-01-01T00:00:00Z",
+                            8,
+                            "2016-01-01T00:00:00Z",
+                            2,
+                            "2017-01-01T00:00:00Z",
+                            2,
+                            "2018-01-01T00:00:00Z",
+                            3,
+                            "2019-01-01T00:00:00Z",
+                            0,
+                            "2020-01-01T00:00:00Z",
+                            1,
+                            "2021-01-01T00:00:00Z",
+                            2,
+                            "2022-01-01T00:00:00Z",
+                            0,
+                            "2023-01-01T00:00:00Z",
+                            1,
+                            "2024-01-01T00:00:00Z",
+                            12,
+                            "2025-01-01T00:00:00Z",
+                            3,
+                            "2026-01-01T00:00:00Z",
+                            0,
+                            "2027-01-01T00:00:00Z",
+                            0
+                        ],
+                        "gap": "+1YEAR",
+                        "start": "1962-01-01T00:00:00Z",
+                        "end": "2028-01-01T00:00:00Z"
+                    }
+                },
+                "facet_intervals": [],
+                "facet_heatmaps": []
+            },
+            "highlighting": {
+                "AK00033165": {
+                    "display": [
+                        "Franz \\ueeeeKafka\\ueeef - In ungekürzter Fassung"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00128068": {
+                    "display": [
+                        "Franz \\ueeeeKafka\\ueeef: Der Prozess : [Rezension]"
+                    ]
+                },
+                "AK00234290": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00240452": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00299848": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef"
+                    ]
+                },
+                "AK00229296": {
+                    "display": [
+                        "Die Verwandlung des Herrn Samsa : nach einer Erzählung von Franz \\ueeeeKafka\\ueeef = The Metamorphosis of Mr. Samsa : from a story by Franz \\ueeeeKafka\\ueeef"
+                    ],
+                    "displayName": [
+                        "Leaf, Caroline (1946-); \\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00229383": [],
+                "AK00232418": {
+                    "display": [
+                        "Ex libris : Franz \\ueeeeKafka\\ueeef auf der Galerie : [Lesung]"
+                    ],
+                    "displayName": [
+                        "Schenk, Otto (1930-2024); \\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00202873": {
+                    "display": [
+                        "Die Blicke des Beobachters : Franz \\ueeeeKafka\\ueeef"
+                    ]
+                },
+                "AK00000500": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924); Jussen, Michael"
+                    ]
+                },
+                "AK00090549": {
+                    "display": [
+                        "Ich bin Ende oder Anfang : Franz \\ueeeeKafka\\ueeef : [Vortrag, Rede]"
+                    ]
+                },
+                "AK00086423": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924); Merkatz, Karl (1930-)"
+                    ]
+                },
+                "AK00813818": {
+                    "display": [
+                        "(Literatur) - (Architektur) : K, Versuch über Franz \\ueeeeKafka\\ueeef : [Hochschulschrift]"
+                    ]
+                },
+                "AK00817766": {
+                    "display": [
+                        "Einführung und Ziele : \\ueeeeKafka\\ueeef und das Kafkaeske : [Vortrag, Rede]"
+                    ]
+                },
+                "AK00820772": {
+                    "display": [
+                        "Überblick über das Werk : Werkentstehung, Publikationsgeschichte und Editionspraxis, \\ueeeeKafka\\ueeef-Ausgaben : [Vortrag, Rede]"
+                    ]
+                },
+                "AK00823830": [],
+                "AK00826989": [],
+                "AK00827377": [],
+                "AK00830567": [],
+                "AK00833630": [],
+                "AK00113853": {
+                    "display": [
+                        "Der Fall K. : Film über Franz \\ueeeeKafka\\ueeef in Prag"
+                    ]
+                },
+                "AK00974240": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924); Nottmeier, Peter"
+                    ]
+                },
+                "AK00954202": [],
+                "AK01230252": {
+                    "display": [
+                        "Franz \\ueeeeKafka\\ueeef"
+                    ]
+                },
+                "AK00482311": {
+                    "display": [
+                        "[Franz \\ueeeeKafka\\ueeef]"
+                    ]
+                }
+            }
+        }
+    }
+}

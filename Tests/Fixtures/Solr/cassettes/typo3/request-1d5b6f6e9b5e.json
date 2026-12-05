@@ -1,0 +1,455 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "searchEntity_id_mv:PE00001005"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 8800,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "BF00013240",
+                        "display": "D:Kafka, Franz - [Depositum in der A-Reihe, Sammlung]",
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "20190322-0001"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "pdf"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/files/dbst02/public/2019/20190322/20190322-0001.pdf?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01532788"
+                        ],
+                        "displayAddition1": "8 Kästen",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "display": "Zwischen Wort und Wort : Interpretation und Textanalyse",
+                        "website_url_mv": [
+                            "http://deposit.ddb.de/cgi-bin/dokserv?id=2802343&prov=M&dok%5Fvar=1&dok%5Fext=htm"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00393668",
+                        "website_description_mv": [
+                            "Angaben aus der Verlagsmeldung"
+                        ],
+                        "displayName": "Lösener, Hans (1964-)",
+                        "displayAddition1": "München ; Paderborn : Fink, 2006 - 359 Seiten"
+                    },
+                    {
+                        "display": "La transformación - 1. ed. con esta portada : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK00393728",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Solar, Juan José del (1946-2014); Llovet, Jordi",
+                        "displayAddition1": "[Barcelona] : Debolsillo, 2009 - 122 Seiten"
+                    },
+                    {
+                        "display": "Das literarische Tagebuch : Studien über Elemente des Tagebuchs als Kunstform ; [Enth. u.a.: Franz Kafka \"Die Tagebücher\" und Ernst Jünger \"Strahlungen\"] : [Hochschulschrift]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00394039",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Graeser, Albert",
+                        "displayAddition1": "Saarbrücken : West-Ost-Verl., 1955 - 142 Seiten",
+                        "item_provenance_mv": [
+                            false,
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Le château : d'après Franz Kafka : [Comic, Bildergeschichte]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00394370",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Deprez, Olivier (1966-); Kafka, Franz (1883-1924)",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "displayAddition1": "Bruxelles [u.a.] : FRMK, 2003 - 222 Seiten"
+                    },
+                    {
+                        "display": "Sören Kierkegaards Wirkung auf Franz Kafka : motivische und sprachliche Parallelen : [Hochschulschrift]",
+                        "website_url_mv": [
+                            "http://deposit.d-nb.de/cgi-bin/dokserv?id=2850695&prov=M&dok%5Fvar=1&dok%5Fext=htm*3Inhaltstext"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00396535",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Miethe, Helge",
+                        "displayAddition1": "Marburg : Tectum-Verl., 2006 - 155 Seiten"
+                    },
+                    {
+                        "display": "Sympathy for the abyss : a study in the novel of German modernism: Kafka, Broch, Musil, and Thomas Mann",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00396609",
+                        "displayName": "Dowden, Stephen D.",
+                        "displayAddition1": "Tübingen : Niemeyer, 1986 - 195 Seiten"
+                    },
+                    {
+                        "display": "Leid und Verwandlung : Rilke, Kafka, Trakl und der Epochenstil des Impressionismus und Expressionismus",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00397051",
+                        "displayName": "Falk, Walter (1924-2000)",
+                        "displayAddition1": "Salzburg : Müller, 1961 - 499 Seiten",
+                        "item_provenance_mv": [
+                            false,
+                            true
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Die sog. Unsterblichkeit : kleine Schriften : [Erinnerung, Autobiographisches, Memoiren]",
+                        "id": "AK00397096",
+                        "displayName": "Rosei, Peter (1946-)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Wien : Sonderzahl, 2006 - 139 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Kafka: erHören! : [Lesung]. \\ gelesen von Mechthild Großmann, Mario Adorf, Dirk Bach. - Köln : Random House Audio, 2008 - 5 CDs (350 Min.)",
+                        "display": "Die Verwandlung : [Lesung]",
+                        "id": "AK00397939",
+                        "displayName": "Grossmann, Mechthild",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Kafka: erHören! : [Lesung]. \\ gelesen von Mechthild Großmann, Mario Adorf, Dirk Bach. - Köln : Random House Audio, 2008 - 5 CDs (350 Min.)",
+                        "display": "In der Strafkolonie : [Lesung]",
+                        "id": "AK00397941",
+                        "displayName": "Adorf, Mario (1930-2026)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Kafka: erHören! : [Lesung]. \\ gelesen von Mechthild Großmann, Mario Adorf, Dirk Bach. - Köln : Random House Audio, 2008 - 5 CDs (350 Min.)",
+                        "display": "Erstes Leid. Eine kleine Frau. Ein Hungerkünstler. Josefine, die Sängerin oder Das Volk der Mäuse : [Lesung]",
+                        "id": "AK00397942",
+                        "displayName": "Bach, Dirk (1961-2012)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Arcadia : international journal of literary culture. - 40 (2005), 2 u. Index : Literatur(wissenschaft) in Bewegung. - Seite 375-389",
+                        "display": "Schreib-Schmerzen : die Materialität des Schreibens bei Prudentius und Kafka",
+                        "id": "AK00398509",
+                        "displayName": "Genz, Julia",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Nu återstår bara att spetsas på pålar : brev mars 1914 - augusti 1916 : [Brief(e)]",
+                        "id": "AK00398511",
+                        "displayName": "Kafka, Franz (1883-1924); Blomqvist, Hans (1950-); Ågren, Erik",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Lund : Bakhåll, 2007 - 283 Seiten"
+                    },
+                    {
+                        "display": "Ein Landarzt : kleine Erzählungen ; München und Leipzig 1919 - Orig.-Ausg.",
+                        "website_url_mv": [
+                            "http://deposit.d-nb.de/cgi-bin/dokserv?id=3046317&prov=M&dok%5Fvar=1&dok%5Fext=htm*3Inhaltstext"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00398527",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Kiermeier-Debre, Joseph",
+                        "displayAddition1": "München : Dt. Taschenbuch-Verl., 2008 - 111 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Arcadia : international journal of literary culture. - 41 (2006), 2 u. Index. - Seite 365-395",
+                        "display": "Schwebe der Körper, Stammeln der Sprache : Strategien literarischer und sexueller Subversion bei Julia Kristeva und Gilles Deleuze",
+                        "id": "AK00398849",
+                        "displayName": "Ebke, Thomas (1980-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Über Franz Kafka : [Werke Sammlung]",
+                        "id": "AK00401921",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Brod, Max (1884-1968)",
+                        "displayAddition1": "Frankfurt am Main ; Hamburg : Fischer Bücherei, 1966 - 407 Seiten",
+                        "item_provenance_mv": [
+                            true,
+                            false,
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Das Schloss : [Dramatisierung] nach Franz Kafkas gleichnamigem Roman",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00401957",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Brod, Max (1884-1968); Kafkas, Franz",
+                        "displayAddition1": "Frankfurt a.M. : S. Fischer, 1964 - 78 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Frankfurt a. M. : S. Fischer, 1957 - 168 Seiten",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Amerika : Komödie in 2 Akten (16 Bildern) ; nach dem gleichnamigen Roman von Franz Kafka",
+                        "id": "AK00401965",
+                        "displayName": "Brod, Max (1884-1968)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Kafkas Welt : eine Lebenschronik in Bildern - 1. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "id": "AK00402016",
+                        "displayName": "Binder, Hartmut (1937-)",
+                        "displayAddition1": "Reinbek bei Hamburg : Rowohlt, 2008 - 687 Seiten"
+                    },
+                    {
+                        "display": "Franz Kafka : [Leben, Werk, Wirkung] - 1. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00402524",
+                        "displayName": "Kilcher, Andreas B.",
+                        "displayAddition1": "Frankfurt am Main : Suhrkamp, 2008 - 157 Seiten"
+                    },
+                    {
+                        "display": "Franz Kafka : eine Biographie : (Erinnerungen und Dokumente) : [Biographie]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00402624",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "displayName": "Brod, Max (1884-1968); Kafka, Franz (1883-1924)",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "displayAddition1": "Prag : Verlag Heinr. Mercy Sohn, 1937 - 287 Seiten",
+                        "item_provenance_mv": [
+                            true,
+                            false,
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Franz Kafka : eine Biographie ; (Erinnerungen und Dokumente) - 2. Aufl.",
+                        "id": "AK00402625",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Brod, Max (1884-1968)",
+                        "displayAddition1": "New York : Schocken, 1946 - 287 Seiten",
+                        "item_provenance_mv": [
+                            false,
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Franz Kafka : eine Biographie - 3., erw. Aufl., Lizenzausg.",
+                        "id": "AK00402630",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "displayName": "Brod, Max (1884-1968)",
+                        "displayAddition1": "Berlin ; Frankfurt am Main : S. Fischer, 1954 - 357 Seiten , [5] Blatt",
+                        "item_provenance_mv": [
+                            false,
+                            false,
+                            true,
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Franz Kafkas Glauben und Lehre : Kafka und Tolstoi. Eine Studie",
+                        "id": "AK00402633",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "displayName": "Brod, Max (1884-1968); Weltsch, Felix (1884-1964)",
+                        "displayAddition1": "Winterthur : Mondial-Verl., 1948 - 141 Seiten",
+                        "item_provenance_mv": [
+                            false,
+                            true
+                        ]
+                    }
+                ]
+            },
+            "highlighting": {
+                "BF00013240": [],
+                "AK00393668": [],
+                "AK00393728": [],
+                "AK00394039": [],
+                "AK00394370": [],
+                "AK00396535": [],
+                "AK00396609": [],
+                "AK00397051": [],
+                "AK00397096": [],
+                "AK00397939": [],
+                "AK00397941": [],
+                "AK00397942": [],
+                "AK00398509": [],
+                "AK00398511": [],
+                "AK00398527": [],
+                "AK00398849": [],
+                "AK00401921": [],
+                "AK00401957": [],
+                "AK00401965": [],
+                "AK00402016": [],
+                "AK00402524": [],
+                "AK00402624": [],
+                "AK00402625": [],
+                "AK00402630": [],
+                "AK00402633": []
+            }
+        }
+    }
+}

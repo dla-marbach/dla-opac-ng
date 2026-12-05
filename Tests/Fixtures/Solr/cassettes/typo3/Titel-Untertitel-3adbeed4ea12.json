@@ -1,0 +1,991 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Titel: Untertitel",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef",
+            "facet.field": [
+                "{!key=Digital}filterDigital",
+                "{!key=Medientypen}filterType_mv",
+                "{!key=FormUndInhalt}filterFormContent_mv",
+                "{!key=Medium}filterMedium_mv",
+                "{!key=Personen}filterAuthority_mv",
+                "{!key=Thema}filterSubject_mv",
+                "{!key=Sprache}filterLanguage_mv",
+                "{!key=Ort}filterLocation_mv",
+                "{!key=Sammlung}filterCollection_mv",
+                "{!key=Datenbestand}filterSource",
+                "{!key=Bibliographie}filterBibliography_mv",
+                "{!key=entities}searchEntity_id_mv"
+            ],
+            "f.filterDigital.facet.sort": "count",
+            "f.filterDigital.facet.limit": "50",
+            "f.filterDigital.facet.mincount": "1",
+            "f.filterType_mv.facet.sort": "count",
+            "f.filterType_mv.facet.limit": "50",
+            "f.filterType_mv.facet.mincount": "1",
+            "facet.query": [
+                "{!key=local ex=facet-Zugang}digitalObject_accessLevel_mv:(campus OR sandbox)",
+                "{!key=worldwide ex=facet-Zugang}digitalObject_accessLevel_mv:public",
+                "{!key=Woche ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-7DAYS TO NOW/DAY+1DAY]",
+                "{!key=Monat ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1MONTH TO NOW/DAY+1DAY]",
+                "{!key=Quartal ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-3MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Halbjahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-6MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Jahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1YEAR TO NOW/DAY+1DAY]"
+            ],
+            "f.filterFormContent_mv.facet.sort": "count",
+            "f.filterFormContent_mv.facet.limit": "50",
+            "f.filterFormContent_mv.facet.mincount": "1",
+            "f.filterFormContent_mv.facet.missing": "true",
+            "f.filterMedium_mv.facet.sort": "count",
+            "f.filterMedium_mv.facet.limit": "50",
+            "f.filterMedium_mv.facet.mincount": "1",
+            "f.filterMedium_mv.facet.missing": "true",
+            "f.filterAuthority_mv.facet.sort": "count",
+            "f.filterAuthority_mv.facet.limit": "50",
+            "f.filterAuthority_mv.facet.mincount": "1",
+            "facet.range": "{!key=Zeit}filterDateRange_mv",
+            "f.filterDateRange_mv.facet.range.start": "NOW/YEAR-212YEARS",
+            "f.filterDateRange_mv.facet.range.end": "NOW/DAY+1YEAR",
+            "f.filterDateRange_mv.facet.range.gap": "+4YEAR",
+            "f.filterSubject_mv.facet.sort": "count",
+            "f.filterSubject_mv.facet.limit": "50",
+            "f.filterSubject_mv.facet.mincount": "1",
+            "f.filterSubject_mv.facet.missing": "true",
+            "f.filterLanguage_mv.facet.sort": "count",
+            "f.filterLanguage_mv.facet.limit": "50",
+            "f.filterLanguage_mv.facet.mincount": "1",
+            "f.filterLocation_mv.facet.sort": "count",
+            "f.filterLocation_mv.facet.limit": "50",
+            "f.filterLocation_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.sort": "count",
+            "f.filterCollection_mv.facet.limit": "50",
+            "f.filterCollection_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.missing": "true",
+            "f.filterSource.facet.sort": "count",
+            "f.filterSource.facet.limit": "50",
+            "f.filterSource.facet.mincount": "1",
+            "f.filterSource.facet.missing": "true",
+            "f.filterBibliography_mv.facet.sort": "count",
+            "f.filterBibliography_mv.facet.limit": "50",
+            "f.filterBibliography_mv.facet.mincount": "1",
+            "f.filterBibliography_mv.facet.missing": "true",
+            "f.searchEntity_id_mv.facet.sort": "count",
+            "f.searchEntity_id_mv.facet.limit": "2",
+            "f.searchEntity_id_mv.facet.mincount": "1",
+            "facet": "true"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 238,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "display": "Das Buch der Titel und Untertitel",
+                        "id": "AK01473291",
+                        "displayName": "Köhler, Barbara (1959-2021)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Die Bibliothek der ungeschriebenen Bücher : [Aufsatzsammlung]. - (2014), Seite 91-95"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Der Rebell von St. Petri : historischer Roman ; Untertitel Joachim Slüter oder die Einführung der Reformation in Mecklenburg. - Band 1. - Neuauflage",
+                        "id": "AK01660464",
+                        "displayName": "Wickede, Julius von (1819-1896); Herbst, Carola (1960-)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Bad Kleinen : Lexikus Verlag - Edition Godewind, 2012-2017, Bad Kleinen : Lexikus Verlag - Edition Godewind, © 2012 - 152 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Der Rebell von St. Petri : historischer Roman ; Untertitel Joachim Slüter oder die Einführung der Reformation in Mecklenburg. - Band 2. - Neuauflage",
+                        "id": "AK01660467",
+                        "displayName": "Wickede, Julius von (1819-1896); Herbst, Carola (1960-)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Bad Kleinen : Lexikus Verlag - Edition Godewind, 2012-2017, Bad Kleinen : Lexikus Verlag - Edition Godewind, © 2013 - 151 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Der Rebell von St. Petri : historischer Roman ; Untertitel Joachim Slüter oder die Einführung der Reformation in Mecklenburg. - Band 4. - Neuauflage",
+                        "id": "AK01660470",
+                        "displayName": "Wickede, Julius von (1819-1896); Herbst, Carola (1960-)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Bad Kleinen : Lexikus Verlag - Edition Godewind, 2012-2017, Bad Kleinen : Lexikus Verlag - Edition Godewind, © 2017 - 128 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Der Rebell von St. Petri : historischer Roman ; Untertitel Joachim Slüter oder die Einführung der Reformation in Mecklenburg. - Band 3. - Neuauflage",
+                        "id": "AK01660468",
+                        "website_description_mv": [
+                            "Inhaltstext"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.d-nb.de/cgi-bin/dokserv?id=4813119&prov=M&dok_var=1&dok_ext=htm"
+                        ],
+                        "displayName": "Wickede, Julius von (1819-1896); Herbst, Carola (1960-)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Bad Kleinen : Lexikus Verlag - Edition Godewind, 2012-2017, Bad Kleinen : Lexikus Verlag - Edition Godewind, © 2014 - 154 Seiten"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Beer, Johannes: Konvolut Rundschreiben und Listen betreffend Umwandlung der Zeitschrift \"Bücherei und Bildungspflege\" in \"Die Bücherei\" mit Untertitel \"Bücherei und Bildungspflege\" sowie Inventarverzeichnissen der alten Redaktion [Verschiedenes]",
+                        "id": "HS00607623",
+                        "displayName": "Beer, Johannes [Verfasser/in]",
+                        "displayAddition2": "A:Ackerknecht, Erwin - [Bestand, Nachlass]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Nur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "display": "Anleitungen : [Montage aus Titeln und Untertiteln von Kriminalfilmen]",
+                        "id": "AK00924225",
+                        "displayName": "Troppmann, Artur (1930-1997)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Agitprop : Lyrik, Thesen, Berichte - Kollektiv-Ausg. : [Textsammlung (Anthologie u.a.m.)]. - (1969), Seite 54"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Mit deutschen Untertiteln",
+                        "id": "AK00354188",
+                        "displayName": "Reck, Ulrich (1953-2014); Mewes, Karsten; Wiersch, Juergen (1958-)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Heidelberg : Cracked-Egg-Verl., [1989] - [24] Blatt"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Film mit deutschen Untertiteln: Cinema : [Funkerzählung]",
+                        "id": "AK01329748",
+                        "displayName": "Thies, Klaus Johannes (1950-)",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "[Frankfurt am Main] : HR, 1994 - 12 Blatt"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Höhenstraße : [xb]",
+                        "id": "AK01714133",
+                        "displayName": "Schalko, David (1973-); Ofczarek, Nicholas; Wallisch, Raimund; Rott, Klaus",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "Wien : Hoanzl, © 2016 - 1 DVD-Video (90 min)"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Sommernachtsmord",
+                        "id": "AK01771600",
+                        "displayName": "Bloeb, Gregor; Straßer, Katharina (1984-); Schick, Clemens (1972-); Sicheritz, Harald (1958-); Mitterer, Felix (1948-)",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "Wien : Hoanzl, © 2016 - 1 DVD-Video (90 min)"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Sommer vorm Balkon",
+                        "id": "AK00305670",
+                        "displayName": "Friedrich, Inka (1965-); Uhl, Nadja (1972-); Schmidt, Andreas (1963-2017); Kohlhaase, Wolfgang (1931-2022)",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "Hamburg : Warner Home Video, 2006 - 1 DVD-Video (106 Min.)"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Dilogie: Auf der Flucht : [Textsammlung (Anthologie u.a.m.)]",
+                        "id": "AK01752911",
+                        "displayName": "Turrini, Peter (1944-); Kehlmann, Daniel (1975-)",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "Wien : Hoanzl, © 2019 - 2 DVD-Videos (68 min + 109 min)"
+                    },
+                    {
+                        "display": "[Sämmtliche Werke] F. v. Schillers sämmtliche Werke : mit Großherzoglich Badischem gnädigstem Privilegio. - 10. Wallenstein",
+                        "id": "AK00310130",
+                        "displayName": "Schiller, Friedrich von (1759-1805)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Carlsruhe : Büreau der deutschen Classiker, 1817 - 419 Seiten"
+                    },
+                    {
+                        "display": "[Sämmtliche Werke] F. v. Schillers sämmtliche Werke : mit Großherzoglich Badischem gnädigstem Privilegio. - 10. Wallenstein",
+                        "id": "AK00310132",
+                        "displayName": "Schiller, Friedrich von (1759-1805)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Carlsruhe : Büreau der deutschen Classiker, 1819 - 419 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Bienzle-Box : 4 seiner besten Fälle ; Tatort Stuttgart",
+                        "id": "AK01192778",
+                        "displayName": "Huby, Felix (1938-2022)",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "München : Walt Disney Studios Home Entertainment, 2010 - 4 DVD-Videos (351 Min.)"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Katz und Maus",
+                        "id": "AK01541758",
+                        "displayName": "Pohland, Hansjürgen (1934-2014)",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "[München] : film & kunst GmbH, ©2016 - 1 DVD-Video (111 min)"
+                    },
+                    {
+                        "display": "Vor der Morgenröte : Stefan Zweig in Amerika",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK01532018",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "displayName": "Schrader, Maria (1965-); Hader, Josef (1962-); Sukowa, Barbara (1950-); Schwarz, Aenne; Brandt, Matthias (1961-)",
+                        "displayAddition1": "[Berlin] : X Filme Creative Pool GmbH, ©2016 - 1 DVD-Video (ca. 102 min)"
+                    },
+                    {
+                        "display": "Sargnagel - Der Film",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK01859789",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "displayName": "Hiebler, Sabine (1963-); Hiebler, Sabine (1963-); Ertl, Gerhard (1959-); Ertl, Gerhard (1959-); Sargnagel, Stefanie (1986-); Gratzer, Thomas; Stockinger, Michael (1973-)",
+                        "displayAddition1": "Wien : Hoanzl, © 2023 - 1 DVD-Video (92 min)"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Die Känguru-Verschwörung",
+                        "id": "AK01800318",
+                        "displayName": "Kling, Marc-Uwe (1982-); Cronauer, Jan (1979-); Kling, Marc-Uwe (1982-); Schaad, Dimitrij (1985-); Thomass, Rosalie (1987-); Kleinert, Petra",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "[Berlin] : X Filme Creative Pool GmbH, © 2022 - 1 DVD-Video (ca. 98 min)"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Wundkanal",
+                        "id": "AK00986274",
+                        "displayName": "Harlan, Thomas (1929-2010); Biró, Yvette",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "[München] : film & kunst GmbH, 2009 - 2 DVD-Videos (257 Min.)"
+                    },
+                    {
+                        "display": "[Sämmtliche Werke] F. v. Schillers sämmtliche Werke : mit Großherzoglich Badischem gnädigstem Privilegio. - 4. Don Karlos",
+                        "id": "AK00310119",
+                        "displayName": "Schiller, Friedrich von (1759-1805)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Carlsruhe : Büreau der deutschen Classiker, 1820 - 363 Seiten"
+                    },
+                    {
+                        "display": "[Sämmtliche Werke] F. v. Schillers sämmtliche Werke : mit Großherzoglich Badischem gnädigstem Privilegio. - 15. Kleinere prosaische Schriften ; 1",
+                        "id": "AK00310142",
+                        "displayName": "Schiller, Friedrich von (1759-1805)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Carlsruhe : Büreau der deutschen Classiker, 1819 - 332 Seiten"
+                    },
+                    {
+                        "display": "[Sämmtliche Werke] F. v. Schillers sämmtliche Werke : mit Großherzoglich Badischem gnädigstem Privilegio. - 16. Kleinere prosaische Schriften ; 2",
+                        "id": "AK00310144",
+                        "displayName": "Schiller, Friedrich von (1759-1805)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Carlsruhe : Büreau der deutschen Classiker, 1819 - 306 Seiten"
+                    },
+                    {
+                        "display": "[Sämmtliche Werke] F. v. Schillers sämmtliche Werke : mit Großherzoglich Badischem gnädigstem Privilegio. - 17. Kleinere prosaische Schriften ; 3",
+                        "id": "AK00310145",
+                        "displayName": "Schiller, Friedrich von (1759-1805)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Carlsruhe : Büreau der deutschen Classiker, 1819 - 306 Seiten"
+                    }
+                ]
+            },
+            "facet_counts": {
+                "facet_queries": {
+                    "local": 0,
+                    "worldwide": 0,
+                    "Woche": 0,
+                    "Monat": 0,
+                    "Quartal": 0,
+                    "Halbjahr": 0,
+                    "Jahr": 3
+                },
+                "facet_fields": {
+                    "Digital": [
+                        "true",
+                        2
+                    ],
+                    "Medientypen": [
+                        "Video",
+                        163,
+                        "Gedrucktes",
+                        68,
+                        "Audio",
+                        2,
+                        "Handschriften",
+                        2,
+                        "Bilder und Objekte",
+                        1,
+                        "Daten",
+                        1,
+                        "Normdaten",
+                        1
+                    ],
+                    "FormUndInhalt": [
+                        "Film",
+                        136,
+                        "Dramatisches",
+                        26,
+                        "Sonstige Texte",
+                        26,
+                        "Rundfunkfeature",
+                        17,
+                        "Prosa",
+                        8,
+                        "Lyrik",
+                        7,
+                        "Anthologie",
+                        5,
+                        "Oper",
+                        4,
+                        "Theaterinszenierung",
+                        3,
+                        "xb",
+                        3,
+                        "Aufsatz",
+                        2,
+                        "Gespräch / Interview",
+                        2,
+                        "Lesung",
+                        2,
+                        "Aufsatzsammlung",
+                        1,
+                        "Brief",
+                        1,
+                        "Lied",
+                        1,
+                        "Mundartliteratur",
+                        1,
+                        "Netzliteratur",
+                        1,
+                        "Nichttextuelle Produktion",
+                        1,
+                        "Plakat",
+                        1,
+                        "Rundfunkmanuskript",
+                        1,
+                        "Verschiedenes",
+                        1,
+                        "Zusammenstellung",
+                        1,
+                        null,
+                        15
+                    ],
+                    "Medium": [
+                        "Video-DVD",
+                        163,
+                        "Buch",
+                        65,
+                        "Beitrag",
+                        2,
+                        "Audio-CD",
+                        1,
+                        "Online-Ressource",
+                        1,
+                        "Tonband",
+                        1,
+                        "Zeitschrift",
+                        1,
+                        null,
+                        5
+                    ],
+                    "Personen": [
+                        "Schiller, Friedrich von (1759-1805)",
+                        57,
+                        "Cotta",
+                        28,
+                        "Feldhusen, Arne (1971-)",
+                        7,
+                        "Lausund, Ingrid (1965-)",
+                        7,
+                        "Mädel, Bjarne (1968-)",
+                        7,
+                        "Huby, Felix (1938-2022)",
+                        6,
+                        "Sicheritz, Harald (1958-)",
+                        6,
+                        "Behrendt, Klaus J. (1960-)",
+                        5,
+                        "Feik, Eberhard (1943-1994)",
+                        5,
+                        "Fitz, Michael (1958-)",
+                        5,
+                        "Kleist, Heinrich von (1777-1811)",
+                        5,
+                        "Lindtberg, Leopold (1902-1984)",
+                        5,
+                        "Němec, Miroslav (1954-)",
+                        5,
+                        "Wachtveitl, Udo (1958-)",
+                        5,
+                        "Benesch, Leonie (1991-)",
+                        4,
+                        "Betz, Johannes W. (1965-)",
+                        4,
+                        "Buchheim, Lothar-Günther (1918-2007)",
+                        4,
+                        "Bär, Dietmar (1961-)",
+                        4,
+                        "George, Götz (1938-2016)",
+                        4,
+                        "Heerwagen, Bernadette",
+                        4,
+                        "Herbst, Carola (1960-)",
+                        4,
+                        "Krieps, Vicky (1983-)",
+                        4,
+                        "Mitterer, Felix (1948-)",
+                        4,
+                        "Okon, Rick (1989-)",
+                        4,
+                        "Prochaska, Andreas (1964-)",
+                        4,
+                        "Saint, Tony (1968-)",
+                        4,
+                        "Wickede, Julius von (1819-1896)",
+                        4,
+                        "Wlaschiha, Thomas (1973-)",
+                        4,
+                        "Ani, Friedrich (1959-)",
+                        3,
+                        "Borries, Achim von (1968-)",
+                        3,
+                        "Breinersdorfer, Fred (1946-)",
+                        3,
+                        "Carigiet, Zarli (1907-1981)",
+                        3,
+                        "Celan, Paul (1920-1970)",
+                        3,
+                        "Gretler, Heinrich (1897-1977)",
+                        3,
+                        "Grimm, Jakob (1785-1863)",
+                        3,
+                        "Grimm, Wilhelm (1786-1859)",
+                        3,
+                        "Hader, Josef (1962-)",
+                        3,
+                        "Held, Alexander (1958-2026)",
+                        3,
+                        "Hoffmann, Kurt (1910-2001)",
+                        3,
+                        "Hübner, Charly (1972-)",
+                        3,
+                        "Kafka, Franz (1883-1924)",
+                        3,
+                        "Mann, Thomas (1875-1955)",
+                        3,
+                        "Mittermeier, Marcus",
+                        3,
+                        "Neuenfels, Hans (1941-2022)",
+                        3,
+                        "Postel, Sabine (1954-)",
+                        3,
+                        "Stein von Kamienski, Nikolaus",
+                        3,
+                        "Thomass, Rosalie (1987-)",
+                        3,
+                        "Turhan, Su (1966-)",
+                        3,
+                        "Ahrens, Thomas (1952-)",
+                        2,
+                        "Altenburg, Matthias (1958-)",
+                        2
+                    ],
+                    "Thema": [
+                        "Verfilmungen / Einzelne Werke",
+                        46,
+                        "Umfassende Darstellungen",
+                        7,
+                        "Kleist, Heinrich von (1777-1811)",
+                        5,
+                        "Person und Werk als Thema",
+                        5,
+                        "Die Stimme des Autors",
+                        4,
+                        "Sekundärliteratur (nicht weiter differenziert)",
+                        4,
+                        "Wirkungsgeschichte / Aufführungen, Veranstaltungen und Rezitationen auf der Textgrundlage des Autors / Einzelne Werke",
+                        4,
+                        "Grimm, Jakob (1785-1863)",
+                        3,
+                        "Grimm, Wilhelm (1786-1859)",
+                        3,
+                        "Kafka, Franz (1883-1924)",
+                        3,
+                        "Mann, Thomas (1875-1955)",
+                        3,
+                        "Altenburg, Matthias (1958-)",
+                        2,
+                        "Celan, Paul (1920-1970)",
+                        2,
+                        "Gespräche, Interviews",
+                        2,
+                        "Glauser, Friedrich (1896-1938)",
+                        2,
+                        "Keller, Gottfried (1819-1890)",
+                        2,
+                        "Kutscher, Volker (1962-)",
+                        2,
+                        "Ludwig, Volker (1937-)",
+                        2,
+                        "Roth, Silvia",
+                        2,
+                        "Verfilmungen / Allgemeines",
+                        2,
+                        "19. Jahrhundert / Lyrik / Einzelne Begriffe",
+                        1,
+                        "Altenburg, Matthias <1958->. Die Akte Rosenherz (Roman : 2010)",
+                        1,
+                        "Altenburg, Matthias <1958->. Die Braut im Schnee (Roman : 2005)",
+                        1,
+                        "Altenburg, Matthias <1958->. Die Sterntaler-Verschwörung (Roman : 2014)",
+                        1,
+                        "Altenburg, Matthias <1958->. Ein allzu schönes Mädchen (Roman : 2004)",
+                        1,
+                        "Altenburg, Matthias <1958->. Partitur des Todes (Roman : 2008)",
+                        1,
+                        "Bachmann, Ingeborg (1926-1973)",
+                        1,
+                        "Berliner Mauer",
+                        1,
+                        "Bettauer, Hugo (1877-1925)",
+                        1,
+                        "Bettauer, Hugo <1877-1925>. Die freudlose Gasse (Roman : 1924)",
+                        1,
+                        "Beuys, Joseph (1921-1986)",
+                        1,
+                        "Beziehungen / Familie und Zeitgenossen / Einzelne Personen und Gruppen",
+                        1,
+                        "Bildungswelt, Weltbild / Theater, Film, Fernsehen, Hörfunk",
+                        1,
+                        "Braslavsky, Emma (1971-)",
+                        1,
+                        "Braslavsky, Emma <1971->. Ich bin dein Mensch (Erzählung : 2019)",
+                        1,
+                        "Brecht, Bertolt (1898-1956)",
+                        1,
+                        "Brecht, Bertolt <1898-1956>. Baal (Drama : 1922)",
+                        1,
+                        "Brock, Bazon (1936-)",
+                        1,
+                        "Bukowski, Charles (1920-1994)",
+                        1,
+                        "Chicago, Ill.",
+                        1,
+                        "Dalton, Roque (1935-1975)",
+                        1,
+                        "Der starke Hans (Märchen)",
+                        1,
+                        "Deutsche Literatur 1945-1989 / Einzelne Themen, Probleme",
+                        1,
+                        "Die drei Federn (Märchen : 1819)",
+                        1,
+                        "Die goldene Gans (Märchen)",
+                        1,
+                        "Dokumente",
+                        1,
+                        "Ebmeyer, Michael (1973-)",
+                        1,
+                        "Ebmeyer, Michael <1973->. Der Neuling (Roman)",
+                        1,
+                        "Element of Crime",
+                        1,
+                        "Faesi, Robert (1883-1972)",
+                        1,
+                        null,
+                        161
+                    ],
+                    "Sprache": [
+                        "Deutsch",
+                        172,
+                        "Englisch",
+                        15,
+                        "Französisch",
+                        4,
+                        "Schweizerdeutsch",
+                        3,
+                        "Deutsche Dialekte",
+                        2,
+                        "Italienisch",
+                        2,
+                        "Spanisch",
+                        1
+                    ],
+                    "Ort": [
+                        "München",
+                        38,
+                        "Berlin",
+                        26,
+                        "Wien",
+                        25,
+                        "Hamburg",
+                        18,
+                        "Zürich",
+                        10,
+                        "Geiselgasteig",
+                        8,
+                        "Köln",
+                        7,
+                        "Bad Kleinen",
+                        4,
+                        "Mainz",
+                        4,
+                        "Frankfurt a.M.",
+                        3,
+                        "Frankfurt am Main",
+                        3,
+                        "Walluf",
+                        3,
+                        "Leipzig",
+                        2,
+                        "Stuttgart",
+                        2,
+                        "Berlin-Steglitz",
+                        1,
+                        "Berliner Mauer",
+                        1,
+                        "Borken-Gemen",
+                        1,
+                        "Chicago, Ill.",
+                        1,
+                        "Frankfurt a. M.",
+                        1,
+                        "Frankfurt/Main",
+                        1,
+                        "Fridolfing",
+                        1,
+                        "Heidelberg",
+                        1,
+                        "Luzern",
+                        1,
+                        "Marbach",
+                        1
+                    ],
+                    "Sammlung": [
+                        "COTTA:Cotta-Archiv (Verlagsproduktion / Stiftung der Stuttgarter Zeitung)",
+                        28,
+                        "G:Jünger, Ernst (Bibliothek des Autors / Wilflinger Bestand)",
+                        2,
+                        "A:Ackerknecht, Erwin",
+                        1,
+                        "A:Grabenhorst, Georg",
+                        1,
+                        "G:Jünger, Ernst (Sammlung Hans Peter des Coudres)",
+                        1,
+                        "G:Rilke-Archiv (Sammlung Paul Obermüller und Jean Gebser)",
+                        1,
+                        null,
+                        206
+                    ],
+                    "Datenbestand": [
+                        "Bibliotheksmaterialien",
+                        234,
+                        "Handschriften Einzelnachweise",
+                        2,
+                        "Bilder und Objekte",
+                        1,
+                        "Werke",
+                        1,
+                        null,
+                        0
+                    ],
+                    "Bibliographie": [
+                        null,
+                        238
+                    ],
+                    "entities": [
+                        "PE00034281",
+                        57,
+                        "KS00021741",
+                        28
+                    ]
+                },
+                "facet_ranges": {
+                    "Zeit": {
+                        "counts": [
+                            "1814-01-01T00:00:00Z",
+                            34,
+                            "1818-01-01T00:00:00Z",
+                            22,
+                            "1822-01-01T00:00:00Z",
+                            0,
+                            "1826-01-01T00:00:00Z",
+                            0,
+                            "1830-01-01T00:00:00Z",
+                            0,
+                            "1834-01-01T00:00:00Z",
+                            0,
+                            "1838-01-01T00:00:00Z",
+                            0,
+                            "1842-01-01T00:00:00Z",
+                            0,
+                            "1846-01-01T00:00:00Z",
+                            0,
+                            "1850-01-01T00:00:00Z",
+                            0,
+                            "1854-01-01T00:00:00Z",
+                            0,
+                            "1858-01-01T00:00:00Z",
+                            0,
+                            "1862-01-01T00:00:00Z",
+                            0,
+                            "1866-01-01T00:00:00Z",
+                            0,
+                            "1870-01-01T00:00:00Z",
+                            0,
+                            "1874-01-01T00:00:00Z",
+                            0,
+                            "1878-01-01T00:00:00Z",
+                            0,
+                            "1882-01-01T00:00:00Z",
+                            0,
+                            "1886-01-01T00:00:00Z",
+                            0,
+                            "1890-01-01T00:00:00Z",
+                            0,
+                            "1894-01-01T00:00:00Z",
+                            0,
+                            "1898-01-01T00:00:00Z",
+                            0,
+                            "1902-01-01T00:00:00Z",
+                            0,
+                            "1906-01-01T00:00:00Z",
+                            0,
+                            "1910-01-01T00:00:00Z",
+                            0,
+                            "1914-01-01T00:00:00Z",
+                            0,
+                            "1918-01-01T00:00:00Z",
+                            1,
+                            "1922-01-01T00:00:00Z",
+                            0,
+                            "1926-01-01T00:00:00Z",
+                            0,
+                            "1930-01-01T00:00:00Z",
+                            0,
+                            "1934-01-01T00:00:00Z",
+                            1,
+                            "1938-01-01T00:00:00Z",
+                            0,
+                            "1942-01-01T00:00:00Z",
+                            1,
+                            "1946-01-01T00:00:00Z",
+                            0,
+                            "1950-01-01T00:00:00Z",
+                            0,
+                            "1954-01-01T00:00:00Z",
+                            0,
+                            "1958-01-01T00:00:00Z",
+                            0,
+                            "1962-01-01T00:00:00Z",
+                            0,
+                            "1966-01-01T00:00:00Z",
+                            1,
+                            "1970-01-01T00:00:00Z",
+                            1,
+                            "1974-01-01T00:00:00Z",
+                            0,
+                            "1978-01-01T00:00:00Z",
+                            1,
+                            "1982-01-01T00:00:00Z",
+                            0,
+                            "1986-01-01T00:00:00Z",
+                            1,
+                            "1990-01-01T00:00:00Z",
+                            1,
+                            "1994-01-01T00:00:00Z",
+                            2,
+                            "1998-01-01T00:00:00Z",
+                            2,
+                            "2002-01-01T00:00:00Z",
+                            4,
+                            "2006-01-01T00:00:00Z",
+                            36,
+                            "2010-01-01T00:00:00Z",
+                            45,
+                            "2014-01-01T00:00:00Z",
+                            38,
+                            "2018-01-01T00:00:00Z",
+                            22,
+                            "2022-01-01T00:00:00Z",
+                            23,
+                            "2026-01-01T00:00:00Z",
+                            1
+                        ],
+                        "gap": "+4YEAR",
+                        "start": "1814-01-01T00:00:00Z",
+                        "end": "2030-01-01T00:00:00Z"
+                    }
+                },
+                "facet_intervals": [],
+                "facet_heatmaps": []
+            },
+            "highlighting": {
+                "AK01473291": {
+                    "display": [
+                        "Das Buch der \\ueeeeTitel\\ueeef und \\ueeeeUntertitel\\ueeef"
+                    ]
+                },
+                "AK01660464": [],
+                "AK01660467": [],
+                "AK01660470": [],
+                "AK01660468": [],
+                "HS00607623": [],
+                "AK00924225": [],
+                "AK00354188": [],
+                "AK01329748": [],
+                "AK01714133": [],
+                "AK01771600": [],
+                "AK00305670": [],
+                "AK01752911": [],
+                "AK00310130": [],
+                "AK00310132": [],
+                "AK01192778": [],
+                "AK01541758": [],
+                "AK01532018": [],
+                "AK01859789": [],
+                "AK01800318": [],
+                "AK00986274": [],
+                "AK00310119": [],
+                "AK00310142": [],
+                "AK00310144": [],
+                "AK00310145": []
+            }
+        }
+    }
+}

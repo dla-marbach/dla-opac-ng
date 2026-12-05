@@ -1,0 +1,288 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": [
+                "mySuggester",
+                "text"
+            ],
+            "suggest.q": "gottfried benn an ilse benn"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "mySuggester": {
+                    "gottfried benn an ilse benn": {
+                        "numFound": 0,
+                        "suggestions": []
+                    }
+                },
+                "text": {
+                    "gottfried benn an ilse benn": {
+                        "numFound": 50,
+                        "suggestions": [
+                            {
+                                "term": "ilse benn",
+                                "weight": 7086515158339959,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benno",
+                                "weight": 164849028822883,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benns",
+                                "weight": 8815899445850,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennett",
+                                "weight": 1879251292532,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benndorf",
+                                "weight": 1395620445189,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennewitz",
+                                "weight": 842899476797,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benning",
+                                "weight": 815263428378,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benny",
+                                "weight": 773809355748,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benn's",
+                                "weight": 677083186280,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennholdt",
+                                "weight": 663265162070,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benner",
+                                "weight": 428358750503,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benningen",
+                                "weight": 331632581035,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benninghoff",
+                                "weight": 331632581035,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennigsen",
+                                "weight": 317814556825,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennent",
+                                "weight": 207270363146,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benni",
+                                "weight": 179634314727,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennington",
+                                "weight": 165816290517,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennarône",
+                                "weight": 110544193678,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennecke",
+                                "weight": 110544193678,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benneckenstein",
+                                "weight": 110544193678,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benne",
+                                "weight": 96726169468,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennefeld",
+                                "weight": 96726169468,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennewiz",
+                                "weight": 96726169468,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benninghoven",
+                                "weight": 96726169468,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennwitz",
+                                "weight": 96726169468,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennata",
+                                "weight": 82908145258,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennet",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennis",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benn_gottfried",
+                                "weight": 55272096839,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benna",
+                                "weight": 55272096839,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennighof",
+                                "weight": 55272096839,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benninger",
+                                "weight": 55272096839,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennito",
+                                "weight": 55272096839,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennos",
+                                "weight": 55272096839,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennemann",
+                                "weight": 41454072629,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennbach",
+                                "weight": 27636048419,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benneckendorff",
+                                "weight": 27636048419,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benneder",
+                                "weight": 27636048419,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benneke",
+                                "weight": 27636048419,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benneker",
+                                "weight": 27636048419,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benneraig",
+                                "weight": 27636048419,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennert",
+                                "weight": 27636048419,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benneter",
+                                "weight": 27636048419,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benneth",
+                                "weight": 27636048419,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennhausen",
+                                "weight": 27636048419,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennings",
+                                "weight": 27636048419,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benningsen",
+                                "weight": 27636048419,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennison",
+                                "weight": 27636048419,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennno",
+                                "weight": 27636048419,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennoui",
+                                "weight": 27636048419,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,233 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": [
+                "mySuggester",
+                "text"
+            ],
+            "suggest.q": "corazar unzeiten 1993"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "mySuggester": {
+                    "corazar unzeiten 1993": {
+                        "numFound": 0,
+                        "suggestions": []
+                    }
+                },
+                "text": {
+                    "corazar unzeiten 1993": {
+                        "numFound": 39,
+                        "suggestions": [
+                            {
+                                "term": "1993",
+                                "weight": 409324422154725,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993,1",
+                                "weight": 1899978328847,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993,5",
+                                "weight": 138180242097,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.01.14",
+                                "weight": 138180242097,
+                                "payload": ""
+                            },
+                            {
+                                "term": "19930",
+                                "weight": 138180242097,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993ff",
+                                "weight": 138180242097,
+                                "payload": ""
+                            },
+                            {
+                                "term": "19931",
+                                "weight": 103635181573,
+                                "payload": ""
+                            },
+                            {
+                                "term": "19932",
+                                "weight": 103635181573,
+                                "payload": ""
+                            },
+                            {
+                                "term": "19939",
+                                "weight": 103635181573,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993,11",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993,12",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993,2",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993,3",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993,4",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993,6",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993,7",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993,9",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.03.08",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.03.18",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.05.03",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.05.13",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.07.01",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.08.15",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.08.23",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.09.16",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.09.20",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.1",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.10.18",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.10.21",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.11.15",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "19937",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "19938",
+                                "weight": 69090121048,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.1358",
+                                "weight": 34545060524,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.1359",
+                                "weight": 34545060524,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.1360",
+                                "weight": 34545060524,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.65",
+                                "weight": 34545060524,
+                                "payload": ""
+                            },
+                            {
+                                "term": "19933",
+                                "weight": 34545060524,
+                                "payload": ""
+                            },
+                            {
+                                "term": "19934",
+                                "weight": 34545060524,
+                                "payload": ""
+                            },
+                            {
+                                "term": "19935",
+                                "weight": 34545060524,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}
