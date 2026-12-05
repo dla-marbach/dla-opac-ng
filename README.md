@@ -115,6 +115,53 @@ task solr:stop solr:start
 
 Einmalig für einen Aufruf geht auch `task solr:start SOLR_UPSTREAM=…` (hat Vorrang vor `.devfiles/.env.local`).
 
+## Instant Search
+
+Die Trefferliste tauscht Treffer und Facetten ohne Neuladen der Seite aus: schon während der Eingabe im Suchfeld,
+bei Facetten, Blättern, Sortierung und Trefferzahl pro Seite. Ohne Suchbegriff zeigt sie alle Datensätze. Ohne
+JavaScript funktioniert die Suche wie gewohnt mit Seitenaufrufen.
+
+- Solr: Trefferlisten verwenden den Request-Handler `/instant` (Relevanzranking, Wortanfänge, Synonyme und
+  ausgeschlossene vertrauliche Datensätze sind dort fest eingestellt, siehe `config/solr/solrconfig.xml` in
+  dla-opac-transform). TYPO3 übergibt den Text im Suchfeld unverändert als `q` (keine Feldsyntax, kein Maskieren);
+  ausgewählte Namen und Werke aus der Autovervollständigung (`searchEntity_id_mv:<ID>`) und die übrigen Suchfelder
+  aus `queryFields` (z.B. Verknüpfungen der Detailansicht) kommen als `fq`, siehe
+  `SolrServiceProvider::createQueryForArguments()`.
+- [Resources/Public/JavaScript/instant-search.js](Resources/Public/JavaScript/instant-search.js) lädt zwei
+  Fragmente der Seite mit dem Such-Plugin: Seitentyp `2026120401` (Trefferzahl und Trefferliste, ohne Facetten)
+  und danach `2026120402` (Facetten und Relevante Namen und Werke, ohne Treffer), siehe
+  [Configuration/TypoScript/setup.ts](Configuration/TypoScript/setup.ts).
+- Ohne Proof-of-Work-Cookie antworten die Fragmente mit 403 und der Aufgabe als JSON; das JavaScript löst sie im
+  Hintergrund und wiederholt die Anfrage. Bei Solr-Fehlern (503) lädt es die Seite normal. Schlägt das Nachladen
+  während der Eingabe fehl, bleibt die bisherige Trefferliste stehen.
+- Während des Nachladens trägt `#content-area` das Attribut `aria-busy="true"` (für Tests: darauf warten statt
+  auf `networkidle`).
+- Eine neue Suche behält die ausgewählten Facetten; „alle Filter zurücksetzen“ entfernt sie, das X im Suchfeld
+  leert nur den Suchbegriff.
+- Startseite des Katalogs (`mainPageUid`, z.B. `/katalog`, indexiert): Das Plugin DlaStart zeigt den Kopf mit
+  Suchschlitz ohne Solr-Anfrage. Die redaktionellen Inhalte der Seite darunter (`settings.startContentSelector`,
+  in Produktion DCEs in `section.content-index`) übernimmt das JavaScript in den Startzustand neben die Facetten,
+  die erst per Fragment geladen werden (keine Facettenlinks im HTML für Suchmaschinen). Beim Suchen wechselt die
+  Seite ohne Neuladen auf die Trefferliste (`indexPageUid`, per History API), ohne Suchbegriff und Filter wieder
+  zurück; Titel, Brotkrümelnavigation und Sprachumschalter folgen. Links auf die Startseite mit Suchparametern
+  leiten mit 301 auf die Trefferliste weiter, die Trefferliste ohne Parameter mit 302 auf die Startseite.
+  Lokal enthält die Seite `Katalog` zwei HTML-Inhaltselemente in Spalte 1 als Ersatz für die DCEs, dazu englische
+  Übersetzungen der Katalogseiten unter `/en/catalogue` (wie im Produktivsystem).
+- Vorfilter über dem Suchfeld entfallen (Einschränkungen über die Facetten); die erweiterte Suche ist ein Panel
+  unter dem Suchschlitz, ihre Felder (`settings.extendedSearch`) wirken als Filter.
+- Unter dem Suchschlitz schlägt die Zeile „Namen & Werke“ passende Normdaten als Chips vor (Autovervollständigung,
+  per Tastatur mit Pfeil runter erreichbar); die Liste von jquery.tokeninput.js ist abgeschaltet. Bei mehreren
+  Wörtern fragt das JavaScript parallel auch nur das letzte Wort ab und nimmt dessen Vorschläge, wenn der ganze
+  Text keine Namen und Werke liefert („rilke kaf“ → Kafka).
+- Statt Blättern hängt „Mehr laden“ die nächste Seite an die Trefferliste an (bis `maxResultWindow`). Zurück aus
+  der Detailansicht oder nach Neuladen stellt das JavaScript die geladene Länge und die Scrollposition wieder her
+  (History-State). Ohne JavaScript bleibt das Blättern.
+- Auf schmalen Bildschirmen (bis 640 px) öffnet „Filter“ in der Werkzeugzeile die Facetten als Seitenleiste von
+  rechts (schließen mit ×, Escape, Klick daneben oder „N Treffer anzeigen“). Im Startzustand stehen die Facetten
+  weiter unter den redaktionellen Inhalten.
+- Zahlen formatiert das JavaScript in der Sprache der Seite (`data-instant-locale` aus dem XLIFF-Schlüssel
+  `search.locale`), weil das Site-Package auch auf englischen Seiten `<html lang="de">` ausgibt.
+
 ## Tests
 
 ### Playwright
@@ -177,7 +224,7 @@ Für eine TYPO3-Version, bei der das nicht mehr genügt, muss der Dump manuell n
 3. Menü Page: Neue Seite auf Start ziehen und `Katalog` nennen
 
   * Katalog anklicken und "Create new content" auswählen
-  * Reiter Plugins: "DlaStart" auswählen
+  * Reiter Plugins: "DlaStart" auswählen (Startzustand der Instant Search, siehe [Instant Search](#instant-search))
   * Speichern
   * Kontextmenü im Seitenbaum für diese Seite aufrufen und Enable auswählen
 
@@ -216,6 +263,9 @@ Für eine TYPO3-Version, bei der das nicht mehr genügt, muss der Dump manuell n
   * Edit the whole Typoscript record
   * Reiter Advanced Options / Include TypoScript sets auswählen: Alle Fluid Items und "Find configuration for DLA Catalog (dla_opac_ng)"
   * Reiter General im Bereich Setup einfügen:
+
+    `site.min.css` ist eine Kopie des Stylesheets der Website (Site-Package, nicht in diesem Repository), damit
+    die lokale Instanz wie die Produktion aussieht; bei Änderungen an der Website von dort aktualisieren.
 
     ```
     page.5 > // Flux-Renderer überschreiben, sonst Ausgabe doppelt

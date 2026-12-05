@@ -1,0 +1,493 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Dreigroschenoper",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 560,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "display": "Dreigroschenoper",
+                        "id": "AK01870295",
+                        "displayName": "Weill, Kurt (1900-1950); Brecht, Bertolt (1898-1956)",
+                        "filterMedium_mv": [
+                            "Schallplatte"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Germany : Vintage, 1974 - 1 Schallplatte"
+                    },
+                    {
+                        "display": "Zur Dreigroschenoper",
+                        "id": "AK00172650",
+                        "displayName": "Adorno, Theodor W. (1903-1969); Reiniger, Lotte (1899-1981)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Die Musik : Monatsschrift. - 21 (19[28/]29), 6 (März). - Seite 424-428"
+                    },
+                    {
+                        "displayAddition1": "[Frankfurt] : HR",
+                        "display": "Die Dreigroschenoper",
+                        "id": "AK00147843",
+                        "displayName": "Brecht, Bertolt (1898-1956); Weill, Kurt (1900-1950); Dresp, Wolf; Lauterbach, Ulrich; Tappert, Horst (1923-2008); Trenk-Trebitsch, Willy (1902-1983); Hatheyer, Heidemarie (1918-1990)",
+                        "digitalObject_display_mv": [
+                            "tts-ed-101-m01-s01-t01-v01.wav",
+                            "tts-ed-102-m01-s01-t01-v01.wav"
+                        ],
+                        "filterMedium_mv": [
+                            "Audiokassette",
+                            "Audiodatei"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "usageRestrictionNote": "Bitte wählen Sie über den Reiter 'Details' ein Heft oder einen Band aus (über den Link Enthaltene Bände und Hefte).",
+                        "digitalObject_id_mv": [
+                            "MM01564171",
+                            "MM01564172"
+                        ]
+                    },
+                    {
+                        "display": "Die Dreigroschenoper",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK00568726",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "displayName": "Pabst, Georg Wilhelm (1885-1967); Brecht, Bertolt (1898-1956); Weill, Kurt (1900-1950); Lania, Leo (1896-1961); Vajda, Ladislaus; Balázs, Béla (1884-1949); Weinberg, Herman G.; Forster, Rudolf (1884-1968); Mackeben, Theo (1897-1953); Neher, Carola (1900-1942); Schünzel, Reinhold (1888-1954); Lenya, Lotte (1898-1981)",
+                        "displayAddition1": "[Berlin] : Absolut Medien, 2008 - 2 DVD-Videos (203 Min.)"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Dramen - Hörspieled. : [Werke Sammlung]. \\ Bertolt Brecht. Einf. von Wolfgang Höbel. Sprecher: Elisabeth Schwarz, Ernst Jacobi, Günther Lüders .... - [Berlin] : Der Audio Verlag, 2006 - 10 CDs (646 Min.)",
+                        "display": "Die Dreigroschenoper",
+                        "id": "AK00331960",
+                        "displayName": "Brecht, Bertolt (1898-1956); Dirichs, Ursula; Eichhorn, Werner; Goguel, Hans; Dresp, Wolf; Weill, Kurt (1900-1950); Lauterbach, Ulrich",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Der gespaltene Horizont : Niederschriften eines Außenseiters. - (1964), Seite 264-271",
+                        "display": "Dreigroschenoper : [Brecht]",
+                        "id": "AK00657710",
+                        "displayName": "Weissenborn, Günther",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Die Dreigroschenoper",
+                        "id": "AK00275558",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "filterMedium_mv": [
+                            "Videokassette"
+                        ],
+                        "displayName": "Weill, Kurt (1900-1950); Brecht, Bertolt (1898-1956); Giesing, Dieter (1934-2026); Boysen, Rolf (1920-2014); Buhre, Traugott (1929-2009); Trowe, Gisela (1922-2010); Burike, Ewald; Deutsches Schauspielhaus <Hamburg>",
+                        "displayAddition1": "[Mainz] : ZDF, 1972 - 1 Videokassette (VHS, 117 Min.)"
+                    },
+                    {
+                        "display": "Die Dreigroschenoper",
+                        "id": "AK01357483",
+                        "displayName": "Brecht, Bertolt (1898-1956); Wilms, André; Weill, Kurt (1900-1950); Neuhäuser, Karin (1955-); Koch, Wolfram; Icks, Sascha; Schauspiel Frankfurt (1902-1944)",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "Bonn : Lingua Video, 2007 - 1 DVD-Video (128 Min.)"
+                    },
+                    {
+                        "display": "Die Dreigroschenoper",
+                        "id": "AK01325688",
+                        "displayName": "Brecht, Bertolt (1898-1956)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Die berühmtesten Dramen der Welt - für die Gegenwart bearbeitet und gekürzt. - (2010)"
+                    },
+                    {
+                        "display": "Die Dreigroschenoper",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK01335678",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "displayName": "Klein, Günther; Becker, Ben (1964-); Hassenfratz, Felix",
+                        "displayAddition1": "[Mainz] : ZDF, 2012 - 1 DVD-Video (55 Min.)"
+                    },
+                    {
+                        "display": "Die Dreigroschenoper",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK01542059",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "displayName": "Jürgens, Curd (1915-1982); Knef, Hildegard (1925-2002); Fröbe, Gert (1913-1988); Staudte, Wolfgang (1906-1984); Weisenborn, Günther (1902-1969); Brecht, Bertolt (1898-1956); Weill, Kurt (1900-1950)",
+                        "displayAddition1": "[Walluf] : Filmverlag Fernsehjuwelen, ©2016 - 1 DVD-Video (117 min)"
+                    },
+                    {
+                        "display": "Die Dreigroschenoper - Auszüge",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "id": "AK00832730",
+                        "filterMedium_mv": [
+                            "Schallplatte"
+                        ],
+                        "displayName": "Weill, Kurt (1900-1950); Brecht, Bertolt (1898-1956); Gerron, Kurt (1897-1944); Lenya, Lotte (1898-1981); Ponto, Erich (1884-1957)",
+                        "displayAddition1": "Berlin : VEB Dt. Schallpl., Eterna, 1989 - 1 Schallpl."
+                    },
+                    {
+                        "display": "Die Dreigroschenoper. - [1].",
+                        "id": "AK00147844",
+                        "displayName": "Brecht, Bertolt (1898-1956); Weill, Kurt (1900-1950); Dresp, Wolf; Lauterbach, Ulrich; Tappert, Horst (1923-2008); Trenk-Trebitsch, Willy (1902-1983); Hatheyer, Heidemarie (1918-1990)",
+                        "digitalObject_display_mv": [
+                            "tts-ed-101-m01-s01-t01-v01.wav"
+                        ],
+                        "filterMedium_mv": [
+                            "Audiokassette",
+                            "Audiodatei"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "[Frankfurt] : HR, 1967 - 1 Tonkassette (DAT, 75 Min.)",
+                        "digitalObject_id_mv": [
+                            "MM01564171"
+                        ]
+                    },
+                    {
+                        "display": "Die Dreigroschenoper. - [2].",
+                        "id": "AK00147845",
+                        "displayName": "Brecht, Bertolt (1898-1956); Weill, Kurt (1900-1950); Dresp, Wolf; Lauterbach, Ulrich; Tappert, Horst (1923-2008); Trenk-Trebitsch, Willy (1902-1983); Hatheyer, Heidemarie (1918-1990)",
+                        "digitalObject_display_mv": [
+                            "tts-ed-102-m01-s01-t01-v01.wav"
+                        ],
+                        "filterMedium_mv": [
+                            "Audiokassette",
+                            "Audiodatei"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "[Frankfurt] : HR, 1967 - 1 Tonkassette (DAT, 66 Min.)",
+                        "digitalObject_id_mv": [
+                            "MM01564172"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Neue deutsche Blätter : Monatsschr. für Literatur u. Kritik. - 2 (1934/35), Seite 189-190",
+                        "display": "Dreigroschenoper in Prag",
+                        "id": "AK00657725",
+                        "displayName": "Weiskopf, Franz Carl (1900-1955)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "[Hamburg] : Polydor, 2006 - 2 CDs (125 Min.)",
+                        "display": "Die Dreigroschenoper - Gesamtaufnahme",
+                        "id": "AK00305627",
+                        "displayName": "Weill, Kurt (1900-1950); Brecht, Bertolt (1898-1956); Clarin, Hans (1929-2005); Baal, Karin (1940-2024); Degenhardt, Franz Josef (1931-2011); Vock, Harald; Last, James (1929-)",
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "display": "[Weill, Kurt <1900-1950>. Die Dreigroschenoper (Musiktheater : 1928)] Kleine Dreigroschenoper für Blasorchester : (Suite aus der «Dreigroschenoper»)",
+                        "id": "AK01881784",
+                        "displayName": "Weill, Kurt (1900-1950); Atherton, David (1944-); Bell, Sebastian; Williams, Averil; Lamb, Anthony; London Sinfonietta",
+                        "filterMedium_mv": [
+                            "Schallplatte",
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Erschienen in: [Weill, Kurt <1900-1950>. Die Dreigroschenoper (Musiktheater : 1928)] Kleine Dreigroschenmusik für Blasorchester : (Suite aus der Dreigroschenoper) : [Textsammlung (Anthologie u.a.m.)].. - [Hamburg] : Polydor International GmbH, [1976] - 1 Schallplatte"
+                    },
+                    {
+                        "display": "[Weill, Kurt <1900-1950>. Die Dreigroschenoper (Musiktheater : 1928)] Die Dreigroschenoper",
+                        "id": "AK01844578",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "displayName": "Weill, Kurt (1900-1950); Brecht, Bertolt (1898-1956); Rosvaenge, Helge (1897-1972); Adler, F. Charles (1889-1959); Staatsoper <Wien> / Chor; Staatsoper <Wien> / Orchester",
+                        "displayAddition1": "Wien : Polygram GesmbH, 1988 - 1 CD (58:09 min)"
+                    },
+                    {
+                        "display": "[Weill, Kurt <1900-1950>. Die Dreigroschenoper (Musiktheater : 1928)] Die Dreigroschenoper",
+                        "id": "AK01847369",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "displayName": "Weill, Kurt (1900-1950); Brecht, Bertolt (1898-1956); Kollo, René (1937-); Mauceri, John (1945-); RIAS-Kammerchor <Berlin>; Rundfunk im Amerikanischen Sektor Berlins / Symphonie-Orchester",
+                        "displayAddition1": "London : The Decca Record Company Limited, 1990 - 1 CD (74:07 min)"
+                    },
+                    {
+                        "display": "[Weill, Kurt <1900-1950>. Die Dreigroschenoper (Musiktheater : 1928)] Die Dreigroschenoper",
+                        "id": "AK01853625",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "displayName": "Weill, Kurt (1900-1950); Brecht, Bertolt (1898-1956); Brammer, Dieter (1925-1996); Rennert, Wolfgang (1922-2012); Städtische Bühnen <Frankfurt, Main> / Oper / Chor; Oper Frankfurt. Orchester",
+                        "displayAddition1": "[Hamburg] : Philips, [1990] - 1 CD (56:54 min)"
+                    },
+                    {
+                        "display": "[Weill, Kurt <1900-1950>. Die Dreigroschenoper (Musiktheater : 1928)] Die Dreigroschenoper",
+                        "id": "AK01880362",
+                        "displayName": "Brecht, Bertolt (1898-1956); Weill, Kurt (1900-1950); Kaiser, Wolf (1916-1992); Naumann, Günter; Berliner Ensemble. Orchester",
+                        "filterMedium_mv": [
+                            "Audiokassette",
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Erschienen in: Bertholt Brecht : eine Auswahl : historische Aufnahmen : [Werke Sammlung]. \\ Zusammenstellung: Isot Kilian. - Berlin : VEB Deutsche Schallplatten, [1986?] - 6 Audiokassetten"
+                    },
+                    {
+                        "display": "Die Songs der Dreigroschenoper",
+                        "id": "AK00092334",
+                        "displayName": "Brecht, Bertolt (1898-1956)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Berlin : Kiepenheuer, 1928 - 26 Seiten"
+                    },
+                    {
+                        "display": "Songs aus der Dreigroschenoper",
+                        "id": "AK00092335",
+                        "displayName": "Brecht, Bertolt (1898-1956); Stabenau, Friedrich",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Berlin : Weiss, 1949 - 63 Seiten"
+                    },
+                    {
+                        "display": "Die Dreigroschenoper - [Klavierausz.] : [Musikalia]",
+                        "id": "AK00122663",
+                        "displayName": "Weill, Kurt (1900-1950)",
+                        "filterMedium_mv": [
+                            "Noten",
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Berlin : Ullstein, c 1929 - 16 Seiten"
+                    },
+                    {
+                        "display": "Brechts Dreigroschenoper - 1. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00566797",
+                        "displayName": "Hecht, Werner (1926-2017)",
+                        "displayAddition1": "Frankfurt am Main : Suhrkamp, 1985 - 313 Seiten"
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK01870295": {
+                    "display": [
+                        "\\ueeeeDreigroschenoper\\ueeef"
+                    ]
+                },
+                "AK00172650": {
+                    "display": [
+                        "Zur \\ueeeeDreigroschenoper\\ueeef"
+                    ]
+                },
+                "AK00147843": {
+                    "display": [
+                        "Die \\ueeeeDreigroschenoper\\ueeef"
+                    ]
+                },
+                "AK00568726": {
+                    "display": [
+                        "Die \\ueeeeDreigroschenoper\\ueeef"
+                    ]
+                },
+                "AK00331960": {
+                    "display": [
+                        "Die \\ueeeeDreigroschenoper\\ueeef"
+                    ]
+                },
+                "AK00657710": {
+                    "display": [
+                        "\\ueeeeDreigroschenoper\\ueeef : [Brecht]"
+                    ]
+                },
+                "AK00275558": {
+                    "display": [
+                        "Die \\ueeeeDreigroschenoper\\ueeef"
+                    ]
+                },
+                "AK01357483": {
+                    "display": [
+                        "Die \\ueeeeDreigroschenoper\\ueeef"
+                    ]
+                },
+                "AK01325688": {
+                    "display": [
+                        "Die \\ueeeeDreigroschenoper\\ueeef"
+                    ]
+                },
+                "AK01335678": {
+                    "display": [
+                        "Die \\ueeeeDreigroschenoper\\ueeef"
+                    ]
+                },
+                "AK01542059": {
+                    "display": [
+                        "Die \\ueeeeDreigroschenoper\\ueeef"
+                    ]
+                },
+                "AK00832730": {
+                    "display": [
+                        "Die \\ueeeeDreigroschenoper\\ueeef - Auszüge"
+                    ]
+                },
+                "AK00147844": {
+                    "display": [
+                        "Die \\ueeeeDreigroschenoper\\ueeef. - [1]."
+                    ]
+                },
+                "AK00147845": {
+                    "display": [
+                        "Die \\ueeeeDreigroschenoper\\ueeef. - [2]."
+                    ]
+                },
+                "AK00657725": {
+                    "display": [
+                        "\\ueeeeDreigroschenoper\\ueeef in Prag"
+                    ]
+                },
+                "AK00305627": {
+                    "display": [
+                        "Die \\ueeeeDreigroschenoper\\ueeef - Gesamtaufnahme"
+                    ]
+                },
+                "AK01881784": {
+                    "displayAddition1": [
+                        "Erschienen in: [Weill, Kurt <1900-1950>. Die \\ueeeeDreigroschenoper\\ueeef (Musiktheater : 1928)] Kleine Dreigroschenmusik für Blasorchester : (Suite aus der \\ueeeeDreigroschenoper\\ueeef) : [Textsammlung (Anthologie u.a.m.)].. - [Hamburg] : Polydor International GmbH, [1976] - 1 Schallplatte"
+                    ],
+                    "display": [
+                        "[Weill, Kurt <1900-1950>. Die \\ueeeeDreigroschenoper\\ueeef (Musiktheater : 1928)] Kleine \\ueeeeDreigroschenoper\\ueeef für Blasorchester : (Suite aus der «\\ueeeeDreigroschenoper\\ueeef»)"
+                    ]
+                },
+                "AK01844578": {
+                    "display": [
+                        "[Weill, Kurt <1900-1950>. Die \\ueeeeDreigroschenoper\\ueeef (Musiktheater : 1928)] Die \\ueeeeDreigroschenoper\\ueeef"
+                    ]
+                },
+                "AK01847369": {
+                    "display": [
+                        "[Weill, Kurt <1900-1950>. Die \\ueeeeDreigroschenoper\\ueeef (Musiktheater : 1928)] Die \\ueeeeDreigroschenoper\\ueeef"
+                    ]
+                },
+                "AK01853625": {
+                    "display": [
+                        "[Weill, Kurt <1900-1950>. Die \\ueeeeDreigroschenoper\\ueeef (Musiktheater : 1928)] Die \\ueeeeDreigroschenoper\\ueeef"
+                    ]
+                },
+                "AK01880362": {
+                    "display": [
+                        "[Weill, Kurt <1900-1950>. Die \\ueeeeDreigroschenoper\\ueeef (Musiktheater : 1928)] Die \\ueeeeDreigroschenoper\\ueeef"
+                    ]
+                },
+                "AK00092334": {
+                    "display": [
+                        "Die Songs der \\ueeeeDreigroschenoper\\ueeef"
+                    ]
+                },
+                "AK00092335": {
+                    "display": [
+                        "Songs aus der \\ueeeeDreigroschenoper\\ueeef"
+                    ]
+                },
+                "AK00122663": {
+                    "display": [
+                        "Die \\ueeeeDreigroschenoper\\ueeef - [Klavierausz.] : [Musikalia]"
+                    ]
+                },
+                "AK00566797": {
+                    "display": [
+                        "Brechts \\ueeeeDreigroschenoper\\ueeef - 1. Aufl."
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,782 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "schiller",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "filterAuthorityRole_mv:(\"Schiller, Friedrich von (1759-1805)␝Verfasser/Urheber\")",
+                "filterLanguageType_mv:(\"Deutsch␝Original\")"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 6748,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "display": "Maria Stuart : ein Trauerspiel",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00263183",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Schiller, Friedrich von (1759-1805)",
+                        "displayAddition1": "Stuttgart ; Tübingen : Cotta, 1846 - 201 Seiten",
+                        "item_provenance_mv": [
+                            false,
+                            true
+                        ]
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Elisabetha Dorothea [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00242238",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Elisabetha Dorothea (1732-1802) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00242238"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00242238/?media_access=public&media_license=CC0&media_thumbnail=HS_00242238_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "08.01.1796",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00242238/files/images/HS_00242238_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569285"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Elisabetha Dorothea [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00242240",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Elisabetha Dorothea (1732-1802) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00242240"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00242240/?media_access=public&media_license=CC0&media_thumbnail=HS_00242240_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "21.11.1794",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00242240/files/images/HS_00242240_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569286"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Elisabetha Dorothea [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00242242",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Elisabetha Dorothea (1732-1802) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00242242"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00242242/?media_access=public&media_license=CC0&media_thumbnail=HS_00242242_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "08.11.1793",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00242242/files/images/HS_00242242_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569287"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Elisabetha Dorothea [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00242248",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Elisabetha Dorothea (1732-1802) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00242248"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00242248/?media_access=public&media_license=CC0&media_thumbnail=HS_00242248_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "26.06.1790",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00242248/files/images/HS_00242248_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569290"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Elisabetha Dorothea [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00242251",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Elisabetha Dorothea (1732-1802) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00242251"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00242251/?media_access=public&media_license=CC0&media_thumbnail=HS_00242251_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "13.05.1790",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00242251/files/images/HS_00242251_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569291"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Elisabetha Dorothea [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00242262",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Elisabetha Dorothea (1732-1802) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00242262"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00242262/?media_access=public&media_license=CC0&media_thumbnail=HS_00242262_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "19.11.1782",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00242262/files/images/HS_00242262_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569296"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Archiv für Litteraturgeschichte. - 10 (1881), Seite 218-219",
+                        "display": "Ein unbekannter Brief Schillers an seine Frau. [v. 1. Jun. 1800.] Mitgeth. v. Wilhelm Arndt",
+                        "id": "AK00278192",
+                        "displayName": "Schiller, Friedrich von (1759-1805)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Schillers Liebesfrühling : Aus seinem Briefwechsel mit Lotte während der Brautzeit",
+                        "id": "AK00278209",
+                        "displayName": "Schiller, Friedrich von (1759-1805); Schiller, Friedrich von (1759-1805); Schiller, Charlotte von (1766-1826); Schiller, Friedrich von (1759-1805); Schiller, Charlotte von (1766-1826)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Leipzig : Amelang, 1990 - 111 Seiten"
+                    },
+                    {
+                        "display": "Schiller an Lotte",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00278213",
+                        "displayName": "Schiller, Friedrich von (1759-1805); Schiller, Friedrich von (1759-1805); Schiller, Charlotte von (1766-1826)",
+                        "displayAddition1": "Berlin [u.a.] : Harz, 1923 - 112 Seiten"
+                    },
+                    {
+                        "display": "Schiller und Lotte : Montag den 31. Oktober 1910 im kleinen Tonhallesaal : [Programmheft]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00278335",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Schiller, Friedrich von (1759-1805)",
+                        "displayAddition1": "Zürich : Frank, 1910 - 14 Seiten"
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Charlotte von [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00171031",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Charlotte von (1766-1826) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00171031"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00171031/?media_access=public&media_license=CC0&media_thumbnail=HS_00171031_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "13.08.1802",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00171031/files/images/HS_00171031_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569241"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "display": "Schiller, Friedrich von: Das Reich der Schatten [Gedichte]",
+                        "displayAddition2": "COTTA:Manuskripte - [Bestand des Cotta-Archivs, Archiv]",
+                        "id": "HS00496931",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "1795"
+                    },
+                    {
+                        "display": "Schiller, Friedrich von: Der Abend [Gedichte]",
+                        "id": "HS00496958",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]",
+                        "displayAddition2": "COTTA:Manuskripte - [Bestand des Cotta-Archivs, Archiv]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "display": "Schiller, Friedrich von: Die Priesterinnen der Sonne [Gedichte]",
+                        "id": "HS00496974",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]",
+                        "displayAddition2": "COTTA:Manuskripte - [Bestand des Cotta-Archivs, Archiv]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Johann Caspar [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00242236",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Johann Caspar (1723-1796) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00242236"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00242236/?media_access=public&media_license=CC0&media_thumbnail=HS_00242236_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "21.03.1796",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00242236/files/images/HS_00242236_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569284"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Johann Caspar [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00242245",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Johann Caspar (1723-1796) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00242245"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00242245/?media_access=public&media_license=CC0&media_thumbnail=HS_00242245_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "29.12.1790",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00242245/files/images/HS_00242245_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569288"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Johann Caspar [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00242246",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Johann Caspar (1723-1796) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00242246"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00242246/?media_access=public&media_license=CC0&media_thumbnail=HS_00242246_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "26.10.1790",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00242246/files/images/HS_00242246_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569289"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Johann Caspar [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00242254",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Johann Caspar (1723-1796) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00242254"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00242254/?media_access=public&media_license=CC0&media_thumbnail=HS_00242254_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "10.03.1790",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00242254/files/images/HS_00242254_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569292"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Johann Caspar [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00242256",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Johann Caspar (1723-1796) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00242256"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00242256/?media_access=public&media_license=CC0&media_thumbnail=HS_00242256_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "04.02.1790",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00242256/files/images/HS_00242256_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569293"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Johann Caspar [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00242257",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Johann Caspar (1723-1796) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00242257"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00242257/?media_access=public&media_license=CC0&media_thumbnail=HS_00242257_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "13.01.1790",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00242257/files/images/HS_00242257_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569294"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Johann Caspar [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00242258",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Johann Caspar (1723-1796) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00242258"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00242258/?media_access=public&media_license=CC0&media_thumbnail=HS_00242258_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "07.01.1790",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00242258/files/images/HS_00242258_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569295"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Elisabetha Dorothea [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00242264",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Elisabetha Dorothea (1732-1802) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00242264"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00242264/?media_access=public&media_license=CC0&media_thumbnail=HS_00242264_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "08.10.1799",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00242264/files/images/HS_00242264_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569297"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Elisabetha Dorothea [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00242265",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Elisabetha Dorothea (1732-1802) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00242265"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00242265/?media_access=public&media_license=CC0&media_thumbnail=HS_00242265_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "19.09.1796",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00242265/files/images/HS_00242265_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569298"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "filterDigital": true,
+                        "display": "Schiller, Friedrich von an Schiller, Charlotte von [Briefe]",
+                        "displayAddition2": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "id": "HS00242267",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Verfasser/in]; Schiller, Charlotte von (1766-1826) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "HS00242267"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00242267/?media_access=public&media_license=CC0&media_thumbnail=HS_00242267_0001.tif"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "13.10.1788",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00242267/files/images/HS_00242267_0001.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01569300"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK00263183": {
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805)"
+                    ]
+                },
+                "HS00242238": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Elisabetha Dorothea [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Elisabetha Dorothea (1732-1802) [Adressat/in]"
+                    ]
+                },
+                "HS00242240": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Elisabetha Dorothea [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Elisabetha Dorothea (1732-1802) [Adressat/in]"
+                    ]
+                },
+                "HS00242242": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Elisabetha Dorothea [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Elisabetha Dorothea (1732-1802) [Adressat/in]"
+                    ]
+                },
+                "HS00242248": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Elisabetha Dorothea [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Elisabetha Dorothea (1732-1802) [Adressat/in]"
+                    ]
+                },
+                "HS00242251": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Elisabetha Dorothea [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Elisabetha Dorothea (1732-1802) [Adressat/in]"
+                    ]
+                },
+                "HS00242262": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Elisabetha Dorothea [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Elisabetha Dorothea (1732-1802) [Adressat/in]"
+                    ]
+                },
+                "AK00278192": {
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805)"
+                    ]
+                },
+                "AK00278209": {
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805); \\ueeeeSchiller\\ueeef, Friedrich von (1759-1805); \\ueeeeSchiller\\ueeef, Charlotte von (1766-1826); \\ueeeeSchiller\\ueeef, Friedrich von (1759-1805); \\ueeeeSchiller\\ueeef, Charlotte von (1766-1826)"
+                    ]
+                },
+                "AK00278213": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef an Lotte"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805); \\ueeeeSchiller\\ueeef, Friedrich von (1759-1805); \\ueeeeSchiller\\ueeef, Charlotte von (1766-1826)"
+                    ]
+                },
+                "AK00278335": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef und Lotte : Montag den 31. Oktober 1910 im kleinen Tonhallesaal : [Programmheft]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805)"
+                    ]
+                },
+                "HS00171031": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Charlotte von [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Charlotte von (1766-1826) [Adressat/in]"
+                    ]
+                },
+                "HS00496931": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von: Das Reich der Schatten [Gedichte]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]"
+                    ]
+                },
+                "HS00496958": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von: Der Abend [Gedichte]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]"
+                    ]
+                },
+                "HS00496974": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von: Die Priesterinnen der Sonne [Gedichte]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]"
+                    ]
+                },
+                "HS00242236": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Johann Caspar [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Johann Caspar (1723-1796) [Adressat/in]"
+                    ]
+                },
+                "HS00242245": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Johann Caspar [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Johann Caspar (1723-1796) [Adressat/in]"
+                    ]
+                },
+                "HS00242246": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Johann Caspar [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Johann Caspar (1723-1796) [Adressat/in]"
+                    ]
+                },
+                "HS00242254": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Johann Caspar [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Johann Caspar (1723-1796) [Adressat/in]"
+                    ]
+                },
+                "HS00242256": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Johann Caspar [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Johann Caspar (1723-1796) [Adressat/in]"
+                    ]
+                },
+                "HS00242257": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Johann Caspar [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Johann Caspar (1723-1796) [Adressat/in]"
+                    ]
+                },
+                "HS00242258": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Johann Caspar [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Johann Caspar (1723-1796) [Adressat/in]"
+                    ]
+                },
+                "HS00242264": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Elisabetha Dorothea [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Elisabetha Dorothea (1732-1802) [Adressat/in]"
+                    ]
+                },
+                "HS00242265": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Elisabetha Dorothea [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Elisabetha Dorothea (1732-1802) [Adressat/in]"
+                    ]
+                },
+                "HS00242267": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von an \\ueeeeSchiller\\ueeef, Charlotte von [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Verfasser/in]; \\ueeeeSchiller\\ueeef, Charlotte von (1766-1826) [Adressat/in]"
+                    ]
+                }
+            }
+        }
+    }
+}

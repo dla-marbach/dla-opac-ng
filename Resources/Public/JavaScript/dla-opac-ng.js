@@ -1,5 +1,4 @@
 const PLUGIN_PATH = '/find/opac/id/';
-const START_PLUGIN_PATH = '/katalog-ng/';
 
 // mobile label switch
 $(document).ready(function(){
@@ -13,29 +12,30 @@ $(document).ready(function(){
     }
 });
 
-$(document).ready(function(){
-    initDatepickerExtSearch();
+// Seitenwechsel innerhalb der Trefferliste (Sortierung, Trefferzahl); übernimmt bei aktiver
+// Instant Search (instant-search.js) den Austausch ohne Neuladen der Seite
+function dlaNavigate(uri) {
+    if (window.DlaInstantSearch && window.DlaInstantSearch.navigate(uri)) {
+        return;
+    }
+    window.location.href = uri;
+}
+
+// Handler für Trefferliste und Facetten per Delegation, damit sie auch nach dem Austausch durch die
+// Instant Search greifen
+$(document).on('click', '[data-facet-toggle]', function(){
+    $(this).closest(".ctg-facet").find(".facetList").toggle();
+    $(this).find(".icon").toggleClass("bel-pfeil-u01 bel-pfeil-o01");
 });
 
-$(document).ready(function(){
-    $("[data-facet-toggle]").click(function(){
-        $(this).closest(".ctg-facet").find(".facetList").toggle();
-        $(this).find(".icon").toggleClass("bel-pfeil-u01 bel-pfeil-o01");
-    });
+$(document).on('click', '[data-details-toggle]', function(){
+    $(this).closest(".ctg-ri-actions").siblings(".ctg-ri-details").toggle();
+    $(this).find(".icon").toggleClass("bel-pfeil-u01 bel-pfeil-o01");
 });
 
-$(document).ready(function(){
-    $("[data-details-toggle]").click(function(){
-        $(this).closest(".ctg-ri-actions").siblings(".ctg-ri-details").toggle();
-        $(this).find(".icon").toggleClass("bel-pfeil-u01 bel-pfeil-o01");
-    });
-});
-
-$(document).ready(function(){
-    $("[data-sort]").change(function(){
-        var uri = $(document).find("#sortUri"+$(this).find(":selected").index()).attr('uri');
-        $(location).attr('href',uri);
-    });
+$(document).on('change', '[data-sort]', function(){
+    var uri = $(document).find("#sortUri"+$(this).find(":selected").index()).attr('uri');
+    dlaNavigate(uri);
 });
 
 $(document).ready(function(){
@@ -50,30 +50,39 @@ $(document).ready(function(){
     });
 });
 
-// reset search
+// Suchschlitz leeren (Text und ausgewählte Namen und Werke). Auf der Trefferliste sucht instant-search.js
+// daraufhin neu (change am Suchfeld), die Facetten bleiben erhalten; ohne JavaScript führt der Link zur leeren Suche.
 $(document).ready(function(){
-    if ($('.token-input-input-token input').val() != '') {
-        $('.reset-search-icon').css('display', 'inline-block');
+    var $field = $('.searchForm .inputType-text');
+    function updateResetIcon() {
+        var hasInput = $('.token-input-input-token input').val() || $('.token-input-token').length > 0;
+        $('.reset-search-icon').css('display', hasInput ? 'inline-block' : '');
     }
+    // Anfangszustand setzt Form.html: jquery.tokeninput.js füllt das Suchfeld erst nach diesem Handler
+    $(document).on('input', '.token-input-input-token input', updateResetIcon);
+    $field.on('change', updateResetIcon);
     $('.reset-search-icon').on('click', function (e) {
         e.preventDefault();
-        $('.token-input-input-token input').val('');
+        if ($field.data('tokenInputObject')) {
+            $field.tokenInput('clear');
+        }
+        $('.token-input-input-token input').val('').trigger('focus');
+        updateResetIcon();
+        $field.trigger('change');
     });
 });
 
-$(document).ready(function(){
-    $('.dla-toggle-facets').on('click', function(e){
-        e.preventDefault();
-        var containingList = $(this).parents('ul')[0];
-        if ($(this).hasClass('dla-toggle-facets-collapsed')) {
-            jQuery('.hidden', containingList).slideDown(300);
-            $(this).html($(this).data('translate-show-less'));
-        } else {
-            jQuery('.hidden', containingList).slideUp(300);
-            $(this).html($(this).data('translate-show-all'));
-        }
-        $(this).toggleClass('dla-toggle-facets-collapsed');
-    });
+$(document).on('click', '.dla-toggle-facets', function(e){
+    e.preventDefault();
+    var containingList = $(this).parents('ul')[0];
+    if ($(this).hasClass('dla-toggle-facets-collapsed')) {
+        jQuery('.hidden', containingList).slideDown(300);
+        $(this).html($(this).data('translate-show-less'));
+    } else {
+        jQuery('.hidden', containingList).slideUp(300);
+        $(this).html($(this).data('translate-show-all'));
+    }
+    $(this).toggleClass('dla-toggle-facets-collapsed');
 });
 
 $(document).ready(function(){
@@ -110,12 +119,9 @@ $(document).ready(function(){
     });
 
 
-    $('.dlaResultCountSelect').change(function (event) {
-        //$('#countHidden').val($(this).val());
-        //$("form").submit();
+    $(document).on('change', '.dlaResultCountSelect', function (event) {
         var uri = $(document).find("#pagingUri"+$(this).find(":selected").index()).attr('uri');
-        $(location).attr('href',uri);
-
+        dlaNavigate(uri);
     });
 
     $('.order-button').click(function (event) {
@@ -425,207 +431,6 @@ var getUrlParameter = function getUrlParameter(sParam) {
         }
     }
 };
-
-function setExtendedSearchInputState(enabled) {
-    $('.extended-search input, .extended-search select').prop('disabled', !enabled);
-}
-
-// extended search
-$(document).ready(function () {
-
-    setExtendedSearchInputState(false);
-
-    // remove all extended search values otherwise both search modes are combined
-    $('.ctg-hd-search-form button').on('click', function (event) {
-        resetExtendedSearch();
-    });
-
-    $('.extended-search-reset').on('click', function (event) {
-        resetExtendedSearch();
-    });
-
-    var extSearch =  getUrlParameter('tx_find_find%5BextSearch%5D');
-
-    if (extSearch) {
-        $('.extended-search').show();
-        $('.ctg-hd-search-form').hide();
-        setExtendedSearchInputState(true);
-    }
-
-    $('.linkExtendedSearch').on('click', function (event) {
-        event.preventDefault();
-        toggleExtendedSearch();
-        //add extended search parameter to link
-    });
-
-    // prevent enter in extended search input fields because it triggers the basic search
-    $("[id^=extended-search-input-]").on('keypress', function (event) {
-        if (event.which === 13) {
-            event.preventDefault();
-            $('.extended-search-container-button button[type="submit"]').trigger('click');
-        }
-    });
-
-    $('.extended-search-container-button button[type="submit"]').on('click', function (event) {
-
-        $('.ctg-hd-search-form input').val('');
-
-        var extendedInputs = [0,1,2,3,4];
-        extendedInputs.forEach(function (item, index, array) {
-            var currentSelectName = $('#extended-search-select-'+item).children('option:selected').attr('name');
-
-            // check if duplicate options are chosen
-            if ($('#extended-search-input-'+item).val().length !== 0) {
-
-                if ($('#extended-search-select-0').children('option:selected').attr('name') == currentSelectName && item != 0) {
-                    if ($('#extended-search-input-0').val().length !== 0) {
-                        $('#extended-search-input-'+item).val($('#extended-search-input-'+item).val() + ' ' + $('#extended-search-input-0').val());
-                        $('#extended-search-input-0').val('');
-                    }
-                }
-
-                if ($('#extended-search-select-1').children('option:selected').attr('name') == currentSelectName && item != 1) {
-                    if ($('#extended-search-input-1').val().length !== 0) {
-                        $('#extended-search-input-'+item).val($('#extended-search-input-'+item).val() + ' ' + $('#extended-search-input-1').val());
-                        $('#extended-search-input-1').val('');
-                    }
-                }
-
-                if ($('#extended-search-select-2').children('option:selected').attr('name') == currentSelectName && item != 2) {
-                    if ($('#extended-search-input-2').val().length !== 0) {
-                        $('#extended-search-input-'+item).val($('#extended-search-input-'+item).val() + ' ' + $('#extended-search-input-2').val());
-                        $('#extended-search-input-2').val('');
-                    }
-                }
-
-                if ($('#extended-search-select-3').children('option:selected').attr('name') == currentSelectName && item != 3) {
-                    if ($('#extended-search-input-3').val().length !== 0) {
-                        $('#extended-search-input-'+item).val($('#extended-search-input-'+item).val() + ' ' + $('#extended-search-input-3').val());
-                        $('#extended-search-input-3').val('');
-                    }
-                }
-
-                if ($('#extended-search-select-4').children('option:selected').attr('name') == currentSelectName && item != 4) {
-                    if ($('#extended-search-input-4').val().length !== 0) {
-                        $('#extended-search-input-'+item).val($('#extended-search-input-'+item).val() + ' ' + $('#extended-search-input-4').val());
-                        $('#extended-search-input-4').val('');
-                    }
-                }
-            } else {
-                // Keep empty extended fields out of the request entirely.
-                $('#extended-search-input-'+item).attr('name', '');
-            }
-
-
-        });
-    });
-
-    $('.extended-search-select').on('change', function (event) {
-        $('#'+$(this).attr('id').replace('select','input')).attr('name', 'tx_find_find[q][' + $(this).children('option:selected').attr('name') + ']');
-        $('#'+$(this).attr('id').replace('select','input')).attr('readonly', false);
-        initDatepickerExtSearch($(this));
-    });
-
-    var extendedFields = ["author",
-        "author_von",
-        "author_an",
-        "author_ueber",
-        "author_unter",
-        "title",
-        "title_ueber",
-        "date",
-        "date_von",
-        "date_bis",
-        "not_date",
-        "new_von",
-        "new_bis",
-        "place",
-        "numbers",
-        "id",
-        "classification",
-        "signatur",
-        "exemplar",
-        "searchall"];
-
-    // find existing parameters and refill ext search inputs
-    var i = 0;
-    extendedFields.forEach(function (item, index, array) {
-        if (value = getUrlParameter("tx_find_find%5Bq%5D%5B" + item + "%5D")) {
-            if (item == "not_date") {
-                $('#extended-search-checkbox-no-date').prop('checked', true);
-            } else {
-                $('#extended-search-select-'+i).children('[name='+item+']').prop('selected', true)
-                $('#extended-search-input-'+i).val(value);
-                $('#extended-search-input-'+i).attr('name', 'tx_find_find[q][' + item + ']');
-                i++;
-            }
-        }
-    });
-    if (i > 0 && !$('.extended-search').is(":visible")) {
-        toggleExtendedSearch();
-    }
-
-    // check if extended search is visible
-    setExtendedSearchText();
-});
-
-function resetExtendedSearch() {
-    var extendedInputs = [0,1,2,3,4];
-    extendedInputs.forEach(function (item, index, array) {
-        $('#extended-search-input-'+item).val("");
-    });
-    $('#extended-search-checkbox-no-date').prop('checked', false);
-}
-
-function toggleExtendedSearch() {
-    var showExtended = !$('.extended-search').is(":visible");
-    $('.extended-search').toggle();
-    $('.ctg-hd-search-form').toggle();
-    setExtendedSearchInputState(showExtended);
-    setExtendedSearchText();
-}
-
-function setExtendedSearchText() {
-    if ($('.extended-search').is(":visible")) {
-        $('.show-ext-search').text('Einfache Suche');
-        $('.show-ext-search').text($('.show-ext-search').data('search'));
-    } else {
-        $('.show-ext-search').text('Erweiterte Suche');
-        $('.show-ext-search').text($('.show-ext-search').data('extendedsearch'));
-    }
-}
-
-// datepicker
-function initDatepickerExtSearch(context = false) {
-    var datePickerConfig = {
-        timepicker: false,
-        allowBlank: true,
-        validateOnBlur: false,
-        format: "Y-m-d",
-        onClose: function (ct, $i) {
-
-        }
-    };
-    if (context) {
-        var dateInput = $('#' + context.attr('id').replace('select','input'));
-        var isDateInput = (dateInput.attr("name").substr(0, 20) === 'tx_find_find[q][date')
-
-        if (dateInput && !dateInput.hasClass('useDatepicker') && isDateInput) {
-            dateInput.datetimepicker(datePickerConfig);
-            dateInput.addClass('useDatepicker');
-        } else {
-            if (dateInput.hasClass('useDatepicker') && !isDateInput) {
-                dateInput.datetimepicker('destroy');
-                dateInput.removeClass('useDatepicker');
-            }
-        }
-    } else {
-        var dateInput = $('input[name^="tx_find_find[q][date"]');
-        dateInput.datetimepicker(datePickerConfig);
-        dateInput.addClass('useDatepicker');
-    }
-}
-
 
 // Shared flyout element for dataservice format selection
 var $dataserviceFlyout = null;
@@ -1044,17 +849,6 @@ $(document).ready(function () {
         buildWatchlist();
         $('.watchlist-container').toggle();
 
-        // watchlist export csv
-        $('.watchlist-export').on('click', function (event) {
-            event.preventDefault();
-
-            var url = location.origin + START_PLUGIN_PATH + '?tx_dlaopacng_dlastart%5Bcontroller%5D=Export&tx_dlaopacng_dlastart%5Baction%5D=csv&tx_dlaopacng_dlastart%5Bids%5D=';
-            $('#watchlist-list li').each(function () {
-                url += $(this).find('a').data('docid') + ',';
-            });
-            
-            window.open(url, '_blank').focus();
-        });
 
 
 
@@ -1193,8 +987,8 @@ $(document).ready(function () {
         $('.watchlist-container').toggle();
     });
 
-    // Add document to watchlist
-    $('.add-watchlist-button').on('click', function () {
+    // Add document to watchlist (delegiert, siehe Instant Search)
+    $(document).on('click', '.add-watchlist-button', function () {
         var docId = $(this).data('docid');
         addToWatchlist(docId);
         updateCounter();

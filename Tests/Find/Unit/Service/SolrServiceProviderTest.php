@@ -210,6 +210,133 @@ class SolrServiceProviderTest extends UnitTestCase
         self::assertSame(50, $facets[20]['fetchMaximum']);
     }
 
+    public static function fragmentProvider(): array
+    {
+        return [
+            'Seite' => ['', true, true],
+            'Fragment Trefferliste' => [SolrServiceProvider::FRAGMENT_RESULTS, false, true],
+            'Fragment Facetten' => [SolrServiceProvider::FRAGMENT_FACETS, true, false],
+        ];
+    }
+
+    /**
+     * Fragmente der Instant Search: Die Trefferliste kommt ohne Facetten, die Facetten ohne Treffer und
+     * ohne Highlighting. Filter aus aktiven Facetten gelten immer.
+     */
+    #[Test]
+    #[DataProvider('fragmentProvider')]
+    public function createQueryForArgumentsBuildsFragmentQueries(string $fragment, bool $facets, bool $results)
+    {
+        $fixture = $this->getMockBuilder(SolrServiceProvider::class)
+            ->onlyMethods([
+                'createQuery', 'queryComponentsForQueryParameters', 'addFacetFilters', 'addFacetQueries',
+                'setFields', 'setRange', 'setSortOrder', 'addHighlighting',
+            ])
+            ->disableOriginalConstructor()
+            ->getMock();
+        $query = new Query();
+        $this->injectProperty($fixture, 'query', $query);
+        $this->injectProperty($fixture, 'settings', ['fragment' => $fragment]);
+        $fixture->method('queryComponentsForQueryParameters')->willReturn(['Kafka']);
+        $fixture->expects(self::once())->method('addFacetFilters')->willReturn([]);
+        $fixture->expects(self::exactly($facets ? 1 : 0))->method('addFacetQueries');
+        foreach (['setFields', 'setRange', 'setSortOrder', 'addHighlighting'] as $method) {
+            $fixture->expects(self::exactly($results ? 1 : 0))->method($method);
+        }
+
+        $this->invokeProtected($fixture, 'createQueryForArguments', [['q' => ['default' => 'Kafka']]]);
+
+        if (!$results) {
+            self::assertSame(0, $query->getRows());
+            self::assertSame(['id'], $query->getFields());
+        }
+    }
+
+    public static function searchTextProvider(): array
+    {
+        return [
+            'Suchtext' => ['Kafka Prozess', 'Kafka Prozess', []],
+            'Namen und Werke vor dem Text' => ['searchEntity_id_mv:PE00003793 searchEntity_id_mv:WE00000123 Brief', 'Brief', ['PE00003793', 'WE00000123']],
+            'nur Namen und Werke' => ['searchEntity_id_mv:PE00003793', '', ['PE00003793']],
+            'derselbe Name zweimal' => ['searchEntity_id_mv:PE1 searchEntity_id_mv:PE1', '', ['PE1']],
+            'Feldsyntax bleibt Text' => ['Titel: Untertitel', 'Titel: Untertitel', []],
+            'Operator am Ende während der Eingabe' => ['Kafka OR', 'Kafka', []],
+            'mehrere Operatoren am Ende' => ['Kafka AND NOT ', 'Kafka', []],
+            'Operator zwischen Wörtern' => ['Kafka OR Brod', 'Kafka OR Brod', []],
+            'kleingeschriebenes Wort' => ['Kafka and', 'Kafka and', []],
+            'kein Name innerhalb eines Worts' => ['xsearchEntity_id_mv:PE1', 'xsearchEntity_id_mv:PE1', []],
+            'Leerraum' => ["  Kafka \t Brod  ", 'Kafka Brod', []],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('searchTextProvider')]
+    public function splitSearchTextSeparatesTextAndSelectedEntities(string $input, string $text, array $entityIDs): void
+    {
+        self::assertSame([$text, $entityIDs], SolrServiceProvider::splitSearchText($input));
+    }
+
+    /**
+     * Handler /instant: nur der Suchtext als q (unmaskiert, Relevanzranking im Handler), ausgewählte Namen und Werke
+     * sowie die übrigen Suchfelder (Lucene-Syntax, z.B. Verknüpfungen der Detailansicht) als fq.
+     */
+    #[Test]
+    public function createQueryForArgumentsSendsSearchTextAsQueryAndEverythingElseAsFilter(): void
+    {
+        $query = $this->createQueryForInstantHandler([
+            'default' => 'searchEntity_id_mv:PE00003793 "Der Prozess" -Brief',
+            'detail_werke_all' => 'WE00000123',
+        ]);
+
+        self::assertSame(SolrServiceProvider::SEARCH_HANDLER, $query->getHandler());
+        self::assertSame('"Der Prozess" -Brief', $query->getQuery());
+        self::assertSame('work_id_mv:("WE00000123")', $query->getFilterQuery('query-detail_werke_all')?->getQuery());
+        self::assertSame('searchEntity_id_mv:PE00003793', $query->getFilterQuery('query-entity-PE00003793')?->getQuery());
+        $configuration = $this->fixture->getConfiguration();
+        self::assertSame('"Der Prozess" -Brief', $configuration['queryString']);
+        self::assertSame(['work_id_mv:("WE00000123")', 'searchEntity_id_mv:PE00003793'], $configuration['queryFilters']);
+        self::assertSame(
+            'filter%5B0%5D=work_id_mv%3A%28%22WE00000123%22%29&filter%5B1%5D=searchEntity_id_mv%3APE00003793',
+            $configuration['queryFilterParameters']
+        );
+    }
+
+    #[Test]
+    public function createQueryForArgumentsWithoutSearchTextAsksForAllRecords(): void
+    {
+        $query = $this->createQueryForInstantHandler([]);
+
+        // leeres q: der Handler verwendet q.alt (alle Datensätze)
+        self::assertSame('', $query->getQuery());
+        self::assertSame([], $query->getFilterQueries());
+        self::assertSame([], $this->fixture->getConfiguration()['queryFilters']);
+        self::assertSame('', $this->fixture->getConfiguration()['queryFilterParameters']);
+    }
+
+    private function createQueryForInstantHandler(array $queryParameters): Query
+    {
+        $this->fixture = $this->getMockBuilder(SolrServiceProvider::class)
+            ->onlyMethods(['createQuery', 'addFacetFilters', 'addFacetQueries', 'setFields', 'setRange', 'setSortOrder', 'addHighlighting'])
+            ->disableOriginalConstructor()
+            ->getMock();
+        $this->fixture->method('addFacetFilters')->willReturn([]);
+        $query = new Query();
+        $this->injectProperty($this->fixture, 'query', $query);
+        $this->injectProperty($this->fixture, 'settings', [
+            'features' => ['eDisMax' => 0],
+            'luceneMatchVersionNumber' => 8,
+            'defaultQuery' => '*:*',
+            'queryFields' => [
+                ['id' => 'default', 'type' => 'Text'],
+                ['id' => 'detail_werke_all', 'type' => 'Text', 'query' => 'work_id_mv:("%1$s")', 'noescape' => 1],
+            ],
+        ]);
+
+        $this->invokeProtected($this->fixture, 'createQueryForArguments', [['q' => $queryParameters]]);
+
+        return $query;
+    }
+
     /**
      * Beginn der Zeitleiste: kleinster Wert per Sortierung des ersten Treffers (ohne Treffer ohne Wert),
      * ohne Highlighting und Facetten der Trefferliste.
@@ -241,6 +368,36 @@ class SolrServiceProviderTest extends UnitTestCase
         // Basisabfrage unverändert
         self::assertSame(25, $baseQuery->getRows());
         self::assertNotNull($baseQuery->getComponent(Query::COMPONENT_HIGHLIGHTING));
+    }
+
+    /**
+     * Mehrfachfacetten (multi_select_facet, z.B. MedientypenHidden für Audio & Video): ein oder-verknüpfter
+     * Filter, aber alle Werte bleiben für die Anzeige aktiv (Kachel, Filter-Chip).
+     */
+    #[Test]
+    public function addFacetFiltersCombinesMultiSelectValuesAndKeepsAllActive()
+    {
+        $query = new Query();
+        $this->injectProperty($this->fixture, 'query', $query);
+        $this->injectProperty($this->fixture, 'settings', [
+            'facets' => [
+                77 => [
+                    'id' => 'MedientypenHidden',
+                    'facettype' => 'multi_select_facet',
+                    'field' => 'filterType_mv',
+                    'query' => 'filterType_mv:("%s")',
+                ],
+            ],
+        ]);
+
+        $active = $this->invokeProtected($this->fixture, 'addFacetFilters', [
+            ['facet' => ['MedientypenHidden' => ['Audio' => '1', 'Video' => '1']]],
+        ]);
+
+        self::assertSame(['Audio', 'Video'], array_keys($active['MedientypenHidden']));
+        $filters = $query->getFilterQueries();
+        self::assertCount(1, $filters);
+        self::assertSame('filterType_mv:(Audio Video)', reset($filters)->getQuery());
     }
 
     private function injectProperty(object $object, string $property, $value): void

@@ -1,0 +1,47 @@
+{namespace s=Dla\Find\ViewHelpers}
+{namespace dla=Dla\DlaOpacNg\ViewHelpers}
+<f:comment>
+    Werkzeugzeile über Treffern und Facetten: Trefferzahl, aktive Filter, Sortierung, Download.
+    Verwendet von Search/Index.html und dem Treffer-Fragment (Region "toolbar", Instant Search).
+</f:comment>
+<div class="ctg-toolbar-main">
+    <div class="ctg-info-text" aria-live="polite">
+        <f:render partial="Components/ResultCount" arguments="{_all}"/>
+    </div>
+    <f:render partial="Display/List/FilterChips" arguments="{_all}"/>
+</div>
+<div class="ctg-toolbar-actions">
+    <f:comment>Nur auf schmalen Bildschirmen mit JavaScript: Facetten als Seitenleiste (instant-search.js)</f:comment>
+    <button type="button" class="ctg-filter-toggle" aria-expanded="false"
+            data-title="{f:translate(key:'search.filter', extensionName:'dla_opac_ng')}"
+            data-close="{f:translate(key:'search.filter.close', extensionName:'dla_opac_ng')}"
+            data-show="{f:translate(key:'search.filter.show', extensionName:'dla_opac_ng', arguments:{0:'%s'})}">
+        <span class="icon bel-regler01" aria-hidden="true"></span><f:translate key="search.filter" extensionName="dla_opac_ng"/><span class="ctg-filter-count"></span>
+    </button>
+    <f:if condition="{f:count(subject:config.sortOptions.menu)} > 1">
+        <div class="ctg-sort">
+            <span class="icon bel-sortieren01" aria-hidden="true"></span>
+            <f:form.select name="sort" additionalAttributes='{data-id:"c{config.uid}-sortSelect", data-sort:"1", aria-label:"{f:translate(key:\'LLL:{settings.languageRootPath}locallang-form.xml:input.sort\')}", title:"{f:translate(key:\'LLL:{settings.languageRootPath}locallang-form.xml:input.sort\')}"}' value="{config.sortOptions.selected}">
+                <f:for each="{config.sortOptions.menu}" as="sort" key="key">
+                    <f:form.select.option value="{key}">
+                        <f:translate key="sortby.{sort}" extensionName="dla_opac_ng" default="{sort}"/>
+                    </f:form.select.option>
+                </f:for>
+            </f:form.select>
+        </div>
+        <f:comment>Ziel-URLs der Sortierung (dla-opac-ng.js, [data-sort])</f:comment>
+        <f:for each="{config.sortOptions.menu}" as="sortOption" key="key" iteration="iterator">
+            <span
+                id="sortUri{iterator.index}"
+                hidden
+                uri='<f:uri.action
+                    addQueryString="untrusted"
+                    arguments="{sort:'{key}'}"
+                    argumentsToBeExcludedFromQueryString="{0:'{config.prefixID}[page]',1:'tx_find_find[controller]',2:'tx_find_find[action]',3:'cHash'}"
+                    section="{settings.jumpToID}"
+                    >
+                </f:uri.action>'></span>
+        </f:for>
+    </f:if>
+    <a href="#" class="ctg-button dataservice-search-download" data-dataservice-url="{settings.dataserviceUrl}" data-numfound="{results.numfound}" data-download-hint="{f:translate(key:'dataservice.download_hint', extensionName:'dla_opac_ng')}" data-more-info-text="{f:translate(key:'dataservice.more_info', extensionName:'dla_opac_ng')}" data-info-url="{settings.dataserviceInfoUrl}" title="{f:translate(key:'search.download', extensionName:'dla_opac_ng')}" aria-label="{f:translate(key:'search.download', extensionName:'dla_opac_ng')}"><span class="icon bel-postin" aria-hidden="true"></span></a>
+</div>

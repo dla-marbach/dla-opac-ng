@@ -48,6 +48,25 @@ class EntityService
         return str_replace(['\\', '"'], ['\\\\', '\\"'], trim($value));
     }
 
+    /**
+     * Vorschaubild aus Wikimedia Commons (erstes Bild, wie auf der Detailseite), z.B. für "Relevante Namen und
+     * Werke" in der Trefferliste. Der Dateiname steht im Index bereits URL-kodiert.
+     *
+     * @return array{image: string, imageRights: string}
+     */
+    private function commonsImage(array $doc): array
+    {
+        $file = trim((string)($doc['linkCommonsImage_file_mv'][0] ?? ''));
+        if ($file === '') {
+            return ['image' => '', 'imageRights' => ''];
+        }
+
+        return [
+            'image' => htmlspecialchars('https://commons.wikimedia.org/wiki/Special:FilePath/' . $file . '?width=120px'),
+            'imageRights' => htmlspecialchars(strip_tags((string)($doc['linkCommonsImage_rights_mv'][0] ?? ''))),
+        ];
+    }
+
     public function getEntity($id): array
     {
         // Array of entity facts
@@ -64,7 +83,7 @@ class EntityService
                 'displayName' => !empty($responseDocument['displayName']) ? htmlspecialchars($responseDocument['displayName']) : '',
                 'displayAddition1' => !empty($responseDocument['displayAddition1']) ? htmlspecialchars($responseDocument['displayAddition1']) : '',
                 'displayAddition2' => !empty($responseDocument['displayAddition2']) ? htmlspecialchars($responseDocument['displayAddition2']) : '',
-            ];
+            ] + $this->commonsImage((array)$responseDocument);
         }
 
         return $entity;

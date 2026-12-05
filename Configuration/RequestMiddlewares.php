@@ -14,6 +14,17 @@ return [
                 'typo3/cms-frontend/site-resolver',
             ],
         ],
+        // Fragmente der Instant Search: Seitentyp aus den Query-Argumenten für Links entfernen
+        'Dla/dla_opac_ng/instant-fragment' => [
+            'target' => \Dla\DlaOpacNg\Middleware\InstantFragmentMiddleware::class,
+            'after' => [
+                'typo3/cms-frontend/page-argument-validator',
+            ],
+            'before' => [
+                'typo3/cms-frontend/tsfe',
+                'typo3/cms-frontend/prepare-tsfe-rendering',
+            ],
+        ],
         'Dla/dla_opac_ng/ajax/getentity' => [
             'target' => \Dla\DlaOpacNg\Ajax\GetEntity::class,
             'after' => [

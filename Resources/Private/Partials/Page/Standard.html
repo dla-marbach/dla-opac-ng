@@ -7,15 +7,18 @@
 </f:comment>
 <f:render partial="Page/CSS" arguments="{_all}"/>
 <f:render partial="Page/JavaScript" arguments="{_all}"/>
-<f:comment>Fehlermeldungen der Suche unabhängig vom Suchformular (auch mit settings.searchOnly und auf Detailseiten)</f:comment>
-<f:render partial="Form/QueryError.html" arguments="{_all}"/>
+<f:comment>
+    Fehlermeldungen der Suche unabhängig vom Suchformular (auch mit settings.searchOnly und auf Detailseiten).
+    Die Instant Search ersetzt den Inhalt mit der Region "error" des Treffer-Fragments.
+</f:comment>
+<div data-instant-target="error"><f:render partial="Form/QueryError.html" arguments="{_all}"/></div>
 <f:if condition="{settings.searchOnly}">
     <f:then>
         <form method="get"
               action="{f:uri.action(pageUid: settings.listPageId, action: 'index', controller: 'Search', extensionName: 'Find', pluginName: 'Find', section: settings.jumpToID)}"
-              class="searchForm {f:if(condition:config.extendedSearch, then:'search-extended', else:'search-simple')}">
+              class="searchForm search-simple">
 
-            <div class="ctg-hd-search-form {f:if(condition: '{arguments.extended}==1', then: 'hidden')}">
+            <div class="ctg-hd-search-form">
                 <div class="ctg-search-autocomplete">
 
 

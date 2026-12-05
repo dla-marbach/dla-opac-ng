@@ -1,0 +1,63 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/select",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "creator_id_mv:PE00001324",
+            "start": "0",
+            "rows": "5",
+            "fl": "id,display,filterType_mv",
+            "fq": "NOT source:(AU OR BE OR MM)"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 1503,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "display": "Sämtliche Werke. - Abt. 3, Aufsätze, Kritiken, Erinnerungen ; 4. Autobiographisches : [Erinnerung, Autobiographisches, Memoiren]",
+                        "id": "AK00393487",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Meine Kinderjahre : autobiographischer Roman - Lizenzausg., 5. Aufl. : [Erinnerung, Autobiographisches, Memoiren]",
+                        "id": "AK00393517",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Sämtliche Werke. - Abt. 3, Erinnerungen, ausgewählte Schriften und Kritiken ; 5. Zur deutschen Geschichte, Kunst und Kunstgeschichte",
+                        "id": "AK00393533",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Sämtliche Werke. - Abt. 4, Briefe ; 1. 1833 - 1860 : [Brief(e)]",
+                        "id": "AK00393540",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Sämtliche Werke. - Abt. 4, Briefe ; 2. 1860 - 1878 : [Brief(e)]",
+                        "id": "AK00393544",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}

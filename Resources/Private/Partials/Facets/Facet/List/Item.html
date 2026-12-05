@@ -42,14 +42,14 @@
                     <a href="{facetUri}" class="" title="{facetTitle}" rel="nofollow"><span class="icon bel-ok01"></span></a>
                     <a href="{facetUri}" class="" title="{facetTitle}" rel="nofollow"><f:translate
                                 key="LLL:{settings.languageRootPath}locallang-facets.xml:facet.{facetInfo.id}.{facetTermDisplay}"
-                                default="{facetTermDisplay}"/><em>({itemCount})</em></a>
+                                default="{facetTermDisplay}"/> <em>{itemCount}</em></a>
                 </f:then>
                 <f:else>
                     <f:variable name="facetUri" value="{dla:facetUri(facetID:facetInfo.id, facetTerm:facetTerm, section:settings.jumpToID)}"/>
                     <a href="{facetUri}" class="facetAdd internal" rel="nofollow"><span class="icon bel-kreis01"></span></a>
                     <a href="{facetUri}" class="facetAdd facetText internal" rel="nofollow"><f:translate
                                 key="LLL:{settings.languageRootPath}locallang-facets.xml:facet.{facetInfo.id}.{facetTermDisplay}"
-                                default="{facetTermDisplay}"/><em>({itemCount})</em></a>
+                                default="{facetTermDisplay}"/> <em>{itemCount}</em></a>
                     <f:if condition="{facetInfo.reverseFacet}">
                         <a href="{dla:facetUri(facetID:facetInfo.id, facetTerm:facetTerm, modifier:'not', section:settings.jumpToID)}" class="facetExclude facetRemoveIcon hide-text" rel="nofollow"><span class="icon bel-verboten"></span></a>
                     </f:if>

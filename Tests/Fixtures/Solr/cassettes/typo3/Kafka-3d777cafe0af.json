@@ -1,0 +1,1139 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Kafka",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "filterType_mv:(\"Audio\")"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef",
+            "facet.field": [
+                "{!key=Digital}filterDigital",
+                "{!key=Medientypen}filterType_mv",
+                "{!key=FormUndInhalt}filterFormContent_mv",
+                "{!key=Medium}filterMedium_mv",
+                "{!key=Personen}filterAuthority_mv",
+                "{!key=Thema}filterSubject_mv",
+                "{!key=Sprache}filterLanguage_mv",
+                "{!key=Ort}filterLocation_mv",
+                "{!key=Sammlung}filterCollection_mv",
+                "{!key=Datenbestand}filterSource",
+                "{!key=Bibliographie}filterBibliography_mv",
+                "{!key=entities}searchEntity_id_mv"
+            ],
+            "f.filterDigital.facet.sort": "count",
+            "f.filterDigital.facet.limit": "50",
+            "f.filterDigital.facet.mincount": "1",
+            "f.filterType_mv.facet.sort": "count",
+            "f.filterType_mv.facet.limit": "50",
+            "f.filterType_mv.facet.mincount": "1",
+            "f.filterFormContent_mv.facet.sort": "count",
+            "f.filterFormContent_mv.facet.limit": "50",
+            "f.filterFormContent_mv.facet.mincount": "1",
+            "f.filterFormContent_mv.facet.missing": "true",
+            "f.filterMedium_mv.facet.sort": "count",
+            "f.filterMedium_mv.facet.limit": "50",
+            "f.filterMedium_mv.facet.mincount": "1",
+            "f.filterMedium_mv.facet.missing": "true",
+            "f.filterAuthority_mv.facet.sort": "count",
+            "f.filterAuthority_mv.facet.limit": "50",
+            "f.filterAuthority_mv.facet.mincount": "1",
+            "facet.range": "{!key=Zeit}filterDateRange_mv",
+            "f.filterDateRange_mv.facet.range.start": "NOW/YEAR-122YEARS",
+            "f.filterDateRange_mv.facet.range.end": "NOW/DAY+1YEAR",
+            "f.filterDateRange_mv.facet.range.gap": "+2YEAR",
+            "f.filterSubject_mv.facet.sort": "count",
+            "f.filterSubject_mv.facet.limit": "50",
+            "f.filterSubject_mv.facet.mincount": "1",
+            "f.filterSubject_mv.facet.missing": "true",
+            "facet.query": [
+                "{!key=Woche ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-7DAYS TO NOW/DAY+1DAY]",
+                "{!key=Monat ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1MONTH TO NOW/DAY+1DAY]",
+                "{!key=Quartal ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-3MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Halbjahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-6MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Jahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1YEAR TO NOW/DAY+1DAY]"
+            ],
+            "f.filterLanguage_mv.facet.sort": "count",
+            "f.filterLanguage_mv.facet.limit": "50",
+            "f.filterLanguage_mv.facet.mincount": "1",
+            "f.filterLocation_mv.facet.sort": "count",
+            "f.filterLocation_mv.facet.limit": "50",
+            "f.filterLocation_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.sort": "count",
+            "f.filterCollection_mv.facet.limit": "50",
+            "f.filterCollection_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.missing": "true",
+            "f.filterSource.facet.sort": "count",
+            "f.filterSource.facet.limit": "50",
+            "f.filterSource.facet.mincount": "1",
+            "f.filterSource.facet.missing": "true",
+            "f.filterBibliography_mv.facet.sort": "count",
+            "f.filterBibliography_mv.facet.limit": "50",
+            "f.filterBibliography_mv.facet.mincount": "1",
+            "f.filterBibliography_mv.facet.missing": "true",
+            "f.searchEntity_id_mv.facet.sort": "count",
+            "f.searchEntity_id_mv.facet.limit": "2",
+            "f.searchEntity_id_mv.facet.mincount": "1",
+            "facet": "true"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 431,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "display": "Kafka: erHören! : [Lesung]",
+                        "id": "AK00386875",
+                        "website_description_mv": [
+                            "Angaben aus der Verlagsmeldung"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.d-nb.de/cgi-bin/dokserv?id=3028510&prov=M&dok%5Fvar=1&dok%5Fext=htm*3Inhaltstext"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Köln : Random House Audio, 2008 - 5 CDs (350 Min.)"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Kurz und bündig : die schnellsten Geschichten der Welt : [Lesung]. - (2007)",
+                        "display": "Kleine Fabel : [Lesung]",
+                        "id": "AK00363366",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Das Alphabet der grossen Bücher : eine Serie. - (1998)",
+                        "display": "Die Verwandlung, Franz Kafka",
+                        "id": "AK00103389",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Allerlei zum Lesen : [Lesung]. - (1992)",
+                        "display": "Der Schlag ans Hoftor : [Lesung]",
+                        "id": "AK00828900",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Audiokassette",
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "display": "Die Franz Kafka Box - Ungekürzte Lesungen : [Werke Sammlung]",
+                        "id": "AK00330981",
+                        "website_description_mv": [
+                            "Angaben aus der Verlagsmeldung"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.d-nb.de/cgi-bin/dokserv?id=2963022&prov=M&dok%5Fvar=1&dok%5Fext=htm"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Berlin : Argon Hörbuch, 2007 - 5 CDs (343 Min.)"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Aufschluss : kurze deutsche Prosa im Unterricht Deutsch als Fremdsprache. - [1, Tonkassette]. : [Lesung]. - (1999)",
+                        "display": "Heimkehr. Der Aufbruch. Gibs auf. Auf der Galerie. Prometheus. Kleine Fabel : [Lesung]",
+                        "id": "AK00289001",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Audiokassette",
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Düsseldorf : Onomato",
+                        "display": "Kafka verstehen",
+                        "id": "AK01358155",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Reihe"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "usageRestrictionNote": "Bitte wählen Sie über den Reiter 'Details' ein Heft oder einen Band aus (über den Link Enthaltene Bände und Hefte)."
+                    },
+                    {
+                        "displayAddition1": "Berlin : Der Audio Verlag GmbH, © 2023 - 7 CDs (ca. 7 h 23 min)",
+                        "display": "Die große Hörspiel-Edition : [Textsammlung (Anthologie u.a.m.)]",
+                        "id": "AK01811904",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "display": "Romane - Ungekürzte Lesungen : [Hörbuch]",
+                        "id": "AK01811909",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "displayAddition1": "Berlin : Der Audio Verlag GmbH, © 2023 - 4 CDs (Audiodateien, ca. 30 h 38 min)"
+                    },
+                    {
+                        "display": "Einsamkeit als literarisches Experiment - Die junge Prager Literaturszene des 18. Jahrhunderts : [Vortrag, Rede]",
+                        "id": "AK01797607",
+                        "displayName": "Kafka, Clemens",
+                        "digitalObject_display_mv": [
+                            "tts-fr-1003-m01-s01-t07-v01.wav"
+                        ],
+                        "filterMedium_mv": [
+                            "Audiodatei",
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Erschienen in: (Literarische) Einsamkeitsreflexionen : Tagung der Jungen Deutschen Schillergesellschaft (DSG) : 3. - 4. November 2022 : [Konferenzschrift]. \\ Deutsches Literaturarchiv Marbach. - Marbach am Neckar : Deutsches Literaturarchiv, 2022 - 1 Online-Ressource (10 Audiodateien, 247 min)",
+                        "digitalObject_id_mv": [
+                            "MM01551804"
+                        ]
+                    },
+                    {
+                        "display": "Ausgewählte Werke : [Hörbuch]",
+                        "id": "AK01798721",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "usageRestrictionNote": "Bitte wählen Sie über den Reiter 'Details' ein Heft oder einen Band aus (über den Link Enthaltene Bände und Hefte).",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Edewecht : Hierax Medien, © 2019"
+                    },
+                    {
+                        "display": "Kafkas Briefe an Ottla in Marbach",
+                        "displayAddition1": "[Stuttgart] : SWR, 2011 - 4 Min.",
+                        "id": "AK01232409",
+                        "displayName": "König, Jürgen",
+                        "filterMedium_mv": [
+                            "Audiodatei"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "[London] : BBC, 1981 - 1 Tonband (45 Min.)",
+                        "display": "Why I'm afraid : a study of the relationship between Franz Kafka and his father",
+                        "id": "AK01179134",
+                        "displayName": "Hayman, Ronald (1932-)",
+                        "filterMedium_mv": [
+                            "Tonband"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "display": "Weltautor Kafka : Tagung ; 7. - 9. November 2013 : [Konferenzschrift]",
+                        "id": "AK01361689",
+                        "filterMedium_mv": [
+                            "Audiodatei"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Marbach a. N. : Dt. Literaturarchiv, 2013 - 628 Min."
+                    },
+                    {
+                        "display": "Das Schloss",
+                        "id": "AK01368035",
+                        "displayName": "Kafka, Franz (1883-1924); Jaromír 99 (1963-); Rudiš, Jaroslav (1972-); Kafka Band (Musikgruppe)",
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Prag : Supraphon, 2014 - 1 CD (46 Min.)"
+                    },
+                    {
+                        "display": "Amerika",
+                        "id": "AK01758481",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Riemenschneider, Alexander; Mutschler, Martin (1986-); Kafka Band (Musikgruppe)",
+                        "displayAddition1": "Dolní Loucky : Indies Scope, 2019 - 1 CD (59:32 min)"
+                    },
+                    {
+                        "display": "\"Mögen die Stifter in Deutschland hellhörig werden\" : Kafkas Briefe an seine Schwester Ottla sollen versteigert werden : [Gespräch, Interview]",
+                        "displayAddition1": "[Köln] : DLF, 2011 - 9 Min.",
+                        "id": "AK01227442",
+                        "displayName": "Alt, Peter-André (1960-); Wuttke, Gabriele",
+                        "filterMedium_mv": [
+                            "Audiodatei"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Kafka: erHören! : [Lesung]. \\ gelesen von Mechthild Großmann, Mario Adorf, Dirk Bach. - Köln : Random House Audio, 2008 - 5 CDs (350 Min.)",
+                        "display": "Die Verwandlung : [Lesung]",
+                        "id": "AK00397939",
+                        "displayName": "Grossmann, Mechthild",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Kafka: erHören! : [Lesung]. \\ gelesen von Mechthild Großmann, Mario Adorf, Dirk Bach. - Köln : Random House Audio, 2008 - 5 CDs (350 Min.)",
+                        "display": "In der Strafkolonie : [Lesung]",
+                        "id": "AK00397941",
+                        "displayName": "Adorf, Mario (1930-2026)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Kafka: erHören! : [Lesung]. \\ gelesen von Mechthild Großmann, Mario Adorf, Dirk Bach. - Köln : Random House Audio, 2008 - 5 CDs (350 Min.)",
+                        "display": "Erstes Leid. Eine kleine Frau. Ein Hungerkünstler. Josefine, die Sängerin oder Das Volk der Mäuse : [Lesung]",
+                        "id": "AK00397942",
+                        "displayName": "Bach, Dirk (1961-2012)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "display": "Der Heizer : ein Fragment : [Lesung]",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "id": "AK00388628",
+                        "filterMedium_mv": [
+                            "Audiokassette"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Simonischek, Peter (1946-2023)",
+                        "displayAddition1": "Berlin : Solo, 1995 - 1 Tonkassette (73 Min.)"
+                    },
+                    {
+                        "display": "\"Die Parlographin\" : eine Erzählung, gelesen von der Autorin : [Lesung]",
+                        "displayAddition1": "[Saarbrücken] : SR, [2006] - 39 Min.",
+                        "id": "AK00299241",
+                        "displayName": "Weingartner, Gabriele (1948-)",
+                        "filterMedium_mv": [
+                            "Audiodatei"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Eros des Essens : Geschichten von Kopf und Bauch aus der europäischen Literatur : [Lesung]. - (2003)",
+                        "display": "Ein Hungerkünstler. Forschungen eines Hundes : [Lesung]",
+                        "id": "AK00299555",
+                        "displayName": "Kafka, Franz (1883-1924); Rossi, Graziella",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "display": "Ansturm gegen die Grenze : Tagebücher von 1910 - 1922 : [Lesung]",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "id": "AK00364919",
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Gertz, Achim",
+                        "displayAddition1": "[Hamburg] : Membran Music, 2007 - 3 CDs (192 Min.)"
+                    },
+                    {
+                        "displayAddition1": "Bergisch Gladbach : Lübbe Audio, 2007 - 1 CD (33 Min.)",
+                        "display": "Ein Bericht für eine Akademie : [Lesung]",
+                        "id": "AK00364961",
+                        "displayName": "Kafka, Franz (1883-1924); Kammer, Klaus (1929-1964); Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    }
+                ]
+            },
+            "facet_counts": {
+                "facet_queries": {
+                    "Woche": 0,
+                    "Monat": 0,
+                    "Quartal": 0,
+                    "Halbjahr": 3,
+                    "Jahr": 9
+                },
+                "facet_fields": {
+                    "Digital": [
+                        "true",
+                        12
+                    ],
+                    "Medientypen": [
+                        "Audio",
+                        431
+                    ],
+                    "FormUndInhalt": [
+                        "Lesung",
+                        240,
+                        "Aufsatz",
+                        197,
+                        "Prosa",
+                        176,
+                        "Hörspiel",
+                        41,
+                        "Rede / Vortrag",
+                        36,
+                        "Rundfunkfeature",
+                        31,
+                        "Gespräch / Interview",
+                        25,
+                        "Sonstige Texte",
+                        20,
+                        "Lied",
+                        19,
+                        "Lyrik",
+                        16,
+                        "Übersetzung, deutsch",
+                        15,
+                        "Brief",
+                        14,
+                        "Anthologie",
+                        10,
+                        "Hörbuch",
+                        10,
+                        "Oper",
+                        10,
+                        "Diskussion",
+                        9,
+                        "Dramatisches",
+                        8,
+                        "Tagebuch",
+                        6,
+                        "Werke, Teilausgabe",
+                        4,
+                        "Kabarett",
+                        1,
+                        "Konferenzschrift",
+                        1,
+                        "Konzert",
+                        1,
+                        "Literatursendung",
+                        1,
+                        "Theaterinszenierung",
+                        1,
+                        null,
+                        18
+                    ],
+                    "Medium": [
+                        "Audio-CD",
+                        282,
+                        "Beitrag",
+                        197,
+                        "Audiodatei",
+                        102,
+                        "Audiokassette",
+                        49,
+                        "Schallplatte",
+                        10,
+                        "Tonband",
+                        9,
+                        "Reihe",
+                        1,
+                        null,
+                        0
+                    ],
+                    "Personen": [
+                        "Kafka, Franz (1883-1924)",
+                        310,
+                        "Westphal, Gert (1920-2002)",
+                        19,
+                        "Buczkowski, Anja",
+                        12,
+                        "Höppner, Achim (1946-2006)",
+                        11,
+                        "Brod, Max (1884-1968)",
+                        10,
+                        "Grube, Axel",
+                        9,
+                        "Mellies, Otto (1931-)",
+                        9,
+                        "Stach, Reiner (1951-)",
+                        9,
+                        "Goethe, Johann Wolfgang von (1749-1832)",
+                        8,
+                        "Feuerstein, Torsten",
+                        7,
+                        "Grossmann, Mechthild",
+                        7,
+                        "Raulff, Ulrich (1950-)",
+                        7,
+                        "Boelling, Dirk",
+                        6,
+                        "Cramer, Heinz von (1924-2009)",
+                        6,
+                        "Manteuffel, Felix von",
+                        6,
+                        "Mooshammer, Helmut (1955-)",
+                        6,
+                        "Alt, Peter-André (1960-)",
+                        5,
+                        "Bürger, Jan (1968-)",
+                        5,
+                        "Hofmannsthal, Hugo von (1874-1929)",
+                        5,
+                        "Hölderlin, Friedrich (1770-1843)",
+                        5,
+                        "Jesenská, Milena (1896-1944)",
+                        5,
+                        "Kleist, Heinrich von (1777-1811)",
+                        5,
+                        "Koch, Hans-Gerd",
+                        5,
+                        "Moissy, Alexander (1880-1935)",
+                        5,
+                        "Moltzen, Peter",
+                        5,
+                        "Rilke, Rainer Maria (1875-1926)",
+                        5,
+                        "Wagenbach, Klaus (1930-2021)",
+                        5,
+                        "Bach, Dirk (1961-2012)",
+                        4,
+                        "Bülow, Ulrich von (1963-)",
+                        4,
+                        "Carrière, Mathieu (1950-)",
+                        4,
+                        "Feller, Gerd Udo",
+                        4,
+                        "Gabor, Karlheinz",
+                        4,
+                        "Jung, André",
+                        4,
+                        "Regener, Sven (1961-)",
+                        4,
+                        "Salmony, Claude Pierre (1951-)",
+                        4,
+                        "Schiffer, Wolfgang (1946-)",
+                        4,
+                        "Simonischek, Peter (1946-2023)",
+                        4,
+                        "Zwetkoff, Peter (1925-2012)",
+                        4,
+                        "Adorf, Mario (1930-2026)",
+                        3,
+                        "Arnold, Frank",
+                        3,
+                        "Bauer, Felice (1887-1960)",
+                        3,
+                        "Celan, Paul (1920-1970)",
+                        3,
+                        "Friedrichsen, Uwe (1934-2016)",
+                        3,
+                        "Hallwachs, Hans Peter (1938-2022)",
+                        3,
+                        "Henze, Hans Werner (1926-2012)",
+                        3,
+                        "Hohler, Franz (1943-)",
+                        3,
+                        "Kafka, Ottla (1892-1943)",
+                        3,
+                        "Kafkas Echo (Veranstaltung) (2024-2025 : Marbach am Neckar) (2024-2025)",
+                        3,
+                        "Kainz, Josef (1858-1910)",
+                        3,
+                        "Kammer, Klaus (1929-1964)",
+                        3
+                    ],
+                    "Thema": [
+                        "Kafka, Franz (1883-1924)",
+                        291,
+                        "Wirkungsgeschichte / Aufführungen, Veranstaltungen und Rezitationen auf der Textgrundlage des Autors / Einzelne Werke",
+                        153,
+                        "Wirkungsgeschichte / Aufführungen, Veranstaltungen und Rezitationen auf der Textgrundlage des Autors / Allgemeines",
+                        67,
+                        "Die Stimme des Autors",
+                        48,
+                        "Andere Bearbeitungen / Einzelne Werke",
+                        29,
+                        "Kafka, Franz <1883-1924>. Der Prozess (Roman : 1925)",
+                        27,
+                        "Kafka, Franz <1883-1924>. Die Verwandlung (Erzählung : 1915)",
+                        20,
+                        "Vertonungen / Einzelne Werke",
+                        19,
+                        "Kürzere Darstellungen",
+                        17,
+                        "Kafka, Franz <1883-1924>. Das Schloss (Roman : 1926)",
+                        14,
+                        "Person und Werk als Thema",
+                        13,
+                        "Kafka, Franz <1883-1924>. In der Strafkolonie (Erzählung : 1919)",
+                        12,
+                        "Erzählende Prosa / Einzelne Werke",
+                        10,
+                        "Nachschlagewerke, Verzeichnisse, Nachlaßberichte u.ä.",
+                        10,
+                        "Ausstellungen",
+                        9,
+                        "Einzelne Ausstellungen zur deutschen Literatur",
+                        8,
+                        "Gespräche, Interviews",
+                        8,
+                        "Kafka, Franz <1883-1924>. Der Verschollene (Roman : 1927)",
+                        8,
+                        "Kafka, Franz <1883-1924>. Ein Bericht für eine Akademie (Erzählung : 1917)",
+                        8,
+                        "Vertonungen / Allgemeines",
+                        8,
+                        "Beziehungen / Familie und Zeitgenossen / Einzelne Personen und Gruppen",
+                        7,
+                        "Goethe, Johann Wolfgang von (1749-1832)",
+                        7,
+                        "Sekundärliteratur (nicht weiter differenziert)",
+                        7,
+                        "Brod, Max (1884-1968)",
+                        6,
+                        "Kafka, Franz <1883-1924>. Das Urteil (Erzählung : 1913)",
+                        6,
+                        "Kafka, Franz <1883-1924>. Kleine Fabel (Prosa : 1931)",
+                        6,
+                        "Umfassende Darstellungen",
+                        6,
+                        "Hofmannsthal, Hugo von (1874-1929)",
+                        5,
+                        "Hölderlin, Friedrich (1770-1843)",
+                        5,
+                        "Kafka, Franz <1883-1924>. Ein Hungerkünstler (Erzählung : 1922)",
+                        5,
+                        "Kafka, Franz <1883-1924>. Vor dem Gesetz (Erzählung : 1915)",
+                        5,
+                        "Andere Bearbeitungen / Allgemeines",
+                        4,
+                        "Jesenská, Milena (1896-1944)",
+                        4,
+                        "Kafka, Franz <1883-1924>. Brief an den Vater (1952)",
+                        4,
+                        "Kafka, Franz <1883-1924>. Der Bau (Erzählung : 1928)",
+                        4,
+                        "Kafka, Franz <1883-1924>. Ein Landarzt (Erzählung : 1918)",
+                        4,
+                        "Kafka, Franz <1883-1924>. Josefine, die Sängerin (Erzählung : 1924)",
+                        4,
+                        "Kleist, Heinrich von (1777-1811)",
+                        4,
+                        "Rilke, Rainer Maria (1875-1926)",
+                        4,
+                        "Schiffer, Wolfgang (1946-)",
+                        4,
+                        "Wirkungsgeschichte in einzelnen Ländern und Orten / Einzelne",
+                        4,
+                        "Biographische Gesamtdarstellungen",
+                        3,
+                        "Briefe / Personen, Gruppen, Institutionen",
+                        3,
+                        "Bürger, Jan (1968-)",
+                        3,
+                        "Erinnerungen, Äußerungen in Briefen, Gesprächen und Tagebüchern Dritter",
+                        3,
+                        "Forschungsgeschichte / Allgemeines",
+                        3,
+                        "Handschriften",
+                        3,
+                        "Kafka, Franz <1883-1924>. Auf der Galerie (Erzählung : 1919)",
+                        3,
+                        "Kafka, Franz <1883-1924>. Der Heizer (Erzählung : 1913)",
+                        3,
+                        "Kafka, Franz <1883-1924>. Ein Landarzt (Zusammenstellung : 1920)",
+                        3,
+                        null,
+                        30
+                    ],
+                    "Sprache": [
+                        "Deutsch",
+                        243,
+                        "Englisch",
+                        12,
+                        "Französisch",
+                        2,
+                        "Niederländisch",
+                        2,
+                        "Tschechisch",
+                        1,
+                        "Türkisch",
+                        1,
+                        "kein linguistischer Inhalt",
+                        1
+                    ],
+                    "Ort": [
+                        "Berlin",
+                        30,
+                        "Köln",
+                        26,
+                        "Hamburg",
+                        22,
+                        "Düsseldorf",
+                        15,
+                        "München",
+                        12,
+                        "Stuttgart",
+                        10,
+                        "Wien",
+                        10,
+                        "Marbach a. N.",
+                        9,
+                        "Marbach",
+                        6,
+                        "Amsterdam",
+                        5,
+                        "Münster",
+                        5,
+                        "Edewecht",
+                        4,
+                        "S.l.",
+                        4,
+                        "Zürich",
+                        4,
+                        "Basel",
+                        3,
+                        "Bochum",
+                        3,
+                        "Marbach a.N.",
+                        3,
+                        "Marbach am Neckar",
+                        3,
+                        "Prag",
+                        3,
+                        "Arles",
+                        2,
+                        "Baden-Baden",
+                        2,
+                        "Bremen",
+                        2,
+                        "Daun",
+                        2,
+                        "Frankfurt a. M.",
+                        2,
+                        "Frankfurt am Main",
+                        2,
+                        "Grünwald",
+                        2,
+                        "Königswinter",
+                        2,
+                        "Leipzig",
+                        2,
+                        "Mainz",
+                        2,
+                        "Saarbrücken",
+                        2,
+                        "Saarbücken",
+                        2,
+                        "Amerika",
+                        1,
+                        "Bergisch Gladbach",
+                        1,
+                        "Butzbach",
+                        1,
+                        "China",
+                        1,
+                        "Copenhagen",
+                        1,
+                        "Darmstadt",
+                        1,
+                        "Deutschland",
+                        1,
+                        "Deutschland <DDR>",
+                        1,
+                        "Dolní Loucky",
+                        1,
+                        "Dresden",
+                        1,
+                        "East Hampton, NY",
+                        1,
+                        "Frankfurt a.M.",
+                        1,
+                        "Göttingen",
+                        1,
+                        "Gütersloh",
+                        1,
+                        "Heidelberg",
+                        1,
+                        "Herne",
+                        1,
+                        "London",
+                        1,
+                        "Merenberg",
+                        1,
+                        "New York",
+                        1
+                    ],
+                    "Sammlung": [
+                        "H:Goethe-Institut Amsterdam/Bild- und Tonträger",
+                        5,
+                        "H:Verlag Klaus Wagenbach/Bild- und Tonträger",
+                        3,
+                        "G:Celan, Paul (Bibliothek des Autors)|Virtuelle Titelaufnahmen",
+                        1,
+                        "H:Hoser`s Buchhandlung/Bild- und Tonträger",
+                        1,
+                        "H:Kittler, Friedrich/Bild- und Tonträger",
+                        1,
+                        "H:Mickel, Karl/Bild- und Tonträger",
+                        1,
+                        "H:Suhrkamp-Verlag/Bild- und Tonträger",
+                        1,
+                        "H:Westphal, Gert/Bild- und Tonträger",
+                        1,
+                        null,
+                        417
+                    ],
+                    "Datenbestand": [
+                        "Bibliotheksmaterialien",
+                        431,
+                        null,
+                        0
+                    ],
+                    "Bibliographie": [
+                        "Schiller-Bibliographie vorgesehen",
+                        1,
+                        null,
+                        430
+                    ],
+                    "entities": [
+                        "PE00001005",
+                        310,
+                        "AK00032987",
+                        27
+                    ]
+                },
+                "facet_ranges": {
+                    "Zeit": {
+                        "counts": [
+                            "1904-01-01T00:00:00Z",
+                            0,
+                            "1906-01-01T00:00:00Z",
+                            1,
+                            "1908-01-01T00:00:00Z",
+                            0,
+                            "1910-01-01T00:00:00Z",
+                            0,
+                            "1912-01-01T00:00:00Z",
+                            0,
+                            "1914-01-01T00:00:00Z",
+                            0,
+                            "1916-01-01T00:00:00Z",
+                            0,
+                            "1918-01-01T00:00:00Z",
+                            0,
+                            "1920-01-01T00:00:00Z",
+                            0,
+                            "1922-01-01T00:00:00Z",
+                            0,
+                            "1924-01-01T00:00:00Z",
+                            0,
+                            "1926-01-01T00:00:00Z",
+                            0,
+                            "1928-01-01T00:00:00Z",
+                            0,
+                            "1930-01-01T00:00:00Z",
+                            0,
+                            "1932-01-01T00:00:00Z",
+                            0,
+                            "1934-01-01T00:00:00Z",
+                            0,
+                            "1936-01-01T00:00:00Z",
+                            0,
+                            "1938-01-01T00:00:00Z",
+                            0,
+                            "1940-01-01T00:00:00Z",
+                            0,
+                            "1942-01-01T00:00:00Z",
+                            0,
+                            "1944-01-01T00:00:00Z",
+                            0,
+                            "1946-01-01T00:00:00Z",
+                            0,
+                            "1948-01-01T00:00:00Z",
+                            0,
+                            "1950-01-01T00:00:00Z",
+                            1,
+                            "1952-01-01T00:00:00Z",
+                            0,
+                            "1954-01-01T00:00:00Z",
+                            2,
+                            "1956-01-01T00:00:00Z",
+                            1,
+                            "1958-01-01T00:00:00Z",
+                            1,
+                            "1960-01-01T00:00:00Z",
+                            0,
+                            "1962-01-01T00:00:00Z",
+                            0,
+                            "1964-01-01T00:00:00Z",
+                            1,
+                            "1966-01-01T00:00:00Z",
+                            0,
+                            "1968-01-01T00:00:00Z",
+                            0,
+                            "1970-01-01T00:00:00Z",
+                            1,
+                            "1972-01-01T00:00:00Z",
+                            0,
+                            "1974-01-01T00:00:00Z",
+                            1,
+                            "1976-01-01T00:00:00Z",
+                            1,
+                            "1978-01-01T00:00:00Z",
+                            1,
+                            "1980-01-01T00:00:00Z",
+                            6,
+                            "1982-01-01T00:00:00Z",
+                            5,
+                            "1984-01-01T00:00:00Z",
+                            6,
+                            "1986-01-01T00:00:00Z",
+                            5,
+                            "1988-01-01T00:00:00Z",
+                            7,
+                            "1990-01-01T00:00:00Z",
+                            4,
+                            "1992-01-01T00:00:00Z",
+                            3,
+                            "1994-01-01T00:00:00Z",
+                            7,
+                            "1996-01-01T00:00:00Z",
+                            19,
+                            "1998-01-01T00:00:00Z",
+                            18,
+                            "2000-01-01T00:00:00Z",
+                            17,
+                            "2002-01-01T00:00:00Z",
+                            15,
+                            "2004-01-01T00:00:00Z",
+                            41,
+                            "2006-01-01T00:00:00Z",
+                            94,
+                            "2008-01-01T00:00:00Z",
+                            65,
+                            "2010-01-01T00:00:00Z",
+                            23,
+                            "2012-01-01T00:00:00Z",
+                            30,
+                            "2014-01-01T00:00:00Z",
+                            11,
+                            "2016-01-01T00:00:00Z",
+                            7,
+                            "2018-01-01T00:00:00Z",
+                            15,
+                            "2020-01-01T00:00:00Z",
+                            5,
+                            "2022-01-01T00:00:00Z",
+                            19,
+                            "2024-01-01T00:00:00Z",
+                            15,
+                            "2026-01-01T00:00:00Z",
+                            0
+                        ],
+                        "gap": "+2YEAR",
+                        "start": "1904-01-01T00:00:00Z",
+                        "end": "2028-01-01T00:00:00Z"
+                    }
+                },
+                "facet_intervals": [],
+                "facet_heatmaps": []
+            },
+            "highlighting": {
+                "AK00386875": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef: erHören! : [Lesung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00363366": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00103389": {
+                    "display": [
+                        "Die Verwandlung, Franz \\ueeeeKafka\\ueeef"
+                    ]
+                },
+                "AK00828900": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00330981": {
+                    "display": [
+                        "Die Franz \\ueeeeKafka\\ueeef Box - Ungekürzte Lesungen : [Werke Sammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00289001": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01358155": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef verstehen"
+                    ]
+                },
+                "AK01811904": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01811909": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01797607": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Clemens"
+                    ]
+                },
+                "AK01798721": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01232409": [],
+                "AK01179134": {
+                    "display": [
+                        "Why I'm afraid : a study of the relationship between Franz \\ueeeeKafka\\ueeef and his father"
+                    ]
+                },
+                "AK01361689": {
+                    "display": [
+                        "Weltautor \\ueeeeKafka\\ueeef : Tagung ; 7. - 9. November 2013 : [Konferenzschrift]"
+                    ]
+                },
+                "AK01368035": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924); Jaromír 99 (1963-); Rudiš, Jaroslav (1972-); \\ueeeeKafka\\ueeef Band (Musikgruppe)"
+                    ]
+                },
+                "AK01758481": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924); Riemenschneider, Alexander; Mutschler, Martin (1986-); \\ueeeeKafka\\ueeef Band (Musikgruppe)"
+                    ]
+                },
+                "AK01227442": [],
+                "AK00397939": {
+                    "displayAddition1": [
+                        "Erschienen in: \\ueeeeKafka\\ueeef: erHören! : [Lesung]. \\ gelesen von Mechthild Großmann, Mario Adorf, Dirk Bach. - Köln : Random House Audio, 2008 - 5 CDs (350 Min.)"
+                    ]
+                },
+                "AK00397941": {
+                    "displayAddition1": [
+                        "Erschienen in: \\ueeeeKafka\\ueeef: erHören! : [Lesung]. \\ gelesen von Mechthild Großmann, Mario Adorf, Dirk Bach. - Köln : Random House Audio, 2008 - 5 CDs (350 Min.)"
+                    ]
+                },
+                "AK00397942": {
+                    "displayAddition1": [
+                        "Erschienen in: \\ueeeeKafka\\ueeef: erHören! : [Lesung]. \\ gelesen von Mechthild Großmann, Mario Adorf, Dirk Bach. - Köln : Random House Audio, 2008 - 5 CDs (350 Min.)"
+                    ]
+                },
+                "AK00388628": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924); Simonischek, Peter (1946-2023)"
+                    ]
+                },
+                "AK00299241": [],
+                "AK00299555": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924); Rossi, Graziella"
+                    ]
+                },
+                "AK00364919": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924); Gertz, Achim"
+                    ]
+                },
+                "AK00364961": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924); Kammer, Klaus (1929-1964); \\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                }
+            }
+        }
+    }
+}

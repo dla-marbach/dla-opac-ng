@@ -1,0 +1,151 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "dürrenmatt besuch fil",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 9,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "displayAddition1": "Erschienen in: Zeitschrift für deutsche Philologie : ZfdPh. - 87 (1968), Seite 498-509",
+                        "display": "Dürrenmatts \"Der Besuch der alten Dame\" : Welttheater und Ritualspiel. [Nach einem Vortrag]",
+                        "id": "AK00810291",
+                        "displayName": "Dick, E. S.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Zeitschrift für deutsche Philologie : ZfdPh. - 110 (1991), Seite 281-294",
+                        "display": "Der Besuch der alten Dame in Wallensteins Lager : Dürrenmatt im Dialog mit Schiller. [Über Bezüge zu Friedrich Schillers Dramen 'Wallensteins Lager' und 'Maria Stuart' in Friedrich Dürrenmatts \"tragischer Komödie\" 'Der Besuch der alten Dame']",
+                        "id": "AK00810141",
+                        "displayName": "Piedmont, Ferdinand",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "[S.l.] : Winkler Film, 2011 - 1 DVD-Video (96 Min.)",
+                        "display": "Der Besuch",
+                        "id": "AK01238686",
+                        "displayName": "Wicki, Bernhard (1919-2000); Dürrenmatt, Friedrich (1921-1990); Quinn, Anthony (1915-2001); Bergman, Ingrid (1915-1982); Stoppa, Paolo; Barzman, Ben",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Maske und Kothurn : internationale Beiträge zur Theater-, Film- und Medienwissenschaft : [Bibliographie enthalten]. - 23 (1977), Seite 130-135",
+                        "display": "Friedrich Dürrenmatt's 'The Visit': : Comedy or Tragedy? Avant-Garde or Traditional Theater? Von Edward R. McDonald. [Dürrenmatt, Der Besuch der alten Dame]",
+                        "id": "AK00810305",
+                        "displayName": "MacDonald, Edward R.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Der Besuch der alten Dame : eine tragische Komödie",
+                        "id": "AK00578783",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Hörbiger, Christiane (1938-2022); Mendl, Michael (1944-); Baumeister, Muriel (1972-); Eifler, Thomas; Beck, Susanne; Leytner, Nikolaus (1957-)",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "München : Universum Film, 2008 - 1 DVD-Video (88 Min.)"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Zeitschrift für deutsche Philologie : ZfdPh. - 110 (1991), Seite 281-294",
+                        "display": "Der Besuch der alten Dame in Wallensteins Lager : Dürrenmatt im Dialog mit Schiller",
+                        "id": "AK00277722",
+                        "displayName": "Piedmont, Ferdinand",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Introdução à obra de Friedrich Dürrenmatt",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01023088",
+                        "displayName": "Mendes Dos Santos, Giselda",
+                        "displayAddition1": "São Paulo : Faculdade de Filosofia, Ciências e Letras, 1965 - 47 Seiten"
+                    },
+                    {
+                        "display": "Literatur des 20. Jahrhunderts II : deutschsprachige Nachkriegsliteratur 1945 - 1975",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK01000578",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "displayName": "Köhler, Cornelia; Halfmann, Carola; Roerkohl, Anne; Brademann-Fenkl, Judith; Florin, Uwe; Janssen, Silke; Bauer, Bernhard; Brüning, Gabriele; Herrmann, Sebastian; Krüger, Isis; Schepmann, Philipp (1966-)",
+                        "displayAddition1": "Münster : Anne Roerkohl dokumentARfilm GmbH, 2009 - 2 DVD-Videos mit DVD-ROM-Teil (176 Min.)"
+                    },
+                    {
+                        "display": "Wicki, Bernhard (1919-2000). The visit (Film : 1964)",
+                        "id": "AK01776585",
+                        "displayName": "Wicki, Bernhard (1919-2000); Barzman, Ben",
+                        "filterType_mv": [
+                            "Normdaten"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "displayAddition1": "1964"
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK00810291": [],
+                "AK00810141": [],
+                "AK01238686": [],
+                "AK00810305": [],
+                "AK00578783": [],
+                "AK00277722": [],
+                "AK01023088": [],
+                "AK01000578": [],
+                "AK01776585": []
+            }
+        }
+    }
+}

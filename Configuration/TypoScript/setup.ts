@@ -2,13 +2,13 @@
 @import 'EXT:dla_opac_ng/Configuration/TypoScript/Find/setup.typoscript'
 
 # CSS
-page.includeCSS.datetimepicker = EXT:dla_opac_ng/Resources/Public/CSS/jquery.datetimepicker.css
 page.includeCSS.jquery-ui = EXT:dla_opac_ng/Resources/Public/CSS/jquery-ui/jquery-ui.min.css
 page.includeCSS.nouislider = EXT:dla_opac_ng/Resources/Public/CSS/nouislider.css
 page.includeCSS.opac-ng = EXT:dla_opac_ng/Resources/Public/CSS/opac-ng.css
 page.includeCSS.belugino = EXT:dla_opac_ng/Resources/Public/CSS/belugino.css
 page.includeCSS.catalog = EXT:dla_opac_ng/Resources/Public/CSS/catalog.css
 page.includeCSS.tokeninput = EXT:dla_opac_ng/Resources/Public/CSS/token-input.css
+page.includeCSS.instantsearch = EXT:dla_opac_ng/Resources/Public/CSS/instant-search.css
 page.includeCSS.videojs = EXT:dla_opac_ng/Resources/Public/CSS/video.js/video-js.min.css
 
 # JavaScript-Basisbliotheken im Header laden wegen inline-<script>-Blöcken in Templates
@@ -20,7 +20,6 @@ page.includeJS.chart = EXT:dla_opac_ng/Resources/Public/JavaScript/Chart-2.7.2.m
 page.includeJS.find = EXT:dla_opac_ng/Resources/Public/JavaScript/find.js
 
 # Weitere JavaScript-Bibliotheken im Footer laden
-page.includeJSFooter.datetimepicker = EXT:dla_opac_ng/Resources/Public/JavaScript/jquery.datetimepicker.min.js
 page.includeJSFooter.tokeninput = EXT:dla_opac_ng/Resources/Public/JavaScript/jquery.tokeninput.js
 page.includeJSFooter.jscookie = EXT:dla_opac_ng/Resources/Public/JavaScript/js.cookie.min.js
 page.includeJSFooter.jspdf = EXT:dla_opac_ng/Resources/Public/JavaScript/jspdf.min.js
@@ -31,6 +30,8 @@ page.includeJSFooter.dla_mediaplayer = EXT:dla_opac_ng/Resources/Public/JavaScri
 page.includeJSFooter.autocomplete = EXT:dla_opac_ng/Resources/Public/JavaScript/autocomplete.js
 page.includeJSFooter.dla_opac_ng = EXT:dla_opac_ng/Resources/Public/JavaScript/dla-opac-ng.js
 page.includeJSFooter.decisiontree = EXT:dla_opac_ng/Resources/Public/JavaScript/decisiontree.js
+# Instant Search: Trefferliste und Facetten ohne Neuladen der Seite austauschen (nur auf der Trefferliste aktiv)
+page.includeJSFooter.instant_search = EXT:dla_opac_ng/Resources/Public/JavaScript/instant-search.js
 
 # Generell wird die gesamte Konfiguration in "plugin.tx_find" gebündelt
 plugin.tx_find {
@@ -73,9 +74,57 @@ plugin.tx_find {
 
         redirectAllOneHitToDetail = 1
 
+        # Startseite des Katalogs (Seite mainPageUid mit dem Plugin DlaStart, z.B. /katalog): Selektor der
+        # redaktionellen Inhalte (Inhaltselemente unter dem Plugin), die instant-search.js in den Startzustand
+        # übernimmt. Die Trefferliste (indexPageUid) ohne Parameter leitet auf mainPageUid weiter.
+        startContentSelector = section.content-index
+
+        # Erweiterte Suche unter dem Suchschlitz (Partials/Form/Form.html, instant-search.js): Felder aus
+        # queryFields (Beschriftung search.fieldselector.<id>), die als Filter wirken und als Chips erscheinen.
+        # date = 1: Beispiel für die Eingabe eines Datums als Platzhalter. Ohne Datum: queryFields not_date.
+        extendedSearch {
+            maxRows = 5
+            fields {
+                10.id = author
+                20.id = author_von
+                30.id = author_an
+                40.id = author_ueber
+                50.id = author_unter
+                60.id = title
+                70.id = title_ueber
+                80 {
+                    id = date
+                    date = 1
+                }
+                90 {
+                    id = date_von
+                    date = 1
+                }
+                100 {
+                    id = date_bis
+                    date = 1
+                }
+                110 {
+                    id = new_von
+                    date = 1
+                }
+                120 {
+                    id = new_bis
+                    date = 1
+                }
+                130.id = place
+                140.id = numbers
+                150.id = id
+                160.id = classification
+                170.id = signatur
+                180.id = exemplar
+                190.id = searchall
+            }
+        }
+
         # Der Abschnitt "queryFields" definiert die zur Verfügung stehenden Suchfelder.
-        # Der Index "0" beschreibt den Standardsuchschlitz, weitere Indizes können zusätzliche
-        # Suchfelder (z.B. für eine erweiterte Suche) beinhalten.
+        # Der Index "0" beschreibt den Standardsuchschlitz, weitere Indizes zusätzliche Suchfelder, die als
+        # Filter (fq) wirken (z.B. Verknüpfungen der Detailansicht).
         # Zur Erläuterung der Parameter siehe die typo3-find-Dokumentation auf GitHub.
         queryFields {
             0 {
@@ -83,16 +132,10 @@ plugin.tx_find {
                 id = default
                 class = autocomplete
                 type = Text
+                # Suchtext ohne Maskierung als q an den Solr-Handler /instant (SolrServiceProvider::SEARCH_HANDLER),
+                # ausgewählte Namen und Werke (searchEntity_id_mv:<ID>) als fq. query nur noch für den Export
+                # über den Datendienst (buildDataserviceQuery in dla-opac-ng.js)
                 query = %s
-                # schaltet die Maskierung von Steuerzeichen auf den Modus 2 um.
-                # Gemeinsam mit escapechar werden dann die entsprechenden Zeichen maskiert
-                noescape = 2
-                escapechar < plugin.tx_find.settings.escapechar
-                replaceAfterEscape {
-                    1 {
-                        searchEntity_id_mv\: = searchEntity_id_mv:
-                    }
-                }
             }
             # {0:'parent_id_mv:(\'{id}\') AND parent_type_mv:(\'Einzelbestandteil \/ unselbständiges Werk\')', 1:1}
             96 {
@@ -1039,6 +1082,10 @@ plugin.tx_find {
 
                     # Aufklappbereich: Provenienz
                     f18 = item_provenance_mv
+
+                    # Aufklappbereich: Normdaten
+                    f19 = filterSource
+                    f20 = gnd_id_mv
                 }
             }
             detail {
@@ -1056,9 +1103,6 @@ plugin.tx_find {
                     f2 = displayAddition2
                     f3 = displayName
                 }
-                query = (display:(%1$s) OR displayAddition1:(%1$s) OR displayAddition2:(%1$s) OR displayName:(%1$s))
-                useQueryTerms = 1
-                useFacetTerms = 0
             }
         }
 
@@ -1104,14 +1148,68 @@ plugin.tx_find {
                 text = nur digitale Medien
                 query = filterDigital:true
                 removeHeadline = true
+                # ersetzt durch die Facette "Digitale Medien" (Zugang), bleibt für bestehende Links erhalten
+                hidden = 1
             }
             11 {
                 id = Medientypen
+                label = Medientyp
                 field = filterType_mv
-                type = Bar
+                # Icons mit Trefferzahl, drei pro Zeile (Partials/Facets/Facet/Tiles.html); "Sonstiges" entfällt,
+                # Audio und Video sind über MedientypenHidden oder-verknüpft zusammengefasst
+                type = Tiles
                 sortOrder = count
                 query = filterType_mv:("%s")
                 reverseFacet = 1
+                tiles {
+                    10 {
+                        term = Gedrucktes
+                        icon = bel-mag
+                    }
+                    20 {
+                        term = Handschriften
+                        icon = bel-schreiben
+                    }
+                    30 {
+                        term = Bilder und Objekte
+                        icon = bel-foto
+                    }
+                    40 {
+                        term = Audio,Video
+                        label = Audio & Video
+                        icon = bel-mkombo06
+                        combinedFacet = MedientypenHidden
+                    }
+                    50 {
+                        term = Normdaten
+                        icon = bel-idkarte
+                    }
+                    60 {
+                        term = Daten
+                        icon = bel-daten
+                    }
+                }
+            }
+
+            # Digitale Medien nach Zugang zum digitalen Objekt (statt des Schalters "nur digitale Medien"):
+            # vor Ort im Lesesaal (campus, sandbox) oder weltweit (public). Datensätze ohne Zugangsstufe
+            # (z.B. Online-Ressourcen) gehören bewusst nicht dazu.
+            12 {
+                id = Zugang
+                label = Digitale Medien
+                type = Pills
+                excludeOwnFilter = 1
+                facetQuery {
+                    10 {
+                        id = local
+                        query = digitalObject_accessLevel_mv:(campus OR sandbox)
+                    }
+                    20 {
+                        id = worldwide
+                        query = digitalObject_accessLevel_mv:public
+                    }
+                }
+                showmissing = 0
             }
 
             15 {
@@ -1486,3 +1584,32 @@ config {
 [END]
 
 page.config.contentObjectExceptionHandler = 0
+
+# Instant Search: Fragmente der Trefferliste als eigene Seitentypen der Seite mit dem Such-Plugin
+# (z.B. /find?type=2026120401&tx_find_find[q][default]=Kafka). Gerendert werden dieselben Partials wie in der
+# Trefferliste, jeweils in <template data-instant-region="…">-Blöcken, die das JavaScript austauscht.
+# Die Seitentypen stehen auch in Classes/Middleware/InstantFragmentMiddleware.php (PAGE_TYPES) und
+# Resources/Public/JavaScript/instant-search.js.
+#  - 2026120401: Trefferliste ohne Facetten (Solr zählt keine Facetten, schnell)
+#  - 2026120402: Facetten und Relevante Namen und Werke ohne Treffer (rows=0)
+tx_find_instant_results = PAGE
+tx_find_instant_results {
+    typeNum = 2026120401
+    10 < tt_content.find_find.20
+    10.settings.fragment = results
+    10.view.templateRootPaths.20 = EXT:dla_opac_ng/Resources/Private/Templates/Fragment/Results/
+    config {
+        disableAllHeaderCode = 1
+        additionalHeaders {
+            10.header = Content-Type: text/html; charset=utf-8
+            20.header = X-Robots-Tag: noindex, nofollow
+        }
+    }
+}
+
+tx_find_instant_facets < tx_find_instant_results
+tx_find_instant_facets {
+    typeNum = 2026120402
+    10.settings.fragment = facets
+    10.view.templateRootPaths.20 = EXT:dla_opac_ng/Resources/Private/Templates/Fragment/Facets/
+}

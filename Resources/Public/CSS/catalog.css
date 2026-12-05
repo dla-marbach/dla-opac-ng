@@ -1243,3 +1243,19 @@ max 650px
 
 
 
+/* Instant Search (instant-search.js): Spalten während des Nachladens abblenden */
+#content-area .ctg-content-column,
+#content-area .ctg-facet-colum {
+    transition: opacity .15s ease-in;
+}
+#content-area.instant-loading .ctg-content-column,
+#content-area.instant-loading-facets .ctg-facet-colum,
+#content-area.instant-loading-facets .ctg-featured-normdata {
+    opacity: .5;
+    transition-delay: .1s;
+}
+/* veraltete Spalte: keine Klicks, bis der neue Inhalt da ist (Links darin enthalten die vorherige Suche) */
+#content-area.instant-loading .ctg-content-column,
+#content-area.instant-loading-facets .ctg-facet-colum {
+    pointer-events: none;
+}

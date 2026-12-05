@@ -36,6 +36,14 @@
     <f:if condition="{f:count(subject:facetData.values)} == 1 && {facetkey} == '' && {facetInfo.type} != 'Timerange'">
         <f:then></f:then>
         <f:else>
+            <f:comment>
+                Aufgeklappt, wenn die Facette nicht eingeklappt konfiguriert ist oder Werte von ihr bzw. von ihren
+                Unterfeldern (hierarchische Facetten, relationField1/2) ausgewählt sind
+            </f:comment>
+            <f:variable name="facetOpen" value="0"/>
+            <f:if condition="!{facetInfo.collapse} || {config.activeFacets.{facetInfo.id}}"><f:variable name="facetOpen" value="1"/></f:if>
+            <f:if condition="{facetInfo.relationField1} && {config.activeFacets.{facetInfo.relationField1}}"><f:variable name="facetOpen" value="1"/></f:if>
+            <f:if condition="{facetInfo.relationField2} && {config.activeFacets.{facetInfo.relationField2}}"><f:variable name="facetOpen" value="1"/></f:if>
             <section class="ctg-facet" id="{facetInfo.id}">
                 <f:comment>
                     <article class="facet facet-id-{facetInfo.id}{f:if(condition:facetInfo.type, then:' facet-type-{facetInfo.type}')}">
@@ -47,9 +55,9 @@
                             <h3>
                                 <f:translate key='search.facet.{facetInfo.id}' extensionName='dla_opac_ng' default="{facetInfo.label}"/>
                                 <a title="<f:translate key='schließen' extensionName='dla_opac_ng'/>" data-facet-toggle="1">
-                                    <f:if condition="{facetInfo.collapse} && !{config.activeFacets.{facetInfo.id}}">
-                                        <f:then><span class="icon bel-pfeil-u01"></span></f:then>
-                                        <f:else><span class="icon bel-pfeil-o01"></span></f:else>
+                                    <f:if condition="{facetOpen}">
+                                        <f:then><span class="icon bel-pfeil-o01"></span></f:then>
+                                        <f:else><span class="icon bel-pfeil-u01"></span></f:else>
                                     </f:if>
                                 </a>
                             </h3>
@@ -59,9 +67,9 @@
                                 <f:translate key='search.facet.{facetInfo.id}' extensionName='dla_opac_ng' default="{facetInfo.label}"/>
                                 <f:comment><f:translate key="LLL:{settings.languageRootPath}locallang-facets.xml:facet.{facetInfo.id}" default="{facetInfo.id}"/></f:comment>
                                 <a title="<f:translate key='schließen' extensionName='dla_opac_ng'/>" data-facet-toggle="1">
-                                    <f:if condition="{facetInfo.collapse} && !{config.activeFacets.{facetInfo.id}}">
-                                        <f:then><span class="icon bel-pfeil-u01"></span></f:then>
-                                        <f:else><span class="icon bel-pfeil-o01"></span></f:else>
+                                    <f:if condition="{facetOpen}">
+                                        <f:then><span class="icon bel-pfeil-o01"></span></f:then>
+                                        <f:else><span class="icon bel-pfeil-u01"></span></f:else>
                                     </f:if>
                                 </a>
                             </h3>
@@ -69,7 +77,8 @@
                     </f:if>
                 </f:if>
                 <f:alias map="{facetType:'{f:if(condition:facetInfo.type, then:facetInfo.type, else:\"List\")}'}">
-                <f:if condition="{config.activeFacets.{facetInfo.id}}">
+                <f:comment>Ausgeschlossene Werte (Kacheln zeigen sie selbst an)</f:comment>
+                <f:if condition="{config.activeFacets.{facetInfo.id}} && {facetType} != 'Tiles'">
                     <f:for each="{config.activeFacets.{facetInfo.id}}" key="key" as="item" iteration="iterator">
                         <f:if condition="{item.modifier} == 'not'">
                             <div class="facetList">

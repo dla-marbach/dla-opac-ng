@@ -1,0 +1,613 @@
+/*
+ * Seitenaufbau der Instant Search: Katalogkopf mit Ladebalken, Werkzeugzeile (Trefferzahl, Filter-Chips,
+ * Sortierung, Download), kompakte Trefferliste, Relevante Namen und Werke als Karten, Medientypen als Kacheln,
+ * Digitale Medien als Schaltflächen, weniger Rahmenlinien. Ergänzt das Stylesheet der Website (catalog.css).
+ */
+
+/* ---------- Katalogkopf ---------- */
+
+figure.ctg-header { position: relative; }
+figure.ctg-header .ctg-hd-search { padding-bottom: .6rem; }
+
+/* Ladeanzeige am unteren Rand des Kopfes, solange Treffer oder Facetten nachgeladen werden */
+figure.ctg-header::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background: #e03a40;
+    opacity: 0;
+    pointer-events: none;
+}
+body:has(#content-area.instant-loading, #content-area.instant-loading-facets, #content-area.instant-loading-more) figure.ctg-header::after {
+    opacity: 1;
+    animation: ctg-loading 1.1s ease-in-out infinite;
+}
+@keyframes ctg-loading {
+    0% { left: 0; width: 0; }
+    50% { left: 20%; width: 50%; }
+    100% { left: 100%; width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body:has(#content-area.instant-loading, #content-area.instant-loading-facets, #content-area.instant-loading-more) figure.ctg-header::after {
+        left: 0;
+        width: 100%;
+        animation: none;
+        opacity: .6;
+    }
+}
+
+/* Zeile unter dem Suchschlitz (gleiche Breite wie das Suchfeld): Namen und Werke, erweiterte Suche */
+.ctg-hd-suggest {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    width: 80%;
+    height: 2.25rem;
+    margin: .45rem auto 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 1rem;
+}
+.ctg-hd-suggest[hidden] { display: none; }
+.ctg-hd-suggest-names { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.ctg-hd-suggest-label { flex: none; color: #fff; font-weight: 400; }
+.ctg-hd-suggest-list {
+    display: flex;
+    gap: .4rem;
+    min-width: 0;
+    padding-right: 2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+}
+.ctg-hd-suggest-list::-webkit-scrollbar { display: none; }
+.ctg-hd-suggest-list:empty::before {
+    content: attr(data-empty-text);
+    color: rgba(255, 255, 255, .55);
+    font-style: italic;
+}
+/* Schalter wie die Links über dem Suchschlitz (Hilfe & Auskunft, .ctg-hd-meta-menu in catalog.css) */
+.ctg-hd-extended-toggle,
+.ctg-hd-extended-toggle:focus {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    margin: 0 0 0 auto;
+    padding: .15rem 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+.ctg-hd-extended-toggle .icon { margin-right: .8rem !important; }
+.ctg-hd-extended-toggle:hover { color: #aeaeae; background: transparent; }
+/* beim Hover nur den Text unterstreichen, nicht das Icon (Unterstreichung des Buttons ginge auf das Icon über) */
+.ctg-hd-extended-toggle:hover .ctg-hd-link-text,
+.ctg-hd-extended-footer button:not([disabled]):hover .ctg-hd-link-text { text-decoration: underline; }
+
+/* Vorschläge: Namen und Werke als Chips (Pfeiltasten wechseln zwischen den Chips) */
+.ctg-hd-suggest-hint { color: rgba(255, 255, 255, .55); font-style: italic; }
+.ctg-hd-suggest-chip,
+.ctg-hd-suggest-chip:focus {
+    flex: none;
+    max-width: 22rem;
+    height: auto;
+    margin: 0;
+    padding: .2rem .75rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    /* wie die Facettenwerte */
+    font-size: .875rem;
+    line-height: 1.35;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+.ctg-hd-suggest-chip:hover,
+.ctg-hd-suggest-chip:focus-visible { background: #fff; color: #000; outline: none; }
+.ctg-hd-suggest-chip .icon { margin: 0 .25rem 0 0 !important; font-size: 1.25rem !important; vertical-align: -3px; }
+/* site.min.css unterstreicht button; Unterstreichungen des Elternelements lassen sich in den Kindern nicht aufheben */
+.ctg-hd-suggest-chip,
+.ctg-hd-suggest-chip * { text-decoration: none !important; }
+.ctg-hd-suggest-sub { opacity: .75; }
+
+/* Erweiterte Suche: Felder als Filter (Punkt am Schalter, solange Felder ausgefüllt sind) */
+.ctg-hd-extended-toggle.ctg-hd-extended-active::after { content: ' •'; color: #e03a40; }
+.ctg-hd-extended {
+    width: 80%;
+    margin: .4rem auto .3rem;
+    padding: .6rem .7rem .5rem;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, .55);
+}
+.ctg-hd-extended[hidden] { display: none; }
+.ctg-hd-extended-row { display: flex; gap: .4rem; margin-bottom: .4rem; }
+.ctg-hd-extended-row select { flex: 0 0 15rem; height: 2.4rem; margin: 0; font-size: 1rem; }
+.ctg-hd-extended-row input[type="text"] { flex: 1; height: 2.4rem; margin: 0; font-size: 1rem; }
+.ctg-hd-extended-remove,
+.ctg-hd-extended-remove:focus {
+    flex: none;
+    height: 2.4rem;
+    margin: 0;
+    padding: 0 .5rem;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, .8);
+    cursor: pointer;
+}
+.ctg-hd-extended-remove:hover { background: transparent; color: #fff; }
+.ctg-hd-extended-footer { display: flex; align-items: center; gap: 1.25rem; font-size: 1rem; }
+.ctg-hd-extended-footer button,
+.ctg-hd-extended-footer button:focus {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+.ctg-hd-extended-footer button:hover { background: transparent; color: #aeaeae; }
+.ctg-hd-extended-footer button:not(:has(.icon)):hover { text-decoration: underline; }
+.ctg-hd-extended-footer button[disabled] { opacity: .4; cursor: default; text-decoration: none; }
+/* Icon (Plus) und Checkbox etwa gleich groß, mittig zum Text und mit gleichem Abstand */
+.ctg-hd-extended-footer .icon { margin-right: .75rem !important; } /* Symbol ragt rechts etwas über seine Box hinaus */
+.ctg-hd-extended-nodate { display: inline-flex; align-items: center; margin: 0; color: #fff; font-size: 1rem; line-height: 1.5rem; cursor: pointer; }
+.ctg-hd-extended-nodate input[type="checkbox"] { flex: none; width: 1rem; height: 1rem; margin: 0 .5rem 0 0; }
+.ctg-hd-extended-clear { margin-left: auto !important; }
+
+/* Suchfeld mit Namen und Werken: Bausteine und Eingabe in einer Zeile */
+figure.ctg-header ul.token-input-list { display: flex !important; flex-wrap: wrap; align-items: center; min-height: 3rem; }
+/* ausgewählte Namen und Werke als Chips wie die Vorschläge unter dem Suchschlitz (DlaNormdataChip) */
+figure.ctg-header li.token-input-token {
+    display: inline-flex !important;
+    flex: 0 1 auto;
+    align-items: center;
+    min-width: 0;
+    max-width: 22rem;
+    margin: 4px 0 4px 6px;
+    padding: .2rem .3rem .2rem .75rem !important;
+    border: 1px solid #bbb;
+    border-radius: 1rem;
+    background: #f0f0f0;
+    color: #000;
+    font-size: 1rem;
+    line-height: 1.35;
+}
+figure.ctg-header li.token-input-token p.ctg-token-chip {
+    float: none;
+    min-width: 0;
+    overflow: hidden;
+    font-size: inherit;
+    line-height: inherit;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+/* token-input.css setzt alle span im Token rechts und fett (gedacht nur für das ×) */
+figure.ctg-header li.token-input-token p.ctg-token-chip span {
+    float: none;
+    padding: 0;
+    color: inherit;
+    font-weight: normal;
+    line-height: inherit;
+    cursor: inherit;
+}
+figure.ctg-header li.token-input-token .icon { margin: 0 .2rem 0 0 !important; font-size: 1rem !important; vertical-align: -2px; }
+figure.ctg-header li.token-input-token .ctg-hd-suggest-sub { color: #555; opacity: 1; }
+/* Entfernen (×) als runder Knopf */
+figure.ctg-header li.token-input-token > span:last-child {
+    float: none;
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-left: .3rem;
+    padding: 0;
+    border-radius: 50%;
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.2rem;
+    text-align: center;
+}
+figure.ctg-header li.token-input-token > span:last-child:hover { background: #b61f24; color: #fff; }
+figure.ctg-header li.token-input-selected-token { border-color: #b61f24; background: #fff; }
+figure.ctg-header li.token-input-input-token { flex: 1 1 10rem; min-width: 10rem; }
+figure.ctg-header .ctg-hd-search-form li.token-input-input-token input { width: 100% !important; }
+/* "Jetzt suchen" füllt den Suchschlitz ganz aus (catalog.css: Abstand oben im Formular, graue Linie am Button) */
+figure.ctg-header .ctg-hd-search-form { padding-top: 0; }
+figure.ctg-header .ctg-hd-search-form button[type="submit"] { border-top: 0; }
+figure.ctg-header .ctg-search-autocomplete { height: auto; }
+
+/* ---------- Werkzeugzeile ---------- */
+
+.row.ctg-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: .7rem 1rem .3rem;
+}
+.row.ctg-toolbar::before,
+.row.ctg-toolbar::after { display: none; }
+.ctg-toolbar-main { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; min-width: 0; }
+.ctg-toolbar-actions { display: flex; flex: none; align-items: center; gap: .75rem; }
+.ctg-toolbar .ctg-info-text { font-size: 1rem; white-space: nowrap; }
+.ctg-toolbar .ctg-info-text strong { font-size: 1.35rem; }
+
+.ctg-filter-chips { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.ctg-filter-chips li { margin: 0; }
+.ctg-chip > a {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    padding: .15rem .6rem;
+    border: 1px solid #b61f24;
+    border-radius: 1rem;
+    background: #fbeaea;
+    color: #000;
+    font-size: .85rem;
+    text-decoration: none;
+}
+.ctg-chip > a:hover,
+.ctg-chip > a:focus-visible { background: #b61f24; color: #fff; }
+.ctg-chip-label { opacity: .7; }
+.ctg-chip-excluded > a { border-style: dashed; background: #fff; }
+.ctg-chip-excluded .ctg-chip-value { text-decoration: line-through; }
+.ctg-chip .icon { margin-left: .2rem; font-size: .7rem; }
+.ctg-chip-reset { font-size: .85rem; }
+/* "alle Filter aufheben" erst ab zwei Filtern */
+.ctg-filter-chips:not(:has(.ctg-chip + .ctg-chip)) .ctg-chip-reset { display: none; }
+
+.ctg-sort { position: relative; display: flex; align-items: center; white-space: nowrap; }
+.ctg-sort .icon {
+    position: absolute;
+    top: 50%;
+    left: .55rem;
+    transform: translateY(-50%);
+    color: #444;
+    font-size: 1.4rem !important;
+    pointer-events: none;
+}
+.ctg-sort select {
+    width: auto;
+    height: 2.2rem;
+    margin: 0;
+    padding: 0 1.9rem 0 2.1rem;
+    border: 0;
+    border-radius: 4px;
+    box-shadow: none;
+    background-color: transparent;
+    background-position: right .4rem center;
+    color: #222;
+    font-size: .9rem;
+    cursor: pointer;
+}
+.ctg-sort select:hover,
+.ctg-sort select:focus { background-color: #eee; }
+.ctg-toolbar .dataservice-search-download { margin: 0; border: 0; box-shadow: none; background: transparent; }
+.ctg-toolbar .dataservice-search-download:hover { background: #eee; }
+
+/* ---------- Treffer und Facetten: eine Seite, weniger Rahmenlinien ---------- */
+
+#content-area[data-instant-search] { border-top: 0; }
+#content-area[data-instant-search] .ctg-content-column { border-right: 0; }
+#content-area[data-instant-search] .ctg-facet-colum { padding-left: 1.5rem; }
+#content-area[data-instant-search] .ctg-facet { padding: .9rem 1rem .4rem 0; border-bottom: 0; }
+
+/* Treffer im bisherigen Design (catalog.css) */
+
+/* Normdaten: grauer Hintergrund ohne Rahmen */
+#content-area[data-instant-search] .ctg-result-item.ctg-result-normdata { margin: 0; border: 0; border-bottom: 1px solid #fff; background: #ececec; }
+#content-area[data-instant-search] .ctg-result-item.ctg-result-normdata:hover { background: #e4e4e4; }
+
+/* ---------- Startseite des Katalogs (Startzustand, Templates/Start/Start.html) ---------- */
+.row.ctg-toolbar[hidden],
+#content-area .ctg-content-column[hidden],
+#content-area .ctg-start-column[hidden] { display: none; }
+/* redaktionelle Inhalte neben den Facetten (instant-search.js übernimmt sie aus der Seite) */
+/* Innenabstand gleicht die negativen Ränder der verschachtelten .row aus (Spalten der Website ohne Innenabstand) */
+#content-area .ctg-start-column { padding: 1rem 1rem 0; border: 0; }
+/* Spaltenabstände der redaktionellen Inhalte wie auf der übrigen Website (catalog.css entfernt sie in .ctg-follow-content) */
+#content-area .ctg-start-column .row > .column:has(> .row),
+#content-area .ctg-start-column .row .row > .column { padding-right: 1rem; padding-left: 1rem; }
+
+/* ---------- Mehr laden (statt Blättern, der Pager bleibt ohne JavaScript) ---------- */
+#content-area.instant-more .ctg-pager-actions { display: none; }
+.ctg-more { padding: 1.5rem 0 2.5rem; text-align: center; }
+.ctg-more[hidden] { display: none; }
+.ctg-more-info { margin: 0 0 .6rem !important; color: #666; font-size: .9rem; }
+.ctg-more-button { padding: .6rem 2.5rem !important; font-size: 1rem; cursor: pointer; }
+.ctg-more-button[hidden] { display: none; }
+.ctg-more-button[disabled] { opacity: .6; cursor: progress; }
+
+/* ---------- Tipp: Relevante Namen und Werke ---------- */
+
+.ctg-featured-box {
+    margin: .5rem 0 .75rem;
+    padding: .5rem .75rem .75rem;
+    border-radius: 4px;
+    background: #f4f4f4;
+}
+.ctg-featured-title { margin: 0 0 .45rem; color: #555; font-size: .85rem; font-weight: 600; line-height: 1.4; }
+.ctg-featured-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.ctg-featured-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    margin: 0;
+    padding: .55rem .65rem;
+    border-radius: 4px;
+    background: #fff;
+}
+.ctg-featured-card:hover,
+.ctg-featured-card:focus-within { box-shadow: 0 1px 6px rgba(0, 0, 0, .15); }
+.ctg-featured-thumb {
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 3px;
+    background: #e8e8e8;
+    object-fit: cover;
+    object-position: center 20%;
+}
+.ctg-featured-text { min-width: 0; }
+.ctg-featured-text h3 { margin: 0 0 .15rem; font-size: 1rem; line-height: 1.25; }
+.ctg-featured-link { color: #000; text-decoration: none; }
+/* die ganze Karte ist klickbar */
+.ctg-featured-link::after { content: ''; position: absolute; inset: 0; }
+.ctg-featured-text p {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: #555;
+    font-size: .82rem;
+    line-height: 1.3;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* ---------- Facette als Kacheln (Medientypen) ---------- */
+/* spezifischer als die Facettenlisten der Website (.ctg-facet li a { display: table-cell }) */
+
+.ctg-facet .ctg-facet-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    /* volle Breite der Facette (sonst nur so breit wie der Inhalt), Kacheln damit mittig unter der Überschrift */
+    width: 100%;
+    margin: 0;
+    padding: .25rem 0;
+    list-style: none;
+}
+.ctg-facet .ctg-tile { position: relative; min-width: 0; margin: 0; }
+.ctg-facet .ctg-tile-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .15rem;
+    padding: .45rem .2rem .35rem;
+    border-radius: 4px;
+    color: #000;
+    line-height: 1.1;
+    text-decoration: none;
+}
+.ctg-facet .ctg-tile-link:hover,
+.ctg-facet .ctg-tile-link:focus-visible { background: #f0f0f0; outline: none; text-decoration: none; }
+.ctg-facet .ctg-tile-link .icon { width: auto; height: 1.6rem; margin: 0 !important; color: #000; font-size: 2.6rem !important; line-height: 1.6rem !important; text-align: center; }
+.ctg-facet .ctg-tile-link:hover .icon,
+.ctg-facet .ctg-tile-link:focus-visible .icon { color: #b61f24; }
+/* wie die übrigen Facettenwerte (14px), zentriert unter dem Icon */
+.ctg-facet .ctg-tile-count { display: block; width: 100%; color: #b61f24; font-size: .875rem; line-height: 1.4; text-align: center; white-space: nowrap; }
+.ctg-facet .ctg-tile-active .ctg-tile-link { background: #b61f24; }
+.ctg-facet .ctg-tile-active .ctg-tile-link:hover,
+.ctg-facet .ctg-tile-active .ctg-tile-link:focus-visible { background: #a31a21; }
+.ctg-facet .ctg-tile-active .icon,
+.ctg-facet .ctg-tile-active .ctg-tile-count { color: #fff; }
+.ctg-facet .ctg-tile-excluded .ctg-tile-link { opacity: .45; }
+.ctg-facet .ctg-tile-excluded::after {
+    content: '';
+    position: absolute;
+    top: 40%;
+    right: 25%;
+    left: 25%;
+    border-top: 2px solid #b61f24;
+    transform: rotate(-35deg);
+    pointer-events: none;
+}
+/* kleine runde Schaltfläche oben rechts am eigenen Icon (nicht am Rand der Kachel, sonst steht sie direkt neben
+   dem Icon der Nachbarkachel); Größe fest, sonst greift die Breite der Facettenlinks der Website und der Ausschluss
+   überdeckt die Kachel */
+.ctg-facet .ctg-tile-exclude {
+    position: absolute;
+    top: 0;
+    right: calc(50% - 2.1rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    padding: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #666;
+    font-size: .6rem;
+    line-height: 1;
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity .1s;
+}
+.ctg-facet .ctg-tile-exclude .icon { margin: 0 !important; line-height: 1 !important; }
+.ctg-facet .ctg-tile-exclude:hover,
+.ctg-facet .ctg-tile-exclude:focus-visible { color: #b61f24; text-decoration: none; }
+.ctg-facet .ctg-tile:hover .ctg-tile-exclude,
+.ctg-facet .ctg-tile-exclude:focus-visible { opacity: 1; }
+
+.ctg-facet .ctg-tile-active .ctg-tile-link:hover .icon,
+.ctg-facet .ctg-tile-active .ctg-tile-link:focus-visible .icon { color: #fff; }
+
+/* ---------- Facettenlisten ---------- */
+
+/* Auswahl, Wert mit Trefferzahl, Ausschluss: der Ausschluss steht immer ganz rechts, lange Werte brechen um
+   (die Website setzt die Links als Tabellenzellen, die mit langen Werten breiter werden) */
+#content-area .ctg-facet .facetList:not(.ctg-facet-tiles) > li:not(.facetShowAll):not(.hidden) { display: flex; align-items: flex-start; }
+/* „mehr zeigen“ blendet weitere Werte mit jQuery.slideDown ein (display: list-item am Element) */
+#content-area .ctg-facet .facetList > li.hidden[style*="list-item"] { display: flex !important; align-items: flex-start; }
+#content-area .ctg-facet .facetList > li > a:nth-of-type(2) { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+#content-area .ctg-facet .facetList > li > a.facetExclude { flex: none; margin-left: auto; padding-left: .5rem; }
+/* Trefferzahl ohne Klammern, nach einem Leerzeichen */
+#content-area .ctg-facet li em { padding-left: 0; }
+/* ausgewählte Werte fett, wie in den hierarchischen Facetten (a.activeFacet, opac-ng.css) */
+#content-area .ctg-facet .facetList > li.facetActive > a { font-weight: bold; }
+/* „mehr zeigen“ bündig mit den Werten */
+#content-area .ctg-facet .facetList > li.facetShowAll { margin-left: 0; }
+
+/* Hierarchische Facetten (Personen und Körperschaften, Sprache, Ort): Werte bündig mit der Überschrift,
+   Auswahlkreise der Unterwerte auf derselben Höhe wie in den übrigen Facetten */
+#content-area .ctg-facet .facetList > li > .decisiontree-item { flex: 1 1 auto; min-width: 0; }
+#content-area .ctg-facet .facetList > li:has(> .decisiontree-item) { margin-left: 0; }
+#content-area .ctg-facet ul.rolerelation { margin: .3rem 0 .6rem !important; }
+#content-area .ctg-facet ul.rolerelation li { display: flex; align-items: flex-start; margin-left: -.5rem; }
+#content-area .ctg-facet ul.rolerelation hr { margin: .35rem 0 .35rem -.5rem; border-width: 1px 0 0; border-color: #dadada; }
+
+/* Zeit: Diagramm, Regler und Jahresfelder; die Auswahl gilt sofort (Histogramslider.html) */
+#content-area .ctg-facet .histogram-inputs { display: flex; justify-content: space-between; padding: .6rem 0 .2rem; }
+#content-area .ctg-facet .histogram-inputs span { flex: none; }
+#content-area .ctg-facet .histogram-slider-input { float: none; width: 4.5rem !important; height: 2rem; margin: 0; text-align: center; }
+
+/* ---------- Facette als Schaltflächen (Digitale Medien) ---------- */
+
+.ctg-facet .ctg-facet-pills { display: flex; flex-wrap: nowrap; gap: .35rem; margin: .45rem 0 0; padding: 0; list-style: none; }
+.ctg-facet .ctg-pill { margin: 0; }
+.ctg-facet .ctg-pill > a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .25rem;
+    padding: .2rem .6rem;
+    border: 1px solid #ccc;
+    border-radius: 1rem;
+    color: #000;
+    font-size: .875rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.ctg-facet .ctg-pill > a:hover,
+.ctg-facet .ctg-pill > a:focus-visible { border-color: #b61f24; color: #b61f24; }
+.ctg-facet .ctg-pill-active > a:hover,
+.ctg-facet .ctg-pill-active > a:focus-visible { border-color: #a31a21; background: #a31a21; color: #fff; }
+.ctg-facet .ctg-pill-count { color: #b61f24; font-size: .875rem; }
+.ctg-facet .ctg-pill-active > a { border-color: #b61f24; background: #b61f24; color: #fff; }
+.ctg-facet .ctg-pill-active .ctg-pill-count { color: #fff; }
+
+/* ---------- Facetten als Seitenleiste (schmale Bildschirme, instant-search.js) ---------- */
+
+.ctg-filter-toggle,
+.ctg-drawer-head,
+.ctg-drawer-foot,
+.ctg-drawer-backdrop { display: none; }
+
+/* ---------- schmale Bildschirme ---------- */
+
+@media (max-width: 640px) {
+    .ctg-hd-suggest { width: 100%; overflow-x: auto; }
+    /* statt des Hinweises nur die Überschrift, Vorschläge erscheinen daneben */
+    .ctg-hd-suggest-list:empty::before { content: none; }
+    .ctg-hd-extended { width: 100%; }
+    .ctg-hd-extended-row select { flex-basis: 40%; }
+    .ctg-hd-extended-footer { flex-wrap: wrap; gap: .6rem 1.25rem; }
+    .row.ctg-toolbar { flex-wrap: wrap; padding: .5rem .75rem; }
+    /* catalog.css blendet die Trefferzahl auf schmalen Bildschirmen aus (alte Trefferliste) */
+    .ctg-toolbar .ctg-info-text { display: block; }
+
+    body.instant-drawer .ctg-filter-toggle,
+    body.instant-drawer .ctg-filter-toggle:focus {
+        display: inline-flex;
+        align-items: center;
+        margin: 0;
+        padding: .3rem .7rem;
+        border: 1px solid #ccc;
+        border-radius: 1rem;
+        background: #fff;
+        color: #000;
+        font-size: .875rem;
+        line-height: 1.35;
+        text-decoration: none;
+    }
+    body.instant-drawer .ctg-filter-count:not(:empty) { margin-left: .25rem; }
+    body.instant-drawer .ctg-filter-toggle .icon { margin: 0 .35rem 0 0 !important; font-size: .9rem; }
+    body.instant-drawer .ctg-filter-toggle:hover { border-color: #b61f24; color: #b61f24; }
+
+    body.instant-drawer #content-area:not(.instant-start) > .ctg-facet-colum {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 10001;
+        width: min(24rem, 90vw);
+        padding: 3.5rem 1rem 4.75rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: #fff;
+        box-shadow: -2px 0 12px rgba(0, 0, 0, .25);
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform .2s ease-out, visibility 0s linear .2s;
+    }
+    body.instant-drawer.ctg-drawer-open #content-area:not(.instant-start) > .ctg-facet-colum {
+        transform: none;
+        visibility: visible;
+        transition: transform .2s ease-out;
+    }
+    body.ctg-drawer-open { overflow: hidden; }
+    body.ctg-drawer-open .ctg-drawer-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        background: rgba(0, 0, 0, .4);
+    }
+    body.ctg-drawer-open .ctg-drawer-head,
+    body.ctg-drawer-open .ctg-drawer-foot {
+        display: flex;
+        position: fixed;
+        right: 0;
+        z-index: 10002;
+        align-items: center;
+        width: min(24rem, 90vw);
+        padding: 0 1rem;
+        background: #fff;
+    }
+    body.ctg-drawer-open .ctg-drawer-head { top: 0; justify-content: space-between; height: 3.25rem; border-bottom: 1px solid #ddd; font-size: 1.1rem; }
+    body.ctg-drawer-open .ctg-drawer-foot { bottom: 0; padding: .75rem 1rem; border-top: 1px solid #ddd; }
+    .ctg-drawer-close,
+    .ctg-drawer-close:focus { margin: 0; padding: .4rem; border: 0; background: transparent; color: #000; font-size: 1rem; line-height: 1; }
+    .ctg-drawer-close:hover { color: #b61f24; background: transparent; }
+    .ctg-drawer-show,
+    .ctg-drawer-show:focus { width: 100%; margin: 0; padding: .7rem 1rem; border: 0; border-radius: 4px; background: #b61f24; color: #fff; font-size: 1rem; text-decoration: none; }
+    .ctg-drawer-show:hover { background: #a31a21; color: #fff; }
+    @media (prefers-reduced-motion: reduce) {
+        body.instant-drawer #content-area:not(.instant-start) > .ctg-facet-colum { transition: none; }
+    }
+    .ctg-toolbar-actions { width: 100%; justify-content: space-between; }
+    .ctg-sort select { max-width: 13.5rem; }
+    .ctg-featured-list { grid-template-columns: 1fr; }
+}

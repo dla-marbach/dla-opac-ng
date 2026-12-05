@@ -37,6 +37,11 @@ class EntityServiceTest extends UnitTestCase
         self::assertSame('Goethe, Johann Wolfgang von (1749-1832)', $entity['display']);
         self::assertSame('', $entity['displayName']);
         self::assertSame('Schriftsteller, Politiker, Naturwissenschaftler', $entity['displayAddition1']);
+        self::assertSame(
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Goethe%20%28Stieler%201828%29.jpg?width=120px',
+            $entity['image']
+        );
+        self::assertSame('Joseph Karl Stieler | Wikimedia Commons | Public domain', $entity['imageRights']);
     }
 
     #[Test]
