@@ -88,8 +88,7 @@
                                                                              aria-label="{f:translate(key:'search.input', extensionName:'dla_opac_ng')}"
                                                                              name="tx_find_find[q][{settings.queryFields.0.id}]"
                                                                              value="{f:if(condition:hasAlternate, then:queryParameter.term, else:queryParameter)}"
-                                                                             placeholder="{f:translate(key:'LLL:{settings.languageRootPath}locallang-form.xml:input.{settings.queryFields.0.id}.placeholder')}"
-                                                                             data-autocomplete-url="{f:if(condition: '{settings.queryFields.0.autocomplete}==1', then: '{f:uri.action(arguments:{dictionary:fieldInfo.autocompleteDictionary, q:\'%%%%\'}, action:\'suggest\', pageType:\'1369315139\', format:\'data\')}', else: '')}" />
+                                                                             placeholder="{f:translate(key:'LLL:{settings.languageRootPath}locallang-form.xml:input.{settings.queryFields.0.id}.placeholder')}" />
                                                         </f:alias>
                         </div>
                         <div class="ctg-search-autocomplete-button">

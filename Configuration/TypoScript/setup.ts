@@ -132,8 +132,6 @@ plugin.tx_find {
             0 {
                 # definiert das Solr-Feld für die Standardsuche
                 id = default
-                class = autocomplete
-                type = Text
                 # Suchtext ohne Maskierung als q an den Solr-Handler /instant (SolrServiceProvider::SEARCH_HANDLER),
                 # ausgewählte Namen und Werke (searchEntity_id_mv:<ID>) als fq. query nur noch für den Export
                 # über den Datendienst (buildDataserviceQuery in dla-opac-ng.js)
@@ -143,670 +141,496 @@ plugin.tx_find {
             96 {
                 # search for relation article
                 id = relation_article
-                type = Text
                 #query = parent_id_mv:("%1$s") AND parent_type_mv:("Einzelbestandteil / unselbständiges Werk")
                 query = parent_id_mv:("%1$s") AND parent_type_mv:("Teil einer fortlaufenden Zusammenstellung, Aufsatz (z.B. Zeitschrift)" OR "Teil einer monografischen Zusammenstellung, unselbständiges Stück" OR "Fortlaufende Ressource / Serie, Reihe")
                 noescape = 1
-                hidden = 1
             }
             #{0:'parent_id_mv:\'{id}\' AND (\'Mehrteilige Monografie \/ nicht Teil eines Gesamtwerks\' OR \'Mehrteilige Monografie / Teil eines Gesamtwerks\' OR \'Fortlaufende Ressource / Serie, Reihe\')', 1:1}
             97 {
             # search for relation bände
                 id = relation_volume
-                type = Text
                 query = parent_id_mv:("%1$s") AND NOT parent_type_mv:("Teil einer fortlaufenden Zusammenstellung, Aufsatz (z.B. Zeitschrift)" OR "Teil einer monografischen Zusammenstellung, unselbständiges Stück" OR "Begleitmaterial / Beilage")
                 noescape = 1
-                hidden = 1
             }
 
             98 {
             # search for relation rezensionen
                 id = relation_review
-                type = Text
                 query = relation_id_mv:("%1$s") AND relation_type_mv:("Rezension von")
                 noescape = 1
-                hidden = 1
             }
 
             99 {
             # search for relation volume and booklet
                 id = relation_volume_and_booklet
-                type = Text
                 query = parent_id_mv:("%1$s") AND NOT parent_type_mv:("Teil einer fortlaufenden Zusammenstellung, Aufsatz (z.B. Zeitschrift)" OR "Teil einer monografischen Zusammenstellung, unselbständiges Stück" OR "Begleitmaterial / Beilage")
                 noescape = 1
-                hidden = 1
             }
 
             100 {
                 id = relation_subinventory
-                type = Text
                 query = (parent_id_mv:"%1$s" AND source:BF) OR (collection_id_mv:"%1$s" AND source:BI)
                 noescape = 1
-                hidden = 1
             }
 
             105 {
                 id = relation_subinventory_hs
-                type = Text
                 query = collection_id_mv:("%1$s") OR item_collection_id_mv:(*%1$s*)
                 noescape = 1
-                hidden = 1
             }
 
             110 {
                 id = relation_inside_biokey
-                type = Text
                 query = parent_id_mv:("%1$s")
                 noescape = 1
-                hidden = 1
             }
 
             ## Personen ##
             111 {
                 id = detail_von_gedrucktes
-                type = Text
                 # query = personBy_id_mv:("%1$s") AND NOT category:("Werktitel" OR "Ton- und Bildträger") AND NOT personBy_role_mv:("Widmungsempfänger" OR "Adressat" OR "Gefeierter") AND
                 query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Gedrucktes"))
                 noescape = 1
-                hidden = 1
             }
             112 {
                 id = detail_von_handschriften
-                type = Text
                 # query = personBy_id_mv:("%1$s") AND source:("HS")
                 query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Handschriften"))
                 noescape = 1
-                hidden = 1
             }
             113 {
                 id = detail_von_bundo
-                type = Text
                 # query = personBy_id_mv:("%1$s") AND source:("BI")
                 query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Bilder und Objekte"))
                 noescape = 1
-                hidden = 1
             }
             114 {
                 id = detail_von_aundv
-                type = Text
                 # query = personBy_id_mv:("%1$s") AND category:("Ton- und Bildträger") AND NOT personBy_role_mv:("Widmungsempfänger" OR "Adressat" OR "Gefeierter")
                 query = (filterAuthorityRelation_mv:("%1$s") AND (filterType_mv:("Audio") OR filterType_mv:("Video")))
 
                 noescape = 1
-                hidden = 1
             }
             1141 {
                 id = detail_daten
-                type = Text
                 query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Daten"))
                 noescape = 1
-                hidden = 1
             }
             115 {
                 id = detail_an_gedrucktes
-                type = Text
                 # query = personBy_id_mv:("%1$s") AND NOT category:("Werktitel" OR "Ton- und Bildträger") AND personBy_role_mv:("Widmungsempfänger" OR "Adressat" OR "Gefeierter")
                 query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Gedrucktes"))
                 noescape = 1
-                hidden = 1
             }
             116 {
                 id = detail_an_handschriften
-                type = Text
                 query = (personTo_id_mv:("%1$s") AND source:("HS")) OR (filterAuthorityRelation_mv:("%2$s") AND source:("AK"))
                 # Geht nicht, findet Widmungen nicht, vgl. #1794:
                 # query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Handschriften"))
                 noescape = 1
-                hidden = 1
             }
             117 {
                 id = detail_an_bundo
-                type = Text
                 # query = personTo_id_mv:("%1$s") AND source:("BI")
                 query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Bilder und Objekte"))
                 noescape = 1
-                hidden = 1
             }
             118 {
                 id = detail_an_aundv
-                type = Text
                 # query = personBy_id_mv:("%1$s") AND category:("Ton- und Bildträger") AND personBy_role_mv:("Widmungsempfänger" OR "Adressat" OR "Gefeierter")
                 query = (filterAuthorityRelation_mv:("%1$s") AND (filterType_mv:("Audio") OR filterType_mv:("Video")))
                 noescape = 1 
-                hidden = 1
             }
             119 {
                 id = detail_ueber_gedrucktes
-                type = Text
                 query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Gedrucktes") AND source:("AK"))
                 noescape = 1
-                hidden = 1
             }
             120 {
                 id = detail_ueber_handschriften
-                type = Text
                 query = (filterAuthorityRelation_mv:("%1$s") AND source:("HS"))
                 noescape = 1
-                hidden = 1
             }
             121 {
                 id = detail_ueber_bundo
-                type = Text
                 query = (filterAuthorityRelation_mv:("%1$s") AND source:("BI"))
                 noescape = 1
-                hidden = 1
             }
             122 {
                 id = detail_ueber_aundv
-                type = Text
                 query = (filterAuthorityRelation_mv:("%1$s") AND (filterType_mv:("Audio") OR filterType_mv:("Video")))
                 noescape = 1
-                hidden = 1
             }
             123 {
                 id = detail_ueber_bestaende
-                type = Text
                 query = personAbout_id_mv:("%1$s") AND source:("BF")
                 noescape = 1
-                hidden = 1
             }
             124 {
                 id = detail_unter_bestaende
-                type = Text
                 query = personAt_id_mv:("%1$s") AND source:("BF")
                 noescape = 1
-                hidden = 1
             }
             125 {
                 id = detail_unter_bundo
-                type = Text
                 # query = personAt_id_mv:("%1$s") AND source:("BI")
                 query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Bilder und Objekte"))
                 noescape = 1
-                hidden = 1
             }
             126 {
                 id = detail_unter_exemplare
-                type = Text
                 query = filterAuthorityRelation_mv:("%1$s") AND source:("AK")
                 noescape = 1
-                hidden = 1
             }
 
             127 {
                 id = detail_weitere_gedrucktes
-                type = Text
                 query = NOT personBy_id_mv:("%1$s") AND NOT category:("Werktitel" OR "Ton- und Bildträger") AND filterAuthority_mv:("%2$s") AND source:("AK")
                 noescape = 1
-                hidden = 1
             }
             128 {
                 id = detail_weitere_handschriften
-                type = Text
                 query = NOT personBy_id_mv:("%1$s") AND NOT personTo_id_mv:("%1$s") AND filterAuthority_mv:("%2$s") AND source:("HS")
                 noescape = 1
-                hidden = 1
             }
             129 {
                 id = detail_weitere_bundo
-                type = Text
                 query = NOT personBy_id_mv:("%1$s") AND NOT personTo_id_mv:("%1$s") AND filterAuthority_mv:("%2$s") AND source:("BI")
                 noescape = 1
-                hidden = 1
             }
             130 {
                 id = detail_weitere_aundv
-                type = Text
                 query = NOT personBy_id_mv:("%1$s") AND filterAuthority_mv:("%2$s") AND category:("Ton- und Bildträger")
                 noescape = 1
-                hidden = 1
             }
 
             131 {
                 id = detail_all
-                type = Text
                 query = personBy_id_mv:("%1$s") OR personTo_id_mv:("%1$s") OR personAbout_id_mv:("%1$s") OR personAt_id_mv:("%1$s")
                 noescape = 1
-                hidden = 1
             }
 
             132 {
                 id = detail_weitere_daten
-                type = Text
                 query = NOT personBy_id_mv:("%1$s") AND NOT personTo_id_mv:("%1$s") AND filterAuthority_mv:("%2$s") AND filterType_mv:("Daten")
                 noescape = 1
-                hidden = 1
             }
 
             133 {
                 id = detail_weitere_bestaende
-                type = Text
                 query = NOT personBy_id_mv:("%1$s") AND NOT personTo_id_mv:("%1$s") AND filterAuthority_mv:("%2$s") AND source:("BF")
                 noescape = 1
-                hidden = 1
             }
 
             ## Werke ##
 
             140 {
                 id = detail_werke_in_gedrucktes
-                type = Text
                 query = (work_id_mv:("%1$s") OR workCompilation_id_mv:("%1$s")) AND NOT category:("Werktitel" OR "Ton- und Bildträger") AND source:("AK")
                 noescape = 1
-                hidden = 1
             }
             141 {
                 id = detail_werke_in_handschriften
-                type = Text
                 query = work_id_mv:("%1$s") AND source:("HS")
                 noescape = 1
-                hidden = 1
             }
             142 {
                 id = detail_werke_in_aundv
-                type = Text
                 query = (work_id_mv:("%1$s") OR workCompilation_id_mv:("%1$s")) AND category:("Ton- und Bildträger")
                 noescape = 1
-                hidden = 1
             }
 
             143 {
                 id = detail_werke_translation_gedrucktes
-                type = Text
                 # query = (work_id_mv:("%1$s") OR workCompilation_id_mv:("%1$s")) AND NOT category:("Werktitel" OR "Ton- und Bildträger") AND filterFormContent_mv:("Übersetzung" OR "Übersetzung, deutsch" OR "Übersetzung, fremdsprachig") AND source:("AK")
                 query = (%1$s) AND NOT category:("Werktitel" OR "Ton- und Bildträger") AND filterFormContent_mv:("Übersetzung" OR "Übersetzung, deutsch" OR "Übersetzung, fremdsprachig") AND source:("AK")
                 noescape = 1
-                hidden = 1
             }
             144 {
                 id = detail_werke_translation_handschriften
-                type = Text
                 query = work_id_mv:("%1$s") AND source:("HS") AND filterFormContent_mv:("Übersetzung" OR "Übersetzung, deutsch" OR "Übersetzung, fremdsprachig")
                 noescape = 1
-                hidden = 1
             }
             145 {
                 id = detail_werke_translation_aundv
-                type = Text
                 query = (work_id_mv:("%1$s") OR workCompilation_id_mv:("%1$s")) AND category:("Ton- und Bildträger") AND filterFormContent_mv:("Übersetzung" OR "Übersetzung, deutsch" OR "Übersetzung, fremdsprachig")
                 noescape = 1
-                hidden = 1
             }
 
             146 {
                 id = detail_werke_ueber_gedrucktes
-                type = Text
                 query = workAbout_id_mv:("%1$s") AND NOT category:("Werktitel" OR "Ton- und Bildträger")
                 noescape = 1
-                hidden = 1
             }
             147 {
                 id = detail_werke_ueber_handschriften
-                type = Text
                 query = work_id_mv:("%1$s") AND source:("HS")
                 noescape = 1
-                hidden = 1
             }
             149 {
                 id = detail_werke_ueber_bundo
-                type = Text
                 query = work_id_mv:("%1$s") AND source:("BI")
                 noescape = 1
-                hidden = 1
             }
             150 {
                 id = detail_werke_ueber_aundv
-                type = Text
                 query = workAbout_id_mv:("%1$s") AND category:("Ton- und Bildträger")
                 noescape = 1
-                hidden = 1
             }
             151 {
                 id = detail_werke_weitere_gedrucktes
-                type = Text
                 query = (NOT work_id_mv:("%1$s") OR NOT workCompilation_id_mv:("%1$s")) AND (titleMain_text:("%2$s") OR titleOther_text_mv:("%2$s")) AND creator_id_mv:("%3$s") AND NOT category:("Werktitel" OR "Ton- und Bildträger")
                 noescape = 1
-                hidden = 1
             }
             152 {
                 id = detail_werke_weitere_handschriften
-                type = Text
                 query = NOT work_id_mv:("%1$s") AND titleMain_text:("%2$s") AND personBy_id_mv:("%3$s") AND source:("HS")
                 noescape = 1
-                hidden = 1
             }
             153 {
                 id = detail_werke_weitere_aundv
-                type = Text
                 query = (NOT work_id_mv:("%1$s") OR NOT workCompilation_id_mv:("%1$s")) AND category:("Ton- und Bildträger") AND (titleMain_text:("%2$s") OR titleOther_text_mv:("%2$s")) AND creator_id_mv:("%3$s")
                 noescape = 1
-                hidden = 1
             }
             154 {
                 id = detail_werke_all
-                type = Text
                 query = work_id_mv:("%1$s") OR workCompilation_id_mv:("%1$s") OR work_id_mv:("%1$s") OR workAbout_id_mv:("%1$s")
                 noescape = 1
-                hidden = 1
             }
             155 {
                 id = detail_werke_rezension_gedrucktes
-                type = Text
                 query = (%1$s) AND filterFormContent_mv:("Rezension") AND source:("AK") AND NOT category:("Werktitel" OR "Ton- und Bildträger")
                 noescape = 1
-                hidden = 1
             }
             156 {
                 id = detail_werke_rezension_handschriften
-                type = Text
                 query = (%1$s) AND filterFormContent_mv:("Rezension") AND source:("HS")
                 noescape = 1
-                hidden = 1
             }            
             157 {
                 id = detail_werke_rezension_aundv
-                type = Text
                 query = (%1$s) AND filterFormContent_mv:("Rezension") AND category:("Ton- und Bildträger")
                 noescape = 1
-                hidden = 1
             }            
 
             ### Köperschaften ###
 
             160 {
                 id = detail_ks_von_gedrucktes
-                type = Text
                 query = (corporationBy_id_mv:("%1$s") OR publisher_id_mv:("%1$s")) AND NOT category:("Werktitel" OR "Ton- und Bildträger") AND NOT personBy_role_mv:("Widmungsempfänger" OR "Adressat" OR "Gefeierter") AND source:("AK")
                 noescape = 1
-                hidden = 1
             }
             161 {
                 id = detail_ks_von_handschriften
-                type = Text
                 query = corporationBy_id_mv:("%1$s") AND source:("HS")
                 noescape = 1
-                hidden = 1
             }
             162 {
                 id = detail_ks_von_bundo
-                type = Text
                 query = corporationBy_id_mv:("%1$s") AND source:("BI")
                 noescape = 1
-                hidden = 1
             }
             163 {
                 id = detail_ks_von_aundv
-                type = Text
                 query = (corporationBy_id_mv:("%1$s") OR publisher_id_mv:("%1$s")) AND category:("Ton- und Bildträger") AND NOT personBy_role_mv:("Widmungsempfänger" OR "Adressat" OR "Gefeierter")
                 noescape = 1
-                hidden = 1
             }
 
             164 {
                 id = detail_ks_an_gedrucktes
-                type = Text
                 query = corporationBy_id_mv:("%1$s") AND NOT category:("Werktitel" OR "Ton- und Bildträger") AND personBy_role_mv:("Widmungsempfänger" OR "Adressat" OR "Gefeierter")
                 noescape = 1
-                hidden = 1
             }
             165 {
                 id = detail_ks_an_handschriften
-                type = Text
                 query = (corporationTo_id_mv:("%1$s") AND source:("HS")) OR (filterAuthorityRelation_mv:("%2$s") AND source:("AK"))
                 noescape = 1
-                hidden = 1
             }
             166 {
                 id = detail_ks_an_bundo
-                type = Text
                 query = corporationTo_id_mv:("%1$s") AND source:("BI")
                 noescape = 1
-                hidden = 1
             }
             167 {
                 id = detail_ks_an_aundv
-                type = Text
                 query = corporationBy_id_mv:("%1$s") AND category:("Ton- und Bildträger") AND personBy_role_mv:("Widmungsempfänger" OR "Adressat" OR "Gefeierter")
                 noescape = 1
-                hidden = 1
             }
             168 {
                 id = detail_ks_ueber_gedrucktes
-                type = Text
                 query = corporationAbout_id_mv:("%1$s") AND NOT category:("Werktitel" OR "Ton- und Bildträger") AND source:("AK")
                 noescape = 1
-                hidden = 1
             }
             169 {
                 id = detail_ks_ueber_handschriften
-                type = Text
                 query = corporationAbout_id_mv:("%1$s") AND source:("HS")
                 noescape = 1
-                hidden = 1
             }
             170 {
                 id = detail_ks_ueber_bundo
-                type = Text
                 query = corporationAbout_id_mv:("%1$s") AND source:("BI")
                 noescape = 1
-                hidden = 1
             }
             171 {
                 id = detail_ks_ueber_aundv
-                type = Text
                 query = corporationAbout_id_mv:("%1$s") AND category:("Ton- und Bildträger")
                 noescape = 1
-                hidden = 1
             }
             172 {
                 id = detail_ks_ueber_bestaende
-                type = Text
                 query = corporationAbout_id_mv:("%1$s") AND source:("BF")
                 noescape = 1
-                hidden = 1
             }
             173 {
                 id = detail_ks_unter_bestaende
-                type = Text
                 query = corporationAt_id_mv:("%1$s") AND source:("BF")
                 noescape = 1
-                hidden = 1
             }
             174 {
                 id = detail_ks_unter_bundo
-                type = Text
                 query = corporationAt_id_mv:("%1$s") AND source:("BI")
                 noescape = 1
-                hidden = 1
             }
             175 {
                 id = detail_ks_unter_exemplare
-                type = Text
                 query = filterAuthorityRelation_mv:("%1$s") AND source:("AK")
                 noescape = 1
-                hidden = 1
             }
 
             176 {
                 id = detail_ks_weitere_gedrucktes
-                type = Range
                 query = NOT corporationBy_id_mv:("%1$s") AND NOT category:("Werktitel" OR "Ton- und Bildträger") AND filterAuthority_mv:("%2$s") AND source:("AK")
                 noescape = 1
-                hidden = 1
             }
             177 {
                 id = detail_ks_weitere_handschriften
-                type = Range
                 query = NOT corporationBy_id_mv:("%1$s") AND NOT corporationTo_id_mv:("%1$s") AND filterAuthority_mv:("%2$s") AND source:("HS")
                 noescape = 1
-                hidden = 1
             }
             178 {
                 id = detail_ks_weitere_bundo
-                type = Range
                 query = NOT corporationBy_id_mv:("%1$s") AND NOT corporationTo_id_mv:("%1$s") AND filterAuthority_mv:("%2$s") AND source:("BI")
                 noescape = 1
-                hidden = 1
             }
             179 {
                 id = detail_ks_weitere_aundv
-                type = Range
                 query = NOT corporationBy_id_mv:("%1$s") AND category:("Werktitel" OR "Ton- und Bildträger") AND filterAuthority_mv:("%2$s")
                 noescape = 1
-                hidden = 1
             }
 
             180 {
                 id = detail_ks_all
-                type = Text
                 query = corporationBy_id_mv:("%1$s") OR corporationTo_id_mv:("%1$s") OR corporationAbout_id_mv:("%1$s") OR corporationAt_id_mv:("%1$s")
                 noescape = 1
-                hidden = 1
             }
 
             181 {
                 id = detail_ks_weitere_bestaende
-                type = Range
                 query = NOT corporationBy_id_mv:("%1$s") AND NOT corporationTo_id_mv:("%1$s") AND filterAuthority_mv:("%2$s") AND source:("BF")
                 noescape = 1
-                hidden = 1
             }
 
             182 {
                 id = detail_ks_weitere_daten
-                type = Range
                 query = NOT corporationBy_id_mv:("%1$s") AND NOT corporationTo_id_mv:("%1$s") AND filterAuthority_mv:("%2$s") AND filterType_mv:("Daten")
                 noescape = 1
-                hidden = 1
             }
 
 
             190 {
                 id = detail_sb_schlagwort_gedrucktes
-                type = Text
                 query = subject_id_mv:("%1$s") AND NOT category:("Werktitel" OR "Ton- und Bildträger") AND source:("AK")
                 noescape = 1
-                hidden = 1
             }
 
             191 {
                 id = detail_sb_schlagwort_bundo
-                type = Text
                 query = (subject_id_mv:("%1$s") OR subjectLocation_id_mv:("%1$s")) AND source:("BI")
                 noescape = 1
-                hidden = 1
             }
 
             192 {
                 id = detail_sb_schlagwort_handschriften
-                type = Text
                 query = subject_id_mv:("%1$s") AND source:("HS")
                 noescape = 1
-                hidden = 1
             }
 
             193 {
                 id = detail_sb_schlagwort_aundv
-                type = Text
                 query = subject_id_mv:("%1$s") AND category:("Ton- und Bildträger") AND source:("AK")
                 noescape = 1
-                hidden = 1
             }
 
             194 {
                 id = detail_sb_schlagwort_bestaende
-                type = Text
                 query = subject_id_mv:("%1$s") AND source:("BF")
                 noescape = 1
-                hidden = 1
             }
 
             195 {
                 id = detail_sb_all
-                type = Text
                 query = subject_id_mv:("%1$s") AND source:("AK" OR "BI" OR "HS" OR "BF")
                 noescape = 1
-                hidden = 1
             }
 
             200 {
                 id = detail_kette_gedrucktes
-                type = Text
                 query = classification_id_mv:("%1$s") AND NOT category:("Werktitel" OR "Ton- und Bildträger") AND source:("AK")
                 noescape = 1
-                hidden = 1
             }
 
             203 {
                 id = detail_kette_aundv
-                type = Text
                 query = classification_id_mv:("%1$s") AND category:("Ton- und Bildträger") AND source:("AK")
                 noescape = 1
-                hidden = 1
             }
 
             204 {
                 id = detail_kette_exemplare
-                type = Text
                 query = item_classification_id_mv:(*%1$s*)
                 noescape = 1
-                hidden = 1
             }
 
             205 {
                 id = detail_kette_all
-                type = Text
                 query = searchClassification_id_mv:("%1$s")
                 noescape = 1
-                hidden = 1
             }
 
             220 {
                 id = detail_fs_systematikketten
-                type = Text
                 query = (classificationSubject_id_mv:("%1$s") OR classificationForm_id_mv:("%1$s")) AND category:("Kette Bibliothek") AND source:("SE")
                 noescape = 1
-                hidden = 1
             }
 
             221 {
                 id = detail_fs_pnormdaten
-                type = Text
                 query = classificationOther_text_mv:("%1$s") AND source:("PE")
                 noescape = 1
-                hidden = 1
             }
 
             222 {
                 id = detail_fs_ksnormdaten
-                type = Text
                 query = classificationOther_text_mv:("%1$s") AND source:("KS")
                 noescape = 1
-                hidden = 1
             }
 
             223 {
                 id = detail_fs_autorenschemaketten
-                type = Text
                 query = classificationAuthor_id_mv:("%1$s")
                 noescape = 1
-                hidden = 1
             }
 
             224 {
                 id = detail_fs_bibliographieketten
-                type = Text
                 query = classificationSubject_id_mv:("%1$s") AND category:("Bibliographie-Kette") AND source:("SE")
                 noescape = 1
-                hidden = 1
             }
 
             225 {
                 id = detail_fs_all
-                type = Text
                 query = (classificationSubject_id_mv:("%1$s") OR classificationForm_id_mv:("%1$s") OR item_id_mv:("%1$s")) OR (classificationOther_text_mv:("%2$s") AND source:("KS" OR "PE"))
                 noescape = 1
-                hidden = 1
             }
 
 
@@ -815,18 +639,14 @@ plugin.tx_find {
             ### Right column search ###
             300 {
                 id = detail_ks_rightcolumn
-                type = Text
                 query = corporationBy_id_mv:("%1$s") source:("AK") AND category:("Werktitel")
                 noescape = 1
-                hidden = 1
             }
 
             310 {
                 id = detail_pe_rightcolumn
-                type = Text
                 query = personBy_id_mv:("%1$s") source:("AK") AND category:("Werktitel")
                 noescape = 1
-                hidden = 1
             }
 
 
@@ -836,173 +656,135 @@ plugin.tx_find {
             # Person/Körperschaft
             500 {
                 id = author
-                type = Text
                 query = searchName_mv:(%1$s)
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechar
-                hidden = 1
             }
             # Person/Körperschaft VON
             501 {
                 id = author_von
-                type = Text
                 query = searchNameBy_mv:(%1$s)
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechar
-                hidden = 1
             }
             # Person/Körperschaft AN
             502 {
                 id = author_an
-                type = Text
                 query = searchNameTo_mv:(%1$s)
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechar
-                hidden = 1
             }
             # Person/Körperschaft ÜBER
             503 {
                 id = author_ueber
-                type = Text
                 query = searchNameAbout_mv:(%1$s)
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechar
-                hidden = 1
             }
             # Person/Körperschaft UNTER
             504 {
                 id = author_unter
-                type = Text
                 query = searchNameAt_mv:(%1$s)
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechar
-                hidden = 1
             }
             # Titel
             505 {
                 id = title
-                type = Text
                 query = ((display:(%1$s) AND source:(AK OR BI OR BF OR HS OR dbis OR ezb)) OR (work_display_mv:(%1$s) AND source:(AK OR BI OR HS)) OR titleOther_text_mv:(%1$s) OR titleMain_comment:(%1$s) OR titleOther_comment_mv:(%1$s) OR titleOriginal:(%1$s))                        
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechar
-                hidden = 1
             }
             # Titel ÜBER
             506 {
                 id = title_ueber
-                type = Text
                 query = (workAbout_titleOther_text_mv:(%1$s) OR (relation_text_mv:(%1$s) AND source:(AK)) OR (work_display_mv:(%1$s) AND source:(BI OR HS)))
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechar
-                hidden = 1
             }
             # Jahr/Datum
             507 {
                 id = date
-                type = Text
                 query = (filterDateRange_mv:(%1$s))
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechardate
-                hidden = 1
             }
             # Zeit/Datum Von
             508 {
                 id = date_von
-                type = Text
                 query = (filterDateRange_mv:[%1$s TO *])
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechardate
-                hidden = 1
             }
             # Zeit/Datum Bis
             509 {
                 id = date_bis
-                type = Text
                 query = (filterDateRange_mv:[* TO %1$s])
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechardate
-                hidden = 1
             }
             # Neu erfasst von
             510 {
                 id = new_von
-                type = Text
                 query = (filterRecent:[%1$s TO *])
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechar
-                hidden = 1
             }
             # Neu erfasst bis
             511 {
                 id = new_bis
-                type = Text
                 query = (filterRecent:[* TO %1$s])
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechar
-                hidden = 1
             }
             # Entstehungsort/Erscheinungsort
             512 {
                 id = place
-                type = Text
                 query = (place_mv:(%1$s) OR publisherOriginalLocation_mv:(%1$s))
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechar
-                hidden = 1
             }
             # Nummern
             513 {
                 id = numbers
-                type = Text
                 query = (accessionNumber:(%1$s) OR acronym_mv:(%1$s) OR id:(%1$s) OR identifier_id_mv:(%1$s) OR inventoryNumber:(%1$s) OR isbn_mv:(%1$s) OR ismn_mv:(%1$s) OR issn_mv:(%1$s) OR item_accessionNumber_mv:(%1$s) OR item_callNumberReadingRoom_mv:(%1$s) OR mediaNumber:(%1$s) OR microform_mv:(%1$s) OR photoNegativeNumber_mv:(%1$s))
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechar
-                hidden = 1
             }
             # Bestandssignatur
             514 {
                 id = signatur
-                type = Text
                 query = ((title:(%1$s) AND source:("BF")) OR item_callNumberCollection_mv:(%1$s) OR collection_display_mv:(%1$s))
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechar
-                hidden = 1
             }
             # Provenienzmerkmale (Exemplar)
             515 {
                 id = exemplar
-                type = Text
                 query = (item_note_mv:(%1$s) OR item_noteOther_mv:(%1$s) OR item_classification_display_mv:(%1$s) OR item_virtualRecording_mv:(%1$s))
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechar
-                hidden = 1
             }
             # Freie Suche
             516 {
                 id = searchall
-                type = Text
                 query = (%1$s)
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechar
-                hidden = 1
             }
             # Nur ohne Datum
             517 {
                 id = not_date
-                type = Text
                 query = (*:* AND -filterDateRange_mv:*)
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechar
-                hidden = 1
             }
             # Identnummer
             518 {
                 id = id
-                type = Text
                 query = (id:(%1$s))
                 noescape = 2
                 escapechar < plugin.tx_find.settings.escapechar
-                hidden = 1
             }
 
             ### Systematikverlinkung ###
@@ -1010,18 +792,14 @@ plugin.tx_find {
             # Systematik (Identnummer)
             610 {
                 id = classification
-                type = Text
                 query = (searchClassification_id_mv:(%1$s))
                 noescape = 1
-                hidden = 1
             }
 
             700 {
                 id = k10plus
-                type = Text
                 query = vendor_id_mv:(%1$s)
                 noescape = 1
-                hidden = 1
                 redirectToDetail = 1
             }
 
@@ -1146,10 +924,9 @@ plugin.tx_find {
             10 {
                 id = Digital
                 field = filterDigital
-                type = Switch
+                # Beschriftung des Filter-Chips
                 text = nur digitale Medien
                 query = filterDigital:true
-                removeHeadline = true
                 # ersetzt durch die Facette "Digitale Medien" (Zugang), bleibt für bestehende Links erhalten
                 hidden = 1
             }

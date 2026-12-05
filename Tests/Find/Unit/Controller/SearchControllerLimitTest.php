@@ -165,17 +165,7 @@ class SearchControllerLimitTest extends UnitTestCase
             'index data' => ['index', 'data'],
             'detail data' => ['detail', 'data'],
             'index other' => ['index', 'xml'],
-            'suggest html' => ['suggest', 'html'],
         ];
-    }
-
-    /**
-     * Die Autocomplete-Aktion nutzt weiterhin »format=data« (Template Suggest.data).
-     */
-    #[Test]
-    public function suggestWithDataFormatIsPassedToSolr(): void
-    {
-        $this->initialize($this->createController(['q' => 'goe'], 'suggest', 'data', true));
     }
 
     #[Test]

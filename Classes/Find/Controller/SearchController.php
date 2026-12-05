@@ -244,16 +244,15 @@ class SearchController extends ActionController
     }
 
     /**
-     * Lässt je Aktion nur das Ausgabeformat zu, für das ein Template existiert: »data« (JSON) für die
-     * Autocomplete-Aktion »suggest«, sonst »html«. Andere Formate (z. B. das frühere »format=data« der
-     * Trefferliste/Detailseite) werden mit HTTP 404 beantwortet statt mit einem Fehler beim Template-Laden.
+     * Lässt nur das Ausgabeformat »html« zu, für das Templates existieren. Andere Formate (z. B. das frühere
+     * »format=data« der Trefferliste/Detailseite und der Autovervollständigung) werden mit HTTP 404
+     * beantwortet statt mit einem Fehler beim Template-Laden.
      *
      * @throws PropagateResponseException
      */
     protected function rejectUnsupportedFormat(): void
     {
-        $allowedFormat = 'suggest' === $this->request->getControllerActionName() ? 'data' : 'html';
-        if ($allowedFormat === $this->request->getFormat()) {
+        if ('html' === $this->request->getFormat()) {
             return;
         }
 
@@ -356,20 +355,10 @@ class SearchController extends ActionController
     }
 
     /**
-     * Suggest/Autocomplete action.
-     */
-    public function suggestAction()
-    {
-        $results = $this->searchProvider->suggestQuery($this->searchProvider->getRequestArguments());
-        $this->view->assign('suggestions', $results);
-    }
-
-    /**
      * Assigns standard variables to the view.
      */
     protected function addStandardAssignments()
     {
-        $this->searchProvider->setConfigurationValue('extendedSearch', $this->searchProvider->isExtendedSearch());
         $this->searchProvider->setConfigurationValue(
             'uid',
             $this->request->getAttribute('currentContentObject')->data['uid']

@@ -157,43 +157,6 @@ class SolrServiceProvider extends AbstractServiceProvider
     }
 
     /**
-     * Returns whether extended search should be used or not.
-     *
-     * @return bool
-     */
-    public function isExtendedSearch()
-    {
-        $result = false;
-
-        if (array_key_exists('extended', $this->requestArguments)) {
-            // Show extended search when told so by the »extended« argument.
-            $result = ((bool) $this->requestArguments['extended']);
-        } elseif (array_key_exists('q', $this->requestArguments)) {
-            foreach ($this->settings['queryFields'] as $fieldInfo) {
-                if (isset($fieldInfo['extended'])
-                    && array_key_exists($fieldInfo['id'], $this->requestArguments['q'])
-                    && $this->requestArguments['q'][$fieldInfo['id']]
-                ) {
-                    // Check if the request argument is an array itself (appies to field type "Range")
-                    if (is_array($this->requestArguments['q'][$fieldInfo['id']])) {
-                        foreach ($this->requestArguments['q'][$fieldInfo['id']] as $key => $value) {
-                            if ('' !== $value) {
-                                $result = true;
-                                break;
-                            }
-                        }
-                    } else {
-                        $result = true;
-                        break;
-                    }
-                }
-            }
-        }
-
-        return $result;
-    }
-
-    /**
      * @param $query
      */
     public function search($query)
@@ -238,31 +201,6 @@ class SolrServiceProvider extends AbstractServiceProvider
     {
         $this->setConfigurationValue('counterStart', $this->counterStart());
         $this->setConfigurationValue('counterEnd', $this->counterEnd());
-    }
-
-    /**
-     * @param array $arguments
-     */
-    public function suggestQuery($arguments): array
-    {
-        $query = $this->getConnection()->createSuggester();
-        $results = [];
-        if (array_key_exists('q', $arguments)) {
-            $query->setQuery($arguments['q']);
-            if ($arguments['dictionary']) {
-                $query->setDictionary($arguments['dictionary']);
-            }
-
-            $this->addFacetFilters($arguments);
-            $solrResults = $this->getConnection()->execute($query)->getResults();
-            foreach ($solrResults as $suggestions) {
-                $results = array_merge($results, $suggestions->getSuggestions());
-            }
-        } else {
-            // TODO: Error message in JSON?
-        }
-
-        return $results;
     }
 
     protected function addEDisMax(): void
