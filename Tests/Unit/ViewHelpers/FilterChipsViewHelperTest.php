@@ -48,7 +48,7 @@ class FilterChipsViewHelperTest extends UnitTestCase
         self::assertSame('Form und Inhalt', $chips[0]['facetLabel']);
         self::assertSame('raw', $chips[2]['field']);
         self::assertSame(
-            '/find?tx_find_find%5Bcontroller%5D=Search&tx_find_find%5Bfacet%5D%5BFormUndInhalt%5D%5BLyrik%5D=not'
+            '/find?tx_find_find%5Bfacet%5D%5BFormUndInhalt%5D%5BLyrik%5D=not'
             . '&tx_find_find%5Bq%5D%5Bauthor%5D=Rilke&tx_find_find%5Bq%5D%5Bdefault%5D=hesse'
             . '&tx_find_find%5Bq%5D%5Braw%5D=filterFormContent_mv%3A%28Podcast%29&tx_find_find%5Bq%5D%5Btitle%5D=%20',
             $chips[0]['uri']
@@ -70,7 +70,7 @@ class FilterChipsViewHelperTest extends UnitTestCase
         self::assertSame('Medientypen', $chips[0]['facetId']);
         self::assertSame('Audio & Video', $chips[0]['term']);
         self::assertSame(
-            '/find?tx_find_find%5Bcontroller%5D=Search',
+            '/find',
             $chips[0]['uri']
         );
     }
@@ -96,7 +96,7 @@ class FilterChipsViewHelperTest extends UnitTestCase
         ]];
 
         self::assertSame(
-            '/find?tx_find_find%5Bcontroller%5D=Search&tx_find_find%5Bcount%5D=25&tx_find_find%5Bq%5D%5Bdefault%5D=hesse'
+            '/find?tx_find_find%5Bcount%5D=25&tx_find_find%5Bq%5D%5Bdefault%5D=hesse'
             . '&tx_find_find%5Bsort%5D=display%20asc',
             FilterChipsViewHelper::resetUri('/find', $query)
         );

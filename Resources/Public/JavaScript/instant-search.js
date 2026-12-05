@@ -301,6 +301,11 @@
     function pageUrl(href) {
         var url = new URL(href, window.location.href);
         url.hash = '';
+        // Standardwerte des Plugins (z.B. aus dem Formularziel) weglassen, wie beim Absenden des Formulars per GET
+        if (url.searchParams.get(PREFIX + '[controller]') === 'Search' && (url.searchParams.get(PREFIX + '[action]') || 'index') === 'index') {
+            url.searchParams.delete(PREFIX + '[controller]');
+            url.searchParams.delete(PREFIX + '[action]');
+        }
         return url;
     }
 

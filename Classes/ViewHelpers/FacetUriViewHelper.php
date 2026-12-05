@@ -65,7 +65,7 @@ class FacetUriViewHelper extends AbstractViewHelper
     {
         $facetID = (string)$arguments['facetID'];
         $facetTerm = (string)($arguments['facetTerm'] ?? '');
-        // wie s:find.facetLinkArguments: zurück auf Seite 1, Controller und Action wie von Extbase gesetzt (finishUri)
+        // wie s:find.facetLinkArguments: zurück auf Seite 1, ohne Controller und Action (finishUri)
 
         if ('remove' === ($arguments['mode'] ?? 'add')) {
             $activeFacets = (array)($arguments['activeFacets'] ?? []);
@@ -86,21 +86,22 @@ class FacetUriViewHelper extends AbstractViewHelper
 
     /**
      * URL aus Seitenpfad und fertig geänderten Parametern (z.B. mehrere Facettenwerte auf einmal, siehe
-     * FacetTilesViewHelper): Controller wie von Extbase gesetzt, leere Facetten entfernt, Parameter sortiert,
+     * FacetTilesViewHelper): ohne Controller und Action, leere Facetten entfernt, Parameter sortiert,
      * ein cHash bleibt am Ende.
      */
     public static function finishUri(string $path, array $query, string $section = ''): string
     {
         $cHash = (string)($query['cHash'] ?? '');
-        unset($query['cHash'], $query[self::PREFIX]['page'], $query[self::PREFIX]['action']);
-        $query[self::PREFIX]['controller'] = 'Search';
+        // Controller und Action entfallen: Extbase setzt ohne sie Search::index (wie beim Absenden des Suchformulars)
+        unset($query['cHash'], $query[self::PREFIX]['page'], $query[self::PREFIX]['action'], $query[self::PREFIX]['controller']);
         $query = self::clean($query);
         self::sortRecursive($query);
         if ('' !== $cHash) {
             $query['cHash'] = $cHash;
         }
 
-        $uri = $path . '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
+        $queryString = http_build_query($query, '', '&', PHP_QUERY_RFC3986);
+        $uri = $queryString !== '' ? $path . '?' . $queryString : $path;
 
         return $section !== '' ? $uri . '#' . $section : $uri;
     }

@@ -49,12 +49,12 @@ class FacetTilesViewHelperTest extends UnitTestCase
         self::assertSame('bel-mag', $tiles[0]['icon']);
         self::assertSame(18799, $tiles[0]['count']);
         self::assertSame(
-            '/find?tx_find_find%5Bcontroller%5D=Search&tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BGedrucktes%5D=1'
+            '/find?tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BGedrucktes%5D=1'
             . '&tx_find_find%5Bq%5D%5Bdefault%5D=hesse',
             $tiles[0]['uri']
         );
         self::assertSame(
-            '/find?tx_find_find%5Bcontroller%5D=Search&tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BGedrucktes%5D=not'
+            '/find?tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BGedrucktes%5D=not'
             . '&tx_find_find%5Bq%5D%5Bdefault%5D=hesse',
             $tiles[0]['excludeUri']
         );
@@ -69,15 +69,15 @@ class FacetTilesViewHelperTest extends UnitTestCase
         self::assertSame(755, $tile['count']);
         self::assertFalse($tile['active']);
         self::assertSame(
-            '/find?tx_find_find%5Bcontroller%5D=Search'
-            . '&tx_find_find%5Bfacet%5D%5BMedientypenHidden%5D%5BAudio%5D=1'
+            '/find?'
+            . 'tx_find_find%5Bfacet%5D%5BMedientypenHidden%5D%5BAudio%5D=1'
             . '&tx_find_find%5Bfacet%5D%5BMedientypenHidden%5D%5BVideo%5D=1'
             . '&tx_find_find%5Bq%5D%5Bdefault%5D=hesse',
             $tile['uri']
         );
         self::assertSame(
-            '/find?tx_find_find%5Bcontroller%5D=Search'
-            . '&tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BAudio%5D=not'
+            '/find?'
+            . 'tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BAudio%5D=not'
             . '&tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BVideo%5D=not'
             . '&tx_find_find%5Bq%5D%5Bdefault%5D=hesse',
             $tile['excludeUri']
@@ -99,7 +99,7 @@ class FacetTilesViewHelperTest extends UnitTestCase
         self::assertTrue($tile['active']);
         self::assertSame('', $tile['excludeUri']);
         self::assertSame(
-            '/find?tx_find_find%5Bcontroller%5D=Search&tx_find_find%5Bq%5D%5Bdefault%5D=hesse',
+            '/find?tx_find_find%5Bq%5D%5Bdefault%5D=hesse',
             $tile['uri']
         );
     }
@@ -119,7 +119,7 @@ class FacetTilesViewHelperTest extends UnitTestCase
         self::assertFalse($tile['active']);
         self::assertSame(0, $tile['count']);
         self::assertSame(
-            '/find?tx_find_find%5Bcontroller%5D=Search&tx_find_find%5Bq%5D%5Bdefault%5D=hesse',
+            '/find?tx_find_find%5Bq%5D%5Bdefault%5D=hesse',
             $tile['uri']
         );
     }
@@ -138,8 +138,8 @@ class FacetTilesViewHelperTest extends UnitTestCase
 
         self::assertFalse($tile['active']);
         self::assertSame(
-            '/find?tx_find_find%5Bcontroller%5D=Search'
-            . '&tx_find_find%5Bfacet%5D%5BMedientypenHidden%5D%5BAudio%5D=1'
+            '/find?'
+            . 'tx_find_find%5Bfacet%5D%5BMedientypenHidden%5D%5BAudio%5D=1'
             . '&tx_find_find%5Bfacet%5D%5BMedientypenHidden%5D%5BVideo%5D=1'
             . '&tx_find_find%5Bq%5D%5Bdefault%5D=hesse',
             $tile['uri']
@@ -160,8 +160,8 @@ class FacetTilesViewHelperTest extends UnitTestCase
 
         self::assertFalse($tile['active']);
         self::assertSame(
-            '/find?tx_find_find%5Bcontroller%5D=Search'
-            . '&tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BAudio%5D=not'
+            '/find?'
+            . 'tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BAudio%5D=not'
             . '&tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BVideo%5D=not'
             . '&tx_find_find%5Bq%5D%5Bdefault%5D=hesse',
             $tile['excludeUri']
