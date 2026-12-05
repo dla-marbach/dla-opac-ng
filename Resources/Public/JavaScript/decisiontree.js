@@ -21,6 +21,18 @@
         return PREFIX + '[' + field + '][' + term + ']';
     }
 
+    /** Wert des Baums, Parameter für "Alle" und Felder der Unterwerte (data-field1/2) */
+    function treeInfo(link) {
+        var value = String(link.closest('li').attr('value'));
+        return {
+            value: value,
+            origin: parameter(link.data('fieldorigin'), value),
+            fields: [link.data('field1'), link.data('field2')].filter(function (field) {
+                return typeof field !== 'undefined' && field !== '';
+            })
+        };
+    }
+
     /** Auswahlkreis und Text als Link; aktive Werte mit Haken, ein Klick hebt die Auswahl auf */
     function item(href, label, count, active, term) {
         var attributes = {href: href, rel: 'nofollow'};
@@ -42,21 +54,19 @@
         }
         link.data('loading', true);
 
-        var value = String(link.closest('li').attr('value'));
-        var originParameter = parameter(link.data('fieldorigin'), value);
-        var fields = [link.data('field1'), link.data('field2')].filter(function (field) {
-            return typeof field !== 'undefined' && field !== '';
-        });
+        var tree = treeInfo(link);
+        var fields = tree.fields;
 
         $.ajax({url: link.data('url'), dataType: 'json'}).done(function (data) {
             var list = $('<ul class="rolerelation"></ul>');
+            var base = currentUrl();
 
             // "Alle": der Wert selbst ohne Unterauswahl
-            var allActive = currentUrl().searchParams.get(originParameter) === '1';
+            var allActive = base.searchParams.get(tree.origin) === '1';
             var allHref = link.siblings('a.link-action-all').prop('href');
             if (allActive) {
-                var withoutAll = currentUrl();
-                withoutAll.searchParams.delete(originParameter);
+                var withoutAll = new URL(base);
+                withoutAll.searchParams.delete(tree.origin);
                 allHref = withoutAll.href;
             }
             list.append(item(allHref, link.data('all') || 'Alle', link.children('em').text(), allActive));
@@ -69,7 +79,7 @@
                 for (var i = 0; i < values.length; i += 2) {
                     var term = String(values[i]);
                     var key = parameter(field, term);
-                    var url = currentUrl();
+                    var url = new URL(base);
                     var active = url.searchParams.get(key) === '1';
                     if (active) {
                         url.searchParams.delete(key);
@@ -93,13 +103,13 @@
         var keys = Array.from(currentUrl().searchParams.keys());
         $(root).find('a.decisiontree').each(function () {
             var link = $(this);
-            var value = String(link.closest('li').attr('value'));
-            var origin = parameter(link.data('fieldorigin'), value);
-            var prefixes = [link.data('field1'), link.data('field2')].filter(Boolean).map(function (field) {
-                return PREFIX + '[' + field + '][' + value + SEPARATOR;
+            var tree = treeInfo(link);
+            // Unterwerte: Parameter beginnt mit dem Wert und dem Trennzeichen
+            var prefixes = tree.fields.map(function (field) {
+                return PREFIX + '[' + field + '][' + tree.value + SEPARATOR;
             });
             var active = keys.some(function (key) {
-                return key === origin || prefixes.some(function (prefix) {
+                return key === tree.origin || prefixes.some(function (prefix) {
                     return key.indexOf(prefix) === 0;
                 });
             });

@@ -43,13 +43,12 @@ canvas#myChart {
     background: #dadada !important;
 }
 
-.histogram-slider-input {
-    width: 50px !important;
-    display: inline !important;
-}
-
-.histogram-input-right {
-    float:right;
+/* Jahresfelder der Facette Zeit nebeneinander (Histogramslider.html) */
+.histogram-inputs .histogram-slider-input {
+    width: 4.5rem;
+    height: 2rem;
+    margin: 0;
+    text-align: center;
 }
 
 #myHistogram {
@@ -65,16 +64,13 @@ canvas#myChart {
 }
 
 .histogram-inputs {
-    padding-top:10px;
-    padding-bottom: 50px;
+    display: flex;
+    justify-content: space-between;
+    padding: .6rem 0 .2rem;
 }
 
 .noUi-connect-active {
     background-color:#b61f24 !important;
-}
-
-.ctg-facet li em {
-    padding-left: 5px;
 }
 
 .image-container {
@@ -320,16 +316,22 @@ ul.token-input-list {
     margin-left: 0.5rem;
 }
 
-ul.rolerelation {
-    margin-bottom: 1rem !important;
+/* Unterwerte hierarchischer Facetten (decisiontree.js): Auswahlkreise auf derselben Höhe wie in den übrigen Facetten */
+/* spezifischer als .ctg-facet ul (catalog.css) */
+.ctg-facet ul.rolerelation {
+    margin: .3rem 0 .6rem;
 }
 
 ul.rolerelation li {
-    margin-left: 1rem;
+    display: flex;
+    align-items: flex-start;
+    margin-left: -.5rem;
 }
 
 .rolerelation hr {
-    border-width: 2px 0 0;
+    margin: .35rem 0 .35rem -.5rem;
+    border-width: 1px 0 0;
+    border-color: #dadada;
 }
 
 a.activeFacet {

@@ -20,17 +20,32 @@
 </f:if>
 <div class="facetList" style="{facetDisplay}">
     <v:variable.set value="{dla:HistogramValue(array: facetData.values, dateFormat: facetInfo.displayDateFormat)}" name="histogramValues" />
-    <span id="slider-data" data-facetinfo="{facetInfo.id}" data-firstdate="{histogramValues.firstDate}" data-lastdate="{histogramValues.lastDate}"></span>
+    <f:comment>
+        URLs für das Skript unten: Auswahl (Platzhalter "RANGE  TO ", ersetzt in rangeHref) und Aufheben (nur bei
+        aktiver Facette)
+    </f:comment>
+    <f:variable name="rangeActive" value="{s:find.facetIsActive(facetID:facetInfo.id, activeFacets:config.activeFacets)}"/>
+    <f:variable name="rangeArguments" value="{s:find.facetLinkArguments(facetID:facetInfo.id, facetTerm:'RANGE%20%20TO%20', mode:'add', activeFacets:config.activeFacets)}"/>
+    <f:variable name="rangeExcluded" value="{s:find.facetLinkArguments(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets, mode:'remove')}"/>
+    <f:variable name="rangeSubmitUrl" value="{f:uri.action(addQueryString:'untrusted', arguments:rangeArguments, argumentsToBeExcludedFromQueryString:rangeExcluded, section:settings.jumpToID)}"/>
+    <f:variable name="rangeRemoveUrl" value=""/>
+    <f:if condition="{rangeActive}">
+        <f:variable name="rangeRemoveExcluded" value="{s:find.facetLinkArguments(facetID:facetInfo.id, activeFacets:config.activeFacets, mode:'remove')}"/>
+        <f:variable name="rangeRemoveUrl" value="{f:uri.action(addQueryString:'untrusted', argumentsToBeExcludedFromQueryString:rangeRemoveExcluded, section:settings.jumpToID)}"/>
+    </f:if>
+    <span id="slider-data" data-facetinfo="{facetInfo.id}" data-firstdate="{histogramValues.firstDate}" data-lastdate="{histogramValues.lastDate}"
+          data-submit-url="{rangeSubmitUrl}" data-remove-url="{rangeRemoveUrl}"></span>
     <script>
         <f:format.raw>
         $( document ).ready(function() {
-            var facetInfo = $('#slider-data').data('facetinfo');
+            var data = $('#slider-data');
+            var facetInfo = data.data('facetinfo');
             var slider = document.getElementById('slider-histogramm-'+facetInfo);
-            var firstDate = $('#slider-data').data('firstdate');
+            var firstDate = data.data('firstdate');
             if (firstDate.toString().charAt(0) == '-') {
                 firstDate = 0;
             }
-            var lastDate = $('#slider-data').data('lastdate');
+            var lastDate = data.data('lastdate');
 
             var frominput = document.getElementById('from-histogramm-'+facetInfo);
             var tillinput = document.getElementById('till-histogramm-'+facetInfo);
@@ -44,19 +59,16 @@
                 }
             });
 
-            // initial output
-            if(!frominput.value) {
-                frominput.value = Math.round(firstDate);
-            } else {
-                slider.noUiSlider.set([frominput.value, tillinput.value]);
+            // initial output: aktive Auswahl (Jahresfelder vorbelegt) oder ganzer Zeitraum
+            if (frominput.value) {
                 jQuery(".noUi-connect").addClass("noUi-connect-active");
-            }
-
-            if(!tillinput.value) {
-                tillinput.value = Math.round(lastDate);
             } else {
-                slider.noUiSlider.set([frominput.value, tillinput.value]);
+                frominput.value = Math.round(firstDate);
             }
+            if (!tillinput.value) {
+                tillinput.value = Math.round(lastDate);
+            }
+            slider.noUiSlider.set([frominput.value, tillinput.value]);
 
             slider.noUiSlider.on('slide', function( values, handle ) {
                 var value = values[handle];
@@ -111,79 +123,48 @@
                     max = swap;
                 }
                 var href;
-                var remove = $('#publishDateFacetRemove-'+facetInfo);
                 if (min <= Math.round(firstDate) && max >= Math.round(lastDate)) {
                     // ganzer Zeitraum: Filter aufheben bzw. nichts tun
-                    if (!remove.length) {
+                    href = data.attr('data-remove-url');
+                    if (!href) {
                         return;
                     }
-                    href = remove.attr('href');
                 } else {
-                    adjustLink(min, max);
-                    href = $('#publishDateFacetSubmit-'+facetInfo).attr('href');
+                    href = rangeHref(min, max);
                 }
-                // scroll: false, die Seite bleibt an der Facette stehen
-                if (!(window.DlaInstantSearch && window.DlaInstantSearch.navigate(href, {scroll: false}))) {
-                    window.location.assign(href);
-                }
+                // die Seite bleibt an der Facette stehen
+                dlaNavigate(href, {scroll: false});
             }
 
-                function adjustLink(min, max) {
-                    var url = decodeURIComponent($('#publishDateFacetSubmit-'+facetInfo).attr('href'));
-                    var re = new RegExp("\\["+ facetInfo +"]\\[.*?]", "g");
-                    url = url.replace(re, "["+facetInfo+"][RANGE " + min + " TO " + max + "]");
-                    url = url.replace(/ & /g, " %26 ");
-                    // remove cHash
-                    var cHashRegex = new RegExp("&cHash=[a-zA-z0-9]*", "g");
-                    url = url.replace(cHashRegex, '');
-                    $('#publishDateFacetSubmit-'+facetInfo).attr('href', url);
-                }
-            });
+            function rangeHref(min, max) {
+                var url = decodeURIComponent(data.attr('data-submit-url'));
+                var re = new RegExp("\\["+ facetInfo +"]\\[.*?]", "g");
+                url = url.replace(re, "["+facetInfo+"][RANGE " + min + " TO " + max + "]");
+                url = url.replace(/ & /g, " %26 ");
+                // remove cHash
+                return url.replace(/&cHash=[a-zA-z0-9]*/g, '');
+            }
+        });
         </f:format.raw>
     </script>
     <canvas id="myHistogram-{facetInfo.id}" width="400" height="300"></canvas>
 
     <div id="slider-histogramm-{facetInfo.id}"></div>
 
-    <f:alias map="{
-        addArguments:'{s:find.facetLinkArguments(facetID:facetInfo.id, facetTerm:\"RANGE%20%20TO%20\", mode:\"add\", activeFacets:config.activeFacets)}',
-    removeArguments:'{f:if(
-    condition:\"{s:data.valueForKey(array:config.arguments.facet, key:facetInfo.id)}\",
-    then:\"{s:find.facetLinkArguments(facetID:facetInfo.id, mode:\'remove\', activeFacets:config.activeFacets)}\",
-    else:\"{0:\'{config.prefixID}[page]\',1:\'tx_find_find[controller]\',2:\'tx_find_find[action]\',3:\'cHash\'}\"
-    )}'
-    }">
-        <div class="histogram-inputs">
-            <f:if condition="{s:find.facetIsActive(facetID:facetInfo.id, activeFacets:config.activeFacets)}">
-                <f:then>
-                    <f:for each="{s:data.valueForKey(array:config.activeFacets, key:facetInfo.id)}" as="termInfo" key="term">
-                        <span><input type="text" id="from-histogramm-{facetInfo.id}" class="histogram-slider-input" value="{s:format.regexp(match:'/RANGE ([0-9]*) TO ([0-9]*)/', replace:'\1', string:term)}"></span>
-                        <span><input type="text" id="till-histogramm-{facetInfo.id}" class="histogram-slider-input histogram-input-right" value="{s:format.regexp(match:'/RANGE ([0-9]*) TO ([0-9]*)/', replace:'\2', string:term)}"></span>
-                    </f:for>
-                </f:then>
-                <f:else>
-                    <span><input type="text" id="from-histogramm-{facetInfo.id}" class="histogram-slider-input"></span>
-                    <span><input type="text" id="till-histogramm-{facetInfo.id}" class="histogram-slider-input histogram-input-right"></span>
-                </f:else>
-            </f:if>
-        </div>
-        <f:comment>Vorlagen für die URLs (Auswahl, Aufheben), siehe apply() oben; keine Schaltflächen</f:comment>
-        <f:link.action
-                id="publishDateFacetSubmit-{facetInfo.id}"
-                addQueryString="untrusted"
-                arguments="{addArguments}"
-                argumentsToBeExcludedFromQueryString="{s:find.facetLinkArguments(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets, mode:'remove')}"
-                section="{settings.jumpToID}"
-                style="display:none;" tabindex="-1" additionalAttributes="{rel: 'nofollow', 'aria-hidden': 'true'}"></f:link.action>
-        <f:if condition="{s:find.facetIsActive(facetID:facetInfo.id, activeFacets:config.activeFacets)}">
-            <f:link.action
-                    id="publishDateFacetRemove-{facetInfo.id}"
-                    addQueryString="untrusted"
-                    argumentsToBeExcludedFromQueryString="{s:find.facetLinkArguments(facetID:facetInfo.id, activeFacets:config.activeFacets, mode:'remove')}"
-                    section="{settings.jumpToID}"
-                    style="display:none;" tabindex="-1" additionalAttributes="{rel: 'nofollow', 'aria-hidden': 'true'}"></f:link.action>
+    <div class="histogram-inputs">
+        <f:if condition="{rangeActive}">
+            <f:then>
+                <f:for each="{s:data.valueForKey(array:config.activeFacets, key:facetInfo.id)}" as="termInfo" key="term">
+                    <span><input type="text" id="from-histogramm-{facetInfo.id}" class="histogram-slider-input" value="{s:format.regexp(match:'/RANGE ([0-9]*) TO ([0-9]*)/', replace:'\1', string:term)}"></span>
+                    <span><input type="text" id="till-histogramm-{facetInfo.id}" class="histogram-slider-input histogram-input-right" value="{s:format.regexp(match:'/RANGE ([0-9]*) TO ([0-9]*)/', replace:'\2', string:term)}"></span>
+                </f:for>
+            </f:then>
+            <f:else>
+                <span><input type="text" id="from-histogramm-{facetInfo.id}" class="histogram-slider-input"></span>
+                <span><input type="text" id="till-histogramm-{facetInfo.id}" class="histogram-slider-input histogram-input-right"></span>
+            </f:else>
         </f:if>
-    </f:alias>
+    </div>
 
     <dla:ChartValue labelAs="chartLabels" valueAs="chartValues" countAs="countDocuments" array="{facetData.values}" itemCount="50"/>
 
@@ -191,22 +172,14 @@
         <f:format.raw>
         var chartValues = [{chartValues}];
         var chartLabels = [{chartLabels}];
-        var countValues = ["{countDocuments}"];
-        </f:format.raw>
-        var sum = chartValues.map(function (num, idx) {
-            return countValues[idx] - num;
-        });
-        var links = {};
-        var linkElements = $('.facetChartList li a:nth-child(2)');
-        linkElements.each(function() {
-            links[$.trim($(this).text())] = $(this).attr('href');
-        });
-
-        <f:format.raw>
         var canvas = document.getElementById("myHistogram-{facetInfo.id}");
         </f:format.raw>
         var ctx = canvas.getContext('2d');
-        var myChart = new Chart(ctx, {
+        // Diagramm einer vorherigen Trefferliste (Austausch der Facetten durch die Instant Search) entfernen
+        if (window.myChart && typeof window.myChart.destroy === 'function') {
+            window.myChart.destroy();
+        }
+        window.myChart = new Chart(ctx, {
             type: 'line',
             data: {
                 labels: chartLabels,

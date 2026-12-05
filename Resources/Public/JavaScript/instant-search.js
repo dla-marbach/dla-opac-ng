@@ -50,6 +50,8 @@
     var TOKEN_DELIMITER = ' ';
     // sessionStorage: Linktext eines redaktionellen Einstiegs zur Abfrage q[raw]
     var RAW_LABEL_KEY = 'dla-instant-raw:';
+    // Textfeld des Suchschlitzes (jquery.tokeninput.js)
+    var TEXT_INPUT = '.searchForm .token-input-input-token input';
 
     var area = null;
     // Pfad der Trefferliste (auf der Startseite eine andere Seite als die aktuelle)
@@ -281,17 +283,25 @@
         }
     }
 
-    /** Merkliste: Treffer in root markieren (markWatchlistButtons in dla-opac-ng.js schaltet um, nur für alle) */
+    /** Inhalt von target ersetzen (Diashow und Medienplayer abbauen bzw. neu einrichten) */
+    function replaceContent(target, fragment) {
+        disposeContent(target);
+        target.replaceChildren(fragment);
+        initContent(target);
+    }
+
+    /** Merkliste: gemerkte Treffer in root markieren (dla-opac-ng.js) */
     function markWatchlist(root) {
-        var list = window.Cookies ? window.Cookies.get('list') : null;
-        if (!list) {
-            return;
+        if (typeof markWatchlistButtons === 'function') {
+            markWatchlistButtons(root);
         }
-        list.split(',').forEach(function (id) {
-            root.querySelectorAll('.add-watchlist-button[data-docid="' + CSS.escape(id) + '"]').forEach(function (button) {
-                button.classList.add('add-watchlist-button-marked');
-            });
-        });
+    }
+
+    /** URL ohne Anker, relativ zur aktuellen Seite */
+    function pageUrl(href) {
+        var url = new URL(href, window.location.href);
+        url.hash = '';
+        return url;
     }
 
     /**
@@ -374,26 +384,18 @@
             if (oldNormdata && newNormdata) {
                 newNormdata.replaceWith(oldNormdata);
             }
-            disposeContent(column);
-            column.replaceChildren(results);
-            initContent(column);
+            replaceContent(column, results);
+            markWatchlist(column);
         }
         updateMore();
 
         updateUnderlyingQuery(url);
-        if (typeof markWatchlistButtons === 'function') {
-            markWatchlistButtons();
-        }
     }
 
     function applyFacets(doc) {
         var facets = region(doc, 'facets');
         var aside = area.querySelector('.ctg-facet-colum');
         if (facets && aside) {
-            // Diagramm der Facette Zeit (Histogramslider.html) vor dem Ersetzen entfernen
-            if (window.myChart && typeof window.myChart.destroy === 'function') {
-                window.myChart.destroy();
-            }
             aside.replaceChildren(facets);
             restoreFacetState(aside);
             // z.B. hierarchische Facetten mit aktiver Auswahl aufklappen (decisiontree.js); an der Spalte, das
@@ -406,9 +408,7 @@
         var normdata = region(doc, 'normdata');
         var target = area.querySelector('[data-instant-target="normdata"]');
         if (normdata && target) {
-            disposeContent(target);
-            target.replaceChildren(normdata);
-            initContent(target);
+            replaceContent(target, normdata);
         }
     }
 
@@ -482,11 +482,9 @@
             return;
         }
         document.body.classList.toggle('ctg-drawer-open', open);
-        var toggle = document.querySelector('.ctg-filter-toggle');
-        if (toggle) {
-            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        }
+        // auch aria-expanded am Schalter
         updateDrawer();
+        var toggle = document.querySelector('.ctg-filter-toggle');
         if (open) {
             drawer.close.focus();
         } else if (toggle) {
@@ -564,6 +562,21 @@
 
     // Laden
 
+    /** Laufende Anfragen (Trefferliste, Facetten, Mehr laden) abbrechen */
+    function abortLoads() {
+        if (controller) {
+            controller.abort();
+        }
+        if (moreController) {
+            moreController.abort();
+        }
+    }
+
+    function clearPending() {
+        pendingUrl = null;
+        pendingOptions = null;
+    }
+
     /**
      * Trefferliste für url laden und austauschen.
      *
@@ -590,14 +603,9 @@
         if (!options.typing) {
             window.clearTimeout(typingTimer);
         }
+        abortLoads();
         pendingUrl = url;
         pendingOptions = options;
-        if (controller) {
-            controller.abort();
-        }
-        if (moreController) {
-            moreController.abort();
-        }
         controller = new AbortController();
         var signal = controller.signal;
         var historyUpdated = false;
@@ -624,8 +632,7 @@
                 typingPushed = true;
             }
             shownKey = urlKey(url);
-            pendingUrl = null;
-            pendingOptions = null;
+            clearPending();
             area.classList.remove('instant-loading');
             syncExtended(url, false);
             updateChrome(false);
@@ -647,8 +654,7 @@
             if (signal.aborted) {
                 return;
             }
-            pendingUrl = null;
-            pendingOptions = null;
+            clearPending();
             // z.B. Fehler im Solr: Seite normal laden
             if (window.console) {
                 window.console.warn('Instant Search: ' + error.message);
@@ -681,8 +687,7 @@
         if (!area) {
             return false;
         }
-        var url = new URL(href, window.location.href);
-        url.hash = '';
+        var url = pageUrl(href);
         if (!isListUrl(url)) {
             return false;
         }
@@ -696,14 +701,8 @@
     /** Startzustand anzeigen: redaktionelle Inhalte und Facetten aller Datensätze statt Trefferliste */
     function showStart(mode, options) {
         window.clearTimeout(typingTimer);
-        if (controller) {
-            controller.abort();
-        }
-        if (moreController) {
-            moreController.abort();
-        }
-        pendingUrl = null;
-        pendingOptions = null;
+        abortLoads();
+        clearPending();
         // Startzustand wird schon angezeigt (z.B. Suchfeld geleert): kein weiterer History-Eintrag
         if (shownKey === urlKey(startUrl)) {
             mode = 'none';
@@ -942,6 +941,12 @@
         button.textContent = info.box.getAttribute('data-loading');
         area.classList.add('instant-loading-more');
 
+        var done = function (label) {
+            area.classList.remove('instant-loading-more');
+            button.disabled = false;
+            button.textContent = label;
+        };
+
         return fetchFragment(url, RESULTS_TYPE, signal).then(function (doc) {
             var results = region(doc, 'results');
             var items = results ? results.querySelectorAll('ol.ctg-result-list > li.ctg-result-item') : [];
@@ -949,18 +954,14 @@
             Array.prototype.forEach.call(items, function (item) {
                 info.list.appendChild(item);
                 initContent(item);
-                markWatchlist(item);
             });
-            area.classList.remove('instant-loading-more');
-            button.disabled = false;
-            button.textContent = button.getAttribute('data-label');
+            markWatchlist(info.list);
+            done(button.getAttribute('data-label'));
             saveState({instantMore: info.nextPage});
             updateMore();
             return first;
         }, function (error) {
-            area.classList.remove('instant-loading-more');
-            button.disabled = false;
-            button.textContent = signal.aborted ? button.getAttribute('data-label') : info.box.getAttribute('data-retry');
+            done(signal.aborted ? button.getAttribute('data-label') : info.box.getAttribute('data-retry'));
             throw error;
         });
     }
@@ -972,16 +973,14 @@
     }
 
     function textInput() {
-        return document.querySelector('.searchForm .token-input-input-token input');
+        return document.querySelector(TEXT_INPUT);
     }
 
     function queryFromForm() {
-        var hidden = tokenInput();
-        var tokens = hidden.data('tokenInputObject') ? $.map(hidden.tokenInput('get'), function (token) {
-            return token.id;
-        }).join(TOKEN_DELIMITER) : '';
-        var text = $.trim($('.searchForm .token-input-input-token input').val() || '');
-        return {name: hidden.attr('name'), value: $.trim(tokens + ' ' + text), tokens: tokens};
+        var tokens = tokenIds().join(TOKEN_DELIMITER);
+        var input = textInput();
+        var text = $.trim(input ? input.value : '');
+        return {name: tokenInput().attr('name'), value: $.trim(tokens + ' ' + text), tokens: tokens};
     }
 
     /**
@@ -991,12 +990,10 @@
     function searchUrl() {
         var query = queryFromForm();
         var name = query.name || PREFIX + '[q][default]';
-        var url = new URL((pendingUrl || window.location).href);
-        url.hash = '';
+        var url = pageUrl((pendingUrl || window.location).href);
         if (!isListUrl(url)) {
             // z.B. erster Aufruf ohne Parameter oder Detailseite: Ziel des Formulars verwenden
-            url = new URL($('.searchForm').attr('action') || window.location.href, window.location.href);
-            url.hash = '';
+            url = pageUrl($('.searchForm').attr('action') || window.location.href);
         }
         var remove = [];
         url.searchParams.forEach(function (value, key) {
@@ -1399,7 +1396,8 @@
         }
         extendedRows.replaceChildren();
         var found = false;
-        if (isListUrl(url)) {
+        var list = isListUrl(url);
+        if (list) {
             extendedFields().forEach(function (field) {
                 var value = url.searchParams.get(PREFIX + '[q][' + field + ']');
                 if (value && $.trim(value)) {
@@ -1411,7 +1409,7 @@
         if (!found) {
             addExtendedRow(null, '');
         }
-        extendedNoDate.checked = isListUrl(url) && !!url.searchParams.get(PREFIX + '[q][not_date]');
+        extendedNoDate.checked = list && !!url.searchParams.get(PREFIX + '[q][not_date]');
         updateExtendedState();
         if (initial && (found || extendedNoDate.checked)) {
             setExtendedOpen(true);
@@ -1422,7 +1420,6 @@
         extendedToggle = document.querySelector('.ctg-hd-extended-toggle');
         extendedPanel = extendedToggle ? document.getElementById(extendedToggle.getAttribute('aria-controls')) : null;
         if (!extendedPanel) {
-            extendedPanel = null;
             return;
         }
         extendedRows = extendedPanel.querySelector('.ctg-hd-extended-rows');
@@ -1499,9 +1496,9 @@
         suggestList = row.querySelector('.ctg-hd-suggest-list');
         row.hidden = false;
 
-        $(document).on('input', '.searchForm .token-input-input-token input', requestSuggestions);
+        $(document).on('input', TEXT_INPUT, requestSuggestions);
         // Vorschläge zum Suchtext einer geladenen Suche beim ersten Fokus
-        $(document).on('focusin', '.searchForm .token-input-input-token input', function () {
+        $(document).on('focusin', TEXT_INPUT, function () {
             if (!suggestList.children.length && $.trim(this.value)) {
                 requestSuggestions();
             }
@@ -1537,14 +1534,9 @@
             if (!area.contains(link) && !link.closest('[data-instant-target="toolbar"]')) {
                 return;
             }
-            var url = new URL(link.href, window.location.href);
-            url.hash = '';
-            if (!isListUrl(url)) {
-                return;
+            if (navigate(link.href, {scroll: !!link.closest('.ctg-pager-actions')})) {
+                event.preventDefault();
             }
-            event.preventDefault();
-            typingPushed = false;
-            load(url, {history: 'push', scroll: !!link.closest('.ctg-pager-actions'), single: true});
         });
 
         // Mehr laden: Fokus für Tastatur und Screenreader auf den ersten neuen Treffer
@@ -1583,7 +1575,7 @@
             search('push', true);
         });
 
-        $(document).on('input', '.searchForm .token-input-input-token input', function () {
+        $(document).on('input', TEXT_INPUT, function () {
             searchWhileTyping();
             scrollToHeader();
         });
@@ -1596,8 +1588,7 @@
         });
 
         window.addEventListener('popstate', function (event) {
-            var url = new URL(window.location.href);
-            url.hash = '';
+            var url = pageUrl(window.location.href);
             // z.B. Zurück über einen Anker derselben Trefferliste; läuft noch eine andere Anfrage, wird sie durch
             // load() abgelöst
             if (urlKey(url) === shownKey && !pendingUrl) {
@@ -1633,7 +1624,7 @@
         entities.forEach(function (entity) {
             text = text.replace(entity, '');
         });
-        $('.searchForm .token-input-input-token input').val($.trim(text));
+        $(TEXT_INPUT).val($.trim(text));
         return true;
     }
 
@@ -1649,8 +1640,7 @@
         if ('scrollRestoration' in window.history) {
             window.history.scrollRestoration = 'manual';
         }
-        var url = new URL(window.location.href);
-        url.hash = '';
+        var url = pageUrl(window.location.href);
         var listUrl = area.getAttribute('data-instant-list-url');
         listPath = path(listUrl ? new URL(listUrl, window.location.href) : url);
         startUrl = area.getAttribute('data-instant-start-url') ? new URL(area.getAttribute('data-instant-start-url'), window.location.href) : null;

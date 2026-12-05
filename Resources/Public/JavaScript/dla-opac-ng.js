@@ -12,10 +12,10 @@ $(document).ready(function(){
     }
 });
 
-// Seitenwechsel innerhalb der Trefferliste (Sortierung, Trefferzahl); übernimmt bei aktiver
-// Instant Search (instant-search.js) den Austausch ohne Neuladen der Seite
-function dlaNavigate(uri) {
-    if (window.DlaInstantSearch && window.DlaInstantSearch.navigate(uri)) {
+// Seitenwechsel innerhalb der Trefferliste (Sortierung, Trefferzahl, Facette Zeit); übernimmt bei aktiver
+// Instant Search (instant-search.js) den Austausch ohne Neuladen der Seite (options siehe navigate dort)
+function dlaNavigate(uri, options) {
+    if (window.DlaInstantSearch && window.DlaInstantSearch.navigate(uri, options)) {
         return;
     }
     window.location.href = uri;
@@ -849,10 +849,6 @@ $(document).ready(function () {
         buildWatchlist();
         $('.watchlist-container').toggle();
 
-
-
-
-
         // watchlist send via mail
         // $('.watchlist-send').on('click', function (event) {
         //     //event.preventDefault();
@@ -997,14 +993,18 @@ $(document).ready(function () {
 
 });
 
-function markWatchlistButtons() {
-    if (Cookies.get('list') != undefined) {
-        var list = Cookies.get('list');
-        var listArray = list.split(',');
-        listArray.forEach(function (item, index, array) {
-            $('.add-watchlist-button[data-docid="'+item+'"]').toggleClass('add-watchlist-button-marked');
-        });
+// Gemerkte Treffer markieren, in root (z.B. von der Instant Search nachgeladene Treffer) oder auf der ganzen Seite
+function markWatchlistButtons(root) {
+    var list = Cookies.get('list');
+    if (!list) {
+        return;
     }
+    var ids = list.split(',');
+    $(root || document).find('.add-watchlist-button').each(function () {
+        if (ids.indexOf(this.getAttribute('data-docid')) !== -1) {
+            $(this).addClass('add-watchlist-button-marked');
+        }
+    });
 }
 
 function addToWatchlist(id) {

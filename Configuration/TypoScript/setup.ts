@@ -8,7 +8,6 @@ page.includeCSS.opac-ng = EXT:dla_opac_ng/Resources/Public/CSS/opac-ng.css
 page.includeCSS.belugino = EXT:dla_opac_ng/Resources/Public/CSS/belugino.css
 page.includeCSS.catalog = EXT:dla_opac_ng/Resources/Public/CSS/catalog.css
 page.includeCSS.tokeninput = EXT:dla_opac_ng/Resources/Public/CSS/token-input.css
-page.includeCSS.instantsearch = EXT:dla_opac_ng/Resources/Public/CSS/instant-search.css
 page.includeCSS.videojs = EXT:dla_opac_ng/Resources/Public/CSS/video.js/video-js.min.css
 
 # JavaScript-Basisbliotheken im Header laden wegen inline-<script>-Blöcken in Templates

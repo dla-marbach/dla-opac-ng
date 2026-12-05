@@ -4,7 +4,7 @@
     Aktive Filter als Chips (siehe FilterChipsViewHelper): Facettenwerte, ausgeschlossene Werte (durchgestrichen)
     und Suchfelder außer dem Suchschlitz. Redaktionelle Einstiege und Verknüpfungen von Detailseiten
     (tx_find_find[q][raw] usw.) heißen "Auswahl", die Abfrage steht in data-query. "alle Filter aufheben" erst ab
-    zwei Chips (CSS).
+    zwei Chips.
 </f:comment>
 <dla:filterChips facets="{settings.facets}" activeFacets="{config.activeFacets}" mainField="{settings.queryFields.0.id}" section="{settings.jumpToID}" as="chips" resetAs="resetUri">
     <f:if condition="{chips}">
@@ -57,9 +57,11 @@
                     </a>
                 </li>
             </f:for>
-            <li class="ctg-chip-reset">
-                <a href="{resetUri}" rel="nofollow"><f:translate key="search.filters.reset" extensionName="dla_opac_ng"/></a>
-            </li>
+            <f:if condition="{f:count(subject: chips)} > 1">
+                <li class="ctg-chip-reset">
+                    <a href="{resetUri}" rel="nofollow"><f:translate key="search.filters.reset" extensionName="dla_opac_ng"/></a>
+                </li>
+            </f:if>
         </ul>
     </f:if>
 </dla:filterChips>
