@@ -15,10 +15,21 @@ $(document).ready(function(){
 // Seitenwechsel innerhalb der Trefferliste (Sortierung, Trefferzahl, Facette Zeit); übernimmt bei aktiver
 // Instant Search (instant-search.js) den Austausch ohne Neuladen der Seite (options siehe navigate dort)
 function dlaNavigate(uri, options) {
-    if (window.DlaInstantSearch && window.DlaInstantSearch.navigate(uri, options)) {
+    // nur Seiten dieser Website (die Ziel-URLs stehen in data-Attributen und werden nicht als javascript: o. ä.
+    // ausgeführt)
+    var url;
+    try {
+        url = new URL(uri, window.location.href);
+    } catch (e) {
         return;
     }
-    window.location.href = uri;
+    if (url.origin !== window.location.origin || (url.protocol !== 'https:' && url.protocol !== 'http:')) {
+        return;
+    }
+    if (window.DlaInstantSearch && window.DlaInstantSearch.navigate(url.href, options)) {
+        return;
+    }
+    window.location.assign(window.location.origin + url.pathname + url.search + url.hash);
 }
 
 // Handler für Trefferliste und Facetten per Delegation, damit sie auch nach dem Austausch durch die
@@ -43,9 +54,10 @@ $(document).on('dla:facets-updated', function (event) {
     markFacetToggles(event.target);
 });
 
-// Schalter ohne href (role="button") wie Schaltflächen mit Enter und Leertaste bedienen
-$(document).on('keydown', '[role="button"]:not(button, [href])', function (event) {
-    if (event.key === 'Enter' || event.key === ' ') {
+// Links als Schalter (role="button") wie Schaltflächen mit Enter und Leertaste bedienen; Enter löst bei Links
+// mit href schon der Browser aus
+$(document).on('keydown', 'a[role="button"]', function (event) {
+    if (event.key === ' ' || (event.key === 'Enter' && !this.hasAttribute('href'))) {
         event.preventDefault();
         $(this).trigger('click');
     }
