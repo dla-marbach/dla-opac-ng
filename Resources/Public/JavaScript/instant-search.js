@@ -396,6 +396,9 @@
             }
             aside.replaceChildren(facets);
             restoreFacetState(aside);
+            // z.B. hierarchische Facetten mit aktiver Auswahl aufklappen (decisiontree.js); an der Spalte, das
+            // Fragment selbst ist nach dem Einfügen leer und hängt nicht im Dokument
+            aside.dispatchEvent(new CustomEvent('dla:facets-updated', {bubbles: true}));
         }
         if (aside) {
             aside.inert = false;

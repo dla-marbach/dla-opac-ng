@@ -1082,6 +1082,10 @@ plugin.tx_find {
 
                     # Aufklappbereich: Provenienz
                     f18 = item_provenance_mv
+
+                    # Aufklappbereich: Normdaten
+                    f19 = filterSource
+                    f20 = gnd_id_mv
                 }
             }
             detail {

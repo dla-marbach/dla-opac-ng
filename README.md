@@ -264,6 +264,9 @@ Für eine TYPO3-Version, bei der das nicht mehr genügt, muss der Dump manuell n
   * Reiter Advanced Options / Include TypoScript sets auswählen: Alle Fluid Items und "Find configuration for DLA Catalog (dla_opac_ng)"
   * Reiter General im Bereich Setup einfügen:
 
+    `site.min.css` ist eine Kopie des Stylesheets der Website (Site-Package, nicht in diesem Repository), damit
+    die lokale Instanz wie die Produktion aussieht; bei Änderungen an der Website von dort aktualisieren.
+
     ```
     page.5 > // Flux-Renderer überschreiben, sonst Ausgabe doppelt
     page = PAGE
