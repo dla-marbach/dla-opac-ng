@@ -333,6 +333,8 @@ class SolrServiceProvider extends AbstractServiceProvider
                                 $facetQuery = str_replace('"%s"', $concatFacetTerm, $facetInfo['config']['query']);
                                 $this->query->createFilterQuery($queryInfo)->setQuery($facetQuery);
                             } else {
+                                // Filter erst mit dem letzten Wert (alle oder-verknüpft), aktiv sind aber alle Werte
+                                $activeFacetsForTemplate[$facetID][$facetTerm] = $facetInfo;
                                 continue;
                             }
 

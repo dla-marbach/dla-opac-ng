@@ -69,7 +69,8 @@
                     </f:if>
                 </f:if>
                 <f:alias map="{facetType:'{f:if(condition:facetInfo.type, then:facetInfo.type, else:\"List\")}'}">
-                <f:if condition="{config.activeFacets.{facetInfo.id}}">
+                <f:comment>Ausgeschlossene Werte (Kacheln zeigen sie selbst an)</f:comment>
+                <f:if condition="{config.activeFacets.{facetInfo.id}} && {facetType} != 'Tiles'">
                     <f:for each="{config.activeFacets.{facetInfo.id}}" key="key" as="item" iteration="iterator">
                         <f:if condition="{item.modifier} == 'not'">
                             <div class="facetList">

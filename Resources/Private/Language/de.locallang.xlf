@@ -104,6 +104,14 @@
                 <source>remove filter “%s”</source>
                 <target>Filter „%s“ aufheben</target>
             </trans-unit>
+            <trans-unit id="exclude filter %s">
+                <source>exclude “%s”</source>
+                <target>„%s“ ausschließen</target>
+            </trans-unit>
+            <trans-unit id="facet value %s %s">
+                <source>%s (%s results)</source>
+                <target>%s (%s Treffer)</target>
+            </trans-unit>
             <trans-unit id="show all">
                 <source>show more</source>
                 <target>mehr zeigen</target>
@@ -1113,10 +1121,6 @@
                 <source>Watchlist</source>
                 <target>Merkliste</target>
             </trans-unit>
-            <trans-unit id="Feedback">
-                <source>Feedback</source>
-                <target>Feedback</target>
-            </trans-unit>
             <trans-unit id="Mein Konto">
                 <source>My account</source>
                 <target>Mein Konto</target>
@@ -1132,10 +1136,6 @@
             <trans-unit id="Bestandsübersicht">
                 <source>Overview of the Holdings</source>
                 <target>Bestandsübersicht</target>
-            </trans-unit>
-            <trans-unit id="Suchverlauf">
-                <source>Search history</source>
-                <target>Suchverlauf</target>
             </trans-unit>
             <trans-unit id="Hilfe und Auskunft">
                 <source>Help and information</source>
@@ -1230,17 +1230,210 @@
                 <target>Ohne Datum</target>
             </trans-unit>
 
-            <trans-unit id="search.facet.active_facets">
-                <source>Active facets</source>
-                <target>Aktive Facetten</target>
-            </trans-unit>
-            <trans-unit id="search.facet.reset_facets">
-                <source>Reset facets</source>
-                <target>alle Filter zurücksetzen</target>
-            </trans-unit>
             <trans-unit id="search.facet.FormUndInhalt">
                 <source>Form and Content</source>
                 <target>Form und Inhalt</target>
+            </trans-unit>
+            <trans-unit id="search.facet.Medientypen">
+                <source>Media type</source>
+                <target>Medientyp</target>
+            </trans-unit>
+            <trans-unit id="search.facet.Zugang">
+                <source>Digital media</source>
+                <target>Digitale Medien</target>
+            </trans-unit>
+            <trans-unit id="search.featuredNormdata">
+                <source>Tip: relevant names &amp; works</source>
+                <target>Tipp: Relevante Namen &amp; Werke</target>
+            </trans-unit>
+            <trans-unit id="search.suggest.names">
+                <source>Names &amp; works</source>
+                <target>Namen &amp; Werke</target>
+            </trans-unit>
+            <trans-unit id="search.suggest.hint">
+                <source>appear here while you type and narrow down the search</source>
+                <target>erscheinen hier beim Tippen und schränken die Suche ein</target>
+            </trans-unit>
+            <trans-unit id="search.suggest.none">
+                <source>no matching names and works</source>
+                <target>keine passenden Namen und Werke</target>
+            </trans-unit>
+            <trans-unit id="search.suggest.add">
+                <source>Add to the search: %s</source>
+                <target>Zur Suche hinzufügen: %s</target>
+            </trans-unit>
+            <trans-unit id="search.extended.field">
+                <source>Search field</source>
+                <target>Suchfeld</target>
+            </trans-unit>
+            <trans-unit id="search.extended.term">
+                <source>Search term</source>
+                <target>Suchbegriff</target>
+            </trans-unit>
+            <trans-unit id="search.extended.datePlaceholder">
+                <source>e.g. 1900 or 1900-05-01</source>
+                <target>z. B. 1900 oder 1900-05-01</target>
+            </trans-unit>
+            <trans-unit id="search.extended.add">
+                <source>Add field</source>
+                <target>Feld hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="search.extended.remove">
+                <source>Remove field</source>
+                <target>Feld entfernen</target>
+            </trans-unit>
+            <trans-unit id="search.extended.noDate">
+                <source>Only records without date</source>
+                <target>Nur Datensätze ohne Datum</target>
+            </trans-unit>
+            <trans-unit id="search.extended.clear">
+                <source>Clear fields</source>
+                <target>Felder leeren</target>
+            </trans-unit>
+            <trans-unit id="search.more">
+                <source>Load more</source>
+                <target>Mehr laden</target>
+            </trans-unit>
+            <trans-unit id="search.more.loading">
+                <source>Loading …</source>
+                <target>Lädt …</target>
+            </trans-unit>
+            <trans-unit id="search.more.retry">
+                <source>Load more (try again)</source>
+                <target>Mehr laden (erneut versuchen)</target>
+            </trans-unit>
+            <!-- Sprache für Zahlen im JavaScript (Intl.NumberFormat), siehe data-instant-locale -->
+            <trans-unit id="search.locale">
+                <source>en</source>
+                <target>de</target>
+            </trans-unit>
+            <trans-unit id="search.filter">
+                <source>Filter</source>
+                <target>Filter</target>
+            </trans-unit>
+            <trans-unit id="search.filter.close">
+                <source>Close filters</source>
+                <target>Filter schließen</target>
+            </trans-unit>
+            <trans-unit id="search.filter.show">
+                <source>Show %s results</source>
+                <target>%s Treffer anzeigen</target>
+            </trans-unit>
+            <trans-unit id="search.more.info">
+                <source>%1$s of %2$s results shown</source>
+                <target>%1$s von %2$s Treffern angezeigt</target>
+            </trans-unit>
+            <trans-unit id="search.extended">
+                <source>Advanced search</source>
+                <target>Erweiterte Suche</target>
+            </trans-unit>
+            <trans-unit id="search.filters">
+                <source>Active filters</source>
+                <target>Aktive Filter</target>
+            </trans-unit>
+            <trans-unit id="search.filters.reset">
+                <source>clear all filters</source>
+                <target>alle Filter aufheben</target>
+            </trans-unit>
+            <trans-unit id="search.filters.selection">
+                <source>Selection</source>
+                <target>Auswahl</target>
+            </trans-unit>
+            <trans-unit id="search.facet.MedientypenHidden">
+                <source>Media type</source>
+                <target>Medientyp</target>
+            </trans-unit>
+            <trans-unit id="search.facet.Digital">
+                <source>Digital media</source>
+                <target>Digitale Medien</target>
+            </trans-unit>
+            <trans-unit id="search.resultCount">
+                <source>results</source>
+                <target>Treffer</target>
+            </trans-unit>
+            <trans-unit id="search.download">
+                <source>Download results</source>
+                <target>Trefferliste herunterladen</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.author">
+                <source>Person/Corporation</source>
+                <target>Person/Körperschaft</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.author_von">
+                <target>Person/Körperschaft Von</target>
+                <source>Person/Corporation (by)</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.author_an">
+                <target>Person/Körperschaft An</target>
+                <source>Person/Corporation (to)</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.author_ueber">
+                <source>Person/Corporation (about)</source>
+                <target>Person/Körperschaft Über</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.author_unter">
+                <target>Person/Körperschaft Unter</target>
+                <source>Person/Corporation (at)</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.title">
+                <source>Title</source>
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.title_ueber">
+                <source>Title (about)</source>
+                <target>Titel Über</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.date">
+                <source>Year/Date</source>
+                <target>Jahr/Datum</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.date_von">
+                <source>Time/Date (from)</source>
+                <target>Zeit/Datum Von</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.date_bis">
+                <source>Time/Date (until)</source>
+                <target>Zeit/Datum Bis</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.new_von">
+                <source>Newly recorded since</source>
+                <target>Neu erfasst von</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.new_bis">
+                <source>Newly recorded until</source>
+                <target>Neu erfasst bis</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.place">
+                <source>Place of Origin/Place of Publication</source>
+                <target>Entstehungsort/Erscheinungsort</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.numbers">
+                <source>Number</source>
+                <target>Nummern</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.id">
+                <source>Identifier</source>
+                <target>Identnummer</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.classification">
+                <source>Classification (Identifier)</source>
+                <target>Systematik (Identnummer)</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.signatur">
+                <source>Holding Call Number</source>
+                <target>Bestandssignatur</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.exemplar">
+                <source>Provenance Symbol (Exemplar)</source>
+                <target>Provenienzmerkmale (Exemplar)</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.searchall">
+                <source>Free Search</source>
+                <target>Freie Suche</target>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.label_not_date">
+                <source>Only without dates</source>
+                <target>Nur ohne Datum</target>
             </trans-unit>
             <trans-unit id="search.facet.Medium">
                 <source>Medium</source>

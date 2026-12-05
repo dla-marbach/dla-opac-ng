@@ -44,7 +44,7 @@
     }
 </style>
 <div class="main-link">
-    <f:link.page pageUid="{settings.indexPageUid}">
+    <f:link.page pageUid="{f:if(condition: settings.mainPageUid, then: settings.mainPageUid, else: settings.indexPageUid)}">
         <span class="icon bel-haus"></span>
         <strong>
             <f:translate key='Kallías' extensionName='dla_opac_ng'/>

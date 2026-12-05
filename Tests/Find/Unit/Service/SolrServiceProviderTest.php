@@ -365,6 +365,36 @@ class SolrServiceProviderTest extends UnitTestCase
         self::assertNotNull($baseQuery->getComponent(Query::COMPONENT_HIGHLIGHTING));
     }
 
+    /**
+     * Mehrfachfacetten (multi_select_facet, z.B. MedientypenHidden für Audio & Video): ein oder-verknüpfter
+     * Filter, aber alle Werte bleiben für die Anzeige aktiv (Kachel, Filter-Chip).
+     */
+    #[Test]
+    public function addFacetFiltersCombinesMultiSelectValuesAndKeepsAllActive()
+    {
+        $query = new Query();
+        $this->injectProperty($this->fixture, 'query', $query);
+        $this->injectProperty($this->fixture, 'settings', [
+            'facets' => [
+                77 => [
+                    'id' => 'MedientypenHidden',
+                    'facettype' => 'multi_select_facet',
+                    'field' => 'filterType_mv',
+                    'query' => 'filterType_mv:("%s")',
+                ],
+            ],
+        ]);
+
+        $active = $this->invokeProtected($this->fixture, 'addFacetFilters', [
+            ['facet' => ['MedientypenHidden' => ['Audio' => '1', 'Video' => '1']]],
+        ]);
+
+        self::assertSame(['Audio', 'Video'], array_keys($active['MedientypenHidden']));
+        $filters = $query->getFilterQueries();
+        self::assertCount(1, $filters);
+        self::assertSame('filterType_mv:(Audio Video)', reset($filters)->getQuery());
+    }
+
     private function injectProperty(object $object, string $property, $value): void
     {
         $reflection = new \ReflectionProperty($object, $property);

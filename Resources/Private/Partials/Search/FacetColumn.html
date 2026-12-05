@@ -2,11 +2,9 @@
 {namespace dla=Dla\DlaOpacNg\ViewHelpers}
 {namespace v=FluidTYPO3\vhs\ViewHelpers}
 <f:comment>
-    Inhalt der Facettenspalte: aktive Facetten, Facetten, andere Fundorte.
+    Inhalt der Facettenspalte: Facetten, andere Fundorte (aktive Filter als Chips in Search/Toolbar).
     Verwendet von Search/Index.html und dem Facetten-Fragment (Instant Search).
 </f:comment>
-<f:render partial="Display/List/ActiveFacets" arguments="{_all}"/>
-
 <f:render partial="Facets/Facets" arguments="{_all}"/>
 
 <f:render partial="Display/Static/RightColumn" arguments="{_all}"/>

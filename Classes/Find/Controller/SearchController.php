@@ -38,6 +38,7 @@ use Dla\Find\Utility\FrontendUtility;
 use Dla\Find\Utility\SearchLimitUtility;
 use TYPO3\CMS\Core\Http\HtmlResponse;
 use TYPO3\CMS\Core\Http\PropagateResponseException;
+use TYPO3\CMS\Core\Http\RedirectResponse;
 use TYPO3\CMS\Core\Log\LogManagerInterface;
 use TYPO3\CMS\Core\MetaTag\MetaTagManagerRegistry;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
@@ -114,6 +115,11 @@ class SearchController extends ActionController
      */
     public function indexAction(): ResponseInterface
     {
+        $startPageRedirect = $this->redirectToStartPage();
+        if (null !== $startPageRedirect) {
+            return $startPageRedirect;
+        }
+
         if (array_key_exists('id', $this->requestArguments)) {
             return $this->redirect('detail', NULL, NULL, $this->requestArguments);
         } else {
@@ -186,6 +192,31 @@ class SearchController extends ActionController
             }
         }
         return $this->htmlResponse();
+    }
+
+    /**
+     * Trefferliste ohne Parameter des Such-Plugins: Weiterleitung auf die Startseite des Katalogs (mainPageUid mit
+     * dem Plugin DlaStart; indexiert, mit redaktionellen Inhalten). Nicht in den Fragmenten der Instant Search (sie
+     * laden ohne Parameter die Facetten des Startzustands), nicht mit searchOnly und nicht auf der Startseite selbst.
+     */
+    protected function redirectToStartPage(): ?ResponseInterface
+    {
+        $startPageUid = (int)($this->settings['mainPageUid'] ?? 0);
+        if ($startPageUid <= 0
+            || '' !== (string)($this->settings['fragment'] ?? '')
+            || !empty($this->settings['searchOnly'])
+            || [] !== array_diff_key($this->requestArguments, ['controller' => true, 'action' => true])
+            || $startPageUid === (int)(PageRecordUtility::fromRequest($this->request)['uid'] ?? 0)
+        ) {
+            return null;
+        }
+
+        $uri = $this->uriBuilder->reset()
+            ->setTargetPageUid($startPageUid)
+            ->setCreateAbsoluteUri(true)
+            ->build();
+
+        return new RedirectResponse($uri, 302);
     }
 
     /**

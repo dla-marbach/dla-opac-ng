@@ -1,0 +1,33 @@
+{namespace s=Dla\Find\ViewHelpers}
+{namespace dla=Dla\DlaOpacNg\ViewHelpers}
+<f:comment>
+    Startseite des Katalogs (Plugin DlaStart, StartController): Kopf mit Suchschlitz und ein leerer Bereich für die
+    Instant Search, ohne Solr-Anfrage und ohne Links auf Facettenwerte (die Seite ist indexiert). instant-search.js
+    übernimmt die redaktionellen Inhalte der Seite (settings.startContentSelector) in den Startzustand, lädt die
+    Facetten per Fragment nach und wechselt beim Suchen ohne Neuladen auf die Trefferliste (listUrl). Titel,
+    Brotkrümelnavigation und Sprachumschalter folgen dem Zustand (data-instant-*).
+</f:comment>
+<f:if condition="{settings.dataserviceUrl}">
+    <script>
+        var DLA_QUERY_FIELDS = <dla:queryFieldsJson queryFields="{settings.queryFields}"/>;
+        var DLA_FACETS = <dla:facetsJson facets="{settings.facets}" additionalFilters="{settings.additionalFilters}"/>;
+    </script>
+</f:if>
+
+<f:render partial="Page/Standard" arguments="{_all}"/>
+
+<f:comment>Werkzeugzeile der Trefferliste, gefüllt von der Instant Search</f:comment>
+<div class="row ctg-toolbar" data-instant-target="toolbar" hidden></div>
+
+<div class="row ctg-follow-content" id="content-area"
+     data-instant-search="1"
+     data-instant-start-url="{startUrl}"
+     data-instant-locale="{f:translate(key:'search.locale', extensionName:'dla_opac_ng')}"
+     data-instant-list-url="{listUrl}"
+     data-instant-start-content="{settings.startContentSelector}"
+     data-instant-start-title="{startTitle}"
+     data-instant-list-title="{listTitle}"
+     data-instant-languages="{languages}">
+    <section class="small-9 column ctg-content-column" hidden></section>
+    <aside class="small-3 column ctg-facet-colum"></aside>
+</div>

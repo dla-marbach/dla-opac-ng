@@ -11,6 +11,7 @@ use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Symfony\Component\HttpFoundation\IpUtils;
 use TYPO3\CMS\Core\Http\HtmlResponse;
+use TYPO3\CMS\Core\Http\JsonResponse;
 use TYPO3\CMS\Core\Http\RedirectResponse;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
@@ -78,12 +79,10 @@ class ProofOfWorkMiddleware implements MiddlewareInterface
         }
 
         // Fragmente der Instant Search werden per fetch() geladen und können die Prüfung nicht anzeigen:
-        // kurze Antwort mit 403, das JavaScript löst die Prüfung dann über die Trefferliste
+        // Antwort mit 403 und der Aufgabe als JSON, instant-search.js löst sie im Hintergrund und sendet die
+        // Lösung per POST an dieselbe URL (setzt das Cookie wie die Seite mit der Sicherheitsprüfung)
         if (InstantFragmentMiddleware::isFragmentRequest($request)) {
-            return new HtmlResponse('Proof of work required', 403, [
-                'Cache-Control' => 'no-store',
-                'X-Robots-Tag' => 'noindex, nofollow',
-            ]);
+            return $this->createChallengeJson();
         }
 
         return $this->createChallengePage($request);
@@ -253,12 +252,39 @@ class ProofOfWorkMiddleware implements MiddlewareInterface
     }
 
     /**
+     * Generate a fresh signed challenge.
+     *
+     * @return array{0: string, 1: string} challenge (Base64) and signature (hex)
+     */
+    private function createChallenge(): array
+    {
+        $challenge = base64_encode(time() . ':' . bin2hex(random_bytes(16)));
+        return [$challenge, hash_hmac('sha256', $challenge, $this->getSecretKey())];
+    }
+
+    /**
+     * Challenge for fetch() requests of the instant search (no HTML page).
+     */
+    private function createChallengeJson(): ResponseInterface
+    {
+        [$challenge, $mac] = $this->createChallenge();
+
+        return new JsonResponse([
+            'challenge' => $challenge,
+            'signature' => $mac,
+            'difficulty' => self::DIFFICULTY,
+        ], 403, [
+            'Cache-Control' => 'no-store',
+            'X-Robots-Tag' => 'noindex, nofollow',
+        ]);
+    }
+
+    /**
      * Generate a fresh challenge and return the challenge HTML page.
      */
     private function createChallengePage(ServerRequestInterface $request): ResponseInterface
     {
-        $challenge = base64_encode(time() . ':' . bin2hex(random_bytes(16)));
-        $mac       = hash_hmac('sha256', $challenge, $this->getSecretKey());
+        [$challenge, $mac] = $this->createChallenge();
 
         $html = $this->renderChallengeHtml(
             // htmlspecialchars is safe here: challenge is Base64 and mac is hex,

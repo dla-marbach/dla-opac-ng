@@ -2,56 +2,9 @@
 {namespace dla=Dla\DlaOpacNg\ViewHelpers}
 {namespace v=FluidTYPO3\vhs\ViewHelpers}
 <f:comment>
-    Inhalt der Trefferspalte: Pager, Sortierung, Relevante Namen und Werke, Trefferliste.
+    Inhalt der Trefferspalte: Relevante Namen und Werke, Trefferliste, Pager (Sortierung in Search/Toolbar).
     Verwendet von Search/Index.html und dem Fragment der Trefferliste (Instant Search).
 </f:comment>
-<div class="ctg-pager-actions">
-    <f:render partial="Pager/ListPager" arguments="{_all}"/>
-
-    <f:if condition="{f:count(subject:config.sortOptions.menu)} > 1">
-        <div class="ctg-pager-aside">
-            <f:translate key="LLL:{settings.languageRootPath}locallang-form.xml:input.sort"/>
-            <f:form.select name="sort" additionalAttributes='{data-id:"c{config.uid}-sortSelect",data-sort:"1"}' value="{config.sortOptions.selected}">
-                <f:for each="{config.sortOptions.menu}" as="sort" key="key" iteration="iterator">
-                    <f:form.select.option value="{key}">
-                        <f:translate key="sortby.{sort}" extensionName="dla_opac_ng" default="{sort}"/>
-                    </f:form.select.option>
-                </f:for>
-            </f:form.select>
-        </div>
-
-        <f:for each="{config.sortOptions.menu}" as="sortOption" key="key" iteration="iterator">
-<span
-        id="sortUri{iterator.index}"
-        style="display:none;"
-        uri='<f:uri.action
-  addQueryString="untrusted"
-  arguments="{sort:'{key}'}"
-            argumentsToBeExcludedFromQueryString="{0:'{config.prefixID}[page]',1:'tx_find_find[controller]',2:'tx_find_find[action]',3:'cHash'}"
-            section="{settings.jumpToID}"
-           >
-            </f:uri.action>'></span>
-        </f:for>
-    </f:if>
-
-    <f:if condition="{f:count(subject:settings.paging.menu)} > 1">
-
-        <f:for each="{settings.paging.menu}" as="pagingOption" key="key" iteration="iterator">
-            <span
-                id="pagingUri{iterator.index}"
-                style="display:none;"
-                uri='<f:uri.action
-                addQueryString="untrusted"
-                arguments="{count:'{key}'}"
-                argumentsToBeExcludedFromQueryString="{0:'{config.prefixID}[page]',1:'tx_find_find[controller]',2:'tx_find_find[action]',3:'cHash'}"
-                section="{settings.jumpToID}"
-               >
-                </f:uri.action>'>
-            </span>
-        </f:for>
-    </f:if>
-</div>
-
 <!-- begin results -->
 
 <!-- normdata -->
@@ -73,6 +26,21 @@
             </f:for>
 
         </ol>
+        <f:comment>
+            Mehr laden statt Blättern (instant-search.js hängt die folgenden Seiten an, höchstens bis maxResultWindow);
+            ohne JavaScript bleibt der Pager.
+        </f:comment>
+        <div class="ctg-more" hidden
+             data-numfound="{results.numfound}"
+             data-start="{config.counterStart}"
+             data-end="{config.counterEnd}"
+             data-max="{config.maxResultWindow}"
+             data-info="{f:translate(key:'search.more.info', extensionName:'dla_opac_ng', arguments:{0:'%1$s', 1:'%2$s'})}"
+             data-loading="{f:translate(key:'search.more.loading', extensionName:'dla_opac_ng')}"
+             data-retry="{f:translate(key:'search.more.retry', extensionName:'dla_opac_ng')}">
+            <p class="ctg-more-info" aria-live="polite"></p>
+            <button type="button" class="ctg-button ctg-more-button"><f:translate key="search.more" extensionName="dla_opac_ng"/></button>
+        </div>
     </f:then>
     <f:else>
         <f:render partial="Display/Static/NoHitMessage" arguments="{_all}"/>
@@ -95,4 +63,20 @@
         <f:translate key="LLL:{settings.languageRootPath}locallang-form.xml:input.count"/>
         <f:form.select id="c{config.uid}-resultCountSelect" class="dlaResultCountSelect" name="count" options="{config.resultCountOptions.menu}" value="{config.resultCountOptions.selected}"/>
     </div>
+    <f:if condition="{f:count(subject:settings.paging.menu)} > 1">
+
+        <f:for each="{settings.paging.menu}" as="pagingOption" key="key" iteration="iterator">
+            <span
+                id="pagingUri{iterator.index}"
+                style="display:none;"
+                uri='<f:uri.action
+                addQueryString="untrusted"
+                arguments="{count:'{key}'}"
+                argumentsToBeExcludedFromQueryString="{0:'{config.prefixID}[page]',1:'tx_find_find[controller]',2:'tx_find_find[action]',3:'cHash'}"
+                section="{settings.jumpToID}"
+               >
+                </f:uri.action>'>
+            </span>
+        </f:for>
+    </f:if>
 </div>

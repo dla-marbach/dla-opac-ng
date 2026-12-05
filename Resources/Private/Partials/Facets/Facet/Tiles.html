@@ -1,0 +1,32 @@
+{namespace s=Dla\Find\ViewHelpers}
+{namespace dla=Dla\DlaOpacNg\ViewHelpers}
+<f:comment>
+    Facette als Kacheln mit Icon und kurzer Trefferzahl (z.B. Medientypen), konfiguriert unter
+    facets.<n>.tiles in setup.ts (siehe FacetTilesViewHelper). Ausgeschlossene Werte bleiben als durchgestrichene
+    Kachel stehen, ein Klick hebt den Ausschluss auf.
+</f:comment>
+<dla:facetTiles facetInfo="{facetInfo}" values="{facetData.values}" activeFacets="{config.activeFacets}" section="{settings.jumpToID}" as="tiles">
+    <ul class="facetList ctg-facet-tiles">
+        <f:for each="{tiles}" as="tile">
+            <f:variable name="tileLabel" value="{f:translate(key:'LLL:{settings.languageRootPath}locallang-facets.xml:facet.{facetInfo.id}.{tile.label}', default:tile.label)}"/>
+            <f:variable name="tileCount" value="{dla:compactNumber(value:tile.count)}"/>
+            <f:if condition="{tile.active} || {tile.excluded}">
+                <f:then>
+                    <f:variable name="tileTitle" value="{f:translate(key:'remove filter %s', extensionName:'dla_opac_ng', arguments:{0:tileLabel})}"/>
+                </f:then>
+                <f:else>
+                    <f:variable name="tileTitle" value="{f:translate(key:'facet value %s %s', extensionName:'dla_opac_ng', arguments:{0:tileLabel, 1:tileCount})}"/>
+                </f:else>
+            </f:if>
+            <li class="ctg-tile{f:if(condition:tile.active, then:' ctg-tile-active')}{f:if(condition:tile.excluded, then:' ctg-tile-excluded')}">
+                <a href="{tile.uri}" class="ctg-tile-link" title="{tileTitle}" aria-label="{tileTitle}" rel="nofollow"{f:if(condition:tile.active, then:' aria-current="true"') -> f:format.raw()}>
+                    <span class="icon {tile.icon}" aria-hidden="true"></span>
+                    <span class="ctg-tile-count" aria-hidden="true"><f:if condition="{tile.excluded}"><f:then>–</f:then><f:else>{tileCount}</f:else></f:if></span>
+                </a>
+                <f:if condition="{tile.excludeUri}">
+                    <a href="{tile.excludeUri}" class="ctg-tile-exclude" rel="nofollow" title="{f:translate(key:'exclude filter %s', extensionName:'dla_opac_ng', arguments:{0:tileLabel})}" aria-label="{f:translate(key:'exclude filter %s', extensionName:'dla_opac_ng', arguments:{0:tileLabel})}"><span class="icon bel-verboten" aria-hidden="true"></span></a>
+                </f:if>
+            </li>
+        </f:for>
+    </ul>
+</dla:facetTiles>

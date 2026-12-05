@@ -12,6 +12,18 @@
             <section>
                 <v:content.render column="0" />
             </section>
+            <f:comment>
+                Redaktionelle Inhalte (Spalte 1) wie auf der Produktionsseite /katalog in einem eigenen Bereich unter
+                dem Plugin DlaStart (settings.startContentSelector); dort DCEs des Site-Packages.
+            </f:comment>
+            <f:variable name="startContent"><v:content.render column="1" /></f:variable>
+            <f:if condition="{startContent}">
+                <div class="row">
+                    <section class="small-12 column content content-index" role="main">
+                        {startContent -> f:format.raw()}
+                    </section>
+                </div>
+            </f:if>
         </main>
 
     </f:section>

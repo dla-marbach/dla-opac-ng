@@ -8,6 +8,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Routing\PageArguments;
 use TYPO3\CMS\Core\Routing\RouterInterface;
 use TYPO3\CMS\Core\Site\Entity\Site;
+use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 /**
@@ -45,8 +46,7 @@ class FacetUriViewHelper extends AbstractViewHelper
 
     public function render(): string
     {
-        $request = $this->getRequest();
-        $base = $request !== null ? self::getBase($request) : null;
+        $base = self::baseFromContext($this->renderingContext);
         if ($base === null) {
             return '';
         }
@@ -65,9 +65,7 @@ class FacetUriViewHelper extends AbstractViewHelper
     {
         $facetID = (string)$arguments['facetID'];
         $facetTerm = (string)($arguments['facetTerm'] ?? '');
-        $cHash = (string)($query['cHash'] ?? '');
-        // wie s:find.facetLinkArguments: zurück auf Seite 1, Controller und Action wie von Extbase gesetzt
-        unset($query[self::PREFIX]['page'], $query[self::PREFIX]['action'], $query['cHash']);
+        // wie s:find.facetLinkArguments: zurück auf Seite 1, Controller und Action wie von Extbase gesetzt (finishUri)
 
         if ('remove' === ($arguments['mode'] ?? 'add')) {
             $activeFacets = (array)($arguments['activeFacets'] ?? []);
@@ -82,6 +80,19 @@ class FacetUriViewHelper extends AbstractViewHelper
             $modifier = (string)($arguments['modifier'] ?? '');
             $query[self::PREFIX]['facet'][$facetID][$facetTerm] = $modifier !== '' ? $modifier : 1;
         }
+
+        return self::finishUri($path, $query, (string)($arguments['section'] ?? ''));
+    }
+
+    /**
+     * URL aus Seitenpfad und fertig geänderten Parametern (z.B. mehrere Facettenwerte auf einmal, siehe
+     * FacetTilesViewHelper): Controller wie von Extbase gesetzt, leere Facetten entfernt, Parameter sortiert,
+     * ein cHash bleibt am Ende.
+     */
+    public static function finishUri(string $path, array $query, string $section = ''): string
+    {
+        $cHash = (string)($query['cHash'] ?? '');
+        unset($query['cHash'], $query[self::PREFIX]['page'], $query[self::PREFIX]['action']);
         $query[self::PREFIX]['controller'] = 'Search';
         $query = self::clean($query);
         self::sortRecursive($query);
@@ -90,9 +101,20 @@ class FacetUriViewHelper extends AbstractViewHelper
         }
 
         $uri = $path . '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
-        $section = (string)($arguments['section'] ?? '');
 
         return $section !== '' ? $uri . '#' . $section : $uri;
+    }
+
+    /**
+     * Seitenpfad und Parameter der aktuellen Anfrage (siehe getBase()), null außerhalb einer Frontend-Anfrage.
+     *
+     * @return array{path: string, query: array}|null
+     */
+    public static function baseFromContext(RenderingContextInterface $context): ?array
+    {
+        $request = self::requestFromContext($context);
+
+        return $request !== null ? self::getBase($request) : null;
     }
 
     /**
@@ -132,9 +154,9 @@ class FacetUriViewHelper extends AbstractViewHelper
         return self::$baseCache[$key];
     }
 
-    private function getRequest(): ?ServerRequestInterface
+    /** Request der Frontend-Anfrage (auch für andere ViewHelper, z.B. CompactNumberViewHelper) */
+    public static function requestFromContext(RenderingContextInterface $context): ?ServerRequestInterface
     {
-        $context = $this->renderingContext;
         if (method_exists($context, 'hasAttribute') && $context->hasAttribute(ServerRequestInterface::class)) {
             return $context->getAttribute(ServerRequestInterface::class);
         }

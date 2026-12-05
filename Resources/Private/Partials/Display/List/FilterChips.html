@@ -1,0 +1,65 @@
+{namespace s=Dla\Find\ViewHelpers}
+{namespace dla=Dla\DlaOpacNg\ViewHelpers}
+<f:comment>
+    Aktive Filter als Chips (siehe FilterChipsViewHelper): Facettenwerte, ausgeschlossene Werte (durchgestrichen)
+    und Suchfelder außer dem Suchschlitz. Redaktionelle Einstiege und Verknüpfungen von Detailseiten
+    (tx_find_find[q][raw] usw.) heißen "Auswahl", die Abfrage steht in data-query. "alle Filter aufheben" erst ab
+    zwei Chips (CSS).
+</f:comment>
+<dla:filterChips facets="{settings.facets}" activeFacets="{config.activeFacets}" mainField="{settings.queryFields.0.id}" section="{settings.jumpToID}" as="chips" resetAs="resetUri">
+    <f:if condition="{chips}">
+        <ul class="ctg-filter-chips" aria-label="{f:translate(key:'search.filters', extensionName:'dla_opac_ng')}">
+            <f:for each="{chips}" as="chip">
+                <f:if condition="{chip.type} == 'query'">
+                    <f:then>
+                        <f:variable name="fieldLabel" value="{f:translate(key:'search.fieldselector.{chip.field}', extensionName:'dla_opac_ng')}"/>
+                        <f:if condition="{chip.field} == 'not_date'">
+                            <f:then>
+                                <f:variable name="chipLabel" value="{f:translate(key:'search.fieldselector.label_not_date', extensionName:'dla_opac_ng')}"/>
+                                <f:variable name="chipValue" value=""/>
+                            </f:then>
+                            <f:else if="{fieldLabel}">
+                                <f:variable name="chipLabel" value="{fieldLabel}"/>
+                                <f:variable name="chipValue" value="{chip.term}"/>
+                            </f:else>
+                            <f:else>
+                                <f:variable name="chipLabel" value="{f:translate(key:'search.filters.selection', extensionName:'dla_opac_ng')}"/>
+                                <f:variable name="chipValue" value=""/>
+                            </f:else>
+                        </f:if>
+                    </f:then>
+                    <f:else>
+                        <f:variable name="chipLabel" value="{f:translate(key:'search.facet.{chip.facetId}', extensionName:'dla_opac_ng', default:chip.facetLabel)}"/>
+                        <f:if condition="{chip.term} == 'true' && {chip.text}">
+                            <f:then>
+                                <f:variable name="chipValue" value="{chip.text}"/>
+                            </f:then>
+                            <f:else if="{chip.facetId} == 'Zeit'">
+                                <dla:activeFacet text="{chip.term}" as="output"/>
+                                <f:variable name="chipValue" value="{output}"/>
+                            </f:else>
+                            <f:else if="{chip.facetId} == 'filterAuthorityRelation_mv' || {chip.facetId} == 'filterAuthorityRole_mv' || {chip.facetId} == 'filterLanguageType_mv' || {chip.facetId} == 'filterLocationType_mv'">
+                                <dla:activeFacet text="{chip.term}" function="decisionTree" as="output"/>
+                                <f:variable name="chipValue" value="{output}"/>
+                            </f:else>
+                            <f:else>
+                                <f:variable name="chipValue" value="{f:translate(key:'LLL:{settings.languageRootPath}locallang-facets.xml:facet.{chip.facetId}.{chip.term}', default:chip.term)}"/>
+                            </f:else>
+                        </f:if>
+                    </f:else>
+                </f:if>
+                <f:variable name="chipName" value="{f:if(condition:chipValue, then:'{chipLabel}: {chipValue}', else:chipLabel)}"/>
+                <li class="ctg-chip{f:if(condition:chip.excluded, then:' ctg-chip-excluded')}" data-field="{chip.field}" data-query="{f:if(condition:chip.field, then:chip.term)}">
+                    <a href="{chip.uri}" rel="nofollow" title="{f:translate(key:'remove filter %s', extensionName:'dla_opac_ng', arguments:{0:chipName})}">
+                        <span class="ctg-chip-label">{chipLabel}<f:if condition="{chipValue}">:</f:if></span>
+                        <f:if condition="{chipValue}"><span class="ctg-chip-value">{chipValue}</span></f:if>
+                        <span class="icon bel-ende01" aria-hidden="true"></span>
+                    </a>
+                </li>
+            </f:for>
+            <li class="ctg-chip-reset">
+                <a href="{resetUri}" rel="nofollow"><f:translate key="search.filters.reset" extensionName="dla_opac_ng"/></a>
+            </li>
+        </ul>
+    </f:if>
+</dla:filterChips>

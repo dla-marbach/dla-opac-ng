@@ -4,11 +4,51 @@ $( document ).ready(function() {
         activateNormdataAutocomplete();
 });
 
+/**
+ * Name oder Werk als Chip: Icon nach Typ (Person, Werk, sonst Körperschaft o.ä.) und Text, bei Werken
+ * ("Name (Lebensdaten). Titel") der Titel mit Nachnamen. Für die Vorschläge unter dem Suchschlitz
+ * (instant-search.js) und die ausgewählten Token im Suchschlitz.
+ */
+var DlaNormdataChip = {
+    icon: function (id) {
+        var type = String(id).replace(/^searchEntity_id_mv:/, '').substring(0, 2);
+        return {PE: 'bel-nutzer', AK: 'bel-buch'}[type] || 'bel-idkarte';
+    },
+
+    /** Text der Autovervollständigung (mit HTML-Entities) als reiner Text */
+    term: function (item) {
+        var text = String(item.normalized || item.term || '');
+        return new DOMParser().parseFromString(text, 'text/html').documentElement.textContent;
+    },
+
+    /** Icon und Text an element anhängen; gibt den vollständigen Text zurück (z.B. für title) */
+    fill: function (element, item) {
+        var term = this.term(item);
+        var work = term.match(/^(.*?\(\d{0,4}-?\d{0,4}\))\. (.+)$/);
+        var icon = document.createElement('span');
+        icon.className = 'icon ' + this.icon(item.id);
+        icon.setAttribute('aria-hidden', 'true');
+        var text = document.createElement('span');
+        text.textContent = work ? work[2] : term;
+        element.append(icon, text);
+        if (work) {
+            var sub = document.createElement('span');
+            sub.className = 'ctg-hd-suggest-sub';
+            sub.textContent = ' · ' + work[1].replace(/\s*\(.*$/, '').replace(/,.*$/, '');
+            element.appendChild(sub);
+        }
+        return term;
+    }
+};
+
 function activateNormdataAutocomplete() {
 
     $( document ).ready(function() {
 
+        // Nur noch Anzeige der ausgewählten Namen und Werke im Suchschlitz: Vorschläge zeigt instant-search.js
+        // als Chips unter dem Suchschlitz (eigene Anfragen an /?autocomplete=1), die Liste hier bleibt aus.
         $(".inputType-text").tokenInput("/?autocomplete=1", {
+            minChars: Infinity,
             propertyToSearch: "term",
             resultsFormatter: function(item){
                 // if (item.term != item.normalized && item.term != item.id) {
@@ -27,8 +67,14 @@ function activateNormdataAutocomplete() {
                 output += "</li>";
                 return output;
             },
+            // ausgewählte Namen und Werke im Suchschlitz wie die Vorschläge darunter (DlaNormdataChip)
             tokenFormatter: function(item) {
-                return "<li><p>" + item.normalized + "</p></li>"
+                var li = document.createElement('li');
+                var chip = document.createElement('p');
+                chip.className = 'ctg-token-chip';
+                li.title = DlaNormdataChip.fill(chip, item);
+                li.appendChild(chip);
+                return li;
             }
         });
     });

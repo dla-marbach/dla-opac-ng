@@ -34,50 +34,15 @@
             <f:render partial="Page/Standard" arguments="{_all}"/>
 
 
-            <div class="row ctg-info-actions">
-                <div class="small-6 column">
-                    <div class="ctg-info-text" aria-live="polite">
-                        <f:render partial="Components/ResultCount" arguments="{_all}"/>
-                    </div>
-                </div>
-                <div class="small-6 column ctg-ia-scnd">
-                    <a href="#" class="ctg-button dataservice-search-download" data-dataservice-url="{settings.dataserviceUrl}" data-numfound="{results.numfound}" data-download-hint="{f:translate(key:'dataservice.download_hint', extensionName:'dla_opac_ng')}" data-more-info-text="{f:translate(key:'dataservice.more_info', extensionName:'dla_opac_ng')}" data-info-url="{settings.dataserviceInfoUrl}" title="Trefferliste runterladen"><span class="icon bel-postin"></span></a>
-                    <f:comment>
-                    <a class="ctg-button" title="versenden"><span class="icon bel-brief01"></span></a>
-                    <a class="ctg-button" title="teilen"><span class="icon bel-link01"></span></a>
-                    </f:comment>
-                </div>
+            <f:comment>Werkzeugzeile (Trefferzahl, aktive Filter, Sortierung, Download), von der Instant Search ausgetauscht</f:comment>
+            <div class="row ctg-toolbar" data-instant-target="toolbar">
+                <f:render partial="Search/Toolbar" arguments="{_all}"/>
             </div>
 
-            <f:comment><div class="row ctg-info-actions active-facet-container">
-                <div class="column">
-                    <f:for each="{config.facets}" as="facetInfo" key="facetKey">
-                        <f:if condition="{facetInfo.hidden}!=1">
-                            <v:variable.set value="{s:data.valueForKey(array:results.components.facetset.facets, key:facetInfo.id)}" name="facetData" />
-                            <f:for each="{facetData.values}" as="itemCount" key="facetTerm" iteration="iterator">
-                                <f:if condition="{s:find.facetIsActive(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets)}">
-                                    <f:link.action
-                                            addQueryString="untrusted"
-                                            argumentsToBeExcludedFromQueryString="{s:find.facetLinkArguments(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets, mode:'remove')}"
-                                            section="{settings.jumpToID}"
-
-                                            class=""
-                                            style="text-decoration:none;"
-                                            title="{f:translate(key:'remove filter %s', extensionName:'dla_opac_ng', arguments:{0:facetTerm})}" additionalAttributes="{rel: 'nofollow'}">
-                                        <span class="active-facets">
-                                            {facetTerm}
-                                            <span class="icon bel-ende01"></span>
-                                        </span>
-                                    </f:link.action>
-                                </f:if>
-                            </f:for>
-                        </f:if>
-                    </f:for>
-                </div>
-            </div></f:comment>
-
+            <f:comment>Startseite des Katalogs (Plugin DlaStart): Ziel der Instant Search, wenn alle Filter aufgehoben sind</f:comment>
+            <f:variable name="startUrl"><f:if condition="{settings.mainPageUid}"><f:uri.page pageUid="{settings.mainPageUid}"/></f:if></f:variable>
             <!--TYPO3SEARCH_begin-->
-            <div class="row ctg-follow-content" id="content-area" data-instant-search="1">
+            <div class="row ctg-follow-content" id="content-area" data-instant-search="1" data-instant-start-url="{startUrl}" data-instant-locale="{f:translate(key:'search.locale', extensionName:'dla_opac_ng')}">
                 <section class="small-9 column ctg-content-column">
                     <f:render partial="Search/ResultColumn" arguments="{_all}"/>
                 </section>

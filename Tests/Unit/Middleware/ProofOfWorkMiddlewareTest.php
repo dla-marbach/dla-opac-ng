@@ -28,6 +28,7 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
         $this->setEnvironmentVariable('campusRanges', '10.0.0.0/8');
         $this->setEnvironmentVariable('sandboxRanges', '192.168.0.0/16');
         $this->setEnvironmentVariable('staffRanges', '172.16.0.0/12');
+        $GLOBALS['TYPO3_CONF_VARS']['SYS']['encryptionKey'] = 'test-key';
     }
 
     protected function tearDown(): void
@@ -35,6 +36,7 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
         foreach ($this->previousEnv as $envName => $value) {
             $this->restoreEnvironmentVariable($envName, $value);
         }
+        unset($GLOBALS['TYPO3_CONF_VARS']['SYS']['encryptionKey']);
 
         parent::tearDown();
     }
@@ -135,6 +137,45 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
 
         self::assertSame(403, $response->getStatusCode());
         self::assertSame('no-store', $response->getHeaderLine('Cache-Control'));
+        // Aufgabe für instant-search.js, Signatur wie auf der Seite mit der Sicherheitsprüfung
+        $challenge = json_decode((string)$response->getBody(), true);
+        self::assertSame(4, $challenge['difficulty']);
+        self::assertSame(hash_hmac('sha256', $challenge['challenge'], 'test-key'), $challenge['signature']);
+    }
+
+    #[Test]
+    public function solvedChallengePostedToFragmentUrlSetsCookieAndRedirectsBack(): void
+    {
+        $this->setEnvironmentVariable('opacPowEnabled', '1');
+        $queryParams = ['type' => '2026120401', 'tx_find_find' => ['q' => ['default' => 'Kafka']]];
+        $handler = $this->createMock(RequestHandlerInterface::class);
+        $handler->expects(self::never())->method('handle');
+        $middleware = new ProofOfWorkMiddleware();
+
+        $challenge = json_decode((string)$middleware->process(
+            (new ServerRequest('http://example.org/find', 'GET', 'php://input', [], ['REMOTE_ADDR' => '203.0.113.5']))
+                ->withQueryParams($queryParams),
+            $handler
+        )->getBody(), true);
+        $nonce = 0;
+        while (!str_starts_with(hash('sha256', $challenge['challenge'] . ':' . $nonce), '0000')) {
+            $nonce++;
+        }
+
+        $response = $middleware->process(
+            (new ServerRequest('http://example.org/find?type=2026120401', 'POST', 'php://input', [], ['REMOTE_ADDR' => '203.0.113.5']))
+                ->withQueryParams($queryParams)
+                ->withParsedBody([
+                    'pow_challenge' => $challenge['challenge'],
+                    'pow_signature' => $challenge['signature'],
+                    'pow_nonce' => (string)$nonce,
+                ]),
+            $handler
+        );
+
+        self::assertSame(302, $response->getStatusCode());
+        self::assertSame('/find?type=2026120401', $response->getHeaderLine('Location'));
+        self::assertStringStartsWith('dla_pow=', $response->getHeaderLine('Set-Cookie'));
     }
 
     #[Test]
@@ -144,7 +185,7 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
         $request = (new ServerRequest('http://example.org/find', 'GET', 'php://input', [], ['REMOTE_ADDR' => '203.0.113.5']))
             ->withQueryParams(['type' => '2026120401', 'tx_find_find' => ['q' => ['default' => 'Kafka']]]);
 
-        $response = $this->createMock(ResponseInterface::class);
+        $response = $this->createStub(ResponseInterface::class);
         $handler = $this->createMock(RequestHandlerInterface::class);
         $handler->expects(self::once())->method('handle')->willReturn($response);
 
