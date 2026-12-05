@@ -134,7 +134,10 @@ class FacetTilesViewHelper extends AbstractViewHelper
             } else {
                 foreach ($terms as $term) {
                     if ($combined !== '') {
+                        // Auswahl in der kombinierten Facette; Ausschlüsse einzelner Teilwerte (z.B. aus älteren
+                        // Links) entfallen, sonst blieben sie mit der neuen Auswahl verknüpft
                         $target[self::PREFIX]['facet'][$combined][$term] = 1;
+                        unset($target[self::PREFIX]['facet'][$facetId][$term]);
                     } else {
                         $target[self::PREFIX]['facet'][$facetId][$term] = 1;
                     }
@@ -146,6 +149,10 @@ class FacetTilesViewHelper extends AbstractViewHelper
                 $exclude = $query;
                 foreach ($terms as $term) {
                     $exclude[self::PREFIX]['facet'][$facetId][$term] = 'not';
+                    // nur teilweise ausgewählte kombinierte Kachel: Auswahl und Ausschluss widersprächen sich
+                    if ($combined !== '') {
+                        unset($exclude[self::PREFIX]['facet'][$combined][$term]);
+                    }
                 }
                 $excludeUri = FacetUriViewHelper::finishUri($path, $exclude, $section);
             }

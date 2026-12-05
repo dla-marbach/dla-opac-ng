@@ -57,16 +57,15 @@ class DecisiontreeTest extends UnitTestCase
     }
 
     /**
-     * Wie die Trefferliste (Handler /instant): Suchtext als q, ausgewählte Namen und Werke (filter) und aktive
-     * Facetten als fq. Hier ohne Suchtext alle Datensätze mit Goethe als ausgewähltem Namen.
+     * Wie die Trefferliste (Handler /instant): Suchtext als q, alle Filter der Trefferliste (filter, hier ausgewählter
+     * Name und aktive Facette) einzeln als fq. Hier ohne Suchtext alle Datensätze mit Goethe als ausgewähltem Namen.
      */
     #[Test]
     public function searchFilterAndActiveFacetsRestrictTheCounts(): void
     {
         $output = $this->processRequest([
             'q' => '',
-            'filter' => 'searchEntity_id_mv:PE00000863',
-            'activeFacets' => 'filterLanguage_mv:"Deutsch"',
+            'filter' => ['searchEntity_id_mv:PE00000863', 'filterLanguage_mv:"Deutsch"'],
             'p' => 'Goethe, Johann Wolfgang von (1749-1832)␝',
             'decisiontree' => '1',
             'relation1' => 'filterAuthorityRelation_mv',

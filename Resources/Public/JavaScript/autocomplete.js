@@ -45,10 +45,11 @@ function activateNormdataAutocomplete() {
 
     $( document ).ready(function() {
 
-        // Nur noch Anzeige der ausgewählten Namen und Werke im Suchschlitz: Vorschläge zeigt instant-search.js
-        // als Chips unter dem Suchschlitz (eigene Anfragen an /?autocomplete=1), die Liste hier bleibt aus.
+        // Mit Vorschlagszeile (.ctg-hd-suggest) nur noch Anzeige der ausgewählten Namen und Werke im Suchschlitz:
+        // Vorschläge zeigt instant-search.js als Chips unter dem Suchschlitz (eigene Anfragen an /?autocomplete=1),
+        // die Liste hier bleibt aus. Ohne Vorschlagszeile (settings.searchOnly) bleibt die bisherige Liste.
         $(".inputType-text").tokenInput("/?autocomplete=1", {
-            minChars: Infinity,
+            minChars: document.querySelector('.ctg-hd-suggest') ? Infinity : 1,
             propertyToSearch: "term",
             resultsFormatter: function(item){
                 // if (item.term != item.normalized && item.term != item.id) {

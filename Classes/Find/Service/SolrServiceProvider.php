@@ -30,6 +30,7 @@ namespace Dla\Find\Service;
 use Dla\DlaOpacNg\Service\SolrConnection;
 use Solarium\Client;
 use Solarium\Exception\HttpException;
+use Solarium\QueryType\Select\Query\FilterQuery;
 use Solarium\QueryType\Select\Query\Query;
 use Dla\Find\Utility\FrontendUtility;
 use Dla\Find\Utility\LoggerUtility;
@@ -765,16 +766,24 @@ class SolrServiceProvider extends AbstractServiceProvider
         foreach ($filterComponents as $key => $filterComponent) {
             $this->query->createFilterQuery('query-'.$key)->setQuery($filterComponent);
         }
-        $queryFilter = implode(' '.Query::QUERY_OPERATOR_AND.' ', $filterComponents);
 
         $this->query->setQuery($searchText);
 
         $this->setConfigurationValue('query', $queryParameters);
-        // Für Unterabfragen mit denselben Treffern (Decisiontree-Facetten): Suchtext und Filter getrennt
-        $this->setConfigurationValue('queryString', $searchText);
-        $this->setConfigurationValue('queryFilter', $queryFilter);
-
         $this->setConfigurationValue('activeFacets', $this->addFacetFilters($arguments));
+
+        // Für Unterabfragen mit denselben Treffern (Decisiontree-Facetten): Suchtext und alle Filter der Trefferliste
+        // (Suchfelder, ausgewählte Namen und Werke, Facetten) einzeln als fq, siehe Ajax/Decisiontree
+        $queryFilters = array_values(array_filter(array_map(
+            static fn (FilterQuery $filterQuery): string => (string)$filterQuery->getQuery(),
+            $this->query->getFilterQueries()
+        ), static fn (string $filter): bool => trim($filter) !== ''));
+        $this->setConfigurationValue('queryString', $searchText);
+        $this->setConfigurationValue('queryFilters', $queryFilters);
+        $this->setConfigurationValue(
+            'queryFilterParameters',
+            http_build_query(['filter' => $queryFilters], '', '&', PHP_QUERY_RFC3986)
+        );
 
         // Fragmente der Instant Search (settings.fragment, siehe Seitentypen in setup.ts): Die Trefferliste
         // kommt ohne Facetten, die Facetten ohne Treffer, damit die Trefferliste nicht auf das Zählen wartet.

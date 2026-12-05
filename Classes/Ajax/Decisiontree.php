@@ -29,9 +29,7 @@ class Decisiontree implements MiddlewareInterface
 
         $prefix = $queryParams['p'];
 
-        $activeFacets = $queryParams['activeFacets'] ?? '';
-
-        // add parameter for "filterAuthorityRelation_mv" and "filterAuthorityRole_mv"
+        // Facetten "filterAuthorityRelation_mv" und "filterAuthorityRole_mv"
         $relationField1 = trim((string)($queryParams['relation1'] ?? ''));
         $relationField2 = trim((string)($queryParams['relation2'] ?? ''));
 
@@ -40,10 +38,11 @@ class Decisiontree implements MiddlewareInterface
         }
 
         // Dieselben Treffer wie die Trefferliste (SolrServiceProvider::createQueryForArguments): Suchtext als q
-        // des Handlers /instant, Suchfilter (ausgewählte Namen und Werke, Verknüpfungen) und Facetten als fq
+        // des Handlers /instant, alle Filter der Trefferliste (Suchfelder, ausgewählte Namen und Werke, Facetten,
+        // globale Filter) einzeln als fq
         $filters = ['NOT source:(AU OR MM)'];
-        foreach ([(string)($queryParams['filter'] ?? ''), (string)$activeFacets] as $filter) {
-            if (trim($filter) !== '') {
+        foreach ((array)($queryParams['filter'] ?? []) as $filter) {
+            if (is_string($filter) && trim($filter) !== '') {
                 $filters[] = $filter;
             }
         }

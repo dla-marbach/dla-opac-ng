@@ -10,23 +10,6 @@
     Facets/Facet/List/Autocomplete partial.
 </f:comment>
 
-<f:comment>
-    Get all active facets for ajax request
-</f:comment>
-<f:for each="{config.activeFacets}" as="facets" key="facetId" iteration="iterator">
-    <f:for each="{facets}" as="facetDetail" key="facetChoice" iteration="detailIterator">
-        <f:if condition="{iterator.isFirst}">
-            <f:then>
-                <v:variable.set value="{facetDetail.config.field}:\"{facetChoice}\"" name="activeFacetsParams" />
-            </f:then>
-            <f:else>
-                <v:variable.set value="{activeFacetsParams} AND {facetDetail.config.field}:\"{facetChoice}\"" name="activeFacetsParams" />
-            </f:else>
-        </f:if>
-    </f:for>
-</f:for>
-
-
 <f:if condition="{facetInfo.autocomplete}">
     <f:if condition="{f:count(subject:facetData.values)} > {facetInfo.displayDefault}">
         <f:render partial="Facets/Facet/List/Autocomplete" arguments="{_all}"/>
@@ -94,7 +77,7 @@
                    data-field1="{facetInfo.relationField1}"
                    data-field2="{facetInfo.relationField2}"
                    data-fieldOrigin="{facetInfo.id}"
-                   data-url="?decisiontree=1&q={config.queryString -> f:format.urlencode()}&filter={config.queryFilter -> f:format.urlencode()}&p={facetTerm -> f:format.urlencode()}%E2%90%9D&activeFacets={activeFacetsParams -> f:format.urlencode()}&relation1={facetInfo.relationField1}&relation2={facetInfo.relationField2}">
+                   data-url="?decisiontree=1&q={config.queryString -> f:format.urlencode()}&{config.queryFilterParameters}&p={facetTerm -> f:format.urlencode()}%E2%90%9D&relation1={facetInfo.relationField1}&relation2={facetInfo.relationField2}">
                     {facetTerm} <em>({itemCount})</em>
                     <f:link.action
                             addQueryString="untrusted"

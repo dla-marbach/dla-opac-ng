@@ -123,4 +123,48 @@ class FacetTilesViewHelperTest extends UnitTestCase
             $tile['uri']
         );
     }
+
+    /** älterer Link mit ausgeschlossenem Teilwert: die kombinierte Auswahl ersetzt den Ausschluss */
+    #[Test]
+    public function combinedTileReplacesExclusionOfOneOfItsValues(): void
+    {
+        $query = self::QUERY;
+        $query['tx_find_find']['facet']['Medientypen'] = ['Audio' => 'not'];
+        $active = ['Medientypen' => [
+            'Audio' => ['id' => 'Medientypen', 'term' => 'Audio', 'modifier' => 'not'],
+        ]];
+
+        $tile = self::tile(FacetTilesViewHelper::buildTiles('/find', $query, self::FACET, self::VALUES, $active), 'Audio & Video');
+
+        self::assertFalse($tile['active']);
+        self::assertSame(
+            '/find?tx_find_find%5Bcontroller%5D=Search'
+            . '&tx_find_find%5Bfacet%5D%5BMedientypenHidden%5D%5BAudio%5D=1'
+            . '&tx_find_find%5Bfacet%5D%5BMedientypenHidden%5D%5BVideo%5D=1'
+            . '&tx_find_find%5Bq%5D%5Bdefault%5D=hesse',
+            $tile['uri']
+        );
+    }
+
+    /** älterer Link mit nur einem Wert der kombinierten Facette: Ausschluss ohne widersprüchliche Auswahl */
+    #[Test]
+    public function excludingPartlySelectedCombinedTileRemovesTheSelection(): void
+    {
+        $query = self::QUERY;
+        $query['tx_find_find']['facet']['MedientypenHidden'] = ['Audio' => '1'];
+        $active = ['MedientypenHidden' => [
+            'Audio' => ['id' => 'MedientypenHidden', 'term' => 'Audio', 'modifier' => ''],
+        ]];
+
+        $tile = self::tile(FacetTilesViewHelper::buildTiles('/find', $query, self::FACET, self::VALUES, $active), 'Audio & Video');
+
+        self::assertFalse($tile['active']);
+        self::assertSame(
+            '/find?tx_find_find%5Bcontroller%5D=Search'
+            . '&tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BAudio%5D=not'
+            . '&tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BVideo%5D=not'
+            . '&tx_find_find%5Bq%5D%5Bdefault%5D=hesse',
+            $tile['excludeUri']
+        );
+    }
 }

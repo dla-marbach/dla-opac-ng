@@ -294,7 +294,11 @@ class SolrServiceProviderTest extends UnitTestCase
         self::assertSame('searchEntity_id_mv:PE00003793', $query->getFilterQuery('query-entity-PE00003793')?->getQuery());
         $configuration = $this->fixture->getConfiguration();
         self::assertSame('"Der Prozess" -Brief', $configuration['queryString']);
-        self::assertSame('work_id_mv:("WE00000123") AND searchEntity_id_mv:PE00003793', $configuration['queryFilter']);
+        self::assertSame(['work_id_mv:("WE00000123")', 'searchEntity_id_mv:PE00003793'], $configuration['queryFilters']);
+        self::assertSame(
+            'filter%5B0%5D=work_id_mv%3A%28%22WE00000123%22%29&filter%5B1%5D=searchEntity_id_mv%3APE00003793',
+            $configuration['queryFilterParameters']
+        );
     }
 
     #[Test]
@@ -305,7 +309,8 @@ class SolrServiceProviderTest extends UnitTestCase
         // leeres q: der Handler verwendet q.alt (alle Datensätze)
         self::assertSame('', $query->getQuery());
         self::assertSame([], $query->getFilterQueries());
-        self::assertSame('', $this->fixture->getConfiguration()['queryFilter']);
+        self::assertSame([], $this->fixture->getConfiguration()['queryFilters']);
+        self::assertSame('', $this->fixture->getConfiguration()['queryFilterParameters']);
     }
 
     private function createQueryForInstantHandler(array $queryParameters): Query
