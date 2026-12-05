@@ -12,9 +12,7 @@ a:visited {
     /*padding: 0;*/
 }
 
-.watchlist-container.hidden,
-.extended-search.hidden,
-.btn-default.hidden {
+.watchlist-container.hidden {
     display: none;
 }
 
@@ -86,27 +84,6 @@ canvas#myChart {
 
 ul.token-input-list {
     display: inline-block;
-}
-section.active-facets {
-    background-color: #b51f23;
-    color: white;
-}
-
-section.active-facets h3 {
-    color: white;
-}
-
-section.active-facets a {
-    color: white;
-}
-
-section.active-facets a:hover {
-    color: #aeaeae;
-    text-decoration: underline;
-}
-
-.active-facet-container {
-    padding-top:0px !important;
 }
 
 .add-watchlist-button-marked {
@@ -199,77 +176,6 @@ ul#watchlist-list li a {
     display: inline-block;
 }
 
-.extended-search {
-}
-
-.extended-search-container {
-    display: table;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 0.5rem;
-}
-
-.extended-search-container-button {
-    display: table;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.extended-search-container-button button {
-    padding: 10px 20px 10px 10px;
-    background-color: #b61f24;
-    color: #FFF;
-    text-decoration: none;
-    font-size: 1rem;
-}
-
-.extended-search-fields {
-    display: table-cell;
-    vertical-align: top;
-}
-
-.extended-search-fields select:hover {
-    background-color: #b61f24;
-}
-
-.extended-search-fields select {
-    background-color: #b61f24;
-    color: white;
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
-}
-
-.extended-search-input {
-    display: table-cell;
-    width: 70%;
-}
-
-.extended-search-input input {
-    border-bottom-right-radius: 5px !important;
-    border-top-right-radius: 5px !important;
-}
-
-#extended-search-checkbox-no-date {
-    height: 32px;
-    width: 32px;
-    display: inline-block;
-    vertical-align: bottom;
-    border: 1px solid #FFF;
-    color: rgba(0, 0, 0, 0.75);
-    margin: 0;
-}
-
-.no-date-label {
-    display: inline-block;
-    color: #FFFFFF;
-    background-color: #b61f24;
-    border: 1px solid #FFFFFF;
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
-    padding: 5px;
-    width: 233px;
-}
-
 .ctg-catalog-title a {
     color: #fff;
     text-decoration: none;
@@ -278,14 +184,6 @@ ul#watchlist-list li a {
 .ctg-catalog-title a:hover {
     color: #aeaeae;
     text-decoration: underline;
-}
-
-.active-facet-hr {
-    margin: 0.5rem;
-}
-
-.active-facet-reset {
-    margin-bottom:10px;
 }
 
 ul.token-input-list {
@@ -341,7 +239,6 @@ a.activeFacet {
 a.facetText {
     width:100%;
 }
-
 
 .order-overlay {
     display: none;
@@ -434,10 +331,6 @@ a.facetText {
     margin-left: 1.5rem;
     margin-bottom: 1rem;
     width: 96%;
-}
-
-.extended-search {
-    margin-top: 1rem;
 }
 
 .detail-images-row {
@@ -668,7 +561,6 @@ span.icon.bel-link01 {
     color: #1a1a1a;
     outline: none;
 }
-
 
 .dataservice-flyout-info {
     margin-top: 6px;

@@ -2,7 +2,6 @@
 @import 'EXT:dla_opac_ng/Configuration/TypoScript/Find/setup.typoscript'
 
 # CSS
-page.includeCSS.jquery-ui = EXT:dla_opac_ng/Resources/Public/CSS/jquery-ui/jquery-ui.min.css
 page.includeCSS.nouislider = EXT:dla_opac_ng/Resources/Public/CSS/nouislider.css
 page.includeCSS.opac-ng = EXT:dla_opac_ng/Resources/Public/CSS/opac-ng.css
 page.includeCSS.belugino = EXT:dla_opac_ng/Resources/Public/CSS/belugino.css
@@ -13,10 +12,14 @@ page.includeCSS.videojs = EXT:dla_opac_ng/Resources/Public/CSS/video.js/video-js
 # JavaScript-Basisbliotheken im Header laden wegen inline-<script>-Blöcken in Templates
 page.includeJS.jquery = EXT:dla_opac_ng/Resources/Public/JavaScript/jquery-3.6.0.js
 page.includeJS.videojs = EXT:dla_opac_ng/Resources/Public/JavaScript/video.js/video.min.js
-page.includeJS.jquery-ui = EXT:dla_opac_ng/Resources/Public/JavaScript/jquery-ui.min.js
+page.includeJS.jquery-save = EXT:dla_opac_ng/Resources/Public/JavaScript/jquery-save.js
 page.includeJS.nouislider = EXT:dla_opac_ng/Resources/Public/JavaScript/nouislider.js
 page.includeJS.chart = EXT:dla_opac_ng/Resources/Public/JavaScript/Chart-2.7.2.min.js
 page.includeJS.find = EXT:dla_opac_ng/Resources/Public/JavaScript/find.js
+
+# Eigene jQuery-Instanz wiederherstellen, falls die Website im Footer ein anderes jQuery lädt
+page.includeJSFooter.jquery-restore = EXT:dla_opac_ng/Resources/Public/JavaScript/jquery-restore.js
+page.includeJSFooter.jquery-restore.forceOnTop = 1
 
 # Weitere JavaScript-Bibliotheken im Footer laden
 page.includeJSFooter.tokeninput = EXT:dla_opac_ng/Resources/Public/JavaScript/jquery.tokeninput.js
@@ -1384,7 +1387,6 @@ plugin.tx_find {
                 showMissing = 1
                 labelMissing = nicht bestimmt
                 reverseFacet = 1
-                fixed = 1
             }
 
             65 {
@@ -1408,12 +1410,11 @@ plugin.tx_find {
                 showMissing = 1
                 labelMissing = nicht bestimmt
                 reverseFacet = 1
-                fixed = 1
                 displayDefault = 6
             }
 
-            # Die nächsten konfigurierten Facetten sind für die Sucheinschränkung oberhalb des Suchschlitzes
-            # Konkret für Audio & Video und Namen & Werke
+            # Mehrfachfacetten (oder-verknüpft): MedientypenHidden für die Kachel Audio & Video, DatenbestandHidden
+            # aus der früheren Vorfilterzeile (Namen & Werke), bleibt für bestehende Links erhalten
             70 {
                 id = DatenbestandHidden
                 facettype = multi_select_facet
