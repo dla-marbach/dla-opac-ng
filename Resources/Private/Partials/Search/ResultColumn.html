@@ -66,17 +66,18 @@
     <f:if condition="{f:count(subject:settings.paging.menu)} > 1">
 
         <f:for each="{settings.paging.menu}" as="pagingOption" key="key" iteration="iterator">
-            <span
+            <a
                 id="pagingUri{iterator.index}"
-                style="display:none;"
-                data-uri='<f:uri.action
+                hidden
+                rel="nofollow" tabindex="-1" aria-hidden="true"
+                href='<f:uri.action
                 addQueryString="untrusted"
                 arguments="{count:'{key}'}"
                 argumentsToBeExcludedFromQueryString="{0:'{config.prefixID}[page]',1:'tx_find_find[controller]',2:'tx_find_find[action]',3:'cHash'}"
                 section="{settings.jumpToID}"
                >
                 </f:uri.action>'>
-            </span>
+            </a>
         </f:for>
     </f:if>
 </div>

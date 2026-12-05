@@ -29,18 +29,19 @@
                 </f:for>
             </f:form.select>
         </div>
-        <f:comment>Ziel-URLs der Sortierung (dla-opac-ng.js, [data-sort])</f:comment>
+        <f:comment>Ziel-Links der Sortierung (dla-opac-ng.js, [data-sort]: Klick auf den Link der gewählten Option)</f:comment>
         <f:for each="{config.sortOptions.menu}" as="sortOption" key="key" iteration="iterator">
-            <span
+            <a
                 id="sortUri{iterator.index}"
                 hidden
-                data-uri='<f:uri.action
+                rel="nofollow" tabindex="-1" aria-hidden="true"
+                href='<f:uri.action
                     addQueryString="untrusted"
                     arguments="{sort:'{key}'}"
                     argumentsToBeExcludedFromQueryString="{0:'{config.prefixID}[page]',1:'tx_find_find[controller]',2:'tx_find_find[action]',3:'cHash'}"
                     section="{settings.jumpToID}"
                     >
-                </f:uri.action>'></span>
+                </f:uri.action>'></a>
         </f:for>
     </f:if>
     <a href="#" class="ctg-button dataservice-search-download" data-dataservice-url="{settings.dataserviceUrl}" data-numfound="{results.numfound}" data-download-hint="{f:translate(key:'dataservice.download_hint', extensionName:'dla_opac_ng')}" data-more-info-text="{f:translate(key:'dataservice.more_info', extensionName:'dla_opac_ng')}" data-info-url="{settings.dataserviceInfoUrl}" title="{f:translate(key:'search.download', extensionName:'dla_opac_ng')}" aria-label="{f:translate(key:'search.download', extensionName:'dla_opac_ng')}"><span class="icon bel-postin" aria-hidden="true"></span></a>

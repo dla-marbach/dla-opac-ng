@@ -69,9 +69,17 @@ $(document).on('click', '[data-details-toggle]', function(){
     $(this).attr('aria-expanded', String(details.is(':visible')));
 });
 
+// Sortierung und Trefferzahl: Klick auf den versteckten Link der gewählten Option (Toolbar.html, ResultColumn.html);
+// die Instant Search fängt ihn wie andere Links ab, sonst folgt ihm der Browser
+function followOptionLink(prefix, select) {
+    var link = document.getElementById(prefix + select.selectedIndex);
+    if (link) {
+        link.click();
+    }
+}
+
 $(document).on('change', '[data-sort]', function(){
-    var uri = $(document).find("#sortUri"+$(this).find(":selected").index()).attr('data-uri');
-    dlaNavigate(uri);
+    followOptionLink('sortUri', this);
 });
 
 $(document).ready(function(){
@@ -155,9 +163,8 @@ $(document).ready(function(){
     });
 
 
-    $(document).on('change', '.dlaResultCountSelect', function (event) {
-        var uri = $(document).find("#pagingUri"+$(this).find(":selected").index()).attr('data-uri');
-        dlaNavigate(uri);
+    $(document).on('change', '.dlaResultCountSelect', function () {
+        followOptionLink('pagingUri', this);
     });
 
     $('.order-button').click(function (event) {
