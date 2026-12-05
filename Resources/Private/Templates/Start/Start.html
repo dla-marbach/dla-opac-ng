@@ -7,6 +7,8 @@
     Facetten per Fragment nach und wechselt beim Suchen ohne Neuladen auf die Trefferliste (listUrl). Titel,
     Brotkrümelnavigation und Sprachumschalter folgen dem Zustand (data-instant-*).
 </f:comment>
+<f:comment>Hülle wie Layouts/Find/Default.html der Trefferliste (CSS unter .tx_find, Anker #tx_find der Links)</f:comment>
+<div class="tx_find" id="{settings.jumpToID}">
 <f:if condition="{settings.dataserviceUrl}">
     <script>
         var DLA_QUERY_FIELDS = <dla:queryFieldsJson queryFields="{settings.queryFields}"/>;
@@ -30,4 +32,5 @@
      data-instant-languages="{languages}">
     <section class="small-9 column ctg-content-column" hidden></section>
     <aside class="small-3 column ctg-facet-colum"></aside>
+</div>
 </div>
