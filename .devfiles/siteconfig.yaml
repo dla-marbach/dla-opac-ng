@@ -30,6 +30,14 @@ rootPageId: 1
 websiteTitle: 'DLA Marbach'
 
 routeEnhancers:
+  # wie auf der Website (dla-t3-www): Seitentyp aus der Endung der URL, Seiten enden auf "/"
+  PageTypeSuffix:
+    type: PageType
+    default: /
+    index: ''
+    map:
+      /: 0
+      sitemap.xml: 1533906435
   Find:
     type: Extbase
     extension: Find
