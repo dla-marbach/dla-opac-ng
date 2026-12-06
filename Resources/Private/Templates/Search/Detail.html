@@ -18,7 +18,7 @@
     <f:comment>Seitentitel: Titel des Datensatzes wie in der Überschrift (gekürzt) statt des Titels der Seite</f:comment>
     <f:variable name="titleFormat" value="{f:translate(key:'search.pageTitle', extensionName:'dla_opac_ng')}"/>
     <f:variable name="detailDisplay" value="{s:data.valueForKey(array:document.fields, key:settings.standardFields.display)}"/>
-    <f:variable name="detailTitle" value="{dla:pageTitle(parts:{0:detailDisplay}, format:titleFormat, pageTitle:config.pageTitle, maxLength:80, set:1)}"/>
+    <f:variable name="detailTitle" value="{dla:pageTitle(text:detailDisplay, format:titleFormat, pageTitle:config.pageTitle, maxLength:80, set:1)}"/>
     <f:render partial="Page/Standard" arguments="{_all}" />
     <f:render partial="Components/DetailResultPager" arguments="{_all}" />
 

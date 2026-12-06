@@ -14,10 +14,14 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
  * ("Find"); den Namen der Website ergänzt TYPO3. Das Besondere wird nach maxLength Zeichen gekürzt; ohne Besonderes
  * bleibt der Titel der Seite.
  *
- * Mit set="1" wird der Titel für das <title>-Element gesetzt (CatalogPageTitleProvider). Die Ausgabe ist der Titel
- * als Text, z.B. für die Instant Search (data-instant-title bzw. Fragment der Trefferliste).
+ * text ist Klartext (Suchtext, Titel des Datensatzes) und bleibt unverändert, auch mit spitzen Klammern wie in
+ * "Hesse, Hermann <1877-1962>"; parts sind von Fluid gerendertes HTML (Filter-Chips als Text), daraus wird Text.
  *
- *   <f:variable name="title" value="{dla:pageTitle(parts:{0:query, 1:filters}, format:'Katalog: %s', pageTitle:config.pageTitle, set:1)}"/>
+ * Mit set="1" wird der Titel für das <title>-Element gesetzt (CatalogPageTitleProvider); ohne Besonderes bleibt es beim
+ * Titel von TYPO3 (Seitentitel bzw. SEO-Titel). Die Ausgabe ist der Titel als Text, z.B. für die Instant Search
+ * (data-instant-title bzw. Fragment der Trefferliste).
+ *
+ *   <f:variable name="title" value="{dla:pageTitle(text:query, parts:{0:filters}, format:'Katalog: %s', pageTitle:config.pageTitle, set:1)}"/>
  */
 class PageTitleViewHelper extends AbstractViewHelper
 {
@@ -25,7 +29,8 @@ class PageTitleViewHelper extends AbstractViewHelper
 
     public function initializeArguments(): void
     {
-        $this->registerArgument('parts', 'array', 'Teile des Besonderen (Text oder HTML, leere entfallen)', false, []);
+        $this->registerArgument('text', 'mixed', 'Klartext am Anfang des Besonderen (Suchfeld mit Alternativen als Array mit "term")', false, null);
+        $this->registerArgument('parts', 'array', 'weitere Teile des Besonderen als HTML (leere entfallen)', false, []);
         $this->registerArgument('format', 'string', 'Titel mit Platzhalter %s für das Besondere', false, '%s');
         $this->registerArgument('pageTitle', 'string', 'Titel der Seite (Seitendatensatz), falls es nichts Besonderes gibt', false, '');
         $this->registerArgument('maxLength', 'int', 'Höchstlänge des Besonderen in Zeichen', false, 100);
@@ -36,11 +41,15 @@ class PageTitleViewHelper extends AbstractViewHelper
     {
         $title = self::compose(
             (array)$this->arguments['parts'],
-            (string)$this->arguments['pageTitle'],
+            '',
             (int)$this->arguments['maxLength'],
-            (string)$this->arguments['format']
+            (string)$this->arguments['format'],
+            $this->arguments['text']
         );
-        if ($this->arguments['set'] && $title !== '') {
+        if ($title === '') {
+            return self::text((string)$this->arguments['pageTitle']);
+        }
+        if ($this->arguments['set']) {
             GeneralUtility::makeInstance(CatalogPageTitleProvider::class)->setTitle($title);
         }
 
@@ -48,20 +57,19 @@ class PageTitleViewHelper extends AbstractViewHelper
     }
 
     /**
-     * @param array $parts Text oder von Fluid gerendertes HTML; ein Suchfeld mit Alternativen als Array mit "term"
+     * @param array $parts von Fluid gerendertes HTML
+     * @param mixed $text Klartext vor den Teilen; ein Suchfeld mit Alternativen als Array mit "term"
      */
-    public static function compose(array $parts, string $pageTitle, int $maxLength = 100, string $format = '%s'): string
+    public static function compose(array $parts, string $pageTitle, int $maxLength = 100, string $format = '%s', mixed $text = null): string
     {
-        $texts = [];
-        foreach ($parts as $part) {
-            if (is_array($part)) {
-                $part = $part['term'] ?? reset($part);
-            }
-            $text = is_scalar($part) ? self::text((string)$part) : '';
-            if ($text !== '') {
-                $texts[] = $text;
-            }
+        if (is_array($text)) {
+            $text = $text['term'] ?? reset($text);
         }
+        $texts = [is_scalar($text) ? self::squeeze((string)$text) : ''];
+        foreach ($parts as $part) {
+            $texts[] = is_scalar($part) ? self::text((string)$part) : '';
+        }
+        $texts = array_filter($texts, static fn (string $value): bool => $value !== '');
         $special = self::crop(implode(self::SEPARATOR_PARTS, $texts), $maxLength);
 
         if ($special === '') {
@@ -71,11 +79,15 @@ class PageTitleViewHelper extends AbstractViewHelper
         return str_contains($format, '%s') ? str_replace('%s', $special, $format) : $special;
     }
 
-    /** Text ohne Markup, Entitäten und überzählige Leerzeichen */
+    /** Text aus HTML: ohne Markup und Entitäten */
     private static function text(string $html): string
     {
-        $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return self::squeeze(html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+    }
 
+    /** Ohne überzählige Leerzeichen */
+    private static function squeeze(string $text): string
+    {
         return trim((string)preg_replace('/\s+/u', ' ', $text));
     }
 

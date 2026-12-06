@@ -4,11 +4,26 @@ namespace Dla\DlaOpacNg\Tests\Unit\ViewHelpers;
 
 use Dla\DlaOpacNg\PageTitle\CatalogPageTitleProvider;
 use Dla\DlaOpacNg\ViewHelpers\PageTitleViewHelper;
+use Dla\Find\Tests\Unit\ViewHelpers\ViewHelperTestTrait;
 use PHPUnit\Framework\Attributes\Test;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 class PageTitleViewHelperTest extends UnitTestCase
 {
+    use ViewHelperTestTrait;
+
+    protected bool $resetSingletonInstances = true;
+
+    private function render(array $arguments): string
+    {
+        $viewHelper = new PageTitleViewHelper();
+        $this->injectDependenciesIntoViewHelper($viewHelper);
+        $this->setArgumentsWithDefaults($viewHelper, $arguments);
+
+        return $viewHelper->initializeArgumentsAndRender();
+    }
+
     #[Test]
     public function searchTermAndFiltersReplaceThePageTitle(): void
     {
@@ -54,7 +69,22 @@ class PageTitleViewHelperTest extends UnitTestCase
     #[Test]
     public function searchFieldWithAlternativesUsesItsTerm(): void
     {
-        self::assertSame('kafka', PageTitleViewHelper::compose([['term' => 'kafka', 'alternate' => 1]], 'Find'));
+        self::assertSame('kafka', PageTitleViewHelper::compose([], 'Find', 100, '%s', ['term' => 'kafka', 'alternate' => 1]));
+    }
+
+    #[Test]
+    public function plainTextKeepsAngleBracketsAndEntities(): void
+    {
+        // Suchtext und Titel des Datensatzes sind Klartext, kein HTML
+        self::assertSame(
+            'Jahr<1900 Brief · Medientyp: Gedrucktes',
+            PageTitleViewHelper::compose(['Medientyp: Gedrucktes'], 'Find', 100, '%s', 'Jahr<1900 Brief')
+        );
+        self::assertSame(
+            "J.-G.-Cotta'sche Buchhandlung <Stuttgart> (1810-1889)",
+            PageTitleViewHelper::compose([], 'Find', 100, '%s', "J.-G.-Cotta'sche Buchhandlung <Stuttgart> (1810-1889)")
+        );
+        self::assertSame('Tom &amp; Jerry', PageTitleViewHelper::compose([], 'Find', 100, '%s', 'Tom &amp; Jerry'));
     }
 
     #[Test]
@@ -68,6 +98,21 @@ class PageTitleViewHelperTest extends UnitTestCase
 
         self::assertSame('Sämtliche Werke. - Abt. 3, Aufsätze…', $title);
         self::assertLessThanOrEqual(40, mb_strlen($title));
+    }
+
+    #[Test]
+    public function renderSetsTheTitleForTypo3(): void
+    {
+        self::assertSame('Katalog: kafka', $this->render(['text' => 'kafka', 'format' => 'Katalog: %s', 'pageTitle' => 'Find', 'set' => true]));
+        self::assertSame('Katalog: kafka', GeneralUtility::makeInstance(CatalogPageTitleProvider::class)->getTitle());
+    }
+
+    #[Test]
+    public function withoutSpecialPartTypo3KeepsItsTitle(): void
+    {
+        // Seitentitel bzw. SEO-Titel der Seite bleiben, ausgegeben wird der Titel der Seite
+        self::assertSame('Find', $this->render(['text' => '', 'format' => 'Katalog: %s', 'pageTitle' => 'Find', 'set' => true]));
+        self::assertSame('', GeneralUtility::makeInstance(CatalogPageTitleProvider::class)->getTitle());
     }
 
     #[Test]
