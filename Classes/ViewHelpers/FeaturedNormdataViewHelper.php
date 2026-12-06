@@ -13,13 +13,12 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
  * entitiesPE, entitiesKS und entitiesAK (setup.ts, Präfix der ID in searchEntity_id_mv).
  *
  * Je Eintrag: id, type (PE|KS|AK), count, die Anzeigefelder aus EntityService::getEntityCards() und filterUri.
- * filterUri sucht nach genau diesem Namen oder Werk (Facette Normdatum, als Filter-Chip sichtbar) und leert dabei
- * den Suchschlitz: Der Suchtext diente dazu, den Namen zu finden, und würde die Suche über die ID wieder
- * einschränken. Facetten und übrige Suchfelder bleiben.
+ * filterUri filtert wie eine Facette nach genau diesem Namen oder Werk (Facette Normdatum, als Filter-Chip
+ * sichtbar); Suchtext, Facetten und übrige Suchfelder bleiben.
  *
  *   <dla:featuredNormdata persons="{facets.entitiesPE.values}" corporations="{facets.entitiesKS.values}"
  *       works="{facets.entitiesAK.values}" activeFacets="{config.activeFacets}"
- *       mainField="{settings.queryFields.0.id}" section="{settings.jumpToID}" as="featured">…</dla:featuredNormdata>
+ *       section="{settings.jumpToID}" as="featured">…</dla:featuredNormdata>
  */
 class FeaturedNormdataViewHelper extends AbstractViewHelper
 {
@@ -48,7 +47,6 @@ class FeaturedNormdataViewHelper extends AbstractViewHelper
         $this->registerArgument('corporations', 'array', 'Facettenwerte Körperschaften (ID => Anzahl)', false, []);
         $this->registerArgument('works', 'array', 'Facettenwerte Werke (ID => Anzahl)', false, []);
         $this->registerArgument('activeFacets', 'array', 'Aktive Facetten (ausgewählte Namen und Werke entfallen)', false, []);
-        $this->registerArgument('mainField', 'string', 'Suchfeld des Suchschlitzes', false, 'default');
         $this->registerArgument('section', 'string', 'Anker der Links', false, '');
         $this->registerArgument('as', 'string', 'Name der Variablen', false, 'featured');
     }
@@ -83,7 +81,6 @@ class FeaturedNormdataViewHelper extends AbstractViewHelper
                     $base['path'],
                     $base['query'],
                     $item['id'],
-                    (string)$this->arguments['mainField'],
                     (string)$this->arguments['section']
                 ) : ''];
                 if (count($featured[$column]) >= self::LIMIT) {
@@ -136,13 +133,12 @@ class FeaturedNormdataViewHelper extends AbstractViewHelper
     }
 
     /**
-     * Suche nach genau diesem Namen oder Werk: Filter Normdatum, Suchschlitz leer, zurück auf Seite 1.
+     * Filter auf genau diesen Namen oder dieses Werk (Facette Normdatum), zurück auf Seite 1.
      *
      * @param array $query Parameter der aktuellen Anfrage (siehe FacetUriViewHelper::baseFromContext())
      */
-    public static function filterUri(string $path, array $query, string $id, string $mainField = 'default', string $section = ''): string
+    public static function filterUri(string $path, array $query, string $id, string $section = ''): string
     {
-        unset($query[self::PREFIX]['q'][$mainField]);
         $query[self::PREFIX]['facet'][self::FILTER_FACET][$id] = 1;
 
         return FacetUriViewHelper::finishUri($path, $query, $section);

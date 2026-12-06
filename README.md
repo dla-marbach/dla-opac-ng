@@ -163,8 +163,8 @@ JavaScript funktioniert die Suche wie gewohnt mit Seitenaufrufen.
 - Der Suchschlitz bietet keine Vorschlagsliste. Namen und Werke bietet „Tipp: Relevante
   Namen & Werke“ über der Trefferliste an: zwei Spalten Namen (Personen und Körperschaften) und Werke, die häufigsten
   im Trefferset (versteckte Facetten mit Präfix PE, KS, AK auf `searchEntity_id_mv`). Je Spalte zwei Karten (mobil
-  eine), „mehr zeigen“ blendet bis zu zehn ein. Der Titel führt zur Detailseite, „Nach dieser Person suchen“ usw.
-  setzt den Filter `Normdatum` (Filter-Chip) und leert den Suchschlitz. Alte Links mit `searchEntity_id_mv:ID` im
+  eine), „mehr zeigen“ blendet bis zu zehn ein. Der Titel führt zur Detailseite, „Nach dieser Person filtern“ usw.
+  setzt wie eine Facette den Filter `Normdatum` (Filter-Chip), der Suchbegriff bleibt. Alte Links mit `searchEntity_id_mv:ID` im
   Suchtext leiten mit 301 auf diesen Filter weiter.
 - Statt Blättern hängt „Mehr laden“ die nächste Seite an die Trefferliste an (bis `maxResultWindow`). Zurück aus
   der Detailansicht oder nach Neuladen stellt das JavaScript die geladene Länge und die Scrollposition wieder her

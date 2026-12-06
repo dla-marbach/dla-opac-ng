@@ -54,7 +54,7 @@ class FeaturedNormdataViewHelperTest extends UnitTestCase
     }
 
     #[Test]
-    public function filterUriAddsFilterAndClearsSearchText(): void
+    public function filterUriAddsFilterAndKeepsSearchText(): void
     {
         $query = [
             'tx_find_find' => [
@@ -67,8 +67,8 @@ class FeaturedNormdataViewHelperTest extends UnitTestCase
         self::assertSame(
             '/find?tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BGedrucktes%5D=1'
             . '&tx_find_find%5Bfacet%5D%5BNormdatum%5D%5BPE00003793%5D=1'
-            . '&tx_find_find%5Bq%5D%5Btitle%5D=Krieg#tx_find',
-            FeaturedNormdataViewHelper::filterUri('/find', $query, 'PE00003793', 'default', 'tx_find')
+            . '&tx_find_find%5Bq%5D%5Bdefault%5D=Ricarda%20Huch&tx_find_find%5Bq%5D%5Btitle%5D=Krieg#tx_find',
+            FeaturedNormdataViewHelper::filterUri('/find', $query, 'PE00003793', 'tx_find')
         );
     }
 }

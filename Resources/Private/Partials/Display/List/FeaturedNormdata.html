@@ -9,7 +9,7 @@
 <f:variable name="facets" value="{results.components.facetset.facets}"/>
 <f:if condition="{facets.Medientypen.values.Normdaten} != {results.numfound}">
     <dla:featuredNormdata persons="{facets.entitiesPE.values}" corporations="{facets.entitiesKS.values}" works="{facets.entitiesAK.values}"
-                          activeFacets="{config.activeFacets}" mainField="{settings.queryFields.0.id}" section="{settings.jumpToID}" as="featured">
+                          activeFacets="{config.activeFacets}" section="{settings.jumpToID}" as="featured">
         <f:if condition="{featured}">
             <section class="ctg-featured-box" aria-labelledby="c{config.uid}-featured-title">
                 <h2 class="ctg-featured-title" id="c{config.uid}-featured-title"><f:translate key="search.featuredNormdata" extensionName="dla_opac_ng"/></h2>
