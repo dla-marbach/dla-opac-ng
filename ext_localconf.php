@@ -82,3 +82,13 @@ $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'] = array_mer
         '^tx_web2pdf', // alle Parameter, die mit tx_web2pdf beginnen (PDF-Link auf Detailseiten)
     ]
 );
+
+// Facetten des Startzustands der Instant Search (ein Eintrag je Katalogseite und Sprache, siehe
+// \Dla\DlaOpacNg\Middleware\InstantFragmentMiddleware): Dateien in var/cache, keine Datenbanktabelle nötig.
+// Gruppe pages: wird mit dem Frontend-Cache geleert (z.B. nach einem neuen Solr-Index).
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['caching']['cacheConfigurations'][\Dla\DlaOpacNg\Middleware\InstantFragmentMiddleware::CACHE] ??= [
+    'frontend' => \TYPO3\CMS\Core\Cache\Frontend\VariableFrontend::class,
+    'backend' => \TYPO3\CMS\Core\Cache\Backend\FileBackend::class,
+    'groups' => ['pages'],
+    'options' => ['defaultLifetime' => 3600],
+];

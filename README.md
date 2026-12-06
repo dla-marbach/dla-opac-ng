@@ -40,6 +40,8 @@ Anweisungen für KI-Agenten stehen in [AGENTS.md](AGENTS.md).
 ## GUIs
 
 Katalog: [http://127.0.0.1/katalog](http://127.0.0.1/katalog)
+* Die Seite enthält zwei HTML-Inhaltselemente als Ersatz für die DCEs des Produktivsystems, englische Übersetzungen
+  der Katalogseiten liegen unter http://127.0.0.1/en/catalogue
 * Trefferliste: http://127.0.0.1/find
 * Bestandsübersicht: http://127.0.0.1/bestandsuebersicht
 * Thematischer Sucheinstieg: http://127.0.0.1/systematik
@@ -59,6 +61,13 @@ Umgebungsvariablen konfiguriert:
 | `SOLR_HOST` | `http://127.0.0.1:8984/solr/` | Basis-URL inkl. Solr-Kontext |
 | `SOLR_CORE` | `internformat` | Name des Cores |
 | `SOLR_TIMEOUT` | `10` | optional, Timeout in Sekunden (Standard: 10) |
+
+Trefferlisten verwenden den Request-Handler `/instant` aus `config/solr/solrconfig.xml` in dla-opac-transform; die
+Solr-Konfiguration muss vor einer neuen Version dieser Extension eingespielt sein.
+
+Die Facetten der Katalog-Startseite (Fragment ohne Suche und Filter) werden je Sprache eine Stunde
+zwischengespeichert (Cache `dla_opac_ng_fragments`, Gruppe `pages`). Nach einem neuen Solr-Index sofort
+aktualisieren: `vendor/bin/typo3 cache:flush --group pages`.
 
 ### Solr-Mock-Server
 
@@ -115,71 +124,6 @@ task solr:stop solr:start
 
 Einmalig für einen Aufruf geht auch `task solr:start SOLR_UPSTREAM=…` (hat Vorrang vor `.devfiles/.env.local`).
 
-## Instant Search
-
-Die Trefferliste tauscht Treffer und Facetten ohne Neuladen der Seite aus: schon während der Eingabe im Suchfeld,
-bei Facetten, Blättern, Sortierung und Trefferzahl pro Seite. Ohne Suchbegriff zeigt sie alle Datensätze. Ohne
-JavaScript funktioniert die Suche wie gewohnt mit Seitenaufrufen.
-
-- Solr: Trefferlisten verwenden den Request-Handler `/instant` (Relevanzranking, Wortanfänge, Synonyme und
-  ausgeschlossene vertrauliche Datensätze sind dort fest eingestellt, siehe `config/solr/solrconfig.xml` in
-  dla-opac-transform). TYPO3 übergibt den Text im Suchfeld unverändert als `q` (keine Feldsyntax, kein Maskieren);
-  ausgewählte Namen und Werke (Filter `Normdatum`, `searchEntity_id_mv`) und die übrigen Suchfelder
-  aus `queryFields` (z.B. Verknüpfungen der Detailansicht) kommen als `fq`, siehe
-  `SolrServiceProvider::createQueryForArguments()`.
-- [Resources/Public/JavaScript/instant-search.js](Resources/Public/JavaScript/instant-search.js) lädt zwei
-  Fragmente der Seite mit dem Such-Plugin: Seitentyp `2026120401` (Trefferzahl und Trefferliste, ohne Facetten)
-  und danach `2026120402` (Facetten und Relevante Namen und Werke, ohne Treffer), siehe
-  [Configuration/TypoScript/setup.ts](Configuration/TypoScript/setup.ts).
-- Ohne Proof-of-Work-Cookie antworten die Fragmente mit 403 und der Aufgabe als JSON; das JavaScript löst sie im
-  Hintergrund und wiederholt die Anfrage. Bei Solr-Fehlern (503) lädt es die Seite normal. Schlägt das Nachladen
-  während der Eingabe fehl, bleibt die bisherige Trefferliste stehen.
-- Während des Nachladens trägt `#content-area` das Attribut `aria-busy="true"` (für Tests: darauf warten statt
-  auf `networkidle`).
-- Eine neue Suche behält die ausgewählten Facetten; „alle Filter zurücksetzen“ entfernt sie, das X im Suchfeld
-  leert nur den Suchbegriff.
-- Startseite des Katalogs (`mainPageUid`, z.B. `/katalog`, indexiert): Das Plugin DlaStart zeigt den Kopf mit
-  Suchschlitz ohne Solr-Anfrage. Die redaktionellen Inhalte der Seite darunter (`settings.startContentSelector`,
-  in Produktion DCEs in `section.content-index`) übernimmt das JavaScript in den Startzustand neben die Facetten,
-  die erst per Fragment geladen werden (keine Facettenlinks im HTML für Suchmaschinen). Beim Suchen wechselt die
-  Seite ohne Neuladen auf die Trefferliste (`indexPageUid`, per History API), ohne Suchbegriff und Filter wieder
-  zurück; Titel, Brotkrümelnavigation und Sprachumschalter folgen. Links auf die Startseite mit Suchparametern
-  leiten mit 301 auf die Trefferliste weiter, die Trefferliste ohne Parameter mit 302 auf die Startseite.
-  Lokal enthält die Seite `Katalog` zwei HTML-Inhaltselemente in Spalte 1 als Ersatz für die DCEs, dazu englische
-  Übersetzungen der Katalogseiten unter `/en/catalogue` (wie im Produktivsystem).
-- Der Kopf bleibt wie bisher (Merkliste und Feedback oben; unter dem Suchschlitz erweiterte Suche,
-  Bestandsübersicht, Hilfe & Auskunft), nur die Vorfilter über dem Suchfeld entfallen (Einschränkungen über die
-  Facetten). Die erweiterte Suche ist ein Panel unter dem Kopf, ihre Felder (`settings.extendedSearch`) wirken als
-  Filter.
-- Die Werkzeugzeile (Trefferzahl, Filter-Chips, Sortierung, Download) steht über den Treffern in der linken Spalte,
-  damit die Facetten wie auf der Startseite oben beginnen und beim Wechsel nicht springen. Sortierung und Download
-  sind Kästen wie „merken“ in der Trefferliste; die Sortierung öffnet ihre Optionen als Links (`details`, ohne
-  JavaScript bedienbar).
-- Wortergänzung im Suchschlitz (Ghost Text, Versuch): Ein grauer Text ergänzt das letzte Wort, Tab oder Pfeil
-  rechts übernimmt ihn, Escape blendet ihn aus
-  ([search-completion.js](Resources/Public/JavaScript/search-completion.js)). Die Vorschläge kommen aus dem
-  Solr-Wörterbuch `text` (häufige Wörter und Wortfolgen aus `display`) über `/?tx_dlaopacng_completion=<Text>`
-  ([Classes/Ajax/Completion.php](Classes/Ajax/Completion.php)).
-- Der Suchschlitz bietet keine Vorschlagsliste. Namen und Werke bietet „Tipp: Relevante
-  Namen & Werke“ über der Trefferliste an: zwei Spalten Namen (Personen und Körperschaften) und Werke, die häufigsten
-  im Trefferset (versteckte Facetten mit Präfix PE, KS, AK auf `searchEntity_id_mv`). Je Spalte zwei Karten (mobil
-  eine), „mehr zeigen“ blendet bis zu zehn ein. Der Titel führt zur Detailseite, „Nach dieser Person filtern“ usw.
-  setzt wie eine Facette den Filter `Normdatum` (Filter-Chip), der Suchbegriff bleibt. Alte Links mit `searchEntity_id_mv:ID` im
-  Suchtext leiten mit 301 auf diesen Filter weiter.
-- Statt Blättern hängt „Mehr laden“ die nächste Seite an die Trefferliste an (bis `maxResultWindow`). Zurück aus
-  der Detailansicht oder nach Neuladen stellt das JavaScript die geladene Länge und die Scrollposition wieder her
-  (History-State). Ohne JavaScript bleibt das Blättern.
-- Auf schmalen Bildschirmen (bis 640 px) öffnet „Filter“ in der Werkzeugzeile die Facetten als Seitenleiste von
-  rechts (schließen mit ×, Escape, Klick daneben oder „N Treffer anzeigen“). Im Startzustand stehen die Facetten
-  weiter unter den redaktionellen Inhalten.
-- Seitentitel: Suchbegriff und Filter (Texte der Filter-Chips) bzw. Titel des Datensatzes statt des Titels der Seite,
-  z.B. „Katalog: kafka · Medientyp: Gedrucktes - DLA Marbach“ (Übersetzung `search.pageTitle`), gekürzt nach 100 bzw. 80 Zeichen; den Namen der Website
-  ergänzt TYPO3 wie auf allen Seiten. Ohne Trefferzahl, damit Lesezeichen und Verlauf ruhig bleiben. Gesetzt über
-  einen PageTitleProvider (`config.pageTitleProviders.dlaOpacNg`, [PageTitleViewHelper](Classes/ViewHelpers/PageTitleViewHelper.php));
-  die Instant Search übernimmt den Titel aus dem Fragment der Trefferliste.
-- Zahlen formatiert das JavaScript in der Sprache der Seite (`data-instant-locale` aus dem XLIFF-Schlüssel
-  `search.locale`), weil das Site-Package auch auf englischen Seiten `<html lang="de">` ausgibt.
-
 ## Tests
 
 ### Playwright
@@ -191,6 +135,9 @@ task test -- "katalog/"                                      # alle Tests für d
 task test -- -g "robots"                                     # einzelner Test
 BASE_URL=https://www.dla-marbach.de task test -- -g "robots" # Vergleich mit dem Produktivsystem
 ```
+
+Die Instant Search lädt Treffer und Facetten per JavaScript nach; währenddessen trägt `#content-area` das Attribut
+`aria-busy="true"`. Tests warten darauf statt auf `networkidle`.
 
 ### PHPUnit
 
@@ -242,7 +189,7 @@ Für eine TYPO3-Version, bei der das nicht mehr genügt, muss der Dump manuell n
 3. Menü Page: Neue Seite auf Start ziehen und `Katalog` nennen
 
   * Katalog anklicken und "Create new content" auswählen
-  * Reiter Plugins: "DlaStart" auswählen (Startzustand der Instant Search, siehe [Instant Search](#instant-search))
+  * Reiter Plugins: "DlaStart" auswählen (Startseite des Katalogs mit Suchschlitz; die Facetten lädt das JavaScript nach)
   * Speichern
   * Kontextmenü im Seitenbaum für diese Seite aufrufen und Enable auswählen
 

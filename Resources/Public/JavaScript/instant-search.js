@@ -7,6 +7,8 @@
  *   - Erweiterte Suche: Felder (q[author] usw.) wirken als Filter und erscheinen als Chips in der Werkzeugzeile;
  *     auf der Trefferliste sofort, auf anderen Seiten mit Enter bzw. beim Absenden des Suchformulars.
  *   - Linktexte redaktioneller Einstiege (tx_find_find[q][raw]) werden als Bezeichnung des Filter-Chips gemerkt.
+ *   - Pfeil hoch/runter im Suchschlitz scrollen die Seite, wenn der Cursor schon am Anfang bzw. Ende steht (dort
+ *     bewirkt die Taste im einzeiligen Feld nichts; sonst springt der Cursor wie gewohnt).
  *
  * Trefferliste (#content-area mit dem Attribut data-instant-search, Templates/Search/Index.html, samt
  * Werkzeugzeile data-instant-target="toolbar"; Startseite des Katalogs siehe unten):
@@ -29,7 +31,8 @@
  *   nachgeladenen Facetten (Fragment, keine Facettenlinks im HTML für Suchmaschinen). Beim Suchen wechselt die
  *   Seite ohne Neuladen auf die Trefferliste (data-instant-list-url, per History API), ohne Suche und Filter wieder
  *   zurück. Titel, Brotkrümelnavigation und Sprachumschalter folgen dem Zustand. Auf der Trefferliste selbst führt
- *   das Aufheben aller Filter auf die Startseite (data-instant-start-url).
+ *   das Aufheben aller Filter auf die Startseite (data-instant-start-url). Ausdrückliches Absenden ohne Suchbegriff
+ *   und Filter (Lupe, Enter) zeigt dagegen die Trefferliste aller Datensätze (z.B. für den Download).
  *
  * Proof of Work: Ohne gültiges Cookie antwortet ProofOfWorkMiddleware auf Fragmente mit 403 und der Aufgabe als
  * JSON. Sie wird im Hintergrund gelöst, danach wird die Anfrage wiederholt.
@@ -44,6 +47,8 @@
     var PREFIX = 'tx_find_find';
     var TYPING_DELAY = 300;
     var EXTENDED_DELAY = 400;
+    // Scrollweite je Pfeiltaste wie in Chrome
+    var ARROW_SCROLL = 40;
     // sessionStorage: Linktext eines redaktionellen Einstiegs zur Abfrage q[raw]
     var RAW_LABEL_KEY = 'dla-instant-raw:';
     // Textfeld des Suchschlitzes
@@ -595,7 +600,8 @@
      */
     function load(url, options) {
         var mode = options.history || 'push';
-        if (isStartState(url)) {
+        // options.all: Trefferliste auch ohne Suchbegriff und Filter (Absenden des Suchformulars)
+        if (!options.all && isStartState(url)) {
             if (startDocument) {
                 showStart(mode, options);
                 return;
@@ -1052,8 +1058,9 @@
      * @param {string} historyMode push|replace
      * @param {boolean} single bei genau einem Treffer die Detailansicht öffnen (nicht beim Tippen)
      * @param {boolean} typing Suche während der Eingabe
+     * @param {boolean} all Trefferliste auch ohne Suchbegriff und Filter (statt Startzustand)
      */
-    function searchWith(url, historyMode, single, typing) {
+    function searchWith(url, historyMode, single, typing, all) {
         window.clearTimeout(typingTimer);
         if (path(url) !== listPath) {
             window.location.assign(url.href);
@@ -1071,11 +1078,11 @@
             return;
         }
         // dieselbe Suche mit veralteten Facetten: neu laden, ohne weiteren History-Eintrag
-        load(url, {history: same ? 'replace' : historyMode, single: single, typing: !!typing});
+        load(url, {history: same ? 'replace' : historyMode, single: single, typing: !!typing, all: !!all});
     }
 
-    function search(historyMode, single, typing) {
-        searchWith(targetUrl(), historyMode, single, typing);
+    function search(historyMode, single, typing, all) {
+        searchWith(targetUrl(), historyMode, single, typing, all);
     }
 
     function searchWhileTyping() {
@@ -1348,7 +1355,24 @@
         });
     }
 
+    /**
+     * Pfeil hoch/runter im Suchschlitz: Scrollen der Seite, sobald der Cursor am Anfang bzw. Ende steht (bei leerem
+     * Feld sofort). Mit Zusatztasten oder markiertem Text bleibt das Verhalten des Textfelds.
+     */
+    function scrollWithArrows(event) {
+        var input = event.currentTarget;
+        var down = event.key === 'ArrowDown';
+        if ((!down && event.key !== 'ArrowUp') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
+            || (event.originalEvent && event.originalEvent.isComposing) || input.selectionStart !== input.selectionEnd
+            || input.selectionStart !== (down ? input.value.length : 0)) {
+            return;
+        }
+        event.preventDefault();
+        window.scrollBy(0, down ? ARROW_SCROLL : -ARROW_SCROLL);
+    }
+
     function initHeader() {
+        $(TEXT_INPUT).on('keydown', scrollWithArrows);
         var row = document.querySelector('.ctg-hd-extended-item');
         if (!row) {
             return;
@@ -1407,12 +1431,12 @@
             }
         });
 
-        // Suchformular
+        // Suchformular: Absenden ohne Suchbegriff zeigt alle Datensätze (Leeren des Suchfelds den Startzustand)
         $(document).on('submit', '.searchForm', function (event) {
             event.preventDefault();
             window.clearTimeout(extendedTimer);
             typingPushed = false;
-            search('push', true);
+            search('push', true, false, true);
         });
 
         $(document).on('input', TEXT_INPUT, function () {
@@ -1438,7 +1462,8 @@
                 return;
             }
             typingPushed = false;
-            load(url, {history: 'none', restore: event.state});
+            // Startzustand steht als Startseite im Verlauf, die Trefferliste ohne Suchbegriff nur nach dem Absenden
+            load(url, {history: 'none', restore: event.state, all: path(url) === listPath});
         });
 
         // Scrollposition für Zurück (z.B. von einer Detailseite) und Neuladen merken
