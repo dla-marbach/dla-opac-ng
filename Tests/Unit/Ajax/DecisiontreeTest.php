@@ -4,13 +4,14 @@ namespace Dla\DlaOpacNg\Tests\Unit\Ajax;
 
 use Dla\DlaOpacNg\Ajax\Decisiontree;
 use Dla\DlaOpacNg\Tests\Support\MockSolrServerProcess;
+use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 /**
  * Tests the Decisiontree middleware against a local Solr mock server replaying
- * recorded real-world facet responses (see Tests/Fixtures/Solr/cassettes/decisiontree-*.json).
+ * recorded real-world facet responses (Solr handler /instant, see Tests/Fixtures/Solr/cassettes/subqueries/).
  */
 class DecisiontreeTest extends UnitTestCase
 {
@@ -41,9 +42,7 @@ class DecisiontreeTest extends UnitTestCase
         return json_decode((string)$response->getBody(), true);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function singleRelationFieldReturnsItsFacetCounts(): void
     {
         $output = $this->processRequest([
@@ -58,8 +57,28 @@ class DecisiontreeTest extends UnitTestCase
     }
 
     /**
-     * @test
+     * Wie die Trefferliste (Handler /instant): Suchtext als q, alle Filter der Trefferliste (filter, hier ausgewählter
+     * Name und aktive Facette) einzeln als fq. Hier ohne Suchtext alle Datensätze mit Goethe als ausgewähltem Namen.
      */
+    #[Test]
+    public function searchFilterAndActiveFacetsRestrictTheCounts(): void
+    {
+        $output = $this->processRequest([
+            'q' => '',
+            'filter' => ['searchEntity_id_mv:PE00000863', 'filterLanguage_mv:"Deutsch"'],
+            'p' => 'Goethe, Johann Wolfgang von (1749-1832)␝',
+            'decisiontree' => '1',
+            'relation1' => 'filterAuthorityRelation_mv',
+        ]);
+
+        self::assertCount(1, $output);
+        self::assertContains('Goethe, Johann Wolfgang von (1749-1832)␝Über', $output[0]);
+        foreach (array_filter($output[0], 'is_string') as $value) {
+            self::assertStringStartsWith('Goethe, Johann Wolfgang von (1749-1832)', $value);
+        }
+    }
+
+    #[Test]
     public function twoRelationFieldsReturnBothFacetCounts(): void
     {
         $output = $this->processRequest([

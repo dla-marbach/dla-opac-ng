@@ -1,52 +1,62 @@
-<f:if condition="{results.components.facetset.facets.Medientypen.values.Normdaten} != {results.numfound}">
-    <ol class="ctg-result-list">
-        <f:for each="{results.components.facetset.facets.entities.values}" as="normdataValue" key="normdata">
-            <dla:normdataResolver id="{normdata}" valueAs="objectData" />
-            <li class="ctg-result-item ctg-result-normdata">
-                <div class="ctg-ri-icon">
-                    <span class="icon bel-idkarte"></span>
-                </div>
-                <div class="ctg-ri-text">
-                    <h3>Tipp: Relevante Namen &amp; Werke</h3>
-                    <h2>
-                        <f:link.action
-                                action="detail"
-                                arguments="{id:normdata}"
-                                section="{settings.jumpToID}"
-                        >
-                            <f:format.raw>
-                                {objectData.display}
-                            </f:format.raw>
-                        </f:link.action>
-                    </h2>
-
-                    <p>
-                        <f:if condition="{objectData.displayName}">
-                            <f:format.raw>{objectData.displayName}</f:format.raw>
+{namespace dla=Dla\DlaOpacNg\ViewHelpers}
+<f:comment>
+    Tipp: Relevante Namen und Werke zur Suche (FeaturedNormdataViewHelper), in zwei Spalten Namen (Personen und
+    Körperschaften) und Werke als Karten, mit Vorschaubild aus Wikimedia Commons rechts, falls vorhanden (der Text
+    beginnt so bei allen Karten an derselben Stelle). Je Spalte zuerst zwei Karten (mobil eine), "mehr zeigen"
+    blendet je vier weitere ein (dla-opac-ng.js). Der Titel führt zur Detailseite, der Button darunter filtert nach genau diesem Namen oder Werk (Filter-Chip, der Suchbegriff bleibt). Entfällt,
+    wenn ohnehin nur Normdaten gefunden wurden.
+</f:comment>
+<f:variable name="facets" value="{results.components.facetset.facets}"/>
+<f:if condition="{facets.Medientypen.values.Normdaten} != {results.numfound}">
+    <dla:featuredNormdata persons="{facets.entitiesPE.values}" corporations="{facets.entitiesKS.values}" works="{facets.entitiesAK.values}"
+                          activeFacets="{config.activeFacets}" section="{settings.jumpToID}" as="featured">
+        <f:if condition="{featured}">
+            <section class="ctg-featured-box" aria-labelledby="c{config.uid}-featured-title">
+                <h2 class="ctg-featured-title" id="c{config.uid}-featured-title"><f:translate key="search.featuredNormdata" extensionName="dla_opac_ng"/></h2>
+                <div class="ctg-featured-columns">
+                    <f:for each="{featured}" as="items" key="column">
+                        <f:if condition="{items}">
+                            <div class="ctg-featured-column">
+                                <f:comment>Spalten ohne sichtbare Überschrift (Platz), für Screenreader beschriftet</f:comment>
+                                <ul class="ctg-featured-list" aria-label="{f:translate(key:'search.featuredNormdata.{column}', extensionName:'dla_opac_ng')}">
+                                    <f:for each="{items}" as="item" iteration="iterator">
+                                        <f:variable name="itemName" value="{item.display -> f:format.htmlentitiesDecode()}"/>
+                                        <f:variable name="filterLabel" value="{f:translate(key:'search.featuredNormdata.filter.{item.type}', extensionName:'dla_opac_ng')}"/>
+                                        <li class="ctg-featured-card"{f:if(condition:'{iterator.index} > 1', then:' hidden') -> f:format.raw()}>
+                                            <div class="ctg-featured-text">
+                                                <h3>
+                                                    <f:link.action action="detail" arguments="{id:item.id}" section="{settings.jumpToID}" class="ctg-featured-link">
+                                                        <f:format.raw>{item.display}</f:format.raw>
+                                                    </f:link.action>
+                                                </h3>
+                                                <f:if condition="{item.displayName} || {item.displayAddition1} || {item.displayAddition2}">
+                                                    <p>
+                                                        <f:format.raw>{item.displayName}</f:format.raw>
+                                                        <f:if condition="{item.displayName} && {item.displayAddition1}"> · </f:if>
+                                                        <f:format.raw>{item.displayAddition1}</f:format.raw>
+                                                        <f:if condition="({item.displayName} || {item.displayAddition1}) && {item.displayAddition2}"> · </f:if>
+                                                        <f:format.raw>{item.displayAddition2}</f:format.raw>
+                                                    </p>
+                                                </f:if>
+                                                <a class="ctg-featured-filter" href="{item.filterUri}" rel="nofollow" aria-label="{filterLabel}: {itemName}">
+                                                    <span class="icon bel-lupe" aria-hidden="true"></span><span class="ctg-featured-filter-text">{filterLabel}</span>
+                                                </a>
+                                            </div>
+                                            <f:if condition="{item.image}">
+                                                <img class="ctg-featured-thumb" src="{item.image -> f:format.raw()}" alt="" title="{item.imageRights -> f:format.raw()}" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+                                            </f:if>
+                                        </li>
+                                    </f:for>
+                                </ul>
+                                <f:comment>Mobil zunächst nur eine Karte (catalog.css), daher schon ab zwei Karten</f:comment>
+                                <f:if condition="{items -> f:count()} > 1">
+                                    <button type="button" class="ctg-featured-more{f:if(condition:'{items -> f:count()} == 2', then:' ctg-featured-more-mobile')}"><f:translate key="show all" extensionName="dla_opac_ng"/></button>
+                                </f:if>
+                            </div>
                         </f:if>
-                    </p>
-
-                    <p>
-                        <f:if condition="{objectData.displayAddition1}">
-                            <f:format.raw>{objectData.displayAddition1}</f:format.raw>
-                        </f:if>
-                    </p>
-
-                    <p>
-                        <f:if condition="{objectData.displayAddition2}">
-                            <f:format.raw>{objectData.displayAddition2}</f:format.raw>
-                        </f:if>
-                    </p>
-
+                    </f:for>
                 </div>
-                <div class="ctg-ri-actions">
-                    <ul>
-                        <li><a class="" title="merken"></a></li>
-                        <li><a class="" title="Details" data-details-toggle="1"></a></li>
-                    </ul>
-                </div>
-            </li>
-        </f:for>
-
-    </ol>
+            </section>
+        </f:if>
+    </dla:featuredNormdata>
 </f:if>

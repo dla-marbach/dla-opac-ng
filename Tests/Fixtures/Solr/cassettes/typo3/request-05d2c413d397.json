@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "cortázar unzeiten erzählungen 1993",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "text": {
+                    "cortázar unzeiten erzählungen 1993": {
+                        "numFound": 5,
+                        "suggestions": [
+                            {
+                                "term": "1993",
+                                "weight": 163729768861890,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993,1",
+                                "weight": 759991331538,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993,5",
+                                "weight": 55272096839,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.01.14",
+                                "weight": 55272096839,
+                                "payload": ""
+                            },
+                            {
+                                "term": "19930",
+                                "weight": 55272096839,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

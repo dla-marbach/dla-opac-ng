@@ -3,11 +3,11 @@
 <style>
     body {margin: 1rem; padding: 0; color: #222; font-family: "akzidenz-grotesk", Helvetica, Roboto, Arial, sans-serif;}
     #collectiontree {font-size: 20px !important;}
-    ul.bt-listview {list-style-type: none; margin: 0; padding: 0;}
-    ul.bt-listview ul {list-style-type: none; padding: 0; margin: 0;}
+    .bt-listview {list-style-type: none; margin: 0; padding: 0;}
+    .bt-listview ul {list-style-type: none; padding: 0; margin: 0;}
     .bt-listview article {transition: all 0.3s linear; border-bottom: 1px solid #dadada;}
     .bt-listview article:hover {background: #f5f5f5;}
-    ul.bt-listview ul {list-style-type: none; padding: 0 0 0 1.5rem;}
+    .bt-listview ul {list-style-type: none; padding: 0 0 0 1.5rem;}
     .bt-listview h3 {display: block; width: 95%; margin: auto; float:right; vertical-align: middle;}
     .bt-infohelp {display: inline; vertical-align: middle; padding-left: 0.25rem;}
     .bt-content {display: inline-block; width: 70%; vertical-align: middle; padding: 0.25rem 0;}
@@ -44,7 +44,7 @@
     }
 </style>
 <div class="main-link">
-    <f:link.action pageUid="{settings.mainPageUid}">
+    <f:link.page pageUid="{f:if(condition: settings.mainPageUid, then: settings.mainPageUid, else: settings.indexPageUid)}">
         <span class="icon bel-haus"></span>
         <strong>
             <f:translate key='Kallías' extensionName='dla_opac_ng'/>
@@ -52,19 +52,22 @@
         <span class="kallias">
             – <f:translate key='der Online-Katalog des Deutschen Literaturarchivs Marbach' extensionName='dla_opac_ng'/>
         </span>
-    </f:link.action>
+    </f:link.page>
 </div>
+<f:if condition="{page.subtitle}">
 <div class="page-subtitle">
-    <h2>{v:page.info(field:'subtitle')}</h2>
+    <h2><f:format.raw>{page.subtitle}</f:format.raw></h2>
 </div>
+</f:if>
 <span id="record_id" data-record="{record}" style="display:none;"></span>
 <span id="search" data-search="{search}" style="display:none;"></span>
 <span id="uid" data-uid="{uid}" style="display:none;"></span>
-<input id="collection-search" type="text" placeholder="Suche in der Bestandsübersicht">
+<input id="collection-search" type="text" placeholder="Suche in der Bestandsübersicht" aria-label="Suche in der Bestandsübersicht">
 
 <span id="loading-icon" class="lb-cancel" style="display:none;"></span>
-<ul id="collectiontree" class="bt-listview" data-findIndexPageId="{settings.indexPageUid}" data-pluginType="collection" data-find-list-url="{f:uri.page(pageUid: settings.indexPageUid, section: settings.jumpToID)}" data-detail-link-template="{f:uri.action(pageUid: settings.indexPageUid, action: 'detail', controller: 'Search', extensionName: 'Find', pluginName: 'Find', arguments:{id:'__DLA_DOC_ID__'}, section: settings.jumpToID)}">
+<f:comment>div statt ul: die Liste (ul) erzeugt das Skript (Partials/Collection/Javascript.html)</f:comment>
+<div id="collectiontree" class="bt-listview" data-search-label="{f:translate(key:'collection.search', extensionName:'dla_opac_ng')}" data-findIndexPageId="{settings.indexPageUid}" data-pluginType="collection" data-find-list-url="{f:uri.page(pageUid: settings.indexPageUid, section: settings.jumpToID)}" data-detail-link-template="{f:uri.action(pageUid: settings.indexPageUid, action: 'detail', controller: 'Search', extensionName: 'Find', pluginName: 'Find', arguments:{id:'__DLA_DOC_ID__'}, section: settings.jumpToID)}">
 
-</ul>
+</div>
 
 <f:render partial="Collection/Javascript" arguments="{_all}"/>

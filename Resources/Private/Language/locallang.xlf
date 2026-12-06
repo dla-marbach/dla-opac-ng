@@ -4,16 +4,7 @@
           date="2014-01-05T14:38:32+01:00">
         <header/>
         <body>
-            <trans-unit id="Missing type in configuration for queryField %s.">
-                <source>Error: Missing type in configuration for queryField »%s«.</source>
-            </trans-unit>
 
-            <trans-unit id="extended Search">
-                <source>extended Search</source>
-            </trans-unit>
-            <trans-unit id="basic Search">
-                <source>basic Search</source>
-            </trans-unit>
             <trans-unit id="Search">
                 <source>Search</source>
             </trans-unit>
@@ -90,6 +81,30 @@
             <trans-unit id="remove filter %s">
                 <source>remove filter “%s”</source>
             </trans-unit>
+            <trans-unit id="collection.search">
+                <source>Show in catalogue</source>
+            </trans-unit>
+            <trans-unit id="search.input">
+                <source>Search the catalogue</source>
+            </trans-unit>
+            <trans-unit id="search.facet.toggle">
+                <source>Show values</source>
+            </trans-unit>
+            <trans-unit id="search.submit">
+                <source>Search</source>
+            </trans-unit>
+            <trans-unit id="search.facet.range.from">
+                <source>From (year)</source>
+            </trans-unit>
+            <trans-unit id="search.facet.range.to">
+                <source>To (year)</source>
+            </trans-unit>
+            <trans-unit id="exclude filter %s">
+                <source>exclude “%s”</source>
+            </trans-unit>
+            <trans-unit id="facet value %s %s">
+                <source>%s (%s results)</source>
+            </trans-unit>
             <trans-unit id="show all">
                 <source>show more</source>
             </trans-unit>
@@ -106,6 +121,12 @@
             </trans-unit>
             <trans-unit id="Re-run the query with escaped terms.">
                 <source>Re-run the query with escaped terms.</source>
+            </trans-unit>
+            <trans-unit id="search.reset">
+                <source>Clear search</source>
+            </trans-unit>
+            <trans-unit id="search.unavailable">
+                <source>The catalogue search is currently unavailable. Please try again later.</source>
             </trans-unit>
             <trans-unit id="Your query took too long.">
                 <source>Your query took too long and was cancelled. Try re-running the query or using a simpler one. If
@@ -846,32 +867,17 @@
             <trans-unit id="Merkliste">
                 <source>Watchlist</source>
             </trans-unit>
-            <trans-unit id="Feedback">
-                <source>Feedback</source>
-            </trans-unit>
             <trans-unit id="Mein Konto">
                 <source>My account</source>
-            </trans-unit>
-            <trans-unit id="Gesamtbestand">
-                <source>Complete Holdings</source>
-            </trans-unit>
-            <trans-unit id="Audio &amp; Video">
-                <source>Audio &amp; Video</source>
             </trans-unit>
             <trans-unit id="Namen &amp; Werke">
                 <source>Names &amp; Works</source>
             </trans-unit>
-            <trans-unit id="Jetzt suchen">
-                <source>Search now</source>
-            </trans-unit>
-            <trans-unit id="Expertensuche">
-                <source>Extended Search</source>
+            <trans-unit id="Feedback">
+                <source>Feedback</source>
             </trans-unit>
             <trans-unit id="Bestandsübersicht">
                 <source>Overview of the Holdings</source>
-            </trans-unit>
-            <trans-unit id="Suchverlauf">
-                <source>Search history</source>
             </trans-unit>
             <trans-unit id="Hilfe und Auskunft">
                 <source>Help and information</source>
@@ -937,39 +943,163 @@
             <trans-unit id="schließen">
                 <source>Close</source>
             </trans-unit>
-            <!-- Resources/Private/Templates/Start/Start.html -->
             <trans-unit id="Hilfe &amp; Auskunft">
                 <source>Help &amp; Information</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.not_date">
+                <source>Not dated</source>
+            </trans-unit>
+
+            <trans-unit id="search.facet.FormUndInhalt">
+                <source>Form and Content</source>
+            </trans-unit>
+            <trans-unit id="search.facet.Medientypen">
+                <source>Media type</source>
+            </trans-unit>
+            <trans-unit id="search.facet.Zugang">
+                <source>Digital media</source>
+            </trans-unit>
+            <trans-unit id="search.featuredNormdata">
+                <source>Tip: relevant names &amp; works</source>
+            </trans-unit>
+            <trans-unit id="search.featuredNormdata.names">
+                <source>Names</source>
+            </trans-unit>
+            <trans-unit id="search.featuredNormdata.works">
+                <source>Works</source>
+            </trans-unit>
+            <trans-unit id="search.featuredNormdata.filter.PE">
+                <source>Filter by this person</source>
+            </trans-unit>
+            <trans-unit id="search.featuredNormdata.filter.KS">
+                <source>Filter by this corporate body</source>
+            </trans-unit>
+            <trans-unit id="search.featuredNormdata.filter.AK">
+                <source>Filter by this work</source>
+            </trans-unit>
+            <trans-unit id="search.entity.PE">
+                <source>Person</source>
+            </trans-unit>
+            <trans-unit id="search.entity.KS">
+                <source>Corporate body</source>
+            </trans-unit>
+            <trans-unit id="search.entity.AK">
+                <source>Work</source>
+            </trans-unit>
+            <trans-unit id="search.extended.field">
+                <source>Search field</source>
+            </trans-unit>
+            <trans-unit id="search.extended.term">
+                <source>Search term</source>
+            </trans-unit>
+            <trans-unit id="search.extended.datePlaceholder">
+                <source>e.g. 1900 or 1900-05-01</source>
+            </trans-unit>
+            <trans-unit id="search.extended.add">
+                <source>Add field</source>
+            </trans-unit>
+            <trans-unit id="search.extended.remove">
+                <source>Remove field</source>
+            </trans-unit>
+            <trans-unit id="search.extended.noDate">
+                <source>Only records without date</source>
+            </trans-unit>
+            <trans-unit id="search.extended.close">
+                <source>Clear and close advanced search</source>
+            </trans-unit>
+            <trans-unit id="search.completion.status">
+                <source>Completion: %s. Press Tab to accept.</source>
+            </trans-unit>
+            <trans-unit id="search.more">
+                <source>Load more</source>
+            </trans-unit>
+            <trans-unit id="search.more.loading">
+                <source>Loading …</source>
+            </trans-unit>
+            <trans-unit id="search.more.retry">
+                <source>Load more (try again)</source>
+            </trans-unit>
+            <!-- Sprache für Zahlen im JavaScript (Intl.NumberFormat), siehe data-instant-locale -->
+            <trans-unit id="search.locale">
+                <source>en</source>
+            </trans-unit>
+            <trans-unit id="search.facet.decisiontree.all">
+                <source>All</source>
+            </trans-unit>
+            <trans-unit id="search.filter">
+                <source>Filter</source>
+            </trans-unit>
+            <trans-unit id="search.filter.close">
+                <source>Close filters</source>
+            </trans-unit>
+            <trans-unit id="search.filter.show">
+                <source>Show %s results</source>
+            </trans-unit>
+            <trans-unit id="search.more.info">
+                <source>%1$s of %2$s results shown</source>
+            </trans-unit>
+            <trans-unit id="search.extended">
+                <source>Advanced search</source>
+            </trans-unit>
+            <trans-unit id="search.pageTitle">
+                <source>Catalogue: %s</source>
+            </trans-unit>
+            <trans-unit id="search.filters">
+                <source>Active filters</source>
+            </trans-unit>
+            <trans-unit id="search.filters.excluded">
+                <source>not %s</source>
+            </trans-unit>
+            <trans-unit id="search.filters.reset">
+                <source>clear all filters</source>
+            </trans-unit>
+            <trans-unit id="search.filters.selection">
+                <source>Selection</source>
+            </trans-unit>
+            <trans-unit id="search.facet.MedientypenHidden">
+                <source>Media type</source>
+            </trans-unit>
+            <trans-unit id="search.facet.DatenbestandHidden">
+                <source>Dataset</source>
+            </trans-unit>
+            <trans-unit id="search.facet.Digital">
+                <source>Digital media</source>
+            </trans-unit>
+            <trans-unit id="search.resultCount">
+                <source>results</source>
+            </trans-unit>
+            <trans-unit id="search.download">
+                <source>Download results</source>
             </trans-unit>
             <trans-unit id="search.fieldselector.author">
                 <source>Person/Corporation</source>
             </trans-unit>
             <trans-unit id="search.fieldselector.author_von">
-                <source>Person/Corporation Von</source>
+                <source>Person/Corporation (by)</source>
             </trans-unit>
             <trans-unit id="search.fieldselector.author_an">
-                <source>Person/Corporation An</source>
+                <source>Person/Corporation (to)</source>
             </trans-unit>
             <trans-unit id="search.fieldselector.author_ueber">
-                <source>Person/Corporation Über</source>
+                <source>Person/Corporation (about)</source>
             </trans-unit>
             <trans-unit id="search.fieldselector.author_unter">
-                <source>Person/Corporation Unter</source>
+                <source>Person/Corporation (at)</source>
             </trans-unit>
             <trans-unit id="search.fieldselector.title">
                 <source>Title</source>
             </trans-unit>
             <trans-unit id="search.fieldselector.title_ueber">
-                <source>Title Über</source>
+                <source>Title (about)</source>
             </trans-unit>
             <trans-unit id="search.fieldselector.date">
                 <source>Year/Date</source>
             </trans-unit>
             <trans-unit id="search.fieldselector.date_von">
-                <source>Time/Date Von</source>
+                <source>Time/Date (from)</source>
             </trans-unit>
             <trans-unit id="search.fieldselector.date_bis">
-                <source>Time/Date Bis</source>
+                <source>Time/Date (until)</source>
             </trans-unit>
             <trans-unit id="search.fieldselector.new_von">
                 <source>Newly recorded since</source>
@@ -998,21 +1128,8 @@
             <trans-unit id="search.fieldselector.searchall">
                 <source>Free Search</source>
             </trans-unit>
-            <trans-unit id="search.fieldselector.not_date">
-                <source>Not dated</source>
-            </trans-unit>
             <trans-unit id="search.fieldselector.label_not_date">
                 <source>Only without dates</source>
-            </trans-unit>
-
-            <trans-unit id="search.facet.active_facets">
-                <source>Active facets</source>
-            </trans-unit>
-            <trans-unit id="search.facet.reset_facets">
-                <source>Reset facets</source>
-            </trans-unit>
-            <trans-unit id="search.facet.FormUndInhalt">
-                <source>Form and Content</source>
             </trans-unit>
             <trans-unit id="search.facet.Medium">
                 <source>Medium</source>
@@ -1282,9 +1399,6 @@
                 <source>Your order has been sent.</source>
             </trans-unit>
 
-            <trans-unit id="Eingabe zurücksetzen">
-                <source>Reset entry</source>
-            </trans-unit>
             <trans-unit id="Unter">
                 <source>Under</source>
             </trans-unit>

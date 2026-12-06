@@ -1,4 +1,12 @@
 {
+  // Ubuntu 24.04 für amd64 (Codespaces) und arm64 (lokal auf Macs mit Apple Silicon); PHP, Apache und MariaDB
+  // installiert startup.sh (task install). Node.js für Playwright (24: Playwright 1.56 hängt unter Node 26 beim
+  // Entpacken von Chromium), SSH für den Solr-Tunnel in den Codespace (gh codespace ssh)
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "24" },
+    "ghcr.io/devcontainers/features/sshd:1": {}
+  },
   "postCreateCommand": "bash .devcontainer/startup.sh",
   "postStartCommand": "task start",
   "forwardPorts": [80, 3306],

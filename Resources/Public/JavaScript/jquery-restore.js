@@ -4,7 +4,7 @@
  * Bindet die Website im Footer ein eigenes jQuery ein (page.includeJSFooterlibs),
  * überschreibt es window.jQuery und window.$. Die Skripte der Extension und die
  * Inline-Skripte in den Templates würden dann mit diesem jQuery laufen, an dem
- * weder jQuery UI noch die Plugins der Extension hängen. Deshalb wird dieses
+ * die Plugins der Extension nicht hängen. Deshalb wird dieses
  * Skript als erstes Footer-Skript (forceOnTop) geladen.
  */
 (function (window) {

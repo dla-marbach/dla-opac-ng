@@ -1,0 +1,1597 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "goethe",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "filterDigital:true"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef",
+            "facet.field": [
+                "{!key=Medientypen}filterType_mv",
+                "{!key=FormUndInhalt}filterFormContent_mv",
+                "{!key=Medium}filterMedium_mv",
+                "{!key=Personen}filterAuthority_mv",
+                "{!key=Thema}filterSubject_mv",
+                "{!key=Sprache}filterLanguage_mv",
+                "{!key=Ort}filterLocation_mv",
+                "{!key=Sammlung}filterCollection_mv",
+                "{!key=Datenbestand}filterSource",
+                "{!key=Bibliographie}filterBibliography_mv",
+                "{!key=entitiesPE facet.prefix=PE facet.sort=count facet.limit=11 facet.mincount=1}searchEntity_id_mv",
+                "{!key=entitiesKS facet.prefix=KS facet.sort=count facet.limit=11 facet.mincount=1}searchEntity_id_mv",
+                "{!key=entitiesAK facet.prefix=AK facet.sort=count facet.limit=11 facet.mincount=1}searchEntity_id_mv"
+            ],
+            "f.filterType_mv.facet.sort": "count",
+            "f.filterType_mv.facet.limit": "50",
+            "f.filterType_mv.facet.mincount": "1",
+            "facet.query": [
+                "{!key=Medientypen-tiles-40}filterType_mv:(\"Audio\") OR filterType_mv:(\"Video\")",
+                "{!key=local ex=facet-Zugang}digitalObject_accessLevel_mv:(campus OR sandbox)",
+                "{!key=worldwide ex=facet-Zugang}digitalObject_accessLevel_mv:public",
+                "{!key=Woche ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-7DAYS TO NOW/DAY+1DAY]",
+                "{!key=Monat ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1MONTH TO NOW/DAY+1DAY]",
+                "{!key=Quartal ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-3MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Halbjahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-6MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Jahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1YEAR TO NOW/DAY+1DAY]"
+            ],
+            "f.filterFormContent_mv.facet.sort": "count",
+            "f.filterFormContent_mv.facet.limit": "50",
+            "f.filterFormContent_mv.facet.mincount": "1",
+            "f.filterFormContent_mv.facet.missing": "true",
+            "f.filterMedium_mv.facet.sort": "count",
+            "f.filterMedium_mv.facet.limit": "50",
+            "f.filterMedium_mv.facet.mincount": "1",
+            "f.filterMedium_mv.facet.missing": "true",
+            "f.filterAuthority_mv.facet.sort": "count",
+            "f.filterAuthority_mv.facet.limit": "50",
+            "f.filterAuthority_mv.facet.mincount": "1",
+            "facet.range": "{!key=Zeit}filterDateRange_mv",
+            "f.filterDateRange_mv.facet.range.start": "NOW/YEAR-260YEARS",
+            "f.filterDateRange_mv.facet.range.end": "NOW/DAY+1YEAR",
+            "f.filterDateRange_mv.facet.range.gap": "+5YEAR",
+            "f.filterSubject_mv.facet.sort": "count",
+            "f.filterSubject_mv.facet.limit": "50",
+            "f.filterSubject_mv.facet.mincount": "1",
+            "f.filterSubject_mv.facet.missing": "true",
+            "f.filterLanguage_mv.facet.sort": "count",
+            "f.filterLanguage_mv.facet.limit": "50",
+            "f.filterLanguage_mv.facet.mincount": "1",
+            "f.filterLocation_mv.facet.sort": "count",
+            "f.filterLocation_mv.facet.limit": "50",
+            "f.filterLocation_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.sort": "count",
+            "f.filterCollection_mv.facet.limit": "50",
+            "f.filterCollection_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.missing": "true",
+            "f.filterSource.facet.sort": "count",
+            "f.filterSource.facet.limit": "50",
+            "f.filterSource.facet.mincount": "1",
+            "f.filterSource.facet.missing": "true",
+            "f.filterBibliography_mv.facet.sort": "count",
+            "f.filterBibliography_mv.facet.limit": "50",
+            "f.filterBibliography_mv.facet.mincount": "1",
+            "f.filterBibliography_mv.facet.missing": "true",
+            "facet": "true"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 646,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "displayAddition1": "Erschienen in: [Jugend <München>] Jugend : Münchner illustrierte Wochenschrift für Kunst und Leben. - 5 (1900), Seite 542",
+                        "filterDigital": true,
+                        "display": "Goethe's Mutter : Ein Scherflein zu ihrem Denkmal. [Gedicht]",
+                        "id": "AK00589096",
+                        "website_description_mv": [
+                            "Volltext Jugend Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.jugend-wochenschrift.de/volume/5/32/542"
+                        ],
+                        "displayName": "Matthaei, Albert (1857-1924)",
+                        "displayAddition2": "Volltext Jugend Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "filterDigital": true,
+                        "display": "Goethe und Umkreis : Gemälde, Graphik, Skulpturen, Goetheana : [Ausstellungskatalog]",
+                        "website_url_mv": [
+                            "https://drive.google.com/open?id=11CyI1Gn8RLQCQsMXLgpGLbQiJ-5umJu7",
+                            "https://www.galeriehans.de/ausstellungen/"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK01751862",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "website_description_mv": [
+                            "PDF-Volltext",
+                            "Inhaltsbeschreibung"
+                        ],
+                        "displayName": "Thimann, Michael (1970-)",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "displayAddition1": "Hamburg : Galerie Hans, © 2019 - 193 Seiten"
+                    },
+                    {
+                        "digitalObject_fileExtension_mv": [
+                            "mp3",
+                            "mp3",
+                            "mp3",
+                            "␣",
+                            "␣"
+                        ],
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "public",
+                            "public",
+                            "␣",
+                            "␣"
+                        ],
+                        "filterDigital": true,
+                        "display": "Hochzeitslied : [Lesung]",
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/files/accesscopy/audio/public/tts-asynd-lotz_rainer-00001-00100/tts-asynd-lotz_rainer-00001-m01-s01-t00-v02.mp3?media_access=public&media_thumbnail=tts-asynd-lotz_rainer-00001-m01-s01-t00-v02-thumbnail.png",
+                            "https://digital.dla-marbach.de/files/accesscopy/audio/public/tts-asynd-lotz_rainer-00001-00100/tts-asynd-lotz_rainer-00001-m01-s01-t00-v01.mp3?media_access=public&media_thumbnail=tts-asynd-lotz_rainer-00001-m01-s01-t00-v01-thumbnail.png",
+                            "https://digital.dla-marbach.de/files/accesscopy/audio/public/tts-asynd-lotz_rainer-00001-00100/tts-asynd-lotz_rainer-00001-m01-s02-t00-v01.mp3?media_access=public&media_thumbnail=tts-asynd-lotz_rainer-00001-m01-s02-t00-v01-thumbnail.png",
+                            "␣",
+                            "␣"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/files/accesscopy/audio/public/tts-asynd-lotz_rainer-00001-00100/tts-asynd-lotz_rainer-00001-m01-s01-t00-v02-thumbnail.png",
+                            "https://digital.dla-marbach.de/files/accesscopy/audio/public/tts-asynd-lotz_rainer-00001-00100/tts-asynd-lotz_rainer-00001-m01-s01-t00-v01-thumbnail.png",
+                            "https://digital.dla-marbach.de/files/accesscopy/audio/public/tts-asynd-lotz_rainer-00001-00100/tts-asynd-lotz_rainer-00001-m01-s02-t00-v01-thumbnail.png",
+                            "␣",
+                            "␣"
+                        ],
+                        "id": "AK00356875",
+                        "filterMedium_mv": [
+                            "Schallplatte",
+                            "Audiodatei"
+                        ],
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "digitalObject_display_mv": [
+                            "Audiodatei (Vorderseite, nachbearbeitet): Hochzeitslied",
+                            "Audiodatei (Vorderseite, Original): Hochzeitslied",
+                            "Audiodatei (Rückseite): Miss Annabelle Lee",
+                            "tts-asynd-lotz_rainer-1-m01-s01-t01-v01.wav",
+                            "tts-asynd-lotz_rainer-1-m01-s02-t01-v01.wav"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "displayAddition1": "[Berlin] : Reichs-Rundfunk-Gesellschaft, [ca. 1940] - 1 Folienschallpl. (8 Min.)",
+                        "digitalObject_id_mv": [
+                            "MM01578204",
+                            "MM01573127",
+                            "MM01573128",
+                            "MM01522195",
+                            "MM01522294"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Das junge Deutschland : Monatsschr. für Literatur u. Theater. - 1 (1918), Seite 275-276",
+                        "filterDigital": true,
+                        "display": "Clavigo : [Aufführung des Deutschen Theaters 1918]- Rez. von Arthur Kahane",
+                        "id": "AK01100478",
+                        "website_description_mv": [
+                            "Volltext Expressionismus Online (De Gruyter)"
+                        ],
+                        "website_url_mv": [
+                            "http://db.saur.de/LEX/documentView.jsf?documentId=AT033285&view=html&user=marbach"
+                        ],
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "displayAddition2": "Volltext Expressionismus Online (De Gruyter)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "filterDigital": true,
+                        "display": "Geistes Gruß : [Faks. Gedicht]",
+                        "id": "AK00489894",
+                        "website_description_mv": [
+                            "Volltext Jugend Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.jugend-wochenschrift.de/volume/4/35/556"
+                        ],
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "displayAddition2": "Volltext Jugend Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: [Jugend <München>] Jugend : Münchner illustrierte Wochenschrift für Kunst und Leben. - 4 (1899), Seite 556"
+                    },
+                    {
+                        "id": "BI00003948",
+                        "display": "Portrait Johann Wolfgang von Goethe [Druckgraphik]",
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "11736-1"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2f11736%2f11736-1.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00032505"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2f11736%2f11736-1.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "Mitte 19. Jh.",
+                        "displayAddition2": "Inventarnummer: HS.2004.0072.00001 (darin)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "filterDigital": true,
+                        "display": "Goethes Werk im Kontext : die \"Berliner Ausgabe\" auf CD-ROM - Lizenzausgabe des Aufbau-Verlages, Berlin : [Werkausgabe]",
+                        "website_url_mv": [
+                            "https://cww-prod.dla-marbach.de/fileadmin/cmm/db_gik_20a.cmm"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK01699956",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "CD-ROM",
+                            "Buch"
+                        ],
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "website_description_mv": [
+                            "CD-ROM aufrufen"
+                        ],
+                        "displayAddition1": "Berlin : Karsten Worm - InfoSoftWare, © 2004 - 1 CD-ROM"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Merkur : deutsche Zeitschrift für europäisches Denken. - 40 (1986), Seite 228-234",
+                        "filterDigital": true,
+                        "display": "Goethe : Wiederholte Spiegelungen. [2 Miszellen:] Die Verblendung [auch zu Friederike Kempners Gedichten]. Epilog [zu Wolfgang von Goethe]",
+                        "id": "AK00722594",
+                        "website_description_mv": [
+                            "Volltext Merkur Online"
+                        ],
+                        "website_url_mv": [
+                            "https://volltext.merkur-zeitschrift.de/article/mr_1986_03_0228-0234_0228_01.pdf"
+                        ],
+                        "displayName": "Kraft, Werner (1896-1991)",
+                        "displayAddition2": "Volltext Merkur Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: [Die Aktion <Berlin, 1911 ->] Die Aktion : Zeitschrift für freiheitliche Politik und Literatur. - 1 (1911), Sp.721-723",
+                        "filterDigital": true,
+                        "display": "Goethe contra Newton : [Aufsatz] von S[alomo] Friedlaender [Pseud.Mynona]",
+                        "id": "AK00594275",
+                        "website_description_mv": [
+                            "Volltext Expressionismus Online (De Gruyter)"
+                        ],
+                        "website_url_mv": [
+                            "http://db.saur.de/LEX/documentView.jsf?documentId=AT021872&view=html&user=marbach"
+                        ],
+                        "displayName": "Mynona",
+                        "displayAddition2": "Volltext Expressionismus Online (De Gruyter)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Der Sturm : Monatsschrift für Kultur und die Künste. - 8 (1917/18), Seite 141-142",
+                        "filterDigital": true,
+                        "display": "Das Prisma und Goethes Farbenlehre : [Zu dem Aufsatz von Eduard Raehlmann, über Goethes Farbenlehre in: Jahrbuch der Goethe-Gesellschaft. 3.] Von S[alomo] Friedlaender [Pseud.: Mynona]",
+                        "id": "AK00594350",
+                        "website_description_mv": [
+                            "Volltext Expressionismus Online (De Gruyter)"
+                        ],
+                        "website_url_mv": [
+                            "http://db.saur.de/LEX/documentView.jsf?documentId=AT009892&view=html&user=marbach"
+                        ],
+                        "displayName": "Mynona",
+                        "displayAddition2": "Volltext Expressionismus Online (De Gruyter)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "BI00009878",
+                        "display": "Portrait Hermann Glaser [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20120215-108"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20120215%2fD20120215-108.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01447902"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20120215%2fD20120215-108.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "Ende der 1970er, Anfang der 1980er Jahre",
+                        "displayAddition2": "Inventarnummer: B 2011.K 0004",
+                        "displayName": "Unbekannt",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Romantik. - 6 (1924/25), Seite 74-78",
+                        "filterDigital": true,
+                        "display": "Bei Frau Aja : [Dialog zwischen Goethes Mutter und Bettina von Arnim]",
+                        "id": "AK01097281",
+                        "website_description_mv": [
+                            "Volltext Expressionismus Online (De Gruyter)"
+                        ],
+                        "website_url_mv": [
+                            "http://db.saur.de/LEX/documentView.jsf?documentId=AT007362&view=html&user=marbach"
+                        ],
+                        "displayName": "Mahlke, Franz (1885-1957)",
+                        "displayAddition2": "Volltext Expressionismus Online (De Gruyter)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Neue Rundschau. - 110 (1999), 1 : Ein Goethe-Parcours. - Seite 24-27",
+                        "filterDigital": true,
+                        "display": "Gelegenheit macht Dichter",
+                        "id": "AK00139353",
+                        "website_description_mv": [
+                            "Volltext Rundschau Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.munzinger.de/document/271999010024"
+                        ],
+                        "displayName": "Gernhardt, Robert (1937-2006)",
+                        "displayAddition2": "Volltext Rundschau Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Neue Rundschau. - 110 (1999), 1 : Ein Goethe-Parcours. - Seite 28-32",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterDigital": true,
+                        "display": "Sonderbares Abenteuer : Literatur und Lüge - 1787",
+                        "id": "AK00139355",
+                        "website_description_mv": [
+                            "Volltext Rundschau Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.munzinger.de/document/271999010028"
+                        ],
+                        "displayName": "Kunert, Günter (1929-2019)",
+                        "displayAddition2": "Volltext Rundschau Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Neue Rundschau. - 110 (1999), 1 : Ein Goethe-Parcours. - Seite 42-45",
+                        "filterDigital": true,
+                        "display": "Kecker Winzling : Venetianische Epigramme - 1789/1800",
+                        "id": "AK00139413",
+                        "website_description_mv": [
+                            "Volltext Rundschau Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.munzinger.de/document/271999010042"
+                        ],
+                        "displayName": "Detering, Heinrich (1959-)",
+                        "displayAddition2": "Volltext Rundschau Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Neue Rundschau. - 110 (1999), 1 : Ein Goethe-Parcours. - Seite 46-50",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterDigital": true,
+                        "display": "Langeweile - die Ersatzmutter der Musen : zweiter venezianischer Aufenthalt - 1790",
+                        "id": "AK00139415",
+                        "website_description_mv": [
+                            "Volltext Rundschau Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.munzinger.de/document/271999010046"
+                        ],
+                        "displayName": "Hartung, Harald (1932-2025)",
+                        "displayAddition2": "Volltext Rundschau Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Neue Rundschau. - 110 (1999), 1 : Ein Goethe-Parcours. - Seite 114-123",
+                        "filterDigital": true,
+                        "display": "Anatomie im Todesjahr : 1832",
+                        "id": "AK00139423",
+                        "website_description_mv": [
+                            "Volltext Rundschau Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.munzinger.de/document/271999010114"
+                        ],
+                        "displayName": "Grünbein, Durs (1962-)",
+                        "displayAddition2": "Volltext Rundschau Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Neue Rundschau. - 110 (1999), 1 : Ein Goethe-Parcours. - Seite 124-128",
+                        "filterDigital": true,
+                        "display": "Mit Goethe durch den Tag",
+                        "id": "AK00139425",
+                        "website_description_mv": [
+                            "Volltext Rundschau Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.munzinger.de/document/271999010124"
+                        ],
+                        "displayName": "Spinnen, Burkhard (1956-)",
+                        "displayAddition2": "Volltext Rundschau Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Neue Rundschau. - 43(1932),Bd.1, Seite 434-462",
+                        "filterDigital": true,
+                        "display": "Goethe als Repräsentant des bürgerlichen Zeitalters",
+                        "id": "AK00584556",
+                        "website_description_mv": [
+                            "Volltext Rundschau Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.munzinger.de/document/271932040434"
+                        ],
+                        "displayName": "Mann, Thomas (1875-1955)",
+                        "displayAddition2": "Volltext Rundschau Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Merkur : deutsche Zeitschrift für europäisches Denken. - 3 (1949), Seite 729-750",
+                        "filterDigital": true,
+                        "display": "Die Grösse und das Glück Goethes : [Essay]",
+                        "id": "AK00554322",
+                        "website_description_mv": [
+                            "Volltext Merkur Online"
+                        ],
+                        "website_url_mv": [
+                            "https://volltext.merkur-zeitschrift.de/article/mr_1949_08_0729-0750_0729_01.pdf"
+                        ],
+                        "displayName": "Kassner, Rudolf (1873-1959)",
+                        "displayAddition2": "Volltext Merkur Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Neue Rundschau. - 43(1932),Bd.1, Seite 522-529",
+                        "filterDigital": true,
+                        "display": "Dank an Goethe",
+                        "id": "AK00543440",
+                        "website_description_mv": [
+                            "Volltext Rundschau Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.munzinger.de/document/271932040522"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "displayAddition2": "Volltext Rundschau Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Neue Blätter für Kunst und Literatur. - 2 (1919/20), Seite 135-36",
+                        "filterDigital": true,
+                        "display": "Goethes Gedichte. Auswahl in zeitlicher Folge. Leipzig: Insel-Verl : [Rezension]",
+                        "id": "AK00507720",
+                        "website_description_mv": [
+                            "Volltext Expressionismus Online (De Gruyter)"
+                        ],
+                        "website_url_mv": [
+                            "http://db.saur.de/LEX/documentView.jsf?documentId=AT002112&view=html&user=marbach"
+                        ],
+                        "displayName": "Benzmann, Hans (1869-1926)",
+                        "displayAddition2": "Volltext Expressionismus Online (De Gruyter)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Neue deutsche Rundschau : (Freie Bühne). - 1(1890), Seite 637-640",
+                        "filterDigital": true,
+                        "display": "Goethe-Philologie",
+                        "id": "AK00514450",
+                        "website_description_mv": [
+                            "Volltext Rundschau Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.munzinger.de/document/271890240637"
+                        ],
+                        "displayName": "Brahm, Otto (1856-1912)",
+                        "displayAddition2": "Volltext Rundschau Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: [Jugend <München>] Jugend : Münchner illustrierte Wochenschrift für Kunst und Leben. - 4 (1899), Seite 565-568",
+                        "filterDigital": true,
+                        "display": "Wolfgang Goethe und seine geselligen Lieder : Festpredigt eines Weltgeistlichen im Jahre 1899-",
+                        "id": "AK00518258",
+                        "website_description_mv": [
+                            "Volltext Jugend Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.jugend-wochenschrift.de/volume/4/35/565"
+                        ],
+                        "displayName": "Ernst, Otto (1862-1926)",
+                        "displayAddition2": "Volltext Jugend Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Neue Rundschau. - 22 (1911), Seite 865-869",
+                        "filterDigital": true,
+                        "display": "Zu viel Goethe! [Über Goetheliteratur]",
+                        "id": "AK00518597",
+                        "website_description_mv": [
+                            "Volltext Rundschau Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.munzinger.de/document/271911060865"
+                        ],
+                        "displayName": "Eulenberg, Herbert (1876-1949)",
+                        "displayAddition2": "Volltext Rundschau Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    }
+                ]
+            },
+            "facet_counts": {
+                "facet_queries": {
+                    "Medientypen-tiles-40": 107,
+                    "local": 140,
+                    "worldwide": 102,
+                    "Woche": 0,
+                    "Monat": 0,
+                    "Quartal": 0,
+                    "Halbjahr": 2,
+                    "Jahr": 5
+                },
+                "facet_fields": {
+                    "Medientypen": [
+                        "Gedrucktes",
+                        328,
+                        "Bilder und Objekte",
+                        178,
+                        "Audio",
+                        107,
+                        "Daten",
+                        24,
+                        "Handschriften",
+                        7,
+                        "Normdaten",
+                        2
+                    ],
+                    "FormUndInhalt": [
+                        "Aufsatz",
+                        278,
+                        "Lesung",
+                        83,
+                        "Gespräch / Interview",
+                        75,
+                        "Fotografie",
+                        63,
+                        "Medaille",
+                        36,
+                        "Rezension",
+                        28,
+                        "Druckgrafik",
+                        23,
+                        "Rede / Vortrag",
+                        20,
+                        "Sonstige Texte",
+                        16,
+                        "Skulptur",
+                        14,
+                        "Prosa",
+                        13,
+                        "Rundfunkmanuskript",
+                        12,
+                        "Hochschulschrift",
+                        11,
+                        "Relief",
+                        9,
+                        "Aufsatzsammlung",
+                        6,
+                        "Rundfunkfeature",
+                        6,
+                        "Zeichnung",
+                        6,
+                        "Brief",
+                        5,
+                        "Diskussion",
+                        5,
+                        "Lyrik",
+                        5,
+                        "Aquarell",
+                        4,
+                        "Gemälde",
+                        4,
+                        "Konferenzschrift",
+                        4,
+                        "Maske",
+                        4,
+                        "Scherenschnitt",
+                        4,
+                        "Anthologie",
+                        2,
+                        "Handabguss",
+                        2,
+                        "Hinterglasmalerei",
+                        2,
+                        "Hörspiel",
+                        2,
+                        "Verschiedenes",
+                        2,
+                        "Werke, Gesamtausgabe",
+                        2,
+                        "Übersetzung, deutsch",
+                        2,
+                        "Abbildung",
+                        1,
+                        "Ausstellungskatalog",
+                        1,
+                        "Bildband",
+                        1,
+                        "Buchumschlag",
+                        1,
+                        "Collage",
+                        1,
+                        "Dokument",
+                        1,
+                        "Dramatisches",
+                        1,
+                        "Druck",
+                        1,
+                        "Gegenstand",
+                        1,
+                        "Gouache",
+                        1,
+                        "Grafikmappe",
+                        1,
+                        "Konvolut Orden, Ehrenzeichen und Medaillen",
+                        1,
+                        "Mundartliteratur",
+                        1,
+                        "Musikalia",
+                        1,
+                        "Netzliteratur",
+                        1,
+                        "Nichttextuelle Produktion",
+                        1,
+                        "Pastell",
+                        1,
+                        "Podcast",
+                        1,
+                        null,
+                        36
+                    ],
+                    "Medium": [
+                        "Beitrag",
+                        278,
+                        "Audiokassette",
+                        104,
+                        "Audiodatei",
+                        103,
+                        "Buch",
+                        35,
+                        "E-Book",
+                        24,
+                        "Datenbank",
+                        21,
+                        "Zeitschrift",
+                        5,
+                        "Online-Ressource",
+                        3,
+                        "CD-ROM",
+                        2,
+                        "Tonband",
+                        2,
+                        "Mehrteiliges Werk",
+                        1,
+                        "Noten",
+                        1,
+                        "Schallplatte",
+                        1,
+                        null,
+                        199
+                    ],
+                    "Personen": [
+                        "Goethe, Johann Wolfgang von (1749-1832)",
+                        306,
+                        "Kemme, Hans-Martin",
+                        66,
+                        "Schiller, Friedrich von (1759-1805)",
+                        42,
+                        "Unbekannt",
+                        36,
+                        "Michaelis, Mathias (1948-)",
+                        25,
+                        "Kayser, Rudolf (1889-1964)",
+                        18,
+                        "Korner, Chris (1968-2024)",
+                        15,
+                        "Kracauer, Siegfried (1889-1966)",
+                        15,
+                        "Bormann, Alexander von (1936-2009)",
+                        12,
+                        "Unseld, Siegfried (1924-2002)",
+                        10,
+                        "Mann, Thomas (1875-1955)",
+                        9,
+                        "Goethe House (New York, NY)",
+                        8,
+                        "Mentink, Gerda",
+                        8,
+                        "Posch, Leonhard (1750-1831)",
+                        8,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)",
+                        8,
+                        "Steiger, Edgar (1858-1919)",
+                        7,
+                        "Döblin, Alfred (1878-1957)",
+                        6,
+                        "Goethe-Gesellschaft Stuttgart (1962-)",
+                        6,
+                        "Heimann, Moritz (1868-1925)",
+                        6,
+                        "Herder, Johann Gottfried (1744-1803)",
+                        6,
+                        "Kafka, Franz (1883-1924)",
+                        6,
+                        "Kauffmann, Fritz (1886-1971)",
+                        6,
+                        "Kügelgen, Gerhard von (1772-1820)",
+                        6,
+                        "Lenz, Hermann (1913-1998)",
+                        6,
+                        "Mörike, Eduard (1804-1875)",
+                        6,
+                        "Rietschel, Ernst Friedrich August (1804-1861)",
+                        6,
+                        "Schiller, Charlotte von (1766-1826)",
+                        6,
+                        "Stadtbücherei Stuttgart (1965-2011)",
+                        6,
+                        "Wieland, Christoph Martin (1733-1813)",
+                        6,
+                        "Winter, Harold (1887-1969)",
+                        6,
+                        "Arnim, Bettina von (1785-1859)",
+                        5,
+                        "Chamberlain, Houston Stewart (1855-1927)",
+                        5,
+                        "Ettlinger, Karl (1882-1939)",
+                        5,
+                        "Hesse, Hermann (1877-1962)",
+                        5,
+                        "Holl, Carl Albert (1890-1970)",
+                        5,
+                        "Kuhn, Dorothea (1923-2015)",
+                        5,
+                        "Naaijkens, Antonius Bernardus Maria (1953-)",
+                        5,
+                        "Nietzsche, Friedrich (1844-1900)",
+                        5,
+                        "Poppenberg, Felix (1869-1915)",
+                        5,
+                        "Rilke, Rainer Maria (1875-1926)",
+                        5,
+                        "Tremmel, Jens (1966-)",
+                        5,
+                        "Vulpius, Johanna Christiana Sophia (1765-1816)",
+                        5,
+                        "Walser, Martin (1927-2023)",
+                        5,
+                        "Wiegmann, Rosi",
+                        5,
+                        "Demetz, Peter (1922-2024)",
+                        4,
+                        "Gebrüder Micheli <Berlin>",
+                        4,
+                        "Hauptmann, Gerhart (1862-1946)",
+                        4,
+                        "Hegel, Georg Wilhelm Friedrich (1770-1831)",
+                        4,
+                        "Hirth, Georg (1841-1916)",
+                        4,
+                        "Jünger, Ernst (1895-1998)",
+                        4
+                    ],
+                    "Thema": [
+                        "Goethe, Johann Wolfgang von (1749-1832)",
+                        297,
+                        "Die Stimme des Autors",
+                        65,
+                        "Schiller, Friedrich von (1759-1805)",
+                        40,
+                        "Sekundärliteratur (nicht weiter differenziert)",
+                        36,
+                        "Gespräche, Interviews",
+                        30,
+                        "Beziehungen / Familie und Zeitgenossen / Einzelne Personen und Gruppen",
+                        23,
+                        "Person und Werk als Thema",
+                        22,
+                        "Dramatisches / Einzelne Werke",
+                        21,
+                        "Erzählende Prosa / Einzelne Werke",
+                        21,
+                        "Goethe, Johann Wolfgang von <1749-1832>. Faust (Drama)",
+                        18,
+                        "Kürzere Darstellungen",
+                        18,
+                        "Kracauer, Siegfried (1889-1966)",
+                        15,
+                        "Primärliteratur / Beiträge in Zeitschriften, Zeitungen, Sammelwerken",
+                        15,
+                        "Wirkung auf Personen, Gruppen, Institutionen / Einzelne",
+                        12,
+                        "Wirkungsgeschichte / Aufführungen, Veranstaltungen und Rezitationen auf der Textgrundlage des Autors / Einzelne Werke",
+                        12,
+                        "Lyrik / Einzelne Werke",
+                        11,
+                        "Sachtexte / Einzelne Werke",
+                        10,
+                        "Umfassende Darstellungen",
+                        10,
+                        "Goethe, Johann Wolfgang von <1749-1832>. Faust, 2 (Drama : 1832)",
+                        9,
+                        "Unseld, Siegfried (1924-2002)",
+                        9,
+                        "Werk / Einzelne Themen, Motive",
+                        9,
+                        "Wirkungsgeschichte / Darstellungen / Einzelnes",
+                        9,
+                        "20. Jahrhundert",
+                        7,
+                        "Beziehungen / Einzelne Länder und Orte",
+                        7,
+                        "Autobiografie",
+                        6,
+                        "Bildungswelt, Weltbild / Einzelne Personen",
+                        6,
+                        "Döblin, Alfred (1878-1957)",
+                        6,
+                        "Erzählende Prosa / Einzelnes",
+                        6,
+                        "Goethe, Johann Wolfgang von <1749-1832>. Die Leiden des jungen Werthers (Roman : 1774)",
+                        6,
+                        "Goethe-Gesellschaft Stuttgart",
+                        6,
+                        "Goetheplakette der Stadt Frankfurt am Main",
+                        6,
+                        "Herder, Johann Gottfried (1744-1803)",
+                        6,
+                        "Kafka, Franz (1883-1924)",
+                        6,
+                        "Lenz, Hermann (1913-1998)",
+                        6,
+                        "Mörike, Eduard (1804-1875)",
+                        6,
+                        "Stadtbücherei Stuttgart",
+                        6,
+                        "Wieland, Christoph Martin (1733-1813)",
+                        6,
+                        "Arnim, Bettina von (1785-1859)",
+                        5,
+                        "Bildungswelt, Weltbild / Einzelne Begriffe",
+                        5,
+                        "Goethe, Johann Wolfgang von <1749-1832>. Faust, 1 (Drama : 1808)",
+                        5,
+                        "Goethe-Preis der Stadt Frankfurt",
+                        5,
+                        "Nietzsche, Friedrich (1844-1900)",
+                        5,
+                        "Primärquellen / Beiträge in Zeitschriften, Zeitungen, Sammelwerken",
+                        5,
+                        "Vulpius, Johanna Christiana Sophia (1765-1816)",
+                        5,
+                        "Walser, Martin (1927-2023)",
+                        5,
+                        "Berichte, Sammelbesprechungen",
+                        4,
+                        "Bilder",
+                        4,
+                        "Bildungswelt, Weltbild / Geschichte und Politik",
+                        4,
+                        "Deutsche Literaturwissenschaft / Einzelne Themen, Probleme",
+                        4,
+                        "Goethe, Johann Wolfgang von <1749-1832>. Die Wahlverwandtschaften (Roman : 1809)",
+                        4,
+                        null,
+                        127
+                    ],
+                    "Sprache": [
+                        "Deutsch",
+                        212,
+                        "Englisch",
+                        11,
+                        "Niederländisch",
+                        8,
+                        "Spanisch",
+                        2,
+                        "Französisch",
+                        1,
+                        "Niederdeutsch",
+                        1,
+                        "Portugiesisch",
+                        1,
+                        "Schwedisch",
+                        1,
+                        "Ungarisch",
+                        1
+                    ],
+                    "Ort": [
+                        "Amsterdam",
+                        104,
+                        "Berlin",
+                        15,
+                        "Baden-Baden",
+                        6,
+                        "Boston",
+                        6,
+                        "Weimar",
+                        6,
+                        "Bielefeld",
+                        4,
+                        "Frankfurt am Main",
+                        4,
+                        "Leipzig",
+                        3,
+                        "Göttingen",
+                        2,
+                        "Hamburg",
+                        2,
+                        "Jerusalem",
+                        2,
+                        "Leiden",
+                        2,
+                        "Marbach",
+                        2,
+                        "Paderborn",
+                        2,
+                        "Stuttgart",
+                        2,
+                        "Wien",
+                        2,
+                        "Bad Godesberg",
+                        1,
+                        "Bad Iburg",
+                        1,
+                        "Ballinlough, Ireland",
+                        1,
+                        "Bremen",
+                        1,
+                        "Bukowina",
+                        1,
+                        "Böhmen",
+                        1,
+                        "Cambridge",
+                        1,
+                        "Cambridge, UK",
+                        1,
+                        "Deutsches Nationaltheater",
+                        1,
+                        "Deutschland <DDR>",
+                        1,
+                        "Gardasee",
+                        1,
+                        "Genf",
+                        1,
+                        "Gent",
+                        1,
+                        "Genua",
+                        1,
+                        "Gibraltar",
+                        1,
+                        "Goethe- und Schiller-Archiv <Archivgebäude>",
+                        1,
+                        "Goethe-Nationalmuseum <Weimar>",
+                        1,
+                        "Granada",
+                        1,
+                        "Griechenland",
+                        1,
+                        "Göteborg",
+                        1,
+                        "Herderkirche <Weimar>",
+                        1,
+                        "Ilmpark Weimar",
+                        1,
+                        "Italien",
+                        1,
+                        "Jena",
+                        1,
+                        "Jersualem",
+                        1,
+                        "Köln",
+                        1,
+                        "Melbourne",
+                        1,
+                        "München",
+                        1,
+                        "Münster",
+                        1,
+                        "Palermo",
+                        1,
+                        "Schloss Waldenburg <Waldenburg, Zwickau>",
+                        1,
+                        "Schloss Wilhelmsburg <Schmalkalden>",
+                        1,
+                        "Singapore",
+                        1,
+                        "Tiergarten <Berlin>",
+                        1
+                    ],
+                    "Sammlung": [
+                        "H:Goethe-Institut Amsterdam/Bild- und Tonträger",
+                        83,
+                        "J:Goethe-Institut <New York>",
+                        8,
+                        "J:Mörike, Eduard (Sammlung Fritz Kauffmann)",
+                        6,
+                        "J:Gleichen-Rußwurm  (Familienarchiv)",
+                        5,
+                        "J:Edschmid, Kasimir",
+                        3,
+                        "J:Klages, Ludwig",
+                        3,
+                        "J:Suhrkamp-Verlag <Frankfurt, Main> (Verlagsarchiv)",
+                        3,
+                        "A:Rilke-Archiv Gernsbach",
+                        2,
+                        "A:Schiller, Friedrich von",
+                        2,
+                        "G:Schiller-Bibliothek I / II (Teilbibliothek des Autors und seiner Familie)",
+                        2,
+                        "H:Suhrkamp-Verlag/Bild- und Tonträger",
+                        2,
+                        "J:Binding, Rudolf Georg",
+                        2,
+                        "J:Bovenschen, Silvia",
+                        2,
+                        "J:Böhmer, Paulus",
+                        2,
+                        "J:Fischer, Samuel Verlag (Verlagsarchiv)",
+                        2,
+                        "A:Adler, Hans Günther",
+                        1,
+                        "A:Blumenberg, Hans",
+                        1,
+                        "A:Rilke-Archiv Gernsbach/Manuskripte 001-559",
+                        1,
+                        "COTTA:Cotta-Archiv (Verlagsproduktion / Stiftung der Stuttgarter Zeitung)",
+                        1,
+                        "G:Glück, Franz (Sammlerbibliothek)",
+                        1,
+                        "G:Hesse, Hermann (Hesse-Archiv / Marbacher Bestand)",
+                        1,
+                        "G:Rilke, Rainer Maria (Rilke-Archiv Gernsbach)",
+                        1,
+                        "H:Hoser`s Buchhandlung/Bild- und Tonträger",
+                        1,
+                        "H:Schellackplatten-Sammlung Rainer E. Lotz (Bild- und Tonträger)",
+                        1,
+                        "J:Borchers, Elisabeth",
+                        1,
+                        "J:Bürger, Peter und Christa",
+                        1,
+                        "J:Curtius-Picht <Familie> (Familienarchiv)",
+                        1,
+                        "J:Delius, Friedrich Christian",
+                        1,
+                        "J:Demetz, Peter",
+                        1,
+                        "J:Enzensberger, Hans Magnus",
+                        1,
+                        "J:Genazino, Wilhelm",
+                        1,
+                        "J:Graphik-Sammlung Johannes Bobrowski",
+                        1,
+                        "J:Grimm, Hans",
+                        1,
+                        "J:Gundolf, Friedrich",
+                        1,
+                        "J:Huchel, Peter",
+                        1,
+                        "J:Janka, Walter",
+                        1,
+                        "J:Jünger, Ernst",
+                        1,
+                        "J:Kant, Hermann",
+                        1,
+                        "J:Kunert, Günter",
+                        1,
+                        "J:Kunz-Hutterstrasser, Hermine (Porträtsammlung)",
+                        1,
+                        "J:Langner, Ilse",
+                        1,
+                        "J:Lenz, Siegfried",
+                        1,
+                        "J:Müller-Seidel, Walter",
+                        1,
+                        "J:Rossmann, Alexandre",
+                        1,
+                        "J:Stolte, Heinz",
+                        1,
+                        "J:Zeller, Bernhard",
+                        1,
+                        null,
+                        491
+                    ],
+                    "Datenbestand": [
+                        "Bibliotheksmaterialien",
+                        434,
+                        "Bilder und Objekte",
+                        178,
+                        "Digitale Nachschlagewerke",
+                        21,
+                        "Handschriften Einzelnachweise",
+                        7,
+                        "Elektronische Zeitschriftenbibliothek",
+                        4,
+                        "Werke",
+                        2,
+                        null,
+                        0
+                    ],
+                    "Bibliographie": [
+                        "Kracauer-Bibliographie",
+                        15,
+                        "Döblin-Bibliographie",
+                        5,
+                        "Schiller-Bibliographie vorgesehen",
+                        3,
+                        "Schiller-Bibliographie",
+                        2,
+                        null,
+                        621
+                    ],
+                    "entitiesPE": [
+                        "PE00000863",
+                        306,
+                        "PE00377533",
+                        66,
+                        "PE00034281",
+                        42,
+                        "PE00250583",
+                        35,
+                        "PE00049466",
+                        25,
+                        "PE00022740",
+                        18,
+                        "PE00003459",
+                        15,
+                        "PE00130622",
+                        15,
+                        "PE00001289",
+                        12,
+                        "PE00039252",
+                        10,
+                        "PE00000140",
+                        9
+                    ],
+                    "entitiesKS": [
+                        "KS00114975",
+                        101,
+                        "KS00001261",
+                        8,
+                        "KS00011758",
+                        8,
+                        "KS00013738",
+                        6,
+                        "KS00030158",
+                        6,
+                        "KS00009471",
+                        5,
+                        "KS00000412",
+                        4,
+                        "KS00016882",
+                        4,
+                        "KS00101058",
+                        4,
+                        "KS00000156",
+                        3,
+                        "KS00010044",
+                        3
+                    ],
+                    "entitiesAK": [
+                        "AK00032651",
+                        18,
+                        "AK00036645",
+                        9,
+                        "AK00033009",
+                        6,
+                        "AK00036644",
+                        5,
+                        "AK00037144",
+                        4,
+                        "AK00037041",
+                        3,
+                        "AK00003418",
+                        2,
+                        "AK00033181",
+                        2,
+                        "AK00033962",
+                        2,
+                        "AK00034483",
+                        2,
+                        "AK00037750",
+                        2
+                    ]
+                },
+                "facet_ranges": {
+                    "Zeit": {
+                        "counts": [
+                            "1766-01-01T00:00:00Z",
+                            1,
+                            "1771-01-01T00:00:00Z",
+                            3,
+                            "1776-01-01T00:00:00Z",
+                            6,
+                            "1781-01-01T00:00:00Z",
+                            7,
+                            "1786-01-01T00:00:00Z",
+                            9,
+                            "1791-01-01T00:00:00Z",
+                            8,
+                            "1796-01-01T00:00:00Z",
+                            8,
+                            "1801-01-01T00:00:00Z",
+                            11,
+                            "1806-01-01T00:00:00Z",
+                            11,
+                            "1811-01-01T00:00:00Z",
+                            10,
+                            "1816-01-01T00:00:00Z",
+                            16,
+                            "1821-01-01T00:00:00Z",
+                            10,
+                            "1826-01-01T00:00:00Z",
+                            10,
+                            "1831-01-01T00:00:00Z",
+                            6,
+                            "1836-01-01T00:00:00Z",
+                            8,
+                            "1841-01-01T00:00:00Z",
+                            8,
+                            "1846-01-01T00:00:00Z",
+                            9,
+                            "1851-01-01T00:00:00Z",
+                            7,
+                            "1856-01-01T00:00:00Z",
+                            12,
+                            "1861-01-01T00:00:00Z",
+                            7,
+                            "1866-01-01T00:00:00Z",
+                            8,
+                            "1871-01-01T00:00:00Z",
+                            6,
+                            "1876-01-01T00:00:00Z",
+                            8,
+                            "1881-01-01T00:00:00Z",
+                            6,
+                            "1886-01-01T00:00:00Z",
+                            11,
+                            "1891-01-01T00:00:00Z",
+                            10,
+                            "1896-01-01T00:00:00Z",
+                            33,
+                            "1901-01-01T00:00:00Z",
+                            28,
+                            "1906-01-01T00:00:00Z",
+                            14,
+                            "1911-01-01T00:00:00Z",
+                            50,
+                            "1916-01-01T00:00:00Z",
+                            36,
+                            "1921-01-01T00:00:00Z",
+                            36,
+                            "1926-01-01T00:00:00Z",
+                            14,
+                            "1931-01-01T00:00:00Z",
+                            45,
+                            "1936-01-01T00:00:00Z",
+                            10,
+                            "1941-01-01T00:00:00Z",
+                            4,
+                            "1946-01-01T00:00:00Z",
+                            25,
+                            "1951-01-01T00:00:00Z",
+                            20,
+                            "1956-01-01T00:00:00Z",
+                            20,
+                            "1961-01-01T00:00:00Z",
+                            11,
+                            "1966-01-01T00:00:00Z",
+                            13,
+                            "1971-01-01T00:00:00Z",
+                            21,
+                            "1976-01-01T00:00:00Z",
+                            16,
+                            "1981-01-01T00:00:00Z",
+                            30,
+                            "1986-01-01T00:00:00Z",
+                            10,
+                            "1991-01-01T00:00:00Z",
+                            24,
+                            "1996-01-01T00:00:00Z",
+                            94,
+                            "2001-01-01T00:00:00Z",
+                            33,
+                            "2006-01-01T00:00:00Z",
+                            11,
+                            "2011-01-01T00:00:00Z",
+                            7,
+                            "2016-01-01T00:00:00Z",
+                            14,
+                            "2021-01-01T00:00:00Z",
+                            26,
+                            "2026-01-01T00:00:00Z",
+                            0
+                        ],
+                        "gap": "+5YEAR",
+                        "start": "1766-01-01T00:00:00Z",
+                        "end": "2031-01-01T00:00:00Z"
+                    }
+                },
+                "facet_intervals": [],
+                "facet_heatmaps": []
+            },
+            "highlighting": {
+                "AK00589096": [],
+                "AK01751862": {
+                    "display": [
+                        "\\ueeeeGoethe\\ueeef und Umkreis : Gemälde, Graphik, Skulpturen, Goetheana : [Ausstellungskatalog]"
+                    ]
+                },
+                "AK00356875": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK01100478": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00489894": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "BI00003948": {
+                    "display": [
+                        "Portrait Johann Wolfgang von \\ueeeeGoethe\\ueeef [Druckgraphik]"
+                    ]
+                },
+                "AK01699956": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00722594": {
+                    "display": [
+                        "Epilog [zu Wolfgang von \\ueeeeGoethe\\ueeef]"
+                    ]
+                },
+                "AK00594275": {
+                    "display": [
+                        "\\ueeeeGoethe\\ueeef contra Newton : [Aufsatz] von S[alomo] Friedlaender [Pseud.Mynona]"
+                    ]
+                },
+                "AK00594350": {
+                    "display": [
+                        "Das Prisma und Goethes Farbenlehre : [Zu dem Aufsatz von Eduard Raehlmann, über Goethes Farbenlehre in: Jahrbuch der \\ueeeeGoethe\\ueeef-Gesellschaft. 3.] Von S[alomo] Friedlaender [Pseud.: Mynona]"
+                    ]
+                },
+                "BI00009878": [],
+                "AK01097281": [],
+                "AK00139353": {
+                    "displayAddition1": [
+                        "Erschienen in: Neue Rundschau. - 110 (1999), 1 : Ein \\ueeeeGoethe\\ueeef-Parcours. - Seite 24-27"
+                    ]
+                },
+                "AK00139355": {
+                    "displayAddition1": [
+                        "Erschienen in: Neue Rundschau. - 110 (1999), 1 : Ein \\ueeeeGoethe\\ueeef-Parcours. - Seite 28-32"
+                    ]
+                },
+                "AK00139413": {
+                    "displayAddition1": [
+                        "Erschienen in: Neue Rundschau. - 110 (1999), 1 : Ein \\ueeeeGoethe\\ueeef-Parcours. - Seite 42-45"
+                    ]
+                },
+                "AK00139415": {
+                    "displayAddition1": [
+                        "Erschienen in: Neue Rundschau. - 110 (1999), 1 : Ein \\ueeeeGoethe\\ueeef-Parcours. - Seite 46-50"
+                    ]
+                },
+                "AK00139423": {
+                    "displayAddition1": [
+                        "Erschienen in: Neue Rundschau. - 110 (1999), 1 : Ein \\ueeeeGoethe\\ueeef-Parcours. - Seite 114-123"
+                    ]
+                },
+                "AK00139425": {
+                    "displayAddition1": [
+                        "Erschienen in: Neue Rundschau. - 110 (1999), 1 : Ein \\ueeeeGoethe\\ueeef-Parcours. - Seite 124-128"
+                    ],
+                    "display": [
+                        "Mit \\ueeeeGoethe\\ueeef durch den Tag"
+                    ]
+                },
+                "AK00584556": {
+                    "display": [
+                        "\\ueeeeGoethe\\ueeef als Repräsentant des bürgerlichen Zeitalters"
+                    ]
+                },
+                "AK00554322": [],
+                "AK00543440": {
+                    "display": [
+                        "Dank an \\ueeeeGoethe\\ueeef"
+                    ]
+                },
+                "AK00507720": [],
+                "AK00514450": {
+                    "display": [
+                        "\\ueeeeGoethe\\ueeef-Philologie"
+                    ]
+                },
+                "AK00518258": {
+                    "display": [
+                        "Wolfgang \\ueeeeGoethe\\ueeef und seine geselligen Lieder : Festpredigt eines Weltgeistlichen im Jahre 1899-"
+                    ]
+                },
+                "AK00518597": {
+                    "display": [
+                        "Zu viel \\ueeeeGoethe\\ueeef! [Über Goetheliteratur]"
+                    ]
+                }
+            }
+        }
+    }
+}

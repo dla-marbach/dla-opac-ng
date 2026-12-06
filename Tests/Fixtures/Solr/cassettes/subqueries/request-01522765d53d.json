@@ -1,0 +1,50 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "facet.field": "filterAuthorityRelation_mv",
+            "facet": "on",
+            "facet.mincount": "1",
+            "facet.prefix": "Goethe, Johann Wolfgang von (1749-1832)␝",
+            "fq": [
+                "NOT source:(AU OR MM)",
+                "searchEntity_id_mv:PE00000863",
+                "filterLanguage_mv:\"Deutsch\""
+            ],
+            "q": "",
+            "rows": "0"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 15
+            },
+            "response": {
+                "numFound": 15597,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": []
+            },
+            "facet_counts": {
+                "facet_queries": [],
+                "facet_fields": {
+                    "filterAuthorityRelation_mv": [
+                        "Goethe, Johann Wolfgang von (1749-1832)␝Über",
+                        10214,
+                        "Goethe, Johann Wolfgang von (1749-1832)␝Von",
+                        7471,
+                        "Goethe, Johann Wolfgang von (1749-1832)␝An",
+                        265
+                    ]
+                },
+                "facet_ranges": [],
+                "facet_intervals": [],
+                "facet_heatmaps": []
+            }
+        }
+    }
+}

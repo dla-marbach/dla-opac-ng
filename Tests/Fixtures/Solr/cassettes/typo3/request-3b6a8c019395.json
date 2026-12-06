@@ -1,0 +1,37 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": [
+                "mySuggester",
+                "text"
+            ],
+            "suggest.q": "ak00393487"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "mySuggester": {
+                    "ak00393487": {
+                        "numFound": 0,
+                        "suggestions": []
+                    }
+                },
+                "text": {
+                    "ak00393487": {
+                        "numFound": 0,
+                        "suggestions": []
+                    }
+                }
+            }
+        }
+    }
+}

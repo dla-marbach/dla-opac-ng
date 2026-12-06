@@ -1,0 +1,97 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/select",
+        "query": {
+            "q": "id:(\"PE00003163\" OR \"PE00003977\" OR \"PE00021328\" OR \"PE00041213\" OR \"PE00042010\" OR \"PE00121681\" OR \"PE00662022\")",
+            "rows": "7",
+            "fl": "id,display,displayName,displayAddition1,displayAddition2,linkCommonsImage_file_mv,linkCommonsImage_rights_mv"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 1,
+                "params": {
+                    "q": "id:(\"PE00003163\" OR \"PE00003977\" OR \"PE00021328\" OR \"PE00041213\" OR \"PE00042010\" OR \"PE00121681\" OR \"PE00662022\")",
+                    "fl": "id,display,displayName,displayAddition1,displayAddition2,linkCommonsImage_file_mv,linkCommonsImage_rights_mv",
+                    "rows": "7"
+                }
+            },
+            "response": {
+                "numFound": 7,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "PE00021328",
+                        "display": "Hülsen, Hans von (1890-1968)",
+                        "displayAddition1": "Redakteur, Korrespondent, Schriftsteller"
+                    },
+                    {
+                        "id": "PE00041213",
+                        "display": "Wilbrandt, Adolf (1837-1911)",
+                        "displayAddition1": "Publizist, Theaterdirektor",
+                        "linkCommonsImage_file_mv": [
+                            "Wilbrandt%201882.jpg"
+                        ],
+                        "linkCommonsImage_rights_mv": [
+                            "artwork: Adolf Neumann; file: James Steakley | Wikimedia Commons | Public domain"
+                        ]
+                    },
+                    {
+                        "id": "PE00042010",
+                        "display": "Zabel, Eugen (1851-1924)",
+                        "displayAddition1": "Schriftsteller, Journalist, Redakteur, Übersetzer, Musikkritiker",
+                        "linkCommonsImage_file_mv": [
+                            "Eugen%20Zabel.jpg"
+                        ],
+                        "linkCommonsImage_rights_mv": [
+                            "Wikimedia Commons | Public domain"
+                        ]
+                    },
+                    {
+                        "id": "PE00121681",
+                        "display": "Völz, Wolfgang (1930-2018)",
+                        "displayAddition1": "Schauspieler",
+                        "linkCommonsImage_file_mv": [
+                            "Portrat%20wolfgang%20voelz%20philipp%20von%20ostau.jpg"
+                        ],
+                        "linkCommonsImage_rights_mv": [
+                            "Philipp von Ostau | Wikimedia Commons | CC BY-SA 3.0"
+                        ]
+                    },
+                    {
+                        "id": "PE00003163",
+                        "display": "Gogol, Nikolai (1809-1852)",
+                        "displayAddition1": "Schriftsteller",
+                        "linkCommonsImage_file_mv": [
+                            "N.Gogol%20by%20F.Moller%20%281840%2C%20Tretyakov%20gallery%29.jpg"
+                        ],
+                        "linkCommonsImage_rights_mv": [
+                            "Otto Friedrich Theodor von Möller | Wikimedia Commons | Public domain"
+                        ]
+                    },
+                    {
+                        "id": "PE00003977",
+                        "display": "Tucholsky, Kurt (1890-1935)",
+                        "displayAddition1": "Schriftsteller, Journalist, Publizist, Satiriker, Kritiker, Jurist",
+                        "linkCommonsImage_file_mv": [
+                            "TucholskyParis1928.jpg"
+                        ],
+                        "linkCommonsImage_rights_mv": [
+                            "Sonja Thomassen | Wikimedia Commons | GFDL 1.2"
+                        ]
+                    },
+                    {
+                        "id": "PE00662022",
+                        "display": "Grimm, Lukas (1986-)",
+                        "displayAddition1": "Chorleiter, Komponist, Kirchenmusiker"
+                    }
+                ]
+            }
+        }
+    }
+}

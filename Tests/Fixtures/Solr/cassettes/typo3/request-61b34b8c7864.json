@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "kafka prozess",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "text": {
+                    "kafka prozess": {
+                        "numFound": 5,
+                        "suggestions": [
+                            {
+                                "term": "prozess",
+                                "weight": 88521717594015,
+                                "payload": ""
+                            },
+                            {
+                                "term": "prozesse",
+                                "weight": 30486015912865,
+                                "payload": ""
+                            },
+                            {
+                                "term": "prozesses",
+                                "weight": 9154441038990,
+                                "payload": ""
+                            },
+                            {
+                                "term": "prozessen",
+                                "weight": 4490857868184,
+                                "payload": ""
+                            },
+                            {
+                                "term": "prozession",
+                                "weight": 4404495216872,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

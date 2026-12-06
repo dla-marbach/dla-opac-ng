@@ -29,13 +29,17 @@ namespace Dla\Find\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use Dla\DlaOpacNg\Utility\PageRecordUtility;
+use Dla\DlaOpacNg\ViewHelpers\FeaturedNormdataViewHelper;
 use Psr\Http\Message\ResponseInterface;
 use Dla\Find\Service\ServiceProviderInterface;
+use Dla\Find\Service\SolrServiceProvider;
 use Dla\Find\Utility\ArrayUtility;
 use Dla\Find\Utility\FrontendUtility;
 use Dla\Find\Utility\SearchLimitUtility;
 use TYPO3\CMS\Core\Http\HtmlResponse;
 use TYPO3\CMS\Core\Http\PropagateResponseException;
+use TYPO3\CMS\Core\Http\RedirectResponse;
 use TYPO3\CMS\Core\Log\LogManagerInterface;
 use TYPO3\CMS\Core\MetaTag\MetaTagManagerRegistry;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
@@ -99,6 +103,11 @@ class SearchController extends ActionController
             'config' => $this->searchProvider->getConfiguration(),
         ]);
 
+        // Solr nicht erreichbar: Status 503 statt einer leeren Detailseite mit 200
+        if (self::isSolrUnavailable($detail)) {
+            return $this->htmlResponse()->withStatus(503);
+        }
+
         return $this->htmlResponse();
     }
 
@@ -107,6 +116,11 @@ class SearchController extends ActionController
      */
     public function indexAction(): ResponseInterface
     {
+        $startPageRedirect = $this->redirectToStartPage() ?? $this->redirectEntityTokens();
+        if (null !== $startPageRedirect) {
+            return $startPageRedirect;
+        }
+
         if (array_key_exists('id', $this->requestArguments)) {
             return $this->redirect('detail', NULL, NULL, $this->requestArguments);
         } else {
@@ -139,7 +153,10 @@ class SearchController extends ActionController
             $defaultResultSet = $defaultQuery['results'] ?? null;
 
             // redirect to detail if only one item found and search is configured to redirect
-            if ($defaultResultSet !== null && $defaultResultSet->getNumFound() === 1) {
+            // (nicht in den Fragmenten der Instant Search: dort bleibt der einzelne Treffer in der Liste)
+            if ($defaultResultSet !== null && $defaultResultSet->getNumFound() === 1
+                && '' === (string)($this->settings['fragment'] ?? '')
+            ) {
                 $firstDocId = $defaultResultSet->getData()['response']['docs'][0]['id'] ?? null;
                 $redirectQueries = [];
                 if ($this->settings['redirectAllOneHitToDetail']) {
@@ -168,14 +185,79 @@ class SearchController extends ActionController
 
             CoreArrayUtility::mergeRecursiveWithOverrule($viewValues, $defaultQuery);
             $this->view->assignMultiple($viewValues);
+
+            // Solr nicht erreichbar: Trefferliste mit Fehlermeldung, aber Status 503 (Monitoring, Suchmaschinen).
+            // Eine ungültige Suchanfrage bleibt bei 200, die Meldung dazu steht in Form/QueryError.html.
+            if (self::isSolrUnavailable($defaultQuery)) {
+                return $this->htmlResponse()->withStatus(503);
+            }
         }
         return $this->htmlResponse();
     }
 
     /**
+     * Namen und Werke als Token im Suchschlitz (searchEntity_id_mv:<ID>, frühere Auswahl über jquery.tokeninput.js,
+     * z.B. in Lesezeichen): dauerhafte Weiterleitung auf denselben Filter als Facette Normdatum (Filter-Chip), der
+     * übrige Suchtext bleibt im Suchschlitz.
+     */
+    protected function redirectEntityTokens(): ?ResponseInterface
+    {
+        $mainField = (string)($this->settings['queryFields'][0]['id'] ?? 'default');
+        $text = $this->requestArguments['q'][$mainField] ?? null;
+        if (!is_string($text)) {
+            return null;
+        }
+        [$searchText, $entityIDs] = SolrServiceProvider::splitSearchText($text);
+        if ([] === $entityIDs) {
+            return null;
+        }
+
+        $query = $this->request->getQueryParams();
+        unset($query['cHash']);
+        if ('' === $searchText) {
+            unset($query['tx_find_find']['q'][$mainField]);
+        } else {
+            $query['tx_find_find']['q'][$mainField] = $searchText;
+        }
+        foreach ($entityIDs as $entityID) {
+            $query['tx_find_find']['facet'][FeaturedNormdataViewHelper::FILTER_FACET][$entityID] = 1;
+        }
+        $uri = $this->request->getUri()
+            ->withQuery(http_build_query($query, '', '&', PHP_QUERY_RFC3986))
+            ->withFragment('');
+
+        return new RedirectResponse((string)$uri, 301);
+    }
+
+    /**
+     * Trefferliste ohne Parameter des Such-Plugins: Weiterleitung auf die Startseite des Katalogs (mainPageUid mit
+     * dem Plugin DlaStart; indexiert, mit redaktionellen Inhalten). Nicht in den Fragmenten der Instant Search (sie
+     * laden ohne Parameter die Facetten des Startzustands), nicht mit searchOnly und nicht auf der Startseite selbst.
+     */
+    protected function redirectToStartPage(): ?ResponseInterface
+    {
+        $startPageUid = (int)($this->settings['mainPageUid'] ?? 0);
+        if ($startPageUid <= 0
+            || '' !== (string)($this->settings['fragment'] ?? '')
+            || !empty($this->settings['searchOnly'])
+            || [] !== array_diff_key($this->requestArguments, ['controller' => true, 'action' => true])
+            || $startPageUid === (int)(PageRecordUtility::fromRequest($this->request)['uid'] ?? 0)
+        ) {
+            return null;
+        }
+
+        $uri = $this->uriBuilder->reset()
+            ->setTargetPageUid($startPageUid)
+            ->setCreateAbsoluteUri(true)
+            ->build();
+
+        return new RedirectResponse($uri, 302);
+    }
+
+    /**
      * Initialisation and setup.
      */
-    protected function initializeAction()
+    protected function initializeAction(): void
     {
         // Nicht unterstützte Ausgabeformate abweisen, bevor Argumente ausgewertet oder Solr angefragt wird.
         $this->rejectUnsupportedFormat();
@@ -197,16 +279,15 @@ class SearchController extends ActionController
     }
 
     /**
-     * Lässt je Aktion nur das Ausgabeformat zu, für das ein Template existiert: »data« (JSON) für die
-     * Autocomplete-Aktion »suggest«, sonst »html«. Andere Formate (z. B. das frühere »format=data« der
-     * Trefferliste/Detailseite) werden mit HTTP 404 beantwortet statt mit einem Fehler beim Template-Laden.
+     * Lässt nur das Ausgabeformat »html« zu, für das Templates existieren. Andere Formate (z. B. das frühere
+     * »format=data« der Trefferliste/Detailseite und der Autovervollständigung) werden mit HTTP 404
+     * beantwortet statt mit einem Fehler beim Template-Laden.
      *
      * @throws PropagateResponseException
      */
     protected function rejectUnsupportedFormat(): void
     {
-        $allowedFormat = 'suggest' === $this->request->getControllerActionName() ? 'data' : 'html';
-        if ($allowedFormat === $this->request->getFormat()) {
+        if ('html' === $this->request->getFormat()) {
             return;
         }
 
@@ -309,26 +390,16 @@ class SearchController extends ActionController
     }
 
     /**
-     * Suggest/Autocomplete action.
-     */
-    public function suggestAction()
-    {
-        $results = $this->searchProvider->suggestQuery($this->searchProvider->getRequestArguments());
-        $this->view->assign('suggestions', $results);
-    }
-
-    /**
      * Assigns standard variables to the view.
      */
     protected function addStandardAssignments()
     {
-        $this->searchProvider->setConfigurationValue('extendedSearch', $this->searchProvider->isExtendedSearch());
         $this->searchProvider->setConfigurationValue(
             'uid',
-            $this->configurationManager->getContentObject()->data['uid']
+            $this->request->getAttribute('currentContentObject')->data['uid']
         );
         $this->searchProvider->setConfigurationValue('prefixID', 'tx_find_find');
-        $this->searchProvider->setConfigurationValue('pageTitle', $GLOBALS['TSFE']->page['title']);
+        $this->searchProvider->setConfigurationValue('pageTitle', PageRecordUtility::fromRequest($this->request)['title'] ?? '');
     }
 
     /**
@@ -342,5 +413,16 @@ class SearchController extends ActionController
         $this->searchProvider = GeneralUtility::makeInstance($connectionConfiguration['provider'], $activeConnection,
             $this->settings);
         $this->searchProvider->connect();
+    }
+
+    /**
+     * Fehler im Ergebnis von getDefaultQuery()/getDocumentById(), weil Solr nicht erreichbar ist (nicht wegen
+     * einer ungültigen Suchanfrage)?
+     */
+    private static function isSolrUnavailable(array $result): bool
+    {
+        $exception = $result['error']['solr'] ?? null;
+
+        return $exception instanceof \Throwable && SolrServiceProvider::isUnavailableError($exception);
     }
 }

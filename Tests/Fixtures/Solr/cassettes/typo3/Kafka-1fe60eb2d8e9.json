@@ -1,0 +1,491 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Kafka",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "filterType_mv:(\"Gedrucktes\")"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 7976,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Zamek : román",
+                        "id": "AK00578647",
+                        "displayName": "Kafka, Franz (1883-1924); Kafka, Vladimír (1931-1970)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Praha : Odeon, 1969 - 411 Seiten"
+                    },
+                    {
+                        "display": "Das Urteil : Erzählungen : [Originalfassung] - Orig.-Ausg.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00375395",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "displayAddition1": "Frankfurt am Main : Fischer-Taschenbuch-Verl., 2008 - 127 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Die Verwandlung - 1. Aufl.",
+                        "id": "AK00300401",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Düsseldorf : Artemis & Winkler, 2006 - 92 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Die Verwandlung : Erzählung",
+                        "id": "AK00301943",
+                        "website_url_mv": [
+                            "http://deposit.ddb.de/cgi-bin/dokserv?id=2714961&prov=M&dok%5Fvar=1&dok%5Fext=htm"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Zürich : Diogenes, 2006 - 99 Seiten"
+                    },
+                    {
+                        "displayAddition1": "2006",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Kafka-Katern : kwartaalblad van de Nederlandse Franz-Kafka-Kring. - 14 (2006), 4 : Kafka in Hongarije",
+                        "id": "AK00302278",
+                        "filterMedium_mv": [
+                            "Zeitschriftenheft"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Das Urteil und andere Erzählungen : [Werke Sammlung]",
+                        "id": "AK00368473",
+                        "website_url_mv": [
+                            "http://deposit.ddb.de/cgi-bin/dokserv?id=2619388&prov=M&dok%5Fvar=1&dok%5Fext=htm*3Inhaltstext"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "[Prag ; Furth im Wald] : Vitalis-Verl., 2005 - 121 Seiten"
+                    },
+                    {
+                        "display": "Amerika : Roman - 1. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00347889",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "displayAddition1": "[Frankfurt am Main] : Suhrkamp, 1997 - 310 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Nižnij Novgorod : DEKOM, 2005 - 263 Seiten , [1] Blatt",
+                        "display": "Koncepty jazyka i kul'tury v tvorčestve Franca Kafki : [Aufsatzsammlung]",
+                        "id": "AK00255223",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Romane & Erzählungen - 1. Aufl. : [Werkausgabe]",
+                        "id": "AK00259387",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Frankfurt am Main : Zweitausendeins, 2004 - 1232 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Basel ; Frankfurt am Main : Stroemfeld, Roter Stern, 1.1997 - 2.1999.",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Franz-Kafka-Hefte",
+                        "id": "AK00031796",
+                        "filterMedium_mv": [
+                            "Zeitschrift"
+                        ],
+                        "usageRestrictionNote": "Bitte wählen Sie über den Reiter 'Details' ein Heft oder einen Band aus (über den Link Enthaltene Bände und Hefte).",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Amerika : Roman - Lizenzausg.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00232277",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "displayAddition1": "München : Süddt. Zeitung, 2004 - 279 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Der Verschollene : Roman",
+                        "id": "AK00192572",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Stuttgart : Reclam, 1997 - 318 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Betrachtung - 1. Aufl.",
+                        "id": "AK00192727",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Frankfurt am Main : Suhrkamp, 1997 - 77 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Tagebücher 1909 - 1923 : Fassung der Handschrift : [Tagebuch]",
+                        "id": "AK00193494",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Frankfurt am Main : S. Fischer, 1997 - 846 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Der Prozess : Roman",
+                        "id": "AK00195720",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Berlin : Aufbau-Taschenbuch-Verl., 1995 - 236 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Die Verwandlung : Erzählungen - 1. Aufl. : [Werke Sammlung]",
+                        "id": "AK00195742",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Berlin : Aufbau-Taschenbuch-Verl., 1995 - 195 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Das Schloss : Roman - 1. Aufl.",
+                        "id": "AK00195911",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Berlin : Aufbau-Taschenbuch-Verl., 1995 - 318 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Die Verwandlung : Erzählung",
+                        "id": "AK00196779",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Zürich : Diogenes, 1995 - 140 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Meistererzählungen : [Werke Sammlung]",
+                        "id": "AK00197492",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Zürich : Diogenes, 1995 - 288 Seiten"
+                    },
+                    {
+                        "display": "Der Verschollene : Roman - 1. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00216958",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "displayAddition1": "Berlin : Aufbau-Taschenbuch-Verl., 2003 - 311 Seiten"
+                    },
+                    {
+                        "display": "Der Prozeß : Roman - 1. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00216959",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "displayAddition1": "Berlin : Aufbau-Taschenbuch-Verl., 2003 - 265 Seiten"
+                    },
+                    {
+                        "display": "Das Schloß : Roman - 1. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00216960",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "displayAddition1": "Berlin : Aufbau-Taschenbuch-Verl., 2003 - 345 Seiten"
+                    },
+                    {
+                        "display": "Die Verwandlung : Erzählungen - 1. Aufl. : [Werke Sammlung]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00216962",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "displayAddition1": "Berlin : Aufbau-Taschenbuch-Verl., 2003 - 219 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Die Verwandlung - 1. Aufl.",
+                        "id": "AK00019973",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Frankfurt am Main ; Leipzig : Insel Verl., 1995 - 94 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Romane und Erzählungen : [Werke Sammlung]",
+                        "id": "AK00210553",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Mehrteiliges Werk"
+                        ],
+                        "usageRestrictionNote": "Bitte wählen Sie über den Reiter 'Details' ein Heft oder einen Band aus (über den Link Enthaltene Bände und Hefte).",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Berlin : Aufbau-Taschenbuch-Verl."
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK00578647": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924); \\ueeeeKafka\\ueeef, Vladimír (1931-1970)"
+                    ]
+                },
+                "AK00375395": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00300401": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00301943": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00302278": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef-Katern : kwartaalblad van de Nederlandse Franz-\\ueeeeKafka\\ueeef-Kring. - 14 (2006), 4 : \\ueeeeKafka\\ueeef in Hongarije"
+                    ]
+                },
+                "AK00368473": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00347889": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00255223": [],
+                "AK00259387": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00031796": {
+                    "display": [
+                        "Franz-\\ueeeeKafka\\ueeef-Hefte"
+                    ]
+                },
+                "AK00232277": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00192572": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00192727": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00193494": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00195720": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00195742": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00195911": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00196779": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00197492": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00216958": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00216959": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00216960": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00216962": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00019973": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00210553": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                }
+            }
+        }
+    }
+}

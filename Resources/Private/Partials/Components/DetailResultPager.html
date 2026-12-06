@@ -10,14 +10,13 @@
           <f:format.raw>
             <s:data.newArray
               name="linkArguments"
-              keys="{0:'q', 1:'sort', 2:'count', 3:'facet', 4:'extended', 5:'page'}"
+              keys="{0:'q', 1:'sort', 2:'count', 3:'facet', 4:'page'}"
               values="{
                 0:arguments.underlyingQuery.q,
                 1:arguments.underlyingQuery.sort,
                 2:arguments.underlyingQuery.count,
                 3:arguments.underlyingQuery.facet,
-                4:arguments.extended,
-                5:'{s:find.pageNumberForResultNumber(
+                4:'{s:find.pageNumberForResultNumber(
                   resultNumber:arguments.underlyingQuery.position,
                   resultsPerPage:settings.paging.perPage
                 )}'

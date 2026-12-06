@@ -1,0 +1,51 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "facet.field": "filterAuthorityRelation_mv",
+            "facet": "on",
+            "facet.mincount": "1",
+            "facet.prefix": "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝",
+            "fq": [
+                "NOT source:(AU OR MM)",
+                "NOT source:(AU OR BE OR MM)"
+            ],
+            "q": "",
+            "rows": "0"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 222
+            },
+            "response": {
+                "numFound": 4096321,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": []
+            },
+            "facet_counts": {
+                "facet_queries": [],
+                "facet_fields": {
+                    "filterAuthorityRelation_mv": [
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Von",
+                        95598,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝An",
+                        89172,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Unter",
+                        1962,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Über",
+                        374
+                    ]
+                },
+                "facet_ranges": [],
+                "facet_intervals": [],
+                "facet_heatmaps": []
+            }
+        }
+    }
+}

@@ -1,0 +1,500 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "h",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 386790,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "BF00034938",
+                        "display": "A:Sokel, Walter H. - [Bestand, Nachlass]",
+                        "displayAddition1": "4 Kästen",
+                        "displayName": "Sokel, Walter H. (1917-2014)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Die Gegenwart <Frankfurt, Main> : eine Halbmonatsschrift. - 4 (1949), Nr.18, Seite 20-21",
+                        "display": "Bücher von heute : [Essay]",
+                        "id": "AK00779063",
+                        "displayName": "H., H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "filterDigital": true,
+                        "display": "Keen gude Quell : [Gedicht]",
+                        "id": "AK00634621",
+                        "website_description_mv": [
+                            "Volltext Jugend Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.jugend-wochenschrift.de/volume/6/4/52"
+                        ],
+                        "displayName": "H., H.",
+                        "displayAddition2": "Volltext Jugend Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: [Jugend <München>] Jugend : Münchner illustrierte Wochenschrift für Kunst und Leben. - 6 (1901), Seite 52"
+                    },
+                    {
+                        "display": "Da muss ick Ihnen 'ne Jeschichte erzählen : [Kurze Geschichten in Berliner Dialekt]",
+                        "id": "AK00634678",
+                        "displayName": "H., H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Das Narrenschiff : Berliner illustrierte Wochenschrift. - 1 (1898), Seite 124; 140; 234; [533]; [609]; [643]"
+                    },
+                    {
+                        "display": "Siesta : [Prosaskizze]",
+                        "id": "AK00634679",
+                        "displayName": "H., H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Das Narrenschiff : Berliner illustrierte Wochenschrift. - 1 (1898), Seite [478]"
+                    },
+                    {
+                        "display": "Proletarier : [Gedicht]",
+                        "id": "AK00634680",
+                        "displayName": "H., H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Das Narrenschiff : Berliner illustrierte Wochenschrift. - 1 (1898), Seite [513]"
+                    },
+                    {
+                        "display": "An C. W. Miller, Newyork : [Gedicht]",
+                        "id": "AK00634681",
+                        "displayName": "H., H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Das Narrenschiff : Berliner illustrierte Wochenschrift. - 1 (1898), Seite [523]"
+                    },
+                    {
+                        "display": "Der Speichellecker : [Glosse]",
+                        "id": "AK00634682",
+                        "displayName": "H., H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Das Narrenschiff : Berliner illustrierte Wochenschrift. - 1 (1898), Seite [524]"
+                    },
+                    {
+                        "display": "Der \"Geheime\" : [Kurzgeschichte]",
+                        "id": "AK00634683",
+                        "displayName": "H., H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Das Narrenschiff : Berliner illustrierte Wochenschrift. - 1 (1898), Seite [549]"
+                    },
+                    {
+                        "display": "Einer unserer vornehmsten Parlamentarier über die Dreyfussache : Ein Interview",
+                        "id": "AK00634684",
+                        "displayName": "H., H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Das Narrenschiff : Berliner illustrierte Wochenschrift. - 1 (1898), Seite [585]"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Dramaturgische Blätter : Monatsschr. für Literatur u. Bühne. - 2 (1948), Seite 328-330",
+                        "display": "Die Quadratur des Plagiats : [Zum Fall Paul E.H. Lüth, dessen Bücher: \"Die japanische Philosophie\" und \"Literatur als Geschichte\" als Plagiate von C.G. Jung und Alfred Soergel -Dichtung und Dichter der Zeit - entlarvt wurden]",
+                        "id": "AK00637465",
+                        "displayName": "H., H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Die Gegenwart <Frankfurt, Main> : eine Halbmonatsschrift. - 5 (1950), Nr.4, Seite 22",
+                        "display": "Lieber Freund ... [Zu Ernst von Schenck, Briefe der Freunde. Das Zeitalter Goethes im Spiegel der Freundschaft. Stuttgart um 1949.] : [Rezension]",
+                        "id": "AK01090551",
+                        "displayName": "H., H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: [Euphorion <Heidelberg>] Euphorion : Zeitschrift für Literaturgeschichte. - 4 (1897), Seite 548",
+                        "display": "Zur Geschichte der Tellsage",
+                        "id": "AK00282011",
+                        "displayName": "H., H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Frankfurter Hefte : Zeitschr. für Kultur u. Politik. - 11 (1956), Seite 513-515",
+                        "display": "Jugendbücher - und eine Biographie? [Sammelbesprechung prämierter Kinder- und Jugendbücher.] : [Rezension]",
+                        "id": "AK00453663",
+                        "displayName": "H., H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Die Literatur : Monatsschrift für Literaturfreunde. - 39 (1936-37), Seite 172-174",
+                        "display": "Verfilmte Bühnenwerke",
+                        "id": "AK00460178",
+                        "displayName": "H. H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Eine \"Ehe\" : [Kurzgeschichte]",
+                        "id": "AK01172287",
+                        "displayName": "H., H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Das Narrenschiff : Berliner illustrierte Wochenschrift. - 1 (1898), Seite [557]"
+                    },
+                    {
+                        "display": "\"Rund um Berlin\" : [Gedicht]",
+                        "id": "AK01172288",
+                        "displayName": "H., H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Das Narrenschiff : Berliner illustrierte Wochenschrift. - 1 (1898), Seite [531]"
+                    },
+                    {
+                        "display": "Zwischen den Wirklichkeiten : 5 Versuche, aus dem Leben ein Exempel zu mache. [Sammelbesprechung]",
+                        "id": "AK01172712",
+                        "displayName": "H., H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Eckart : Blätter für evangelische Geisteskultur. - 9 (1933), Seite 117-125"
+                    },
+                    {
+                        "display": "Löwenherz. [Zu Marie Baum, Leuchtende Spur. Ein Lebensbild Ricarda Huchs mit Briefen der Dichterin ... Tübingen um 1950.] : [Rezension]",
+                        "id": "AK01170361",
+                        "displayName": "H., H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Die Gegenwart <Frankfurt, Main> : eine Halbmonatsschrift. - 5 (1950), Nr.18, Seite 21-22"
+                    },
+                    {
+                        "displayAddition1": "Aarau, Thun : Christen, 1841 - XVI, 480 Seiten",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Schweizerischer Briefsteller für alle Fälle im gewöhnlichen Leben : nebst Mustern zu zweckmäßiger Abfassung schriftlicher Aufsätze und einem Titularbuche - 7., verm. und verb. Aufl.",
+                        "id": "AK00393135",
+                        "displayName": "Meili, H. H.",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Die literarische Welt : unabhängiges Organ für das deutsche Schrifttum. - 3 (1927),Nr.5, Seite 2",
+                        "display": "Schafft literarische Attachéposten",
+                        "id": "AK00639612",
+                        "displayName": "H. F.-H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Thema : Zeitschrift für die Einheit der Kultur. - 1949, H.4, Seite 44-45",
+                        "display": "Neuer Beginn der Gesellschaft der Bücherfreunde zu Hamburg",
+                        "id": "AK01061774",
+                        "displayName": "H., H. G.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Berlin : Hochroth Verl., 1.2010 - Nr. 9 ; damit Erscheinen eingestellt.",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Hochroth",
+                        "id": "AK01257998",
+                        "displayName": "G. H. H. (1961-)",
+                        "filterMedium_mv": [
+                            "Zeitschrift"
+                        ],
+                        "usageRestrictionNote": "Bitte wählen Sie über den Reiter 'Details' ein Heft oder einen Band aus (über den Link Enthaltene Bände und Hefte).",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Wirkendes Wort : deutsche Sprache und Literatur in Forschung und Lehre. - 26 (1976), Seite 1-3",
+                        "display": "Über Basel in die Bundesrepublik : Anmerkungen zum 5. Kongress der Internationalen Vereinigung für germanische Sprach- und Literaturwissenschaft in Cambridge vom 4. bis 9. August 1975",
+                        "id": "AK00436266",
+                        "displayName": "Raekel, H. H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Neophilologus : an international journal of modern and mediaeval language and literature. - 63 (1979), Seite 161-172",
+                        "display": "Semantisch-pragmatische Kategorien als linguistische Hilfen bei der Textanalyse",
+                        "id": "AK00443634",
+                        "displayName": "Westheide, H. H.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    }
+                ]
+            },
+            "highlighting": {
+                "BF00034938": {
+                    "display": [
+                        "A:Sokel, Walter \\ueeeeH\\ueeef. - [Bestand, Nachlass]"
+                    ],
+                    "displayName": [
+                        "Sokel, Walter \\ueeeeH\\ueeef. (1917-2014)"
+                    ]
+                },
+                "AK00779063": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK00634621": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK00634678": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK00634679": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK00634680": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK00634681": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK00634682": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK00634683": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK00634684": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK00637465": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK01090551": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK00282011": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK00453663": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK00460178": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef. \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK01172287": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK01172288": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK01172712": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK01170361": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK00393135": {
+                    "displayName": [
+                        "Meili, \\ueeeeH\\ueeef. \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK00639612": {
+                    "displayName": [
+                        "\\ueeeeH\\ueeef. F.-\\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK01061774": {
+                    "displayAddition1": [
+                        "Erschienen in: Thema : Zeitschrift für die Einheit der Kultur. - 1949, \\ueeeeH\\ueeef.4, Seite 44-45"
+                    ],
+                    "displayName": [
+                        "\\ueeeeH\\ueeef., \\ueeeeH\\ueeef. G."
+                    ]
+                },
+                "AK01257998": {
+                    "displayName": [
+                        "G. \\ueeeeH\\ueeef. \\ueeeeH\\ueeef. (1961-)"
+                    ]
+                },
+                "AK00436266": {
+                    "displayName": [
+                        "Raekel, \\ueeeeH\\ueeef. \\ueeeeH\\ueeef."
+                    ]
+                },
+                "AK00443634": {
+                    "displayName": [
+                        "Westheide, \\ueeeeH\\ueeef. \\ueeeeH\\ueeef."
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -28,8 +28,10 @@ namespace Dla\Find\Service;
  * ************************************************************* */
 
 use Dla\DlaOpacNg\Service\SolrConnection;
+use Dla\DlaOpacNg\ViewHelpers\FacetTilesViewHelper;
 use Solarium\Client;
 use Solarium\Exception\HttpException;
+use Solarium\QueryType\Select\Query\FilterQuery;
 use Solarium\QueryType\Select\Query\Query;
 use Dla\Find\Utility\FrontendUtility;
 use Dla\Find\Utility\LoggerUtility;
@@ -43,6 +45,21 @@ use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
  */
 class SolrServiceProvider extends AbstractServiceProvider
 {
+    /** Fragment der Instant Search: nur Trefferliste (ohne Facetten) */
+    public const FRAGMENT_RESULTS = 'results';
+
+    /** Fragment der Instant Search: nur Facetten und Relevante Namen und Werke (ohne Treffer) */
+    public const FRAGMENT_FACETS = 'facets';
+
+    /**
+     * Solr-Handler für Trefferlisten (solrconfig.xml in dla-opac-transform): Relevanzranking (qf, boost) ist dort fest
+     * vorgegeben, Feldsyntax im Suchtext abgeschaltet. TYPO3 übergibt nur den Suchtext als q, alles andere als fq.
+     */
+    public const SEARCH_HANDLER = 'instant';
+
+    /** Namen und Werke im Suchtext alter Links (frühere Auswahl über jquery.tokeninput.js, siehe SearchController) */
+    private const ENTITY_TOKEN_PATTERN = '/(?<![\\w:])searchEntity_id_mv:(\\w+)/';
+
     protected ?string $action = null;
 
     protected array $configuration = [];
@@ -55,8 +72,9 @@ class SolrServiceProvider extends AbstractServiceProvider
 
     public function connect()
     {
+        // Ohne Ping vorab: Er kostete bei jeder Suche eine zusätzliche Solr-Anfrage. Ist Solr nicht erreichbar,
+        // fangen getDefaultQuery() und getDocumentById() den Fehler ab.
         $this->setConnection(GeneralUtility::makeInstance(SolrConnection::class)->getClient());
-        $this->testConnection();
     }
 
     public function getConfiguration(): array
@@ -93,6 +111,18 @@ class SolrServiceProvider extends AbstractServiceProvider
         ];
     }
 
+    /**
+     * Ist Solr nicht erreichbar oder überlastet (Verbindungsfehler, Timeout, Serverfehler)? false bei einer
+     * ungültigen Suchanfrage (HTTP 400), die Solr selbst abgelehnt hat.
+     *
+     * Der Code der HttpException ist bei Verbindungsfehlern die cURL-Fehlernummer (z.B. 7 keine Verbindung,
+     * 28 Timeout), sonst der HTTP-Status der Solr-Antwort.
+     */
+    public static function isUnavailableError(\Throwable $exception): bool
+    {
+        return !$exception instanceof HttpException || 400 !== $exception->getCode();
+    }
+
     public function getDocumentById(string $id): array
     {
         $arguments = $this->getRequestArguments();
@@ -125,43 +155,6 @@ class SolrServiceProvider extends AbstractServiceProvider
         }
 
         return $assignments;
-    }
-
-    /**
-     * Returns whether extended search should be used or not.
-     *
-     * @return bool
-     */
-    public function isExtendedSearch()
-    {
-        $result = false;
-
-        if (array_key_exists('extended', $this->requestArguments)) {
-            // Show extended search when told so by the »extended« argument.
-            $result = ((bool) $this->requestArguments['extended']);
-        } elseif (array_key_exists('q', $this->requestArguments)) {
-            foreach ($this->settings['queryFields'] as $fieldInfo) {
-                if (isset($fieldInfo['extended'])
-                    && array_key_exists($fieldInfo['id'], $this->requestArguments['q'])
-                    && $this->requestArguments['q'][$fieldInfo['id']]
-                ) {
-                    // Check if the request argument is an array itself (appies to field type "Range")
-                    if (is_array($this->requestArguments['q'][$fieldInfo['id']])) {
-                        foreach ($this->requestArguments['q'][$fieldInfo['id']] as $key => $value) {
-                            if ('' !== $value) {
-                                $result = true;
-                                break;
-                            }
-                        }
-                    } else {
-                        $result = true;
-                        break;
-                    }
-                }
-            }
-        }
-
-        return $result;
     }
 
     /**
@@ -209,31 +202,6 @@ class SolrServiceProvider extends AbstractServiceProvider
     {
         $this->setConfigurationValue('counterStart', $this->counterStart());
         $this->setConfigurationValue('counterEnd', $this->counterEnd());
-    }
-
-    /**
-     * @param array $arguments
-     */
-    public function suggestQuery($arguments): array
-    {
-        $query = $this->getConnection()->createSuggester();
-        $results = [];
-        if (array_key_exists('q', $arguments)) {
-            $query->setQuery($arguments['q']);
-            if ($arguments['dictionary']) {
-                $query->setDictionary($arguments['dictionary']);
-            }
-
-            $this->addFacetFilters($arguments);
-            $solrResults = $this->getConnection()->execute($query)->getResults();
-            foreach ($solrResults as $suggestions) {
-                $results = array_merge($results, $suggestions->getSuggestions());
-            }
-        } else {
-            // TODO: Error message in JSON?
-        }
-
-        return $results;
     }
 
     protected function addEDisMax(): void
@@ -305,6 +273,8 @@ class SolrServiceProvider extends AbstractServiceProvider
                                 $facetQuery = str_replace('"%s"', $concatFacetTerm, $facetInfo['config']['query']);
                                 $this->query->createFilterQuery($queryInfo)->setQuery($facetQuery);
                             } else {
+                                // Filter erst mit dem letzten Wert (alle oder-verknüpft), aktiv sind aber alle Werte
+                                $activeFacetsForTemplate[$facetID][$facetTerm] = $facetInfo;
                                 continue;
                             }
 
@@ -329,8 +299,8 @@ class SolrServiceProvider extends AbstractServiceProvider
      */
     protected function addFacetQueries(): void
     {
+        // Basis für die Abfrage des ältesten Datums (Beginn der Zeitleiste), bevor die Facetten hinzukommen
         $statsquery = clone $this->query;
-        $statsquery->setStart(0)->setRows(0);
 
         $facetConfiguration = $this->settings['facets'];
 
@@ -346,6 +316,12 @@ class SolrServiceProvider extends AbstractServiceProvider
                         // start with defaults and overwrite with specific facet configuration
                         $facet = array_merge($this->settings['facetDefaults'], $facet);
                         $facetConfiguration[$key] = $facet;
+
+                        // Facetten nur zum Filtern (filterOnly = 1): Die Konfiguration bleibt für Filter und aktive
+                        // Facetten erhalten, Solr zählt die Werte aber nicht (spart bei großen Treffermengen Zeit)
+                        if (1 === (int)($facet['filterOnly'] ?? 0)) {
+                            continue;
+                        }
 
                         $queryForFacet = null;
                         if (array_key_exists('facetQuery', $facet)) {
@@ -377,16 +353,7 @@ class SolrServiceProvider extends AbstractServiceProvider
                                         $statsField = $facet['statsfield'];
 
                                         try {
-                                            $stats = $statsquery->getStats();
-                                            $stats->createField($statsField);
-
-                                            $resultset = $this->connection->select($statsquery);
-
-                                            $statsResult = $resultset->getStats();
-                                            $minValue = $statsResult->getResult($statsField)->getMin();
-                                            #seems not be used
-                                            #$maxValue = $statsResult->getResult($statsField)->getMax();
-
+                                            $minValue = $this->getMinimumValue($statsquery, $statsField);
                                         } catch (HttpException $exception) {
                                             // preset to year 0, if stats query faild
                                             $minValue = '0000-01-01';
@@ -416,6 +383,10 @@ class SolrServiceProvider extends AbstractServiceProvider
                                 ->setMinCount($facet['fetchMinimum'])
                                 ->setLimit($facet['fetchMaximum'])
                                 ->setSort($facet['sortOrder']);
+                            // nur Werte mit diesem Anfang, z.B. Normdaten einer Art (PE, KS, AK) in searchEntity_id_mv
+                            if ('' !== (string)($facet['prefix'] ?? '')) {
+                                $queryForFacet->setPrefix((string)$facet['prefix']);
+                            }
                         }
 
                         if (isset($facet['excludeOwnFilter']) && 1 == $facet['excludeOwnFilter']) {
@@ -425,6 +396,8 @@ class SolrServiceProvider extends AbstractServiceProvider
                         if (isset($facet['showmissing']) && 1 === intval($facet['showmissing'])) {
                             $queryForFacet->setMissing(true);
                         }
+
+                        $this->addTileCountQueries($facetID, $facet);
                     }
 
                     if (isset($facet['showMissing']) && 1 === intval($facet['showMissing'])) {
@@ -443,6 +416,28 @@ class SolrServiceProvider extends AbstractServiceProvider
         }
 
         $this->setConfigurationValue('facets', $facetConfiguration);
+    }
+
+    /**
+     * Kleinster Wert eines (mehrwertigen) Datumsfelds in der Treffermenge, für den Beginn der Zeitleiste.
+     *
+     * Per Sortierung des ersten Treffers statt mit der Stats-Komponente: Solr muss dann nicht alle Werte
+     * auswerten, bei großen Treffermengen etwa dreimal schneller (Solr 10, *:* 433 -> 178 ms, Marbach
+     * 133 -> 47 ms). Treffer ohne Wert werden wie bei Stats ignoriert.
+     */
+    protected function getMinimumValue(Query $baseQuery, string $field): ?string
+    {
+        $query = clone $baseQuery;
+        $query->removeComponent(Query::COMPONENT_HIGHLIGHTING);
+        $query->removeComponent(Query::COMPONENT_FACETSET);
+        $query->setStart(0)->setRows(1)->setFields([$field])->clearSorts()
+            ->addSort('field(' . $field . ',min)', Query::SORT_ASC);
+        $query->createFilterQuery('minimumValueExists')->setQuery($field . ':[* TO *]');
+
+        $document = $this->connection->select($query)->getDocuments()[0] ?? null;
+        $values = $document !== null ? (array)($document->getFields()[$field] ?? []) : [];
+
+        return [] === $values ? null : (string)min($values);
     }
 
     /**
@@ -489,91 +484,7 @@ class SolrServiceProvider extends AbstractServiceProvider
         if ($highlightConfig && $highlightConfig['fields'] && count($highlightConfig['fields']) > 0) {
             $highlight = $this->query->getHighlighting();
 
-            // Configure highlight queries.
-            if (isset($highlightConfig['query'])) {
-                $queryWords = [];
-                if (!empty($highlightConfig['useQueryTerms']) && array_key_exists('q', $arguments) && is_array($arguments['q'])) {
-                    $queryParameters = $arguments['q'];
-                    foreach ($this->settings['queryFields'] as $fieldInfo) {
-                        $fieldID = $fieldInfo['id'] ?? null;
-                        if (!$fieldID || !array_key_exists($fieldID, $queryParameters)) {
-                            continue;
-                        }
-
-                        $queryArguments = $queryParameters[$fieldID];
-                        $hasValue = is_array($queryArguments) ? [] !== array_filter($queryArguments) : '' !== trim((string) $queryArguments);
-                        if (!$hasValue) {
-                            continue;
-                        }
-
-                            $queryTerms = null;
-                            if (is_array($queryArguments) && array_key_exists(
-                                'alternate',
-                                $queryArguments
-                            ) && array_key_exists('queryAlternate', $fieldInfo)
-                            ) {
-                                if (array_key_exists('term', $queryArguments)) {
-                                    $queryTerms = $queryArguments['term'];
-                                }
-                            } else {
-                                $queryTerms = $queryArguments;
-                            }
-
-                            if (!is_array($queryTerms)) {
-                                $queryTerms = [$queryTerms];
-                            }
-
-                            foreach ($queryTerms as $queryTerm) {
-                                if (empty($fieldInfo['noescape'])) {
-                                    if (!empty($fieldInfo['phrase'])) {
-                                        $queryTerm = $this->query->getHelper()->escapePhrase($queryTerm);
-                                    } else {
-                                        $queryTerm = $this->query->getHelper()->escapeTerm($queryTerm);
-                                    }
-                                } elseif (2 === (int) $fieldInfo['noescape']) {
-                                    $chars = explode(',', $fieldInfo['escapechar']);
-                                    foreach ($chars as $char) {
-                                        $queryTerm = str_replace($char, '\\'.$char, $queryTerm);
-                                    }
-
-                                    if (!empty($fieldInfo['replaceAfterEscape'])) {
-                                        foreach ($fieldInfo['replaceAfterEscape'] as $values) {
-                                            foreach ($values as $find => $replace) {
-                                                if ('boost' === $find) {
-                                                    continue;
-                                                }
-                                                $queryTerm = str_replace($find, $replace, $queryTerm);
-                                            }
-                                        }
-                                    }
-                                }
-
-                                $queryWords[] = $queryTerm;
-                            }
-                    }
-                }
-
-                $queryWords = array_filter($queryWords);
-
-                if (!empty($highlightConfig['useFacetTerms'])) {
-                    foreach ($this->getActiveFacets($arguments) as $facets) {
-                        foreach (array_keys($facets) as $facetTerm) {
-                            $queryWords[] = $this->query->getHelper()->escapePhrase($facetTerm);
-                        }
-                    }
-                }
-
-                $queryComponents = [];
-                foreach ($queryWords as $queryWord) {
-                    $queryComponents[] = '('.sprintf($highlightConfig['query'], $queryWord).')';
-                }
-
-                $queryString = implode(' OR ', $queryComponents);
-                if ('' !== $queryString) {
-                    $highlight->setQuery($queryString);
-                }
-            }
-
+            // Hervorgehoben werden die Wörter des Suchtexts (q des Handlers /instant, ohne eigene hl.q).
             // Configure highlight fields.
             $highlight->addFields(implode(',', $highlightConfig['fields']));
 
@@ -785,21 +696,55 @@ class SolrServiceProvider extends AbstractServiceProvider
             }
         }
 
-        $queryComponents = $this->queryComponentsForQueryParameters($queryParameters);
-        $queryString = implode(' '.Query::QUERY_OPERATOR_AND.' ', $queryComponents);
+        // Handler /instant: Suchtext des Suchschlitzes als q, ausgewählte Namen und Werke sowie alle übrigen Suchfelder
+        // (z.B. Verknüpfungen der Detailansicht wie detail_werke_all) als fq, die Lucene-Syntax dort bleibt gültig.
+        $this->query->setHandler(self::SEARCH_HANDLER);
+        $mainFieldID = (string)($this->settings['queryFields'][0]['id'] ?? 'default');
+        [$searchText, $entityIDs] = self::splitSearchText(
+            is_string($queryParameters[$mainFieldID] ?? null) ? $queryParameters[$mainFieldID] : ''
+        );
+        $filterParameters = array_diff_key($queryParameters, [$mainFieldID => true]);
+        $filterComponents = [] !== $filterParameters ? $this->queryComponentsForQueryParameters($filterParameters) : [];
+        foreach ($entityIDs as $entityID) {
+            $filterComponents['entity-'.$entityID] = 'searchEntity_id_mv:'.$this->query->getHelper()->escapeTerm($entityID);
+        }
+        foreach ($filterComponents as $key => $filterComponent) {
+            $this->query->createFilterQuery('query-'.$key)->setQuery($filterComponent);
+        }
 
-        $this->query->setQuery($queryString);
+        $this->query->setQuery($searchText);
 
         $this->setConfigurationValue('query', $queryParameters);
-        $this->setConfigurationValue('queryString', $queryString);
-
-        $this->setFields($arguments);
-        $this->setRange($arguments);
-        $this->setSortOrder($arguments);
-
-        $this->addHighlighting($arguments);
         $this->setConfigurationValue('activeFacets', $this->addFacetFilters($arguments));
-        $this->addFacetQueries();
+
+        // Für Unterabfragen mit denselben Treffern (Decisiontree-Facetten): Suchtext und alle Filter der Trefferliste
+        // (Suchfelder, ausgewählte Namen und Werke, Facetten) einzeln als fq, siehe Ajax/Decisiontree
+        $queryFilters = array_values(array_filter(array_map(
+            static fn (FilterQuery $filterQuery): string => (string)$filterQuery->getQuery(),
+            $this->query->getFilterQueries()
+        ), static fn (string $filter): bool => trim($filter) !== ''));
+        $this->setConfigurationValue('queryString', $searchText);
+        $this->setConfigurationValue('queryFilters', $queryFilters);
+        $this->setConfigurationValue(
+            'queryFilterParameters',
+            http_build_query(['filter' => $queryFilters], '', '&', PHP_QUERY_RFC3986)
+        );
+
+        // Fragmente der Instant Search (settings.fragment, siehe Seitentypen in setup.ts): Die Trefferliste
+        // kommt ohne Facetten, die Facetten ohne Treffer, damit die Trefferliste nicht auf das Zählen wartet.
+        $fragment = (string)($this->settings['fragment'] ?? '');
+        if (self::FRAGMENT_FACETS === $fragment) {
+            $this->query->setFields(['id']);
+            $this->query->setStart(0)->setRows(0);
+        } else {
+            $this->setFields($arguments);
+            $this->setRange($arguments);
+            $this->setSortOrder($arguments);
+            $this->addHighlighting($arguments);
+        }
+        if (self::FRAGMENT_RESULTS !== $fragment) {
+            $this->addFacetQueries();
+        }
     }
 
     /**
@@ -1011,6 +956,7 @@ class SolrServiceProvider extends AbstractServiceProvider
                     'exception' => LoggerUtility::exceptionToArray($httpException),
                 ]
             );
+            $assignments['error'] = ['solr' => $httpException];
         }
 
         return $assignments;
@@ -1048,9 +994,27 @@ class SolrServiceProvider extends AbstractServiceProvider
                     'exception' => LoggerUtility::exceptionToArray($httpException),
                 ]
             );
+            $assignments['error'] = ['solr' => $httpException];
         }
 
         return $assignments;
+    }
+
+    /**
+     * Zerlegt die Eingabe im Suchschlitz in den Suchtext (q des Handlers /instant) und die IDs der ausgewählten
+     * Namen und Werke (fq). Am Ende stehende Operatoren (während der Eingabe von »Kafka OR …«) entfallen, sonst
+     * sucht edismax nach dem Wort »OR«.
+     *
+     * @return array{0: string, 1: list<string>}
+     */
+    public static function splitSearchText(string $input): array
+    {
+        preg_match_all(self::ENTITY_TOKEN_PATTERN, $input, $matches);
+        $searchText = (string)preg_replace(self::ENTITY_TOKEN_PATTERN, ' ', $input);
+        $searchText = (string)preg_replace('/(?:\\s+(?:AND|OR|NOT|&&|\\|\\|))+\\s*$/u', '', ' '.$searchText);
+        $searchText = trim((string)preg_replace('/\\s+/u', ' ', $searchText));
+
+        return [$searchText, array_values(array_unique($matches[1]))];
     }
 
     /**
@@ -1304,6 +1268,37 @@ class SolrServiceProvider extends AbstractServiceProvider
     }
 
     /**
+     * Kacheln mit mehreren Werten (z.B. Audio & Video, facets.<n>.tiles in setup.ts): Trefferzahl von Solr zählen
+     * lassen (facet.query <id>-tiles, je Kachel oder-verknüpft). Die Summe der einzelnen Werte zählte Datensätze mit
+     * mehreren dieser Werte doppelt. Kostet je Anfrage nur wenige Millisekunden, die Menge je Kachel liegt im
+     * filterCache. Auswertung in FacetTilesViewHelper.
+     */
+    protected function addTileCountQueries(string $facetID, array $facet): void
+    {
+        $template = (string)($facet['query'] ?? '');
+        if (!is_array($facet['tiles'] ?? null) || !str_contains($template, '%s')) {
+            return;
+        }
+
+        $multiQuery = null;
+        foreach ($facet['tiles'] as $tileKey => $tile) {
+            $terms = is_array($tile) ? FacetTilesViewHelper::terms($tile) : [];
+            if (count($terms) < 2) {
+                continue;
+            }
+            $multiQuery ??= $this->query->getFacetSet()->createFacetMultiQuery($facetID . FacetTilesViewHelper::COUNTS_SUFFIX);
+            $multiQuery->createQuery(FacetTilesViewHelper::countKey($facetID, (string)$tileKey), implode(' OR ', array_map(
+                static fn (string $term): string => str_replace('%s', $term, $template),
+                $terms
+            )));
+        }
+
+        if ($multiQuery !== null && 1 === (int)($facet['excludeOwnFilter'] ?? 0)) {
+            $multiQuery->addExclude($this->tagForFacet($facetID));
+        }
+    }
+
+    /**
      * Returns the facet/filter key for the given $facetID.
      */
     protected function tagForFacet(string $facetID): string
@@ -1320,12 +1315,6 @@ class SolrServiceProvider extends AbstractServiceProvider
             $defaultQueryOperator = $this->settings['defaultQueryOperator'];
             $this->query->setQueryDefaultOperator($defaultQueryOperator);
         }
-    }
-
-    private function testConnection(): void
-    {
-        $ping = $this->connection->createPing();
-        $this->connection->ping($ping);
     }
 
 //    /*

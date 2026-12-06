@@ -1,3 +1,4 @@
+{namespace s=Dla\Find\ViewHelpers}
 <f:comment>
     Standard elements to insert on all pages:
     * include CSS files
@@ -6,13 +7,18 @@
 </f:comment>
 <f:render partial="Page/CSS" arguments="{_all}"/>
 <f:render partial="Page/JavaScript" arguments="{_all}"/>
+<f:comment>
+    Fehlermeldungen der Suche unabhängig vom Suchformular (auch mit settings.searchOnly und auf Detailseiten).
+    Die Instant Search ersetzt den Inhalt mit der Region "error" des Treffer-Fragments.
+</f:comment>
+<div data-instant-target="error"><f:render partial="Form/QueryError.html" arguments="{_all}"/></div>
 <f:if condition="{settings.searchOnly}">
     <f:then>
         <form method="get"
               action="{f:uri.action(pageUid: settings.listPageId, action: 'index', controller: 'Search', extensionName: 'Find', pluginName: 'Find', section: settings.jumpToID)}"
-              class="searchForm {f:if(condition:config.extendedSearch, then:'search-extended', else:'search-simple')}">
+              class="searchForm search-simple">
 
-            <div class="ctg-hd-search-form {f:if(condition: '{arguments.extended}==1', then: 'hidden')}">
+            <div class="ctg-hd-search-form">
                 <div class="ctg-search-autocomplete">
 
 
@@ -26,10 +32,7 @@
                     </f:alias>
                 </div>
                 <div class="ctg-search-autocomplete-button">
-                    <button type="submit">
-                        <span class="icon bel-lupe"></span>
-                        <f:translate key='Jetzt suchen' extensionName='dla_opac_ng'/>
-                    </button>
+                    <button type="submit" title="{f:translate(key:'search.submit', extensionName:'dla_opac_ng')}" aria-label="{f:translate(key:'search.submit', extensionName:'dla_opac_ng')}"><span class="icon bel-lupe" aria-hidden="true"></span></button>
                 </div>
             </div>
 

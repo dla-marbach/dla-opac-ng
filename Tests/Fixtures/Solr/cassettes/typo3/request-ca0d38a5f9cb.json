@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "port",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "text": {
+                    "port": {
+                        "numFound": 5,
+                        "suggestions": [
+                            {
+                                "term": "porträt",
+                                "weight": 3395563542929452,
+                                "payload": ""
+                            },
+                            {
+                                "term": "portrait",
+                                "weight": 1763957153031959,
+                                "payload": ""
+                            },
+                            {
+                                "term": "porträts",
+                                "weight": 641674499242470,
+                                "payload": ""
+                            },
+                            {
+                                "term": "portraits",
+                                "weight": 252826661713638,
+                                "payload": ""
+                            },
+                            {
+                                "term": "portug",
+                                "weight": 120907711835727,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}
