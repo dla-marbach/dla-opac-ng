@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "benn an ilse benn",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "text": {
+                    "benn an ilse benn": {
+                        "numFound": 5,
+                        "suggestions": [
+                            {
+                                "term": "ilse benn",
+                                "weight": 7086515158339959,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benno",
+                                "weight": 164849028822883,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benns",
+                                "weight": 8815899445850,
+                                "payload": ""
+                            },
+                            {
+                                "term": "bennett",
+                                "weight": 1879251292532,
+                                "payload": ""
+                            },
+                            {
+                                "term": "benndorf",
+                                "weight": 1395620445189,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

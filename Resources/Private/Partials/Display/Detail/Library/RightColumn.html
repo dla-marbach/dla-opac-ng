@@ -30,7 +30,7 @@
                 <f:if condition="{solrResult.id}!={id}">
                     <f:then>
                         <li>
-                            <f:link.action action="detail" arguments="{id:'{solrResult.id}'}" title="{solrResult.display}" class="internal">
+                            <f:link.action action="detail" arguments="{id:'{solrResult.id}'}" title="{solrResult.display}" class="internal" aria-hidden="true" tabindex="-1">
                                 <span class="icon bel-mag"></span>
                             </f:link.action>
                             <f:link.action action="detail" arguments="{id:'{solrResult.id}'}" title="{solrResult.display}" class="internal">
@@ -51,7 +51,7 @@
                 <f:then>
                     <f:comment><li><a title=""><span class="icon bel-pfeil-u02"></span></a><a title="">weitere 6</a></li></f:comment>
                     <li>
-                        <f:link.action action="index" arguments="{q:{raw: 'creator_id_mv:({urheber_query})'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                        <f:link.action action="index" arguments="{q:{raw: 'creator_id_mv:({urheber_query})'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}" aria-hidden="true" tabindex="-1">
                             <span class="icon bel-lupe"></span>
                         </f:link.action>
                         <f:link.action action="index" arguments="{q:{raw: 'creator_id_mv:({urheber_query})'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}">
@@ -111,7 +111,7 @@
                 <f:if condition="{solrResult.id}!={id}">
                     <f:then>
                         <li>
-                            <f:link.action action="detail" arguments="{id:'{solrResult.id}'}" title="{solrResult.display}" class="internal">
+                            <f:link.action action="detail" arguments="{id:'{solrResult.id}'}" title="{solrResult.display}" class="internal" aria-hidden="true" tabindex="-1">
                                 <span class="icon bel-mag"></span>
                             </f:link.action>
                             <f:link.action action="detail" arguments="{id:'{solrResult.id}'}" title="{solrResult.display}" class="internal">
@@ -131,7 +131,7 @@
                 <f:then>
                     <f:comment><li><a title=""><span class="icon bel-pfeil-u02"></span></a><a title="">weitere 6</a></li></f:comment>
                     <li>
-                        <f:link.action action="index" arguments="{q:{raw: 'classification_id_mv:({classification_id_mv_query})'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                        <f:link.action action="index" arguments="{q:{raw: 'classification_id_mv:({classification_id_mv_query})'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}" aria-hidden="true" tabindex="-1">
                             <span class="icon bel-lupe"></span>
                         </f:link.action>
                         <f:link.action action="index" arguments="{q:{raw: 'classification_id_mv:({classification_id_mv_query})'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}">

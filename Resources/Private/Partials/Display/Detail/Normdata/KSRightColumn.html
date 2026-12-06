@@ -33,7 +33,7 @@
         <h3><a title="schließen" class="button-close"><span class="icon bel-pfeil-o01"></span></a><f:translate key="detail.document_link" extensionName="dla_opac_ng"/></h3>
         <ul>
             <li>
-                <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}" aria-hidden="true" tabindex="-1">
                     <span class="icon bel-idkarte"></span>
                 </f:link.action>
                 <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
@@ -54,14 +54,14 @@
         <f:if condition="{linkWikidataWebsite_mv}">
             <f:for each="{linkWikidataWebsite_mv}" as="item" key="key" iteration="iterator">
                 <li>
-                    <a href="{item}" target="_blank"><span class="icon bel-link03"></span></a>
+                    <a href="{item}" target="_blank" aria-hidden="true" tabindex="-1"><span class="icon bel-link03"></span></a>
                     <a href="{item}" target="_blank">Webseite</a>
                 </li>
             </f:for>
         </f:if>
         <f:if condition="{linkWikipedia}">
             <li>
-                <a href="https://de.wikipedia.org/wiki/{linkWikipedia}" target="_blank"><span class="icon bel-link03"></span></a>
+                <a href="https://de.wikipedia.org/wiki/{linkWikipedia}" target="_blank" aria-hidden="true" tabindex="-1"><span class="icon bel-link03"></span></a>
                 <a href="https://de.wikipedia.org/wiki/{linkWikipedia}" target="_blank">Wikipedia</a>
             </li>
         </f:if>
@@ -70,7 +70,7 @@
         <f:for each="{gnd_id_mv}" as="item" key="key" iteration="iterator">
             <f:if condition="{item}">
                 <li>
-                    <a href="http://d-nb.info/gnd/{item}" target="_blank">
+                    <a href="http://d-nb.info/gnd/{item}" target="_blank" aria-hidden="true" tabindex="-1">
                         <span class="icon bel-link03"></span>
                     </a>
                     <a href="http://d-nb.info/gnd/{item}" target="_blank">
@@ -82,7 +82,7 @@
 
         <f:if condition="{linkWikidata}">
             <li>
-                <a href="https://www.wikidata.org/wiki/{linkWikidata}" target="_blank"><span class="icon bel-link03"></span></a>
+                <a href="https://www.wikidata.org/wiki/{linkWikidata}" target="_blank" aria-hidden="true" tabindex="-1"><span class="icon bel-link03"></span></a>
                 <a href="https://www.wikidata.org/wiki/{linkWikidata}" target="_blank">Wikidata</a>
             </li>
         </f:if>
@@ -120,7 +120,7 @@
             <f:if condition="{solrResult.id}!={id}">
                 <f:then>
                     <li>
-                        <f:link.action action="detail" arguments="{id:'{solrResult.id}'}" title="{solrResult.display}" class="internal">
+                        <f:link.action action="detail" arguments="{id:'{solrResult.id}'}" title="{solrResult.display}" class="internal" aria-hidden="true" tabindex="-1">
                             <span class="icon bel-mag"></span>
                         </f:link.action>
                         <f:link.action action="detail" arguments="{id:'{solrResult.id}'}" title="{solrResult.display}" class="internal">
@@ -140,7 +140,7 @@
             <f:then>
                 <f:comment><li><a title=""><span class="icon bel-pfeil-u02"></span></a><a title="">weitere 6</a></li></f:comment>
                 <li>
-                    <f:link.action action="index" arguments="{q:{raw: 'personBy_id_mv:({person_query}) AND personBy_role_mv:(Urheber/in) AND filterType_mv:(Bilder und Objekte)'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                    <f:link.action action="index" arguments="{q:{raw: 'personBy_id_mv:({person_query}) AND personBy_role_mv:(Urheber/in) AND filterType_mv:(Bilder und Objekte)'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}" aria-hidden="true" tabindex="-1">
                         <span class="icon bel-lupe"></span>
                     </f:link.action>
                     <f:link.action action="index" arguments="{q:{raw: 'personBy_id_mv:({person_query}) AND personBy_role_mv:(Urheber/in) AND filterType_mv:(Bilder und Objekte)'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}">
@@ -186,7 +186,7 @@
             <f:if condition="{solrResult.id}!={id}">
                 <f:then>
                     <li>
-                        <f:link.action action="detail" arguments="{id:'{solrResult.id}'}" title="{solrResult.display}" class="internal">
+                        <f:link.action action="detail" arguments="{id:'{solrResult.id}'}" title="{solrResult.display}" class="internal" aria-hidden="true" tabindex="-1">
                             <span class="icon bel-mag"></span>
                         </f:link.action>
                         <f:link.action action="detail" arguments="{id:'{solrResult.id}'}" title="{solrResult.display}" class="internal">
@@ -206,7 +206,7 @@
             <f:then>
                 <f:comment><li><a title=""><span class="icon bel-pfeil-u02"></span></a><a title="">weitere 6</a></li></f:comment>
                 <li>
-                    <f:link.action action="index" arguments="{q:{raw: '(personBy_id_mv:{personBy_id_mv_query} OR corporationAbout_id_mv:{personBy_id_mv_query} OR subjectLocation_id_mv:({personBy_id_mv_query}) OR work_id_mv:({personBy_id_mv_query})) AND filterType_mv:(Bilder und Objekte)'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                    <f:link.action action="index" arguments="{q:{raw: '(personBy_id_mv:{personBy_id_mv_query} OR corporationAbout_id_mv:{personBy_id_mv_query} OR subjectLocation_id_mv:({personBy_id_mv_query}) OR work_id_mv:({personBy_id_mv_query})) AND filterType_mv:(Bilder und Objekte)'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}" aria-hidden="true" tabindex="-1">
                         <span class="icon bel-lupe"></span>
                     </f:link.action>
                     <f:link.action action="index" arguments="{q:{raw: '(personBy_id_mv:{personBy_id_mv_query} OR corporationAbout_id_mv:{personBy_id_mv_query} OR subjectLocation_id_mv:({personBy_id_mv_query}) OR work_id_mv:({personBy_id_mv_query})) AND filterType_mv:(Bilder und Objekte)'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}">

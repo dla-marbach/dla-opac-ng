@@ -14,8 +14,19 @@ return [
                 'typo3/cms-frontend/site-resolver',
             ],
         ],
-        'Dla/dla_opac_ng/ajax/getentity' => [
-            'target' => \Dla\DlaOpacNg\Ajax\GetEntity::class,
+        // Fragmente der Instant Search: Seitentyp aus den Query-Argumenten für Links entfernen
+        'Dla/dla_opac_ng/instant-fragment' => [
+            'target' => \Dla\DlaOpacNg\Middleware\InstantFragmentMiddleware::class,
+            'after' => [
+                'typo3/cms-frontend/page-argument-validator',
+            ],
+            'before' => [
+                'typo3/cms-frontend/tsfe',
+                'typo3/cms-frontend/prepare-tsfe-rendering',
+            ],
+        ],
+        'Dla/dla_opac_ng/ajax/completion' => [
+            'target' => \Dla\DlaOpacNg\Ajax\Completion::class,
             'after' => [
                 'typo3/cms-frontend/page-argument-validator',
             ],
@@ -34,15 +45,6 @@ return [
         ],
         'Dla/dla_opac_ng/ajax/watchlistexportcsv' => [
             'target' => \Dla\DlaOpacNg\Ajax\ExportController::class,
-            'after' => [
-                'typo3/cms-frontend/page-argument-validator',
-            ],
-            'before' => [
-                'typo3/cms-frontend/prepare-tsfe-rendering',
-            ],
-        ],
-        'Dla/dla_opac_ng/ajax/autocomplete' => [
-            'target' => \Dla\DlaOpacNg\Ajax\Autocomplete::class,
             'after' => [
                 'typo3/cms-frontend/page-argument-validator',
             ],

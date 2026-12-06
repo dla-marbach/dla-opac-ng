@@ -1,0 +1,588 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "hesse",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 49621,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "BF00013177",
+                        "display": "D:Hesse, Hermann - [Depositum in der A-Reihe, Nachlass]",
+                        "displayAddition1": "128 Kästen",
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00019581",
+                        "display": "G:Hesse, Hermann (Hesse-Archiv / Marbacher Bestand) - [Geschlossener Bestand der Bibliothek, Teilnachlass, Autorenbibliothek]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "Hesse (Hermann-Hesse-Archiv)_Aufstellungssystematik",
+                            "Hesse (Hermann-Hesse-Archiv)_Alphabetische Autorenliste (Studienbibliothek: HH.B1)"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "pdf",
+                            "pdf"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/files/dbst02/public/2021/20211029/20211029-0009.pdf?media_access=public",
+                            "https://digital.dla-marbach.de/files/dbst02/public/2008/20080428/20080428-0003.pdf?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01442445",
+                            "MM01413646"
+                        ],
+                        "displayAddition1": "6.725 Bände (davon 783 Zeitschriften)",
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nBenutzung bedingt möglich nach vorheriger Terminabsprache. Bitte nehmen Sie Kontakt zu uns auf.\nE-Mail: bibliothek@dla-marbach.de\nTelefon: +49 7144 848 317"
+                    },
+                    {
+                        "id": "BF00000260",
+                        "display": "A:Hesse, Hermann - [Bestand, Sammlung]",
+                        "displayAddition1": "137 Kästen, mit Kryptonachlässen und Standortkovoluten",
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00012203",
+                        "display": "A:Hesse, Ninon - [Bestand, Nachlass]",
+                        "displayAddition1": "Insgesamt 52 Kästen",
+                        "displayName": "Hesse, Ninon (1895-1966)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00013921",
+                        "display": "A:Hesse, Hermann/Kopien - [Standortkonvolut, Sammlung]",
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00038544",
+                        "display": "SUA:Suhrkamp/01 Verlagsleitung/Autorenkonvolute/Hesse, Hermann - [Standortkonvolut]",
+                        "displayAddition1": "13 Kästen",
+                        "displayName": "Suhrkamp-Verlag <Frankfurt, Main> (1950-)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Hesse, ... an Hesse, Adele [Briefe]",
+                        "displayAddition2": "A:Hesse, Hermann°Hesse, Adele - [Kryptobestand, Sammlung]",
+                        "id": "HS00143996",
+                        "displayName": "Hesse, ... [Verfasser/in]; Hesse, Adele (1821-1891) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Nur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "1855"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Hesse, Ninon an Hesse, Bruno [Briefe]",
+                        "displayAddition2": "SUA:Suhrkamp/01 Verlagsleitung/Autorenkonvolute/Hesse, Hermann - [Standortkonvolut]",
+                        "id": "HS00903179",
+                        "displayName": "Hesse, Ninon (1895-1966) [Verfasser/in]; Hesse, Bruno (1905-1999) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "06.02.1964"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Hesse, Ninon an Hesse, Heiner [Briefe]",
+                        "displayAddition2": "A:Hesse, Ninon - [Bestand, Nachlass]",
+                        "id": "HS00655291",
+                        "displayName": "Hesse, Ninon (1895-1966) [Verfasser/in]; Hesse, Heiner (1909-2003) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nNur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "04.01.1951"
+                    },
+                    {
+                        "display": "Frühlingswehen in der Völkerwelt : fünfundvierzig Missionsgeschichten",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00412564",
+                        "displayName": "Hesse, Hans (1882-1935)",
+                        "displayAddition1": "Calw [u.a.] : Verl. d. Vereinsbuchh., 1908 - 491 Seiten",
+                        "item_provenance_mv": [
+                            false,
+                            false,
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Der Wolf und andere Erzählungen - 2. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00409547",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962); Hesse, Isa",
+                        "displayAddition1": "Zürich : Schweizerisches Jugendschriftenwerk, 1960 - 24 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Besuch bei Hermann Hesse : Bilder aus Montagnola - 3. erw. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00411780",
+                        "displayName": "Hesse, Martin (1911-1968)",
+                        "displayAddition1": "Konstanz : Rosgarten Verl., 1976 - 36 Seiten",
+                        "item_provenance_mv": [
+                            true,
+                            false
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Calw ; Stuttgart : Verl. der Vereinsbuchh., 1910 - 139 Seiten",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "item_provenance_mv": [
+                            true
+                        ],
+                        "display": "\"Sind wir noch Christen?\" : eine neutestamentliche Studie",
+                        "id": "AK01195050",
+                        "displayName": "Hesse, Hans (1882-1935)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Calw [u.a.] : Verlag d. Vereinsbuchhandlung, 1910 - 480 Seiten",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "item_provenance_mv": [
+                            true
+                        ],
+                        "display": "Vom Segensgang der Bibel durch die Heidenwelt",
+                        "id": "AK01197028",
+                        "displayName": "Hesse, Hans (1882-1935)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Joseph Josenhans : ein Lebensbild",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01219848",
+                        "displayName": "Hesse, Hans (1882-1935)",
+                        "displayAddition1": "Calw ; Stuttgart : Verl. d. Vereinsbuchh., 1895 - 327 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "item_provenance_mv": [
+                            true
+                        ],
+                        "display": "Das Spiel im häuslichen Kreise : ein Ratgeber für die Familie - 3. Aufl.",
+                        "id": "AK01223925",
+                        "displayName": "Hesse, Johannes (1847-1916)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Stuttgart : Gundert, [1898] - 96 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "item_provenance_mv": [
+                            true
+                        ],
+                        "display": "Rätselraten im häuslichen Kreise : ein Ratgeber für Jung und Alt",
+                        "id": "AK01223930",
+                        "displayName": "Hesse, Johannes (1847-1916)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Stuttgart : Gundert, [1892] - 95 Seiten"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Hesse, Jenny an Hesse, Johannes [Briefe]",
+                        "displayAddition2": "A:Hesse, Hermann°Hesse, Carl Hermann - [Kryptobestand, Sammlung]",
+                        "id": "HS00143810",
+                        "displayName": "Hesse, Jenny (1840-1926) [Verfasser/in]; Hesse, Johannes (1847-1916) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "14.06.1885"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Hesse, Adele an Hesse, Johannes [Briefe]",
+                        "displayAddition2": "A:Hesse, Hermann°Hesse, Carl Hermann - [Kryptobestand, Sammlung]",
+                        "id": "HS00143858",
+                        "displayName": "Hesse, Adele (1821-1891) [Verfasser/in]; Hesse, Johannes (1847-1916) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "18.08.1888"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Hesse, Jenny an Hesse, Johannes [Briefe]",
+                        "displayAddition2": "A:Hesse, Hermann°Hesse, Carl Hermann - [Kryptobestand, Sammlung]",
+                        "id": "HS00143870",
+                        "displayName": "Hesse, Jenny (1840-1926) [Verfasser/in]; Hesse, Johannes (1847-1916) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "15.11.1893"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Hesse, Jenny an Hesse, Johannes [Briefe]",
+                        "displayAddition2": "A:Hesse, Hermann°Hesse, Carl Hermann - [Kryptobestand, Sammlung]",
+                        "id": "HS00143891",
+                        "displayName": "Hesse, Jenny (1840-1926) [Verfasser/in]; Hesse, Johannes (1847-1916) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "1896"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Hesse, Adele an Hesse, Johannes [Briefe]",
+                        "displayAddition2": "A:Hesse, Hermann°Hesse, Adele - [Kryptobestand, Sammlung]",
+                        "id": "HS00143936",
+                        "displayName": "Hesse, Adele (1821-1891) [Verfasser/in]; Hesse, Johannes (1847-1916) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "1873 - 1874"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Hesse, Adele an Hesse, Johannes [Briefe]",
+                        "displayAddition2": "A:Hesse, Hermann°Hesse, Adele - [Kryptobestand, Sammlung]",
+                        "id": "HS00143937",
+                        "displayName": "Hesse, Adele (1821-1891) [Verfasser/in]; Hesse, Johannes (1847-1916) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "1875"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Hesse, Adele an Hesse, Johannes [Briefe]",
+                        "displayAddition2": "A:Hesse, Hermann°Hesse, Adele - [Kryptobestand, Sammlung]",
+                        "id": "HS00143939",
+                        "displayName": "Hesse, Adele (1821-1891) [Verfasser/in]; Hesse, Johannes (1847-1916) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "1876"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Hesse, Adele an Hesse, Johannes [Briefe]",
+                        "displayAddition2": "A:Hesse, Hermann°Hesse, Adele - [Kryptobestand, Sammlung]",
+                        "id": "HS00143940",
+                        "displayName": "Hesse, Adele (1821-1891) [Verfasser/in]; Hesse, Johannes (1847-1916) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "displayAddition1": "1877"
+                    }
+                ]
+            },
+            "highlighting": {
+                "BF00013177": {
+                    "display": [
+                        "D:\\ueeeeHesse\\ueeef, Hermann - [Depositum in der A-Reihe, Nachlass]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "BF00019581": {
+                    "display": [
+                        "G:\\ueeeeHesse\\ueeef, Hermann (\\ueeeeHesse\\ueeef-Archiv / Marbacher Bestand) - [Geschlossener Bestand der Bibliothek, Teilnachlass, Autorenbibliothek]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "BF00000260": {
+                    "display": [
+                        "A:\\ueeeeHesse\\ueeef, Hermann - [Bestand, Sammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "BF00012203": {
+                    "display": [
+                        "A:\\ueeeeHesse\\ueeef, Ninon - [Bestand, Nachlass]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Ninon (1895-1966)"
+                    ]
+                },
+                "BF00013921": {
+                    "display": [
+                        "A:\\ueeeeHesse\\ueeef, Hermann/Kopien - [Standortkonvolut, Sammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "BF00038544": {
+                    "display": [
+                        "SUA:Suhrkamp/01 Verlagsleitung/Autorenkonvolute/\\ueeeeHesse\\ueeef, Hermann - [Standortkonvolut]"
+                    ]
+                },
+                "HS00143996": {
+                    "display": [
+                        "\\ueeeeHesse\\ueeef, ... an \\ueeeeHesse\\ueeef, Adele [Briefe]"
+                    ],
+                    "displayAddition2": [
+                        "A:Hesse, Hermann°\\ueeeeHesse\\ueeef, Adele - [Kryptobestand, Sammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, ... [Verfasser/in]; \\ueeeeHesse\\ueeef, Adele (1821-1891) [Adressat/in]"
+                    ]
+                },
+                "HS00903179": {
+                    "display": [
+                        "\\ueeeeHesse\\ueeef, Ninon an \\ueeeeHesse\\ueeef, Bruno [Briefe]"
+                    ],
+                    "displayAddition2": [
+                        "SUA:Suhrkamp/01 Verlagsleitung/Autorenkonvolute/\\ueeeeHesse\\ueeef, Hermann - [Standortkonvolut]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Ninon (1895-1966) [Verfasser/in]; \\ueeeeHesse\\ueeef, Bruno (1905-1999) [Adressat/in]"
+                    ]
+                },
+                "HS00655291": {
+                    "display": [
+                        "\\ueeeeHesse\\ueeef, Ninon an \\ueeeeHesse\\ueeef, Heiner [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Ninon (1895-1966) [Verfasser/in]; \\ueeeeHesse\\ueeef, Heiner (1909-2003) [Adressat/in]"
+                    ]
+                },
+                "AK00412564": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hans (1882-1935)"
+                    ]
+                },
+                "AK00409547": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962); \\ueeeeHesse\\ueeef, Isa"
+                    ]
+                },
+                "AK00411780": {
+                    "display": [
+                        "Besuch bei Hermann \\ueeeeHesse\\ueeef : Bilder aus Montagnola - 3. erw. Aufl."
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Martin (1911-1968)"
+                    ]
+                },
+                "AK01195050": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hans (1882-1935)"
+                    ]
+                },
+                "AK01197028": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hans (1882-1935)"
+                    ]
+                },
+                "AK01219848": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hans (1882-1935)"
+                    ]
+                },
+                "AK01223925": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Johannes (1847-1916)"
+                    ]
+                },
+                "AK01223930": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Johannes (1847-1916)"
+                    ]
+                },
+                "HS00143810": {
+                    "display": [
+                        "\\ueeeeHesse\\ueeef, Jenny an \\ueeeeHesse\\ueeef, Johannes [Briefe]"
+                    ],
+                    "displayAddition2": [
+                        "A:Hesse, Hermann°\\ueeeeHesse\\ueeef, Carl Hermann - [Kryptobestand, Sammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Jenny (1840-1926) [Verfasser/in]; \\ueeeeHesse\\ueeef, Johannes (1847-1916) [Adressat/in]"
+                    ]
+                },
+                "HS00143858": {
+                    "display": [
+                        "\\ueeeeHesse\\ueeef, Adele an \\ueeeeHesse\\ueeef, Johannes [Briefe]"
+                    ],
+                    "displayAddition2": [
+                        "A:Hesse, Hermann°\\ueeeeHesse\\ueeef, Carl Hermann - [Kryptobestand, Sammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Adele (1821-1891) [Verfasser/in]; \\ueeeeHesse\\ueeef, Johannes (1847-1916) [Adressat/in]"
+                    ]
+                },
+                "HS00143870": {
+                    "display": [
+                        "\\ueeeeHesse\\ueeef, Jenny an \\ueeeeHesse\\ueeef, Johannes [Briefe]"
+                    ],
+                    "displayAddition2": [
+                        "A:Hesse, Hermann°\\ueeeeHesse\\ueeef, Carl Hermann - [Kryptobestand, Sammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Jenny (1840-1926) [Verfasser/in]; \\ueeeeHesse\\ueeef, Johannes (1847-1916) [Adressat/in]"
+                    ]
+                },
+                "HS00143891": {
+                    "display": [
+                        "\\ueeeeHesse\\ueeef, Jenny an \\ueeeeHesse\\ueeef, Johannes [Briefe]"
+                    ],
+                    "displayAddition2": [
+                        "A:Hesse, Hermann°\\ueeeeHesse\\ueeef, Carl Hermann - [Kryptobestand, Sammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Jenny (1840-1926) [Verfasser/in]; \\ueeeeHesse\\ueeef, Johannes (1847-1916) [Adressat/in]"
+                    ]
+                },
+                "HS00143936": {
+                    "display": [
+                        "\\ueeeeHesse\\ueeef, Adele an \\ueeeeHesse\\ueeef, Johannes [Briefe]"
+                    ],
+                    "displayAddition2": [
+                        "A:Hesse, Hermann°\\ueeeeHesse\\ueeef, Adele - [Kryptobestand, Sammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Adele (1821-1891) [Verfasser/in]; \\ueeeeHesse\\ueeef, Johannes (1847-1916) [Adressat/in]"
+                    ]
+                },
+                "HS00143937": {
+                    "display": [
+                        "\\ueeeeHesse\\ueeef, Adele an \\ueeeeHesse\\ueeef, Johannes [Briefe]"
+                    ],
+                    "displayAddition2": [
+                        "A:Hesse, Hermann°\\ueeeeHesse\\ueeef, Adele - [Kryptobestand, Sammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Adele (1821-1891) [Verfasser/in]; \\ueeeeHesse\\ueeef, Johannes (1847-1916) [Adressat/in]"
+                    ]
+                },
+                "HS00143939": {
+                    "display": [
+                        "\\ueeeeHesse\\ueeef, Adele an \\ueeeeHesse\\ueeef, Johannes [Briefe]"
+                    ],
+                    "displayAddition2": [
+                        "A:Hesse, Hermann°\\ueeeeHesse\\ueeef, Adele - [Kryptobestand, Sammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Adele (1821-1891) [Verfasser/in]; \\ueeeeHesse\\ueeef, Johannes (1847-1916) [Adressat/in]"
+                    ]
+                },
+                "HS00143940": {
+                    "display": [
+                        "\\ueeeeHesse\\ueeef, Adele an \\ueeeeHesse\\ueeef, Johannes [Briefe]"
+                    ],
+                    "displayAddition2": [
+                        "A:Hesse, Hermann°\\ueeeeHesse\\ueeef, Adele - [Kryptobestand, Sammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Adele (1821-1891) [Verfasser/in]; \\ueeeeHesse\\ueeef, Johannes (1847-1916) [Adressat/in]"
+                    ]
+                }
+            }
+        }
+    }
+}

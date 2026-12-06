@@ -1,0 +1,452 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "1962",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "searchEntity_id_mv:PE00000565",
+                "searchEntity_id_mv:AK00049913"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 91,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "displayAddition1": "Erschienen in: Wort und Wahrheit : Zeitschrift für Religion und Kultur. - 17(1962), Seite 563-566",
+                        "display": "Beifall für Dürrenmatt? : [Zu Dürrenmatt, Die Physiker. Zürich 1962.]",
+                        "id": "AK00810382",
+                        "displayName": "Hübner, Paul",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Einspruch : Zeitschrift der Autoren. - 5 (1991), H.25, Seite 49-51",
+                        "display": "Zwei Seiten [Friedrich] Dürrenmatts <1962/63> : [Je eine Rezension zu den Stücken 'Die Physiker' und 'Herkules und der Stall des Augias' aus den Jahren 1962 und 1963. Von] Alexander J. Seiler",
+                        "id": "AK00810320",
+                        "displayName": "Seiler, Alexander J. (1928-2018)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Theater heute : die Theaterzeitschrift. - 32 (1991), H.2, Seite 47",
+                        "display": "Physische Proben : [Erinnerung an die Uraufführungsproben zu den'Physikern', 1962, in Anwesenheit des Autors Friedrich Dürrenmatt]",
+                        "id": "AK00810395",
+                        "displayName": "Blech, Hans Christian (1915-1993)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Dürrenmatt, Friedrich (1921-1990). Die Physiker (Drama : 1962)",
+                        "id": "AK00049913",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990)",
+                        "gnd_id_mv": [
+                            "4099172-6"
+                        ],
+                        "filterSource": "Werke",
+                        "filterType_mv": [
+                            "Normdaten"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "displayAddition1": "1962"
+                    },
+                    {
+                        "display": "Diskussion über \"Die Physiker\" von Friedrich Dürrenmatt in der Deutschen Bibliothek Brüssel unter Leitung von Oswalt von Nostitz am 21.11.1962 : [Diskussion]",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK01179866",
+                        "displayName": "Nostitz, Oswalt von (1908-1997); Améry, Jean (1912-1978)",
+                        "digitalObject_display_mv": [
+                            "tts-bxd-16-m01-s01-t01-v01.wav"
+                        ],
+                        "filterMedium_mv": [
+                            "Tonband",
+                            "Audiodatei"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "[Brüssel], 1962 - 1 Tonband (32 Min.)",
+                        "digitalObject_id_mv": [
+                            "MM01544135"
+                        ]
+                    },
+                    {
+                        "display": "Die Physiker : eine Komödie in 2 Akten",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00818878",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990)",
+                        "displayAddition1": "Zürich : Verl. der Arche, 1962 - 71 Seiten",
+                        "item_provenance_mv": [
+                            false,
+                            true
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Zeitwende : Kultur, Kirche, Zeitgeschehen. - 33 (1962), Seite 283-284",
+                        "display": "[Zur Uraufführung von Friedrich Dürrenmatts \"Die Physiker\" in Zürich]",
+                        "id": "AK00810381",
+                        "displayName": "Beckmann, Heinz",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Theater heute : die Theaterzeitschrift. - 3(1962),H.4, Seite 5-7",
+                        "display": "Die Welt als Irrenhaus : Dürrenmatts \"Physiker\" in Zürich uraufgeführt",
+                        "id": "AK00810383",
+                        "displayName": "Kaiser, Joachim (1928-2017)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Theater heute : die Theaterzeitschrift. - 3(1962),H.12, Seite 11-15",
+                        "display": "Mit dem Irrsinn leben? : Anläßlich mehrerer Aufführungen von Dürrenmatts \"Physikern\"",
+                        "id": "AK00810384",
+                        "displayName": "Wendt, Ernst (1937-1986)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Bemerkungen zu Theater und Film : [Dürrenmatt, Die Physiker u.a.]",
+                        "id": "AK00709715",
+                        "displayName": "Jhering, Herbert; Ihering, Herbert (1888-1977)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Sinn und Form : Beiträge zur Literatur. - 14 (1962), 4. - Seite 650-655"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Theater der Zeit : Zeitschrift für Theater und Politik. - 17 (1962), H.5, Seite 63-68; 68-71",
+                        "display": "Dramatik aus der Schweiz : - Zu Max Frischs \"Andorra\", zu Friedrich Dürrenmatts \"Die Physiker\"",
+                        "id": "AK00675418",
+                        "displayName": "Schumacher, Ernst",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "SE00035319",
+                        "display": "Dürrenmatt, Friedrich / A5.3.3 Dramatisches / Einzelne Werke / Dürrenmatt, Friedrich <1921-1990>. Die Physiker (Drama : 1962)",
+                        "displayAddition1": "Kette Bibliothek",
+                        "filterSource": "Systematikketten",
+                        "filterType_mv": [
+                            "Normdaten"
+                        ]
+                    },
+                    {
+                        "id": "SE00259580",
+                        "display": "Dürrenmatt, Friedrich / A6.10.3 Andere Bearbeitungen / Einzelne Werke / Dürrenmatt, Friedrich <1921-1990>. Die Physiker (Drama : 1962)",
+                        "displayAddition1": "Kette Bibliothek",
+                        "filterSource": "Systematikketten",
+                        "filterType_mv": [
+                            "Normdaten"
+                        ]
+                    },
+                    {
+                        "id": "SE00282110",
+                        "display": "Dürrenmatt, Friedrich / A6.11.3 Wirkungsgeschichte / Illustrationen / Einzelne Werke / Dürrenmatt, Friedrich <1921-1990>. Die Physiker (Drama : 1962)",
+                        "displayAddition1": "Kette Bibliothek",
+                        "filterSource": "Systematikketten",
+                        "filterType_mv": [
+                            "Normdaten"
+                        ]
+                    },
+                    {
+                        "id": "SE00004212",
+                        "display": "Dürrenmatt, Friedrich / A6.13.3 Der Autor im Schulunterricht / Einzelne Werke / Dürrenmatt, Friedrich <1921-1990>. Die Physiker (Drama : 1962)",
+                        "displayAddition1": "Kette Bibliothek",
+                        "filterSource": "Systematikketten",
+                        "filterType_mv": [
+                            "Normdaten"
+                        ]
+                    },
+                    {
+                        "id": "SE00026247",
+                        "display": "Dürrenmatt, Friedrich / A6.7.3 Wirkungsgeschichte / Aufführungen, Veranstaltungen und Rezitationen auf der Textgrundlage des Autors / Einzelne Werke / Dürrenmatt, Friedrich <1921-1990>. Die Physiker (Drama : 1962)",
+                        "displayAddition1": "Kette Bibliothek",
+                        "filterSource": "Systematikketten",
+                        "filterType_mv": [
+                            "Normdaten"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Theater heute : die Theaterzeitschrift. - 62 (2021), 11. - Seite 54-55",
+                        "display": "Wissen ist Wahnsinn : [Rezension]",
+                        "id": "AK01809316",
+                        "displayName": "Reuter, Stephan (1967-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Friedrich Dürrenmatt, die Physiker : multimediale Dokumentation zum Text, zur Entstehung und Wirkungsgeschichte",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK00125925",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "CD-ROM"
+                        ],
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Probst, Rudolf; Zimmerli, Beat",
+                        "displayAddition1": "Bern : Bundesamt für Kultur, 2001 - 1 CD-ROM"
+                    },
+                    {
+                        "display": "Die Physiker : [Comic, Bildergeschichte]",
+                        "id": "AK01639175",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Gottwald, Benjamin (1987-)",
+                        "displayAddition1": "Frankfurt am Main : Büchergilde Gutenberg, 2018 - 191 Seiten"
+                    },
+                    {
+                        "display": "Friedrich Dürrenmatt, Die Physiker",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00001643",
+                        "displayName": "Ritter, Alexander",
+                        "displayAddition1": "Stuttgart : Reclam, 1991 - 243 Seiten"
+                    },
+                    {
+                        "display": "Friedrich Dürrenmatt, Die Physiker : Interpretation - 2. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00819236",
+                        "displayName": "Keller, Oskar",
+                        "displayAddition1": "München : Oldenbourg, 1970 - 92 Seiten"
+                    },
+                    {
+                        "display": "Dokumente zu Friedrich Dürrenmatt \"Die Physiker\" - 1. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00819237",
+                        "displayName": "Plett, Peter",
+                        "displayAddition1": "Stuttgart : Klett, 1972 - 65 Seiten"
+                    },
+                    {
+                        "display": "Friedrich Dürrenmatt, Die Physiker : Interpretation - 6., überarb. u. erg. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00819241",
+                        "displayName": "Keller, Oskar",
+                        "displayAddition1": "München : Oldenbourg, 1988 - 108 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Der Literat : Fachzeitschrift für Literatur und Kunst. - 6 (1963) Seite 27",
+                        "display": "Die verstümmelten\"Physiker\" : (In Ungarn sind auch die Übersetzer nicht frei. [Zu F. Dürrenmatt, Die Physiker in ungar. Übertragung.])",
+                        "id": "AK00810385",
+                        "displayName": "Mérai, Tibor",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Pamphlet und Bekenntnis : Aufsätze und Reden. - (1968), Seite 352-356",
+                        "display": "Dürrenmatt und die Physiker : [Zu dem Drama]",
+                        "id": "AK00810386",
+                        "displayName": "Muschg, Walter",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK00810382": {
+                    "displayAddition1": [
+                        "Erschienen in: Wort und Wahrheit : Zeitschrift für Religion und Kultur. - 17(\\ueeee1962\\ueeef), Seite 563-566"
+                    ],
+                    "display": [
+                        ": [Zu Dürrenmatt, Die Physiker. Zürich \\ueeee1962\\ueeef.]"
+                    ]
+                },
+                "AK00810320": {
+                    "display": [
+                        "Zwei Seiten [Friedrich] Dürrenmatts <\\ueeee1962\\ueeef/63> : [Je eine Rezension zu den Stücken 'Die Physiker' und 'Herkules und der Stall des Augias' aus den Jahren \\ueeee1962\\ueeef und 1963. "
+                    ]
+                },
+                "AK00810395": {
+                    "display": [
+                        "Physische Proben : [Erinnerung an die Uraufführungsproben zu den'Physikern', \\ueeee1962\\ueeef, in Anwesenheit des Autors Friedrich Dürrenmatt]"
+                    ]
+                },
+                "AK00049913": {
+                    "displayAddition1": [
+                        "\\ueeee1962\\ueeef"
+                    ],
+                    "display": [
+                        "Dürrenmatt, Friedrich (1921-1990). Die Physiker (Drama : \\ueeee1962\\ueeef)"
+                    ]
+                },
+                "AK01179866": {
+                    "displayAddition1": [
+                        "[Brüssel], \\ueeee1962\\ueeef - 1 Tonband (32 Min.)"
+                    ]
+                },
+                "AK00818878": {
+                    "displayAddition1": [
+                        "Zürich : Verl. der Arche, \\ueeee1962\\ueeef - 71 Seiten"
+                    ]
+                },
+                "AK00810381": {
+                    "displayAddition1": [
+                        "Erschienen in: Zeitwende : Kultur, Kirche, Zeitgeschehen. - 33 (\\ueeee1962\\ueeef), Seite 283-284"
+                    ]
+                },
+                "AK00810383": {
+                    "displayAddition1": [
+                        "Erschienen in: Theater heute : die Theaterzeitschrift. - 3(\\ueeee1962\\ueeef),H.4, Seite 5-7"
+                    ]
+                },
+                "AK00810384": {
+                    "displayAddition1": [
+                        "Erschienen in: Theater heute : die Theaterzeitschrift. - 3(\\ueeee1962\\ueeef),H.12, Seite 11-15"
+                    ]
+                },
+                "AK00709715": {
+                    "displayAddition1": [
+                        "Erschienen in: Sinn und Form : Beiträge zur Literatur. - 14 (\\ueeee1962\\ueeef), 4. - Seite 650-655"
+                    ]
+                },
+                "AK00675418": {
+                    "displayAddition1": [
+                        "Erschienen in: Theater der Zeit : Zeitschrift für Theater und Politik. - 17 (\\ueeee1962\\ueeef), H.5, Seite 63-68; 68-71"
+                    ]
+                },
+                "SE00035319": {
+                    "display": [
+                        "Dürrenmatt, Friedrich / A5.3.3 Dramatisches / Einzelne Werke / Dürrenmatt, Friedrich <1921-1990>. Die Physiker (Drama : \\ueeee1962\\ueeef)"
+                    ]
+                },
+                "SE00259580": {
+                    "display": [
+                        "Dürrenmatt, Friedrich / A6.10.3 Andere Bearbeitungen / Einzelne Werke / Dürrenmatt, Friedrich <1921-1990>. Die Physiker (Drama : \\ueeee1962\\ueeef)"
+                    ]
+                },
+                "SE00282110": {
+                    "display": [
+                        "Dürrenmatt, Friedrich / A6.11.3 Wirkungsgeschichte / Illustrationen / Einzelne Werke / Dürrenmatt, Friedrich <1921-1990>. Die Physiker (Drama : \\ueeee1962\\ueeef)"
+                    ]
+                },
+                "SE00004212": {
+                    "display": [
+                        "Dürrenmatt, Friedrich / A6.13.3 Der Autor im Schulunterricht / Einzelne Werke / Dürrenmatt, Friedrich <1921-1990>. Die Physiker (Drama : \\ueeee1962\\ueeef)"
+                    ]
+                },
+                "SE00026247": {
+                    "display": [
+                        "Dürrenmatt, Friedrich / A6.7.3 Wirkungsgeschichte / Aufführungen, Veranstaltungen und Rezitationen auf der Textgrundlage des Autors / Einzelne Werke / Dürrenmatt, Friedrich <1921-1990>. Die Physiker (Drama : \\ueeee1962\\ueeef)"
+                    ]
+                },
+                "AK01809316": [],
+                "AK00125925": [],
+                "AK01639175": [],
+                "AK00001643": [],
+                "AK00819236": [],
+                "AK00819237": [],
+                "AK00819241": [],
+                "AK00810385": [],
+                "AK00810386": []
+            }
+        }
+    }
+}

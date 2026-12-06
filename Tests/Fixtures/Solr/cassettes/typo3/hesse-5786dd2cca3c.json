@@ -1,0 +1,558 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "hesse",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "searchEntity_id_mv:(\"AK00060550\")"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 117,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "item_provenance_mv": [
+                            true
+                        ],
+                        "display": "Peter Camenzind",
+                        "id": "AK00408707",
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Zürich : Schweizer Bücherfreunde, 1940 - 230 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "item_provenance_mv": [
+                            false,
+                            true
+                        ],
+                        "display": "Peter Camenzind : Roman",
+                        "id": "AK00408710",
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Berlin : Aufbau-Verl., 1952 - 166 Seiten"
+                    },
+                    {
+                        "display": "Peter Camenzind : Erzählung",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00408723",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "displayAddition1": "München ; Zürich : Droemer/Knaur, 1964 - 165 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Peter Camenzind: Erzählung - 1. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00408727",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "displayAddition1": "Frankfurt : Suhrkamp, 1974 - 178 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "item_provenance_mv": [
+                            true
+                        ],
+                        "display": "Peter Camenzind",
+                        "id": "AK00408742",
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Harmondswoth : Penguin, 1973 - 138 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "item_provenance_mv": [
+                            true
+                        ],
+                        "display": "Peter Camenzind",
+                        "id": "AK00408754",
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Tel Aviv : Schocken, 1976 - 125 Seiten"
+                    },
+                    {
+                        "display": "Peter Camenzind",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00408787",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "displayAddition1": "Barcelona : Caralt, 1976 - 186 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Peter Camenzind : Erzählung - [19. Aufl.]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00354610",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "displayAddition1": "Frankfurt am Main : Suhrkamp, [1992] - 178 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Peter Camenzind : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK00168012",
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Amsterdam : Uitg. De Arbeiderspers, 1990 - 1006 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Peter Camenzind : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK00168729",
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Trst : Tržaškega, 1988 - 163 Seiten"
+                    },
+                    {
+                        "filterDigital": true,
+                        "display": "Peter Camenzind",
+                        "id": "AK00542497",
+                        "website_description_mv": [
+                            "Volltext Rundschau Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.munzinger.de/document/271903101024"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "displayAddition2": "Volltext Rundschau Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Neue deutsche Rundschau : (Freie Bühne). - 14 (1903). Seite 1024-1053; 1143-1163: 1259-1286"
+                    },
+                    {
+                        "display": "Peter Camenzind : Roman von Hermann Hesse[Ausz.] Mit einer Einführung v.Wilhelm Schäfer",
+                        "id": "AK00542498",
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Die Rheinlande : Vierteljahrsschr. d. Verbandes der Kunstfreunde in den Ländern am Rhein. - 4 (1903/04), S,285-289"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Peter Camenzind : Erzählung - 150. - 154. Tsd.",
+                        "id": "AK00408714",
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Berlin ; Frankurt/M. : Suhrkamp, 1955 - 219 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Peter Camenzind : Erzählung",
+                        "id": "AK00408718",
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Berlin ; Darmstadt : Deutsche Buchgemeinschaft, 1955 - 170 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Der Steppenwolf - Lizenzausg. : [Werke Sammlung]",
+                        "id": "AK01518214",
+                        "website_description_mv": [
+                            "Inh.-Verz."
+                        ],
+                        "website_url_mv": [
+                            "http://d-nb.info/900165421/04"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Gütersloh : Bertelsmann-Club, [1986?] - 477 Seiten"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Hesse, Hermann: Über \"Peter Camenzind\". Gruß an die französischen Studenten zum Thema der diesjährigen Agrégation [Prosa]",
+                        "id": "HS00816097",
+                        "displayName": "Hesse, Hermann (1877-1962) [Verfasser/in]",
+                        "displayAddition2": "A:Hesse, Hermann - [Bestand, Sammlung]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "display": "Peter Camenzind : Unterm Rad - 1. - 30. Tsd.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00408711",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962); Wiegler, Paul (1878-1949)",
+                        "displayAddition1": "Berlin : Aufbau-Verl., 1952 - 319 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "item_provenance_mv": [
+                            true
+                        ],
+                        "display": "Peter Camenzind : Auszug",
+                        "id": "AK00408729",
+                        "displayName": "Hesse, Hermann (1877-1962); Takahashi, Kenji (1902-1998)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Tokyo : Ikubundo, 1960 - 186 Seiten"
+                    },
+                    {
+                        "display": "Peter Camenzind - 2. udg.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00408734",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962); Wennerberg, Ida",
+                        "displayAddition1": "[Kopenhagen] : Gyldendal, 1972 - 162 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Peter Camenzind - 1. print.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00408738",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962); Roloff, Michael",
+                        "displayAddition1": "New York : Farrar, Straus and Giroux, 1969 - 201 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "item_provenance_mv": [
+                            true
+                        ],
+                        "display": "Peter Camenzind",
+                        "id": "AK00408744",
+                        "displayName": "Hesse, Hermann (1877-1962); Roloff, Michael",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "New York [u.a.] : Bantam Books, 1975 - 186 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "item_provenance_mv": [
+                            false,
+                            true
+                        ],
+                        "display": "Mägede poeg",
+                        "id": "AK00408747",
+                        "displayName": "Hesse, Hermann (1877-1962); Stock, Dagmar",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Toronto : Ortopr., 1952 - 219 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "item_provenance_mv": [
+                            true
+                        ],
+                        "display": "Peter Camenzind : récit",
+                        "id": "AK00408753",
+                        "displayName": "Hesse, Hermann (1877-1962); Delmas, Fernand",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Paris : Calmann-Lévy, 1950 - 217 Seiten"
+                    },
+                    {
+                        "display": "Peter Camenzind",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00408756",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962); Graftdijk, Tom",
+                        "displayAddition1": "Amsterdam : Uitg. de Arbeiderspers, 1975 - 176 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "display": "Peter Camenzind - 3. dr.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00408758",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962); Graftdijk, Tom",
+                        "displayAddition1": "Amsterdam : Uitg. de Arbeiderspers, 1976 - 176 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK00408707": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "AK00408710": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "AK00408723": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "AK00408727": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "AK00408742": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "AK00408754": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "AK00408787": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "AK00354610": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "AK00168012": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "AK00168729": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "AK00542497": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "AK00542498": {
+                    "display": [
+                        "Peter Camenzind : Roman von Hermann \\ueeeeHesse\\ueeef[Ausz.] Mit einer Einführung v.Wilhelm Schäfer"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "AK00408714": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "AK00408718": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "AK01518214": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962)"
+                    ]
+                },
+                "HS00816097": {
+                    "display": [
+                        "\\ueeeeHesse\\ueeef, Hermann: Über \"Peter Camenzind\". Gruß an die französischen Studenten zum Thema der diesjährigen Agrégation [Prosa]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962) [Verfasser/in]"
+                    ]
+                },
+                "AK00408711": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962); Wiegler, Paul (1878-1949)"
+                    ]
+                },
+                "AK00408729": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962); Takahashi, Kenji (1902-1998)"
+                    ]
+                },
+                "AK00408734": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962); Wennerberg, Ida"
+                    ]
+                },
+                "AK00408738": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962); Roloff, Michael"
+                    ]
+                },
+                "AK00408744": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962); Roloff, Michael"
+                    ]
+                },
+                "AK00408747": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962); Stock, Dagmar"
+                    ]
+                },
+                "AK00408753": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962); Delmas, Fernand"
+                    ]
+                },
+                "AK00408756": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962); Graftdijk, Tom"
+                    ]
+                },
+                "AK00408758": {
+                    "displayName": [
+                        "\\ueeeeHesse\\ueeef, Hermann (1877-1962); Graftdijk, Tom"
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,39 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "",
+            "start": "0",
+            "rows": "1",
+            "fl": "filterDatePoint_mv",
+            "sort": "field(filterDatePoint_mv,min) asc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "searchEntity_id_mv:(\"AK00049913\")",
+                "searchEntity_id_mv:(\"PE00000565\")",
+                "filterDatePoint_mv:[* TO *]"
+            ]
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 85,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "filterDatePoint_mv": [
+                            "1962-01-01T00:00:00Z"
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}

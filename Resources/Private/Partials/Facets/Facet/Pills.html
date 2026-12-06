@@ -1,0 +1,26 @@
+{namespace s=Dla\Find\ViewHelpers}
+{namespace dla=Dla\DlaOpacNg\ViewHelpers}
+<f:comment>
+    Facette mit wenigen Werten als Schaltflächen in einer Zeile (z.B. Digitale Medien: vor Ort, weltweit).
+    Werte ohne Treffer entfallen, außer sie sind ausgewählt.
+</f:comment>
+<ul class="facetList ctg-facet-pills">
+    <f:for each="{facetData.values}" as="itemCount" key="facetTerm">
+        <f:variable name="pillActive" value="{s:find.facetIsActive(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets)}"/>
+        <f:if condition="{itemCount} > 0 || {pillActive}">
+            <f:variable name="pillLabel" value="{f:translate(key:'LLL:{settings.languageRootPath}locallang-facets.xml:facet.{facetInfo.id}.{facetTerm}', default:facetTerm)}"/>
+            <f:if condition="{pillActive}">
+                <f:then>
+                    <li class="ctg-pill ctg-pill-active">
+                        <a href="{dla:facetUri(facetID:facetInfo.id, facetTerm:facetTerm, activeFacets:config.activeFacets, mode:'remove', section:settings.jumpToID)}" title="{f:translate(key:'remove filter %s', extensionName:'dla_opac_ng', arguments:{0:pillLabel})}" aria-current="true" rel="nofollow">{pillLabel} <span class="ctg-pill-count">{dla:compactNumber(value:itemCount)}</span></a>
+                    </li>
+                </f:then>
+                <f:else>
+                    <li class="ctg-pill">
+                        <a href="{dla:facetUri(facetID:facetInfo.id, facetTerm:facetTerm, section:settings.jumpToID)}" rel="nofollow">{pillLabel} <span class="ctg-pill-count">{dla:compactNumber(value:itemCount)}</span></a>
+                    </li>
+                </f:else>
+            </f:if>
+        </f:if>
+    </f:for>
+</ul>

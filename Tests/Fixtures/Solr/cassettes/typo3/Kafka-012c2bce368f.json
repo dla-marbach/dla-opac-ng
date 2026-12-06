@@ -1,0 +1,39 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Kafka",
+            "start": "0",
+            "rows": "1",
+            "fl": "filterDatePoint_mv",
+            "sort": "field(filterDatePoint_mv,min) asc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "((display:(Prozess) AND source:(AK OR BI OR BF OR HS OR dbis OR ezb)) OR (work_display_mv:(Prozess) AND source:(AK OR BI OR HS)) OR titleOther_text_mv:(Prozess) OR titleMain_comment:(Prozess) OR titleOther_comment_mv:(Prozess) OR titleOriginal:(Prozess))",
+                "filterDatePoint_mv:[* TO *]"
+            ]
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 457,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "filterDatePoint_mv": [
+                            "1914-01-01T00:00:00Z",
+                            "1915-01-01T00:00:00Z"
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}

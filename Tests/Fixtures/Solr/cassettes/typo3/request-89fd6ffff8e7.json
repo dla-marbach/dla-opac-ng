@@ -1,0 +1,77 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "facet.field": "filterAuthorityRole_mv",
+            "facet": "on",
+            "facet.mincount": "1",
+            "facet.prefix": "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝",
+            "fq": [
+                "NOT source:(AU OR MM)",
+                "NOT source:(AU OR BE OR MM)"
+            ],
+            "q": "",
+            "rows": "0"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 224
+            },
+            "response": {
+                "numFound": 4096321,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": []
+            },
+            "facet_counts": {
+                "facet_queries": [],
+                "facet_fields": {
+                    "filterAuthorityRole_mv": [
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝nicht bestimmt",
+                        85627,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Korrespondent",
+                        85302,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Verfasser/Urheber",
+                        10256,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Adressat",
+                        3599,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Bestandsbildner/Vorbesitzer",
+                        1936,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Behandelte Person/Körperschaft",
+                        235,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Dokumentierte Person/Körperschaft",
+                        114,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Werktitel Person/Körperschaft",
+                        12,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Herausgeber",
+                        10,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Sonstiger Bezug",
+                        10,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Sonstige Person, Familie und Körperschaft",
+                        8,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Veranstaltung",
+                        2,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Bearbeiter",
+                        1,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Herausgebendes Organ",
+                        1,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Interviewter",
+                        1,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Mitunterzeichner",
+                        1,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)␝Schreiber (Abschrift)",
+                        1
+                    ]
+                },
+                "facet_ranges": [],
+                "facet_intervals": [],
+                "facet_heatmaps": []
+            }
+        }
+    }
+}

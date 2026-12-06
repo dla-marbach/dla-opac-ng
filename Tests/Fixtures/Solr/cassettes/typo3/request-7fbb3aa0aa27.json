@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "kafka franz",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "text": {
+                    "kafka franz": {
+                        "numFound": 5,
+                        "suggestions": [
+                            {
+                                "term": "kafka franz",
+                                "weight": 1461434659581798656,
+                                "payload": ""
+                            },
+                            {
+                                "term": "französische",
+                                "weight": 313669149562402,
+                                "payload": ""
+                            },
+                            {
+                                "term": "französischen",
+                                "weight": 308919203740284,
+                                "payload": ""
+                            },
+                            {
+                                "term": "franziska",
+                                "weight": 192502349772741,
+                                "payload": ""
+                            },
+                            {
+                                "term": "französisch",
+                                "weight": 65549252345226,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

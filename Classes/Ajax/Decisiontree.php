@@ -7,6 +7,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Dla\DlaOpacNg\Service\SolrConnection;
+use Dla\Find\Service\SolrServiceProvider;
 use TYPO3\CMS\Core\Http\JsonResponse;
 
 class Decisiontree implements MiddlewareInterface
@@ -28,9 +29,7 @@ class Decisiontree implements MiddlewareInterface
 
         $prefix = $queryParams['p'];
 
-        $activeFacets = $queryParams['activeFacets'] ?? '';
-
-        // add parameter for "filterAuthorityRelation_mv" and "filterAuthorityRole_mv"
+        // Facetten "filterAuthorityRelation_mv" und "filterAuthorityRole_mv"
         $relationField1 = trim((string)($queryParams['relation1'] ?? ''));
         $relationField2 = trim((string)($queryParams['relation2'] ?? ''));
 
@@ -38,20 +37,26 @@ class Decisiontree implements MiddlewareInterface
             return new JsonResponse([]);
         }
 
-        if ($activeFacets) {
-            $query = $query . ' AND ' . $activeFacets;
+        // Dieselben Treffer wie die Trefferliste (SolrServiceProvider::createQueryForArguments): Suchtext als q
+        // des Handlers /instant, alle Filter der Trefferliste (Suchfelder, ausgewählte Namen und Werke, Facetten,
+        // globale Filter) einzeln als fq
+        $filters = ['NOT source:(AU OR MM)'];
+        foreach ((array)($queryParams['filter'] ?? []) as $filter) {
+            if (is_string($filter) && trim($filter) !== '') {
+                $filters[] = $filter;
+            }
         }
 
         $output = [];
 
         // Get relations
         foreach (array_filter([$relationField1, $relationField2], static fn(string $field): bool => $field !== '') as $relationField) {
-            $json = $this->solrConnection->request('select', [
+            $json = $this->solrConnection->request(SolrServiceProvider::SEARCH_HANDLER, [
                 'facet.field' => $relationField,
                 'facet' => 'on',
                 'facet.mincount' => 1,
                 'facet.prefix' => $prefix,
-                'fq' => 'NOT source:(AU OR MM)',
+                'fq' => $filters,
                 'q' => $query,
                 'rows' => 0,
             ]);

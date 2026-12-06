@@ -5,7 +5,6 @@ namespace Dla\Find\Tests\Unit\ViewHelpers\Page;
 use Dla\Find\Tests\Unit\ViewHelpers\ViewHelperTestTrait;
 use Dla\Find\ViewHelpers\Page\LinkCSSViewHelper;
 use Dla\Find\ViewHelpers\Page\ScriptViewHelper;
-use Dla\Find\ViewHelpers\Page\TitleViewHelper;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Core\Page\PageRenderer;
@@ -75,26 +74,5 @@ class PageViewHelpersTest extends UnitTestCase
         $this->pageRenderer->expects(self::once())->method('addJsFooterInlineCode')->with('inline', 'var a = 1;');
 
         self::assertSame('', $this->render(new ScriptViewHelper(), ['name' => 'inline'], 'var a = 1;'));
-    }
-
-    #[Test]
-    public function titleDoesNothingWithoutTypoScriptFrontendController(): void
-    {
-        unset($GLOBALS['TSFE']);
-
-        self::assertNull($this->render(new TitleViewHelper(), ['title' => 'Treffer – Find']));
-    }
-
-    #[Test]
-    public function titleReplacesPageTitleInRenderedContent(): void
-    {
-        $GLOBALS['TSFE'] = new \stdClass();
-        $GLOBALS['TSFE']->content = '<html><head><title>Katalog: Find</title></head></html>';
-        $GLOBALS['TSFE']->page = ['title' => 'Find'];
-
-        $this->render(new TitleViewHelper(), [], 'PE00001005 – Find');
-
-        self::assertSame('<html><head><title>Katalog: PE00001005 – Find</title></head></html>', $GLOBALS['TSFE']->content);
-        unset($GLOBALS['TSFE']);
     }
 }

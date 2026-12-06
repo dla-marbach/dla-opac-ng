@@ -1,0 +1,56 @@
+{namespace s=Dla\Find\ViewHelpers}
+{namespace dla=Dla\DlaOpacNg\ViewHelpers}
+<f:comment>
+    Werkzeugzeile über den Treffern (Trefferspalte): Trefferzahl, aktive Filter, Sortierung, Download.
+    Verwendet von Search/Index.html und dem Treffer-Fragment (Region "toolbar", Instant Search).
+</f:comment>
+<f:comment>
+    Sortierung und Download stehen rechts in der ersten Zeile (float), die Filter-Chips laufen darum herum und
+    nutzen darunter die volle Breite
+</f:comment>
+<div class="ctg-info-text" aria-live="polite">
+    <f:render partial="Components/ResultCount" arguments="{_all}"/>
+</div>
+<div class="ctg-toolbar-actions">
+    <f:comment>Nur auf schmalen Bildschirmen mit JavaScript: Facetten als Seitenleiste (instant-search.js)</f:comment>
+    <button type="button" class="ctg-filter-toggle" aria-expanded="false"
+            data-title="{f:translate(key:'search.filter', extensionName:'dla_opac_ng')}"
+            data-close="{f:translate(key:'search.filter.close', extensionName:'dla_opac_ng')}"
+            data-show="{f:translate(key:'search.filter.show', extensionName:'dla_opac_ng', arguments:{0:'%s'})}">
+        <span class="icon bel-regler01" aria-hidden="true"></span><f:translate key="search.filter" extensionName="dla_opac_ng"/><span class="ctg-filter-count"></span>
+    </button>
+    <f:comment>
+        Sortierung als Kasten wie "merken" in der Trefferliste: öffnet die Optionen als Links (details/summary, ohne
+        JavaScript bedienbar; dla-opac-ng.js schließt die Liste bei Klick daneben und Escape). Grau hinterlegt, wenn
+        nicht nach Relevanz sortiert ist.
+    </f:comment>
+    <f:if condition="{f:count(subject:config.sortOptions.menu)} > 1">
+        <f:variable name="sortTitle" value="{f:translate(key:'LLL:{settings.languageRootPath}locallang-form.xml:input.sort')}"/>
+        <f:for each="{config.sortOptions.menu}" as="sort" key="key">
+            <f:if condition="{key} == {config.sortOptions.selected}">
+                <f:variable name="sortCurrent" value="{f:translate(key:'sortby.{sort}', extensionName:'dla_opac_ng', default:sort)}"/>
+            </f:if>
+        </f:for>
+        <details class="ctg-sort">
+            <summary class="ctg-button{f:if(condition:'{config.sortOptions.selected} != {config.sortOptions.default}', then:' ctg-bu-active')}" title="{sortTitle}: {sortCurrent}" aria-label="{sortTitle}: {sortCurrent}">
+                <span class="icon bel-sortieren01" aria-hidden="true"></span>
+            </summary>
+            <ul class="ctg-sort-menu" aria-label="{sortTitle}">
+                <f:for each="{config.sortOptions.menu}" as="sort" key="key">
+                    <li>
+                        <a href='<f:uri.action
+                                addQueryString="untrusted"
+                                arguments="{sort:'{key}'}"
+                                argumentsToBeExcludedFromQueryString="{0:'{config.prefixID}[page]',1:'tx_find_find[controller]',2:'tx_find_find[action]',3:'cHash'}"
+                                section="{settings.jumpToID}"
+                            ></f:uri.action>' rel="nofollow"{f:if(condition:'{key} == {config.sortOptions.selected}', then:' aria-current="true"') -> f:format.raw()}>
+                            <f:translate key="sortby.{sort}" extensionName="dla_opac_ng" default="{sort}"/>
+                        </a>
+                    </li>
+                </f:for>
+            </ul>
+        </details>
+    </f:if>
+    <a href="#" class="ctg-button dataservice-search-download" data-dataservice-url="{settings.dataserviceUrl}" data-numfound="{results.numfound}" data-download-hint="{f:translate(key:'dataservice.download_hint', extensionName:'dla_opac_ng')}" data-more-info-text="{f:translate(key:'dataservice.more_info', extensionName:'dla_opac_ng')}" data-info-url="{settings.dataserviceInfoUrl}" title="{f:translate(key:'search.download', extensionName:'dla_opac_ng')}" aria-label="{f:translate(key:'search.download', extensionName:'dla_opac_ng')}"><span class="icon bel-postin" aria-hidden="true"></span></a>
+</div>
+<f:render partial="Display/List/FilterChips" arguments="{_all}"/>

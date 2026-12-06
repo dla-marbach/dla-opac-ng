@@ -1,0 +1,501 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "hess",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 52974,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "displayAddition1": "Stuttgart : Metzler, 1989 - VIII, 178 Seiten",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Epigramm",
+                        "website_url_mv": [
+                            "http://www.bsz-bw.de/cgi-bin/ekz.cgi?SWB01836517*3Rezension"
+                        ],
+                        "id": "AK00387677",
+                        "displayName": "Hess, Peter",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Zur Entwicklung des Geschichtsbildes in der sozialistischen Literatur in den Jahren der Weimarer Republik : [Hochschulschrift]",
+                        "id": "AK00382738",
+                        "displayName": "Hess, Ulrich",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Leipzig, 1975 - XVII, 141, 196 Blatt"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Eros des Essens : Geschichten von Kopf und Bauch aus der europäischen Literatur : [Lesung]",
+                        "id": "AK00296039",
+                        "displayName": "Hess, Roman",
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Zürich : Strauhof, [ca. 2003] - 2 CDs (130 Min.)"
+                    },
+                    {
+                        "display": "Erhabenheit quillt weit und breit : weibliche Schreibstrategien zur Darstellung männlicher Körperlichkeit als Ausdrucks- und Bedeutungsfeld einer Patriarchatskritik : [Hochschulschrift]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00194652",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hess, Susanne",
+                        "displayAddition1": "Hamburg [u.a.] : Argument-Verl., 1996 - 238 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Elberfeld : Bädeker, 1.1845,Juli - 2.1846,Juni = H. 1-12 = St. 1-18.",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Gesellschafts-Spiegel : Organ zur Vertretung d. besitzlosen Volksklassen u. zur Beleuchtung d. gesellschaftl. Zustände d. Gegenwart",
+                        "id": "AK00007960",
+                        "displayName": "Hess, Moses (1812-1875)",
+                        "filterMedium_mv": [
+                            "Zeitschrift"
+                        ],
+                        "usageRestrictionNote": "Bitte wählen Sie über den Reiter 'Details' ein Heft oder einen Band aus (über den Link Enthaltene Bände und Hefte).",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Vom Schweigen und Staunen. [Rezension von:] Wir fliegen : Erzählungen / Peter Stamm : [Rezension]",
+                        "id": "AK00814581",
+                        "displayName": "Hess, Silvia",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Schweizer Monatshefte : Zeitschrift für Politik, Wirtschaft, Kultur. - 88 (2008), 4 = 960. - Seite 54"
+                    },
+                    {
+                        "display": "... und im Hinterland von Malibu. [Rez. zu:] Ein Kirschbaum am Pazifischen Ozean / Jörg Steiner : [Rezension]",
+                        "id": "AK00814644",
+                        "displayName": "Hess, Silvia",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Schweizer Monatshefte : Zeitschrift für Politik, Wirtschaft, Kultur. - 88 (2008), 5 = 961. - Seite 59-60"
+                    },
+                    {
+                        "display": "In Nöten mit der Liebe. [Rezension von:] Wenn es ein Glück ist : Liebesgeschichten aus vier Jahrzehnten / Adolf Muschg : [Rezension]",
+                        "id": "AK00816680",
+                        "displayName": "Hess, Silvia",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Schweizer Monatshefte : Zeitschrift für Politik, Wirtschaft, Kultur. - 88 (2008), 8 = 963. - Seite 52"
+                    },
+                    {
+                        "display": "Es sind wieder Gärten : [Gedicht]",
+                        "id": "AK00860663",
+                        "displayName": "Hess, Gret (1912-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Du : die Zeitschrift der Kultur. - 1(1941), H.3, Seite 46"
+                    },
+                    {
+                        "display": "Für fünfzig Rappen : [Erzählung von] G[ret?] Hess",
+                        "id": "AK00860664",
+                        "displayName": "Hess, Gret (1912-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Du : die Zeitschrift der Kultur. - 1(1941), H.4, Seite 43-44"
+                    },
+                    {
+                        "display": "Wir sind das Strandgut...[Gedicht]",
+                        "id": "AK00860668",
+                        "displayName": "Hess, Roland",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: The Gate : international review of literature and art in English and German. - 1 (1947), No.3, Seite 20"
+                    },
+                    {
+                        "displayAddition1": "Leipzig : Verl. des Börsenvereins der dt. Buchhändler, 1942 - 35 Seiten + 7 Beil.",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Die Gewinnabführung im Buchhandel : die Anweisung des Reichskommissars für die Preisbildung zur Durchführung der §§22 ff. der Kriegswirtschaftsverordnung im Bereich des deutschen Buchhandels nebst Erläuterungen",
+                        "id": "AK00120415",
+                        "displayName": "Hess, Albert",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Ohne Amok - 1. Aufl.",
+                        "id": "AK00114282",
+                        "displayName": "Hess, Paul",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Grabenstetten : Bench Press Publ., 2001 - 80 Seiten"
+                    },
+                    {
+                        "filterDigital": true,
+                        "display": "Zwei Litaneien : [Gedicht]",
+                        "id": "AK00543281",
+                        "website_description_mv": [
+                            "Volltext Jugend Online"
+                        ],
+                        "website_url_mv": [
+                            "http://www.jugend-wochenschrift.de/volume/5/20/334"
+                        ],
+                        "displayName": "Hess, Dominik",
+                        "displayAddition2": "Volltext Jugend Online",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: [Jugend <München>] Jugend : Münchner illustrierte Wochenschrift für Kunst und Leben. - 5 (1900), Seite 334"
+                    },
+                    {
+                        "display": "Vor einem Gipsfigurenladen : [Gedicht.]",
+                        "id": "AK00543282",
+                        "displayName": "Hess, Eduard (1868-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Die Gesellschaft : Münchener Halbmonatschrift für Kunst und Kultur. - 6 (1890), Seite 859"
+                    },
+                    {
+                        "display": "Wiedersehen : [Gedicht]",
+                        "id": "AK00543283",
+                        "displayName": "Hess, Eduard (1868-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Deutsche Dichtung. - 12 (1892), Seite 42"
+                    },
+                    {
+                        "display": "Hochzeitsnacht : Gebet. [Gedichte.]",
+                        "id": "AK00543284",
+                        "displayName": "Hess, Eduard (1868-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Die Gesellschaft : Münchener Halbmonatschrift für Kunst und Kultur. - 10 (1894), Seite 1131-1132"
+                    },
+                    {
+                        "display": "Prozession : Aus dem Mittelalter. [Gedichte.]",
+                        "id": "AK00543285",
+                        "displayName": "Hess, Eduard (1868-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Die Gesellschaft : Münchener Halbmonatschrift für Kunst und Kultur. - 11 (1895), Seite 760-761"
+                    },
+                    {
+                        "display": "Knabenliebe : [Skizze.]",
+                        "id": "AK00543286",
+                        "displayName": "Hess, Eduard (1868-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Die Gesellschaft : Münchener Halbmonatschrift für Kunst und Kultur. - 17, I (1901), Seite 39-41"
+                    },
+                    {
+                        "display": "Kollegen : Schauspiel in 3 Aufzügen. Straßburg i.E. [um 1902]. [Selbstanzeige]",
+                        "id": "AK00543287",
+                        "displayName": "Hess, Eduard (1868-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Die Zukunft. - 40 (1902), Seite 329"
+                    },
+                    {
+                        "display": "Spruch",
+                        "id": "AK00543288",
+                        "displayName": "Hess, Walther",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Das Zwanzigste Jahrhundert : Blätter für deutsche Art und Wohlfahrt. - 1 (1890/91), Seite 1118"
+                    },
+                    {
+                        "display": "Die Not : [Gedicht]",
+                        "id": "AK00686117",
+                        "displayName": "Hess, Emil",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Wissen und Leben : neue Schweizer Rundschau. - 12 (1918/19), Seite 416"
+                    },
+                    {
+                        "display": "Der Garten : [Gedicht]",
+                        "id": "AK00686118",
+                        "displayName": "Hess, Ernst",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Die Ernte : schweizer. Jahrbuch. - 5 (1924), Seite 66"
+                    },
+                    {
+                        "display": "Das Jahr : [Gedicht]",
+                        "id": "AK00686119",
+                        "displayName": "Hess, Ernst",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Die Ernte : schweizer. Jahrbuch. - 6 (1925), Seite 16"
+                    },
+                    {
+                        "display": "Fahrt : - Weiße Schuhe. - Der Krug. [Gedichte]",
+                        "id": "AK00686120",
+                        "displayName": "Hess, Ernst",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Die Ernte : schweizer. Jahrbuch. - 6 (1925), Seite 85"
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK00387677": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Peter"
+                    ]
+                },
+                "AK00382738": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Ulrich"
+                    ]
+                },
+                "AK00296039": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Roman"
+                    ]
+                },
+                "AK00194652": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Susanne"
+                    ]
+                },
+                "AK00007960": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Moses (1812-1875)"
+                    ]
+                },
+                "AK00814581": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Silvia"
+                    ]
+                },
+                "AK00814644": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Silvia"
+                    ]
+                },
+                "AK00816680": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Silvia"
+                    ]
+                },
+                "AK00860663": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Gret (1912-)"
+                    ]
+                },
+                "AK00860664": {
+                    "display": [
+                        "Für fünfzig Rappen : [Erzählung von] G[ret?] \\ueeeeHess\\ueeef"
+                    ],
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Gret (1912-)"
+                    ]
+                },
+                "AK00860668": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Roland"
+                    ]
+                },
+                "AK00120415": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Albert"
+                    ]
+                },
+                "AK00114282": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Paul"
+                    ]
+                },
+                "AK00543281": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Dominik"
+                    ]
+                },
+                "AK00543282": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Eduard (1868-)"
+                    ]
+                },
+                "AK00543283": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Eduard (1868-)"
+                    ]
+                },
+                "AK00543284": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Eduard (1868-)"
+                    ]
+                },
+                "AK00543285": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Eduard (1868-)"
+                    ]
+                },
+                "AK00543286": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Eduard (1868-)"
+                    ]
+                },
+                "AK00543287": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Eduard (1868-)"
+                    ]
+                },
+                "AK00543288": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Walther"
+                    ]
+                },
+                "AK00686117": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Emil"
+                    ]
+                },
+                "AK00686118": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Ernst"
+                    ]
+                },
+                "AK00686119": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Ernst"
+                    ]
+                },
+                "AK00686120": {
+                    "displayName": [
+                        "\\ueeeeHess\\ueeef, Ernst"
+                    ]
+                }
+            }
+        }
+    }
+}

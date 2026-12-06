@@ -1,0 +1,463 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Kafka Prozess",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "filterDatePoint_mv desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 708,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "display": "Der Prozess : Roman - 1. Auflage",
+                        "website_url_mv": [
+                            "https://services.dnb.de/plus/idn/1348797010/blurb"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK01870127",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltstext"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "displayAddition1": "Embrach : Prong Press, August 2026 - 356 Seiten"
+                    },
+                    {
+                        "display": "Franz Kafka, Der Process",
+                        "website_url_mv": [
+                            "https://d-nb.info/1348724072/04"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01843463",
+                        "website_description_mv": [
+                            "Inhaltsverzeichnis"
+                        ],
+                        "displayName": "Leis, Mario (1963-); Quilitz, Marisa",
+                        "displayAddition1": "Ditzingen : Reclam, 2025 - 144 Seiten"
+                    },
+                    {
+                        "display": "[Einem, Gottfried von <1918-1996>. Der Prozeß (Oper : 1952)] Der Prozess : opera in two acts op. 14",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK01885191",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "displayName": "Einem, Gottfried von (1918-1996); Blacher, Boris (1903-1975); Cramer, Heinz von (1924-2009); Gillett, Robert (1960-); Werner, Anne-Fleur; Grassauer, Alexander (1996-); Kobéra, Walter (1956-); Herheim, Stefan (1970-); Klangforum <Wien>",
+                        "displayAddition1": "Berlin : Heliane Media & Consulting, © 2025 - 1 DVD-Video (100 min)"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Theater heute : die Theaterzeitschrift. - 66 (2025), 2. - Seite 40-45",
+                        "display": "Mehr Weniger wagen : Neustart in Karlsruhe: Schauspieldirektor Claus Caesar und sein Team betreten auf leisen Sohlen ein im Umbau befindliches Staatstheater und stellen sich mit zwei unterschiedlich temperierten Uraufführungen vor : [Rezension]",
+                        "id": "AK01860756",
+                        "displayName": "Berger, Jürgen (1954-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Theater heute : die Theaterzeitschrift. - 66 (2025), 2. - Seite 57",
+                        "display": "K. im Homeoffice : [Rezension]",
+                        "id": "AK01860768",
+                        "displayName": "Reuter, Stephan (1967-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Der Prozess - 1. Auflage",
+                        "id": "AK01863073",
+                        "website_description_mv": [
+                            "Inhaltstext"
+                        ],
+                        "website_url_mv": [
+                            "https://deposit.dnb.de/cgi-bin/dokserv?id=c88ff37f4c9b4a7da54cbaf6ffaa74d9"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Hamburg : Nikol Verlag, 2025 - 280 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Theater heute : die Theaterzeitschrift. - 66 (2025), 11. - Seite 55-56",
+                        "display": "Steppende Rabbis : [Rezension]",
+                        "id": "AK01872096",
+                        "displayName": "Behrendt, Eva (1973-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Der Process : Roman",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK01818469",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltsverzeichnis"
+                        ],
+                        "website_url_mv": [
+                            "https://d-nb.info/1310772029/04"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Stach, Reiner (1951-); Stach, Reiner (1951-)",
+                        "displayAddition1": "Göttingen : Wallstein Verlag, © 2024 - 397 Seiten"
+                    },
+                    {
+                        "display": "Der Process : Roman - [Nachdruck] 2024",
+                        "website_url_mv": [
+                            "http://d-nb.info/106258418X/04"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK01822691",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltsverzeichnis"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Müller, Michael (1950-)",
+                        "displayAddition1": "Ditzingen : Reclam, 2014 - 250 Seiten"
+                    },
+                    {
+                        "display": "Le Procès : [Übersetzung deutschspr. Literatur]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK01837605",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Lefebvre, Jean-Pierre (1943-); Lefebvre, Jean-Pierre (1943-); Lançon, Philippe (1963-)",
+                        "displayAddition1": "Paris : Gallimard, 2024 - 426 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Germanisch-romanische Monatsschrift : GRM. - N.F. 74 (2024), 3. - Seite 327-340",
+                        "display": "\"In limine\" : Ritus, Weiblichkeit und klassische Symbolik in Kafkas \"Der Prozess\"",
+                        "id": "AK01839097",
+                        "displayName": "Vetturelli, Alida",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Erzählen nach Kafka : Verwandlungen, Prozesse, Gesetze - 1. Auflage : [Textsammlung (Anthologie u.a.m.)]",
+                        "id": "AK01840940",
+                        "displayName": "Ballhausen, Thomas (1975-); Haberich, Max (1984-)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Wien : Brot & Spiele Verlag, 2024 - 284 Seiten"
+                    },
+                    {
+                        "display": "Über \"Der Proceß\" von Franz Kafka : Vortrag vor den Geiseln im Seminarium \"Beekvliet\"  in Sint-Michielsgestel, im Juni 1942 : [Vortrag, Rede]",
+                        "id": "AK01833875",
+                        "displayName": "Vestdijk, Simon (1898-1971); Malkus, Heidi; Jankowiak, Gaby; Kurz, Gerhard (1943-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Neue Rundschau. - 135 (2024), 1 : Kafka, Kafka, Kafka, Kafka, Kafka : [Aufsatzsammlung]. - Seite 5-17"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Kommentar zu Simon Vestdijks Vortrag \"Over \"Der Proceß\" van Franz Kafka\"",
+                        "id": "AK01833876",
+                        "displayName": "Kurz, Gerhard (1943-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Neue Rundschau. - 135 (2024), 1 : Kafka, Kafka, Kafka, Kafka, Kafka : [Aufsatzsammlung]. - Seite 18-28"
+                    },
+                    {
+                        "display": "Franz Kafka: Ablenkung, Wachsamkeit, Paranoia",
+                        "id": "AK01833888",
+                        "displayName": "Duttlinger, Carolin (1976-); Emmert, Anne (1964-2024)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Neue Rundschau. - 135 (2024), 1 : Kafka, Kafka, Kafka, Kafka, Kafka : [Aufsatzsammlung]. - Seite 47-88"
+                    },
+                    {
+                        "display": "The essential Kafka : The trial, the castle, Metamorphosis, letter to my father and other stories : [Werke Sammlung]",
+                        "website_url_mv": [
+                            "https://d-nb.info/1373840080/04"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK01885016",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltsverzeichnis"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Williams, John; Williams, John",
+                        "displayAddition1": "Stansted : Wordsworth editions limited, © 2024 - 845 Seiten"
+                    },
+                    {
+                        "display": "Kurze, Sarah (1983-). Der Prozess (Drama : 2024)",
+                        "id": "AK01862296",
+                        "website_description_mv": [
+                            "Stand: 01.09.2025"
+                        ],
+                        "displayName": "Kurze, Sarah (1983-)",
+                        "gnd_id_mv": [
+                            "1375256300"
+                        ],
+                        "website_url_mv": [
+                            "https://theaterkompass.de/beitraege/der-prozess-nach-franz-kafka-60209"
+                        ],
+                        "filterSource": "Werke",
+                        "filterType_mv": [
+                            "Normdaten"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "displayAddition1": "2024"
+                    },
+                    {
+                        "display": "Sarreshteh, Keyvan (1987-). Der Prozess (Drama : 2024)",
+                        "id": "AK01862368",
+                        "website_description_mv": [
+                            "Stand: 01.09.2025"
+                        ],
+                        "displayName": "Sarreshteh, Keyvan (1987-)",
+                        "gnd_id_mv": [
+                            "1375270621"
+                        ],
+                        "website_url_mv": [
+                            "https://nachtkritik.de/nachtkritiken/deutschland/baden-wuerttemberg/freiburg/theater-freiburg/der-prozess"
+                        ],
+                        "filterSource": "Werke",
+                        "filterType_mv": [
+                            "Normdaten"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "displayAddition1": "2024"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Hofmannsthal : Jahrbuch ; zur europäischen Moderne. - 32 (2024). - Seite 293-312",
+                        "display": "Talmudische Exegese als dialogisches Verfahren in Kafkas \"Prozeß\" und \"Schloß\"",
+                        "id": "AK01849362",
+                        "displayName": "Fischer, Conrad",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "El proceso - Primera edición : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK01851830",
+                        "website_description_mv": [
+                            "Inhaltsverzeichnis"
+                        ],
+                        "website_url_mv": [
+                            "https://d-nb.info/1332732984/04"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Moreno Claros, Luis Fernando (1961-); Moreno Claros, Luis Fernando (1961-)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Barcelona : Arpa, mayo de 2024 - 326 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Theater heute : die Theaterzeitschrift. - 65 (2024), 1. - Seite 9-11",
+                        "display": "Illustrationen der Sinnlosigkeit : am Hamburger Thalia Theater und im Schauspiel Köln inszenieren Michael Thalheimer und Pinar Karabut Franz Kafkas \"Der Prozess\" : [Rezension]",
+                        "id": "AK01853076",
+                        "displayName": "Behrendt, Eva (1973-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Kafkas letzter Prozess : ein Nachlass und seine Geschichte - Aktualisierte Neuausgabe, Lizenzausgabe",
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=38307cec386745c7a88b90017e719356&prov=M&dok_var=1&dok_ext=htm",
+                            "https://d-nb.info/128598451X/04"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK01807043",
+                        "website_description_mv": [
+                            "Inhaltstext",
+                            "Inhaltsverzeichnis"
+                        ],
+                        "displayName": "Balint, Benjamin Z. (1976-)",
+                        "displayAddition1": "Frankfurt am Main : FISCHER Taschenbuch, Januar 2024 - 351 Seiten"
+                    },
+                    {
+                        "display": "Der Prozess von Franz Kafka = Le procés de Franz Kafka",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK01802966",
+                        "filterMedium_mv": [
+                            "Videodatei"
+                        ],
+                        "displayName": "Martin, Anne-Sophie",
+                        "digitalObject_display_mv": [
+                            "bts-f-947-m01-s01-t01-v01.mp4"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "displayAddition1": "[Strasbourg] : ARTE France, © 2021 - 1 Online-Ressource (Videodatei, 27 min)",
+                        "digitalObject_id_mv": [
+                            "MM01551919"
+                        ]
+                    },
+                    {
+                        "display": "Der Prozess : [Lesung]",
+                        "id": "AK01827616",
+                        "displayName": "Kafka, Franz (1883-1924); Matić, Peter (1937-2019); Schäfer, Ralph",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "displayAddition1": "Erschienen in: Romane - Ungekürzte Lesungen : [Hörbuch]. \\ Franz Kafka. - Berlin : Der Audio Verlag GmbH, © 2023 - 4 CDs (Audiodateien, ca. 30 h 38 min)"
+                    },
+                    {
+                        "display": "Der Prozeß",
+                        "id": "AK01830863",
+                        "displayName": "Kafka, Franz (1883-1924); Tabor, Günther (1925-2002); Wirths, Charles; Höhne, Klaus (1927-2006); Schneider, Fritz (1900-1977); Ortmann, Friedhelm (1927-)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Erschienen in: Die große Hörspiel-Edition : [Textsammlung (Anthologie u.a.m.)]. \\ Franz Kafka. - Berlin : Der Audio Verlag GmbH, © 2023 - 7 CDs (ca. 7 h 23 min)"
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK01870127": [],
+                "AK01843463": [],
+                "AK01885191": [],
+                "AK01860756": [],
+                "AK01860768": [],
+                "AK01863073": [],
+                "AK01872096": [],
+                "AK01818469": [],
+                "AK01822691": [],
+                "AK01837605": [],
+                "AK01839097": [],
+                "AK01840940": [],
+                "AK01833875": [],
+                "AK01833876": [],
+                "AK01833888": [],
+                "AK01885016": [],
+                "AK01862296": [],
+                "AK01862368": [],
+                "AK01849362": [],
+                "AK01851830": [],
+                "AK01853076": [],
+                "AK01807043": [],
+                "AK01802966": {
+                    "display": [
+                        "Der \\ueeeeProzess\\ueeef von Franz \\ueeeeKafka\\ueeef = Le procés de Franz \\ueeeeKafka\\ueeef"
+                    ]
+                },
+                "AK01827616": [],
+                "AK01830863": []
+            }
+        }
+    }
+}

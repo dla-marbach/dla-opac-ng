@@ -1,0 +1,52 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/select",
+        "query": {
+            "q": "id:(\"PE00001324\" OR \"PE00054084\" OR \"PE00058664\")",
+            "rows": "3",
+            "fl": "id,display,displayName,displayAddition1,displayAddition2,linkCommonsImage_file_mv,linkCommonsImage_rights_mv"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0,
+                "params": {
+                    "q": "id:(\"PE00001324\" OR \"PE00054084\" OR \"PE00058664\")",
+                    "fl": "id,display,displayName,displayAddition1,displayAddition2,linkCommonsImage_file_mv,linkCommonsImage_rights_mv",
+                    "rows": "3"
+                }
+            },
+            "response": {
+                "numFound": 3,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "PE00054084",
+                        "display": "Nürnberger, Helmuth (1930-2017)",
+                        "displayAddition1": "Germanist"
+                    },
+                    {
+                        "id": "PE00058664",
+                        "display": "Keitel, Walter"
+                    },
+                    {
+                        "id": "PE00001324",
+                        "display": "Fontane, Theodor (1819-1898)",
+                        "displayAddition1": "Schriftsteller, Kritiker, Theaterkritiker, Kriegsberichterstatter, Journalist, Übersetzer, Schriftsteller, Kabarettist, Apotheker, Librettist, Historiker, Romancier",
+                        "linkCommonsImage_file_mv": [
+                            "Theodor%20Fontane.png"
+                        ],
+                        "linkCommonsImage_rights_mv": [
+                            "Carl Breitbach | Wikimedia Commons | Public domain"
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}

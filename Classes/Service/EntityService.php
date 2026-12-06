@@ -6,6 +6,9 @@ class EntityService
 {
     private const MAX_ENTITIES_PER_REQUEST = 200;
 
+    /** Bereits gelesene Namen und Werke (getEntity) je ID, z.B. Filter-Chip und Seitentitel derselben Seite */
+    private array $entities = [];
+
     public function __construct(
         private readonly SolrConnection $solrConnection = new SolrConnection()
     ) {
@@ -48,26 +51,85 @@ class EntityService
         return str_replace(['\\', '"'], ['\\\\', '\\"'], trim($value));
     }
 
+    /**
+     * Vorschaubild aus Wikimedia Commons (erstes Bild, wie auf der Detailseite), z.B. für "Relevante Namen und
+     * Werke" in der Trefferliste. Der Dateiname steht im Index bereits URL-kodiert.
+     *
+     * @return array{image: string, imageRights: string}
+     */
+    private function commonsImage(array $doc): array
+    {
+        $file = trim((string)($doc['linkCommonsImage_file_mv'][0] ?? ''));
+        if ($file === '') {
+            return ['image' => '', 'imageRights' => ''];
+        }
+
+        return [
+            'image' => htmlspecialchars('https://commons.wikimedia.org/wiki/Special:FilePath/' . $file . '?width=120px'),
+            'imageRights' => htmlspecialchars(strip_tags((string)($doc['linkCommonsImage_rights_mv'][0] ?? ''))),
+        ];
+    }
+
     public function getEntity($id): array
     {
+        if (isset($this->entities[$id])) {
+            return $this->entities[$id];
+        }
+
         // Array of entity facts
         $entity = [];
 
         // Get Solr record
         $json = $this->solrConnection->request('select', ['q' => 'id:(' . $id . ')', 'rows' => 1]);
 
-        if ($json !== null) {
-            $responseDocument = $json['response']['docs'][0];
-            $entity = [
-                'id' => htmlspecialchars($responseDocument['id']),
-                'display' => !empty($responseDocument['display']) ? htmlspecialchars($responseDocument['display']) : '',
-                'displayName' => !empty($responseDocument['displayName']) ? htmlspecialchars($responseDocument['displayName']) : '',
-                'displayAddition1' => !empty($responseDocument['displayAddition1']) ? htmlspecialchars($responseDocument['displayAddition1']) : '',
-                'displayAddition2' => !empty($responseDocument['displayAddition2']) ? htmlspecialchars($responseDocument['displayAddition2']) : '',
-            ];
+        if ($json !== null && isset($json['response']['docs'][0])) {
+            $entity = $this->card((array)$json['response']['docs'][0]);
         }
 
-        return $entity;
+        return $this->entities[$id] = $entity;
+    }
+
+    /**
+     * Mehrere Namen und Werke mit einer Anfrage (z.B. für "Relevante Namen und Werke"), Felder wie getEntity().
+     *
+     * @param list<string> $ids
+     * @return array<string, array> Einträge je ID; unbekannte IDs fehlen
+     */
+    public function getEntityCards(array $ids): array
+    {
+        $ids = array_slice(array_values(array_unique(array_filter(array_map('strval', $ids), static fn(string $id): bool => $id !== ''))), 0, self::MAX_ENTITIES_PER_REQUEST);
+        if ($ids === []) {
+            return [];
+        }
+        $query = 'id:("' . implode('" OR "', array_map([$this, 'escapeSolrTerm'], $ids)) . '")';
+        $json = $this->solrConnection->request('select', [
+            'q' => $query,
+            'rows' => count($ids),
+            'fl' => 'id,display,displayName,displayAddition1,displayAddition2,linkCommonsImage_file_mv,linkCommonsImage_rights_mv',
+        ]);
+
+        $cards = [];
+        foreach ((array)($json['response']['docs'] ?? []) as $doc) {
+            if (isset($doc['id'])) {
+                $cards[(string)$doc['id']] = $this->card((array)$doc);
+            }
+        }
+
+        return $cards;
+    }
+
+    /** Felder eines Namens oder Werks für die Anzeige (HTML-maskiert), mit Vorschaubild aus Wikimedia Commons */
+    private function card(array $doc): array
+    {
+        $field = static fn(string $name): string => !empty($doc[$name]) ? htmlspecialchars((string)$doc[$name]) : '';
+
+        return [
+            'id' => htmlspecialchars((string)($doc['id'] ?? '')),
+            'display' => $field('display'),
+            'displayName' => $field('displayName'),
+            'displayAddition1' => $field('displayAddition1'),
+            'displayAddition2' => $field('displayAddition2'),
+        ] + $this->commonsImage($doc);
     }
 
     public function getEntities(String $query): array

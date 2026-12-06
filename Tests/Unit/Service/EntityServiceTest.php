@@ -3,6 +3,7 @@
 namespace Dla\DlaOpacNg\Tests\Unit\Service;
 
 use Dla\DlaOpacNg\Service\EntityService;
+use Dla\DlaOpacNg\Service\SolrConnection;
 use Dla\DlaOpacNg\Tests\Support\MockSolrServerProcess;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
@@ -37,21 +38,59 @@ class EntityServiceTest extends UnitTestCase
         self::assertSame('Goethe, Johann Wolfgang von (1749-1832)', $entity['display']);
         self::assertSame('', $entity['displayName']);
         self::assertSame('Schriftsteller, Politiker, Naturwissenschaftler', $entity['displayAddition1']);
+        self::assertSame(
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Goethe%20%28Stieler%201828%29.jpg?width=120px',
+            $entity['image']
+        );
+        self::assertSame('Joseph Karl Stieler | Wikimedia Commons | Public domain', $entity['imageRights']);
     }
 
     #[Test]
-    public function getEntityReturnsEmptyishResultForUnknownId(): void
+    public function getEntityReturnsEmptyResultForUnknownId(): void
     {
-        // The production code does not guard against an empty Solr result set (docs[0] missing);
-        // this documents the current (legacy) behaviour instead of failing on the resulting PHP warnings.
-        set_error_handler(static fn (): bool => true);
-        try {
-            $entity = (new EntityService())->getEntity('DOES-NOT-EXIST-XYZ');
-        } finally {
-            restore_error_handler();
-        }
+        self::assertSame([], (new EntityService())->getEntity('DOES-NOT-EXIST-XYZ'));
+    }
 
-        self::assertSame('', $entity['id']);
+    #[Test]
+    public function getEntityAsksSolrOnlyOncePerId(): void
+    {
+        // z.B. Filter-Chip und Seitentitel derselben Seite
+        $connection = $this->createMock(SolrConnection::class);
+        $connection->expects(self::once())->method('request')
+            ->willReturn(['response' => ['docs' => [['id' => 'PE1', 'display' => 'Name']]]]);
+        $service = new EntityService($connection);
+
+        self::assertSame('Name', $service->getEntity('PE1')['display']);
+        self::assertSame('Name', $service->getEntity('PE1')['display']);
+    }
+
+    #[Test]
+    public function getEntityCardsResolvesAllIdsWithOneRequest(): void
+    {
+        $connection = $this->createMock(SolrConnection::class);
+        $connection->expects(self::once())->method('request')
+            ->with('select', self::callback(static fn(array $params): bool => $params['q'] === 'id:("PE1" OR "AK1")' && $params['rows'] === 2))
+            ->willReturn(['response' => ['docs' => [
+                ['id' => 'AK1', 'display' => 'Der große Krieg <Roman>', 'displayName' => 'Huch, Ricarda'],
+                ['id' => 'PE1', 'display' => 'Huch, Ricarda', 'linkCommonsImage_file_mv' => ['Ricarda%20Huch.jpg'], 'linkCommonsImage_rights_mv' => ['<b>gemeinfrei</b>']],
+            ]]]);
+
+        $cards = (new EntityService($connection))->getEntityCards(['PE1', 'AK1', 'PE1', '']);
+
+        self::assertSame(['AK1', 'PE1'], array_keys($cards));
+        self::assertSame('Der große Krieg &lt;Roman&gt;', $cards['AK1']['display']);
+        self::assertSame('', $cards['AK1']['image']);
+        self::assertSame('https://commons.wikimedia.org/wiki/Special:FilePath/Ricarda%20Huch.jpg?width=120px', $cards['PE1']['image']);
+        self::assertSame('gemeinfrei', $cards['PE1']['imageRights']);
+    }
+
+    #[Test]
+    public function getEntityCardsWithoutIdsSendsNoRequest(): void
+    {
+        $connection = $this->createMock(SolrConnection::class);
+        $connection->expects(self::never())->method('request');
+
+        self::assertSame([], (new EntityService($connection))->getEntityCards([]));
     }
 
     #[Test]

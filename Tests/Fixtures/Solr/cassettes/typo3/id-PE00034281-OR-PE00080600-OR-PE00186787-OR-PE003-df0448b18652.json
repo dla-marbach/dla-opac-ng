@@ -1,0 +1,71 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/select",
+        "query": {
+            "q": "id:(\"PE00034281\" OR \"PE00080600\" OR \"PE00186787\" OR \"PE00323269\" OR \"PE00666332\" OR \"AK00824413\")",
+            "rows": "6",
+            "fl": "id,display,displayName,displayAddition1,displayAddition2,linkCommonsImage_file_mv,linkCommonsImage_rights_mv"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 1,
+                "params": {
+                    "q": "id:(\"PE00034281\" OR \"PE00080600\" OR \"PE00186787\" OR \"PE00323269\" OR \"PE00666332\" OR \"AK00824413\")",
+                    "fl": "id,display,displayName,displayAddition1,displayAddition2,linkCommonsImage_file_mv,linkCommonsImage_rights_mv",
+                    "rows": "6"
+                }
+            },
+            "response": {
+                "numFound": 6,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "display": "Das vierte Säcularfest der Erfindung des Buchdrucks",
+                        "id": "AK00824413"
+                    },
+                    {
+                        "id": "PE00034281",
+                        "display": "Schiller, Friedrich von (1759-1805)",
+                        "displayAddition1": "Schriftsteller, Dramatiker, Historiker, Arzt, Hochschullehrer",
+                        "linkCommonsImage_file_mv": [
+                            "Friedrich%20Schiller%20by%20Ludovike%20Simanowiz.jpg"
+                        ],
+                        "linkCommonsImage_rights_mv": [
+                            "Ludovike Simanowiz | Wikimedia Commons | Public domain"
+                        ]
+                    },
+                    {
+                        "id": "PE00080600",
+                        "display": "Gutenberg, Johannes (1397-1468)",
+                        "linkCommonsImage_file_mv": [
+                            "Gutenberg.jpg"
+                        ],
+                        "linkCommonsImage_rights_mv": [
+                            "Wikimedia Commons | Public domain"
+                        ]
+                    },
+                    {
+                        "id": "PE00186787",
+                        "display": "Romberg, Walter (1898-1973)",
+                        "displayAddition1": "Maler, Radierer, Landschaftsmaler, Grafiker, Künstler"
+                    },
+                    {
+                        "id": "PE00323269",
+                        "display": "Hochdanz, Emil (1816-1885)",
+                        "displayAddition1": "Lithograf, Verleger"
+                    },
+                    {
+                        "id": "PE00666332",
+                        "display": "Küstner, Johann Gottfried"
+                    }
+                ]
+            }
+        }
+    }
+}
