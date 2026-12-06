@@ -406,6 +406,85 @@ catalog home - footer
     padding: 0;
 }
 
+/* Kontakt (DCE Katalog-Kontakt): alle Kontakte gleich breit. Je Spalte (Inhaltselement) stehen ein oder zwei
+   Kontakte. Der seitliche Innenabstand liegt an der Zeile statt an den Elementen, zwischen Elementen und zwischen
+   Kontakten steht derselbe Abstand (--ctg-contact-gap). Die Spalte mit zwei Kontakten wächst doppelt so stark und
+   enthält einen Abstand mehr (flex-basis), dann sind alle Kontakte gleich breit. nowrap gegen
+   .row .row { flex-wrap: wrap } der Website. Schmal untereinander. */
+.ctg-footer-notice,
+.row .row.ctg-footer-notice {
+    --ctg-contact-gap: 2rem;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--ctg-contact-gap);
+    padding: 0 2rem;
+}
+
+/* Clearfix der Website (.row::before/::after) wären sonst Flex-Elemente mit eigenem Abstand */
+.ctg-footer-notice::before,
+.ctg-footer-notice::after,
+.row .row.ctg-footer-notice::before,
+.row .row.ctg-footer-notice::after {
+    display: none;
+}
+
+.ctg-footer-notice > .column {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.ctg-footer-notice > .column:has(.ctg-footer-td + .ctg-footer-td) {
+    flex: 2 1 var(--ctg-contact-gap);
+}
+
+.ctg-footer-notice > .column > section {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.ctg-footer-notice .ctg-footer-table {
+    display: flex;
+    gap: var(--ctg-contact-gap);
+}
+
+.ctg-footer-notice .ctg-footer-td {
+    display: block;
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+@media only screen and (max-width: 650px) {
+    .ctg-footer-notice,
+    .row .row.ctg-footer-notice {
+        flex-wrap: wrap;
+        row-gap: 0;
+    }
+
+    .ctg-footer-notice > .column,
+    .ctg-footer-notice > .column:has(.ctg-footer-td + .ctg-footer-td) {
+        flex-basis: 100%;
+    }
+
+    .ctg-footer-notice .ctg-footer-table {
+        display: block;
+    }
+
+    /* untereinander ohne leere Überschrift und doppelten Abstand zwischen den Elementen */
+    .ctg-footer-notice h3:empty {
+        display: none;
+    }
+
+    .ctg-footer-notice > .column:not(:last-child) section {
+        padding-bottom: 0;
+    }
+
+    .ctg-footer-notice > .column + .column section {
+        padding-top: 0;
+    }
+}
+
 .ctg-footer section,
 .ctg-footer-notice section {
     padding: 2rem;
