@@ -7,6 +7,8 @@
  *   - Erweiterte Suche: Felder (q[author] usw.) wirken als Filter und erscheinen als Chips in der Werkzeugzeile;
  *     auf der Trefferliste sofort, auf anderen Seiten mit Enter bzw. beim Absenden des Suchformulars.
  *   - Linktexte redaktioneller Einstiege (tx_find_find[q][raw]) werden als Bezeichnung des Filter-Chips gemerkt.
+ *   - Pfeil hoch/runter im Suchschlitz scrollen die Seite, wenn der Cursor schon am Anfang bzw. Ende steht (dort
+ *     bewirkt die Taste im einzeiligen Feld nichts; sonst springt der Cursor wie gewohnt).
  *
  * Trefferliste (#content-area mit dem Attribut data-instant-search, Templates/Search/Index.html, samt
  * Werkzeugzeile data-instant-target="toolbar"; Startseite des Katalogs siehe unten):
@@ -45,6 +47,8 @@
     var PREFIX = 'tx_find_find';
     var TYPING_DELAY = 300;
     var EXTENDED_DELAY = 400;
+    // Scrollweite je Pfeiltaste wie in Chrome
+    var ARROW_SCROLL = 40;
     // sessionStorage: Linktext eines redaktionellen Einstiegs zur Abfrage q[raw]
     var RAW_LABEL_KEY = 'dla-instant-raw:';
     // Textfeld des Suchschlitzes
@@ -1351,7 +1355,24 @@
         });
     }
 
+    /**
+     * Pfeil hoch/runter im Suchschlitz: Scrollen der Seite, sobald der Cursor am Anfang bzw. Ende steht (bei leerem
+     * Feld sofort). Mit Zusatztasten oder markiertem Text bleibt das Verhalten des Textfelds.
+     */
+    function scrollWithArrows(event) {
+        var input = event.currentTarget;
+        var down = event.key === 'ArrowDown';
+        if ((!down && event.key !== 'ArrowUp') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
+            || (event.originalEvent && event.originalEvent.isComposing) || input.selectionStart !== input.selectionEnd
+            || input.selectionStart !== (down ? input.value.length : 0)) {
+            return;
+        }
+        event.preventDefault();
+        window.scrollBy(0, down ? ARROW_SCROLL : -ARROW_SCROLL);
+    }
+
     function initHeader() {
+        $(TEXT_INPUT).on('keydown', scrollWithArrows);
         var row = document.querySelector('.ctg-hd-extended-item');
         if (!row) {
             return;
