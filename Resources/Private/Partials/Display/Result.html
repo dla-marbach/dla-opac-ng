@@ -99,15 +99,43 @@
 
     <div class="ctg-ri-actions">
         <ul>
-            <li><a class="ctg-button add-watchlist-button" data-docid="{document.id}" title="<f:translate key='merken' extensionName='dla_opac_ng'/>"><span class="icon bel-stern01"></span></a></li>
-            <f:if condition="{document.filterType_mv.0} != 'Normdaten'">
-                <f:then>
-                    <li><a class="ctg-button" title="<f:translate key='Details' extensionName='dla_opac_ng'/>" data-details-toggle="1"><span class="icon bel-pfeil-u01"></span></a></li>
-                </f:then>
-            </f:if>
+            <li><a class="ctg-button add-watchlist-button" data-docid="{document.id}" role="button" tabindex="0" title="<f:translate key='merken' extensionName='dla_opac_ng'/>"><span class="icon bel-stern01"></span></a></li>
+            <li><a class="ctg-button" title="<f:translate key='Details' extensionName='dla_opac_ng'/>" data-details-toggle="1" role="button" tabindex="0" aria-expanded="false"><span class="icon bel-pfeil-u01"></span></a></li>
         </ul>
     </div>
     <div class="ctg-ri-details" style="display:none;">
+    <f:if condition="{document.filterType_mv.0} == 'Normdaten'">
+        <f:then>
+            <f:comment>Normdaten: Art (Datenbestand), Detailansicht, GND</f:comment>
+            <div class="ctg-rid-row">
+                <div class="ctg-rid-label">
+                    <f:translate key='Normdaten' extensionName='dla_opac_ng'/>
+                </div>
+                <div class="ctg-rid-content">
+                    <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'filterSource')}" name="filterSource" />
+                    <f:if condition="{filterSource}">
+                        <f:translate key="LLL:{settings.languageRootPath}locallang-facets.xml:facet.Datenbestand.{filterSource}" default="{filterSource}"/><br/>
+                    </f:if>
+                    <f:link.action action="detail" arguments="{id:document.id}" section="">
+                        <f:translate key='detail.more_details' extensionName='dla_opac_ng'/>
+                    </f:link.action>
+                </div>
+            </div>
+            <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'gnd_id_mv')}" name="gnd_id_mv" />
+            <f:if condition="{gnd_id_mv}">
+                <div class="ctg-rid-row">
+                    <div class="ctg-rid-label">
+                        <f:translate key='GND' extensionName='dla_opac_ng'/>
+                    </div>
+                    <div class="ctg-rid-content">
+                        <f:for each="{gnd_id_mv}" as="gndId">
+                            <a href="https://d-nb.info/gnd/{gndId -> f:format.urlencode()}" target="_blank" rel="noopener">{gndId}</a><br/>
+                        </f:for>
+                    </div>
+                </div>
+            </f:if>
+        </f:then>
+        <f:else>
         <f:if condition="{s:data.valueForKey(array:document.fields, key:settings.standardFields.filterType_mv)}">
             <div class="ctg-rid-row">
                 <div class="ctg-rid-label">
@@ -221,6 +249,8 @@
                 </div>
             </div>
         </f:if>
+        </f:else>
+    </f:if>
     </div>
 </li>
 

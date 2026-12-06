@@ -26,8 +26,8 @@ class FacetUriViewHelperTest extends UnitTestCase
     public function addLinkAddsFacetValueAndGoesBackToFirstPage(): void
     {
         self::assertSame(
-            '/find?tx_find_find%5Bcontroller%5D=Search'
-            . '&tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BGedrucktes%5D=1'
+            '/find?'
+            . 'tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BGedrucktes%5D=1'
             . '&tx_find_find%5Bfacet%5D%5BSprache%5D%5BDeutsch%5D=1'
             . '&tx_find_find%5Bfacet%5D%5BSprache%5D%5BEnglisch%5D=not'
             . '&tx_find_find%5Bq%5D%5Bdefault%5D=Kafka#tx_find',
@@ -39,7 +39,7 @@ class FacetUriViewHelperTest extends UnitTestCase
     public function excludeLinkAddsModifier(): void
     {
         self::assertSame(
-            '/find?tx_find_find%5Bcontroller%5D=Search&tx_find_find%5Bfacet%5D%5BOrt%5D%5BMarbach%20am%20Neckar%5D=not'
+            '/find?tx_find_find%5Bfacet%5D%5BOrt%5D%5BMarbach%20am%20Neckar%5D=not'
             . '&tx_find_find%5Bq%5D%5Bdefault%5D=Kafka',
             FacetUriViewHelper::buildUri('/find', ['tx_find_find' => ['q' => ['default' => 'Kafka']]], [
                 'facetID' => 'Ort',
@@ -55,7 +55,7 @@ class FacetUriViewHelperTest extends UnitTestCase
         $activeFacets = ['Medientypen' => ['Gedrucktes' => []], 'Sprache' => ['Englisch' => []]];
 
         self::assertSame(
-            '/find?tx_find_find%5Bcontroller%5D=Search&tx_find_find%5Bfacet%5D%5BSprache%5D%5BEnglisch%5D=not'
+            '/find?tx_find_find%5Bfacet%5D%5BSprache%5D%5BEnglisch%5D=not'
             . '&tx_find_find%5Bq%5D%5Bdefault%5D=Kafka',
             FacetUriViewHelper::buildUri('/find', self::QUERY, [
                 'facetID' => 'Medientypen',
@@ -66,7 +66,7 @@ class FacetUriViewHelperTest extends UnitTestCase
         );
         // Wert nicht aktiv: ganze Facette entfernen (wie s:find.facetLinkArguments)
         self::assertSame(
-            '/find?tx_find_find%5Bcontroller%5D=Search&tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BGedrucktes%5D=1'
+            '/find?tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BGedrucktes%5D=1'
             . '&tx_find_find%5Bq%5D%5Bdefault%5D=Kafka',
             FacetUriViewHelper::buildUri('/find', self::QUERY, [
                 'facetID' => 'Sprache',
@@ -84,7 +84,7 @@ class FacetUriViewHelperTest extends UnitTestCase
         $query = ['tx_other' => ['item' => '5'], 'cHash' => 'abc123', 'tx_find_find' => ['q' => ['default' => 'Kafka']]];
 
         self::assertSame(
-            '/find?tx_find_find%5Bcontroller%5D=Search&tx_find_find%5Bfacet%5D%5BSprache%5D%5BDeutsch%5D=1'
+            '/find?tx_find_find%5Bfacet%5D%5BSprache%5D%5BDeutsch%5D=1'
             . '&tx_find_find%5Bq%5D%5Bdefault%5D=Kafka&tx_other%5Bitem%5D=5&cHash=abc123',
             FacetUriViewHelper::buildUri('/find', $query, ['facetID' => 'Sprache', 'facetTerm' => 'Deutsch'])
         );

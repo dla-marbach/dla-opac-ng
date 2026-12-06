@@ -1,0 +1,415 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/select",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "id:AK00393487",
+            "start": "0",
+            "rows": "10",
+            "fl": "*,score",
+            "fq": "NOT source:(AU OR BE OR MM)"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 1,
+                "start": 0,
+                "maxScore": 13.704604,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "dateCataloged": "2008-04-01",
+                        "filterAuthorityRole_mv": [
+                            "Fontane, Theodor (1819-1898)␝Verfasser/Urheber",
+                            "Keitel, Walter␝Herausgeber",
+                            "Nürnberger, Helmuth (1930-2017)␝Herausgeber"
+                        ],
+                        "item_callNumberReadingRoom_mv": [
+                            "Hb.4/6:Fon"
+                        ],
+                        "creator_id_mv": [
+                            "PE00001324"
+                        ],
+                        "dateModified": "2008-04-01",
+                        "categorySubSub": "Druckschrift",
+                        "filterLanguage_mv": [
+                            "Deutsch"
+                        ],
+                        "item_id_mv": [
+                            "AU00260661"
+                        ],
+                        "item_accessionNumber_mv": [
+                            "73.4076"
+                        ],
+                        "identifier_type_mv": [
+                            "572p"
+                        ],
+                        "item_display_mv": [
+                            "I (Werke:1962). 73.4076. Sämtliche Werke. - Abt. 3, Aufsätze, Kritiken, Erinnerungen ; 4. Autobiographisches : [Erinnerung, Autobiographisches, Memoiren]"
+                        ],
+                        "statusCataloging": "f-fertig, i-fertig",
+                        "filterFormContent_mv": [
+                            "Autobiografisches"
+                        ],
+                        "creator_display_mv": [
+                            "Fontane, Theodor (1819-1898)"
+                        ],
+                        "exportMODS": "<mods xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.loc.gov/mods/v3\" version=\"3.8\" xsi:schemaLocation=\"http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-8.xsd\">\n  <titleInfo>\n    <title>Autobiographisches</title>\n  </titleInfo>\n  <name type=\"personal\">\n    <namePart>Fontane, Theodor (1819-1898)</namePart>\n    <nameIdentifier type=\"gnd\">118534262</nameIdentifier>\n    <namePart type=\"date\">1819-12-30 — 1898-09-20</namePart>\n    <role>\n      <roleTerm type=\"text\">Verfasser/Urheber</roleTerm>\n    </role>\n  </name>\n  <name type=\"personal\">\n    <namePart>Keitel, Walter</namePart>\n    <role>\n      <roleTerm type=\"text\">Herausgeber</roleTerm>\n    </role>\n  </name>\n  <name type=\"personal\">\n    <namePart>Nürnberger, Helmuth (1930-2017)</namePart>\n    <nameIdentifier type=\"gnd\">11540144X</nameIdentifier>\n    <namePart type=\"date\">1930-01-19 — 2017-11-20</namePart>\n    <role>\n      <roleTerm type=\"text\">Herausgeber</roleTerm>\n    </role>\n  </name>\n  <typeOfResource>Buch</typeOfResource>\n  <genre>Autobiografisches</genre>\n  <originInfo eventType=\"publication\">\n    <dateIssued encoding=\"iso8601\" keyDate=\"yes\">1973</dateIssued>\n    <displayDate>1973</displayDate>\n  </originInfo>\n  <language>\n    <languageTerm type=\"text\">Deutsch</languageTerm>\n  </language>\n  <physicalDescription>\n    <form type=\"media\">Band</form>\n    <extent>1367 Seiten</extent>\n  </physicalDescription>\n  <relatedItem type=\"host\">\n    <titleInfo>\n      <title>Sämtliche Werke : [Werkausgabe]</title>\n    </titleInfo>\n    <recordInfo>\n      <recordIdentifier source=\"https://www.dla-marbach.de/find/opac/id/\">AK00131455</recordIdentifier>\n    </recordInfo>\n  </relatedItem>\n  <identifier type=\"isbn\">3-446-10697-9</identifier>\n  <identifier type=\"isbn\">3-446-10698-7</identifier>\n  <identifier type=\"kxp\">107059220X</identifier>\n  <location>\n    <physicalLocation>Deutsches Literaturarchiv Marbach</physicalLocation>\n    <shelfLocator>I (Werke:1962)</shelfLocator>\n  </location>\n  <recordInfo>\n    <recordContentSource>Deutsches Literaturarchiv Marbach</recordContentSource>\n    <recordContentSource authority=\"marcorg\">DE-Mar1</recordContentSource>\n    <recordCreationDate encoding=\"iso8601\">2008-04-01</recordCreationDate>\n    <recordChangeDate encoding=\"iso8601\">2008-04-01</recordChangeDate>\n    <recordIdentifier source=\"https://www.dla-marbach.de/find/opac/id/\">AK00393487</recordIdentifier>\n  </recordInfo>\n</mods>",
+                        "parentVolumeNormalized_mv": [
+                            "13 14"
+                        ],
+                        "categoryPublication_mv": [
+                            "Erinnerung, Autobiographisches, Memoiren"
+                        ],
+                        "item_callNumberItem_mv": [
+                            "I"
+                        ],
+                        "language_mv": [
+                            "Deutsch"
+                        ],
+                        "isbn_mv": [
+                            "3-446-10697-9",
+                            "3-446-10698-7"
+                        ],
+                        "title": "Sämtliche Werke. - Abt. 3, Aufsätze, Kritiken, Erinnerungen ; 4. Autobiographisches",
+                        "parent_type_mv": [
+                            "Teil mit abhängigem Titel"
+                        ],
+                        "parentVolume_mv": [
+                            "Abt. 3, Aufsätze, Kritiken, Erinnerungen ; 4"
+                        ],
+                        "parent_id_mv": [
+                            "AK00131455"
+                        ],
+                        "categoryContent_mv": [
+                            "Text"
+                        ],
+                        "searchBoost": 1,
+                        "display": "Sämtliche Werke. - Abt. 3, Aufsätze, Kritiken, Erinnerungen ; 4. Autobiographisches : [Erinnerung, Autobiographisches, Memoiren]",
+                        "item_usageRestriction_mv": [
+                            "benutzbar"
+                        ],
+                        "titleMain_text": "Autobiographisches",
+                        "filterRecent": "2008-04-01",
+                        "parent_displayAddition1_mv": [
+                            "München : Hanser"
+                        ],
+                        "category": "Bibliotheksdokumente",
+                        "filterDatePoint_mv": [
+                            "1973-01-01T00:00:00Z"
+                        ],
+                        "vendor_type_mv": [
+                            "K10Plus-PPN"
+                        ],
+                        "extent": "1367 Seiten",
+                        "country_mv": [
+                            "Deutschland"
+                        ],
+                        "url": "https://www.dla-marbach.de/find/opac/id/AK00393487",
+                        "dateOriginComment_mv": [
+                            "1973"
+                        ],
+                        "contributor_display_mv": [
+                            "Keitel, Walter",
+                            "Nürnberger, Helmuth (1930-2017)"
+                        ],
+                        "id": "AK00393487",
+                        "schemaVersion": "1.0.0",
+                        "filterAuthority_mv": [
+                            "Fontane, Theodor (1819-1898)",
+                            "Keitel, Walter",
+                            "Nürnberger, Helmuth (1930-2017)"
+                        ],
+                        "displayName": "Fontane, Theodor (1819-1898); Keitel, Walter; Nürnberger, Helmuth (1930-2017)",
+                        "contributor_role_mv": [
+                            "Herausgeber",
+                            "Herausgeber"
+                        ],
+                        "item_note_mv": [
+                            "(Ln.)"
+                        ],
+                        "filterAuthorityRelation_mv": [
+                            "Fontane, Theodor (1819-1898)␝Von",
+                            "Keitel, Walter␝Von",
+                            "Nürnberger, Helmuth (1930-2017)␝Von"
+                        ],
+                        "item_location_mv": [
+                            "Handbibliothek"
+                        ],
+                        "statusEditing": "Abgeschlossen",
+                        "filterLanguageType_mv": [
+                            "Deutsch␝Original"
+                        ],
+                        "confidential": false,
+                        "categoryMedia_mv": [
+                            "Druckschrift"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "searchVariant_mv": [
+                            "Fontane, Henri Théodore",
+                            "Lafontaine",
+                            "폰타네, 테오도어",
+                            "폰타네, 테오도르",
+                            "פונטאנה, תיאודור",
+                            "フォンターネ, テオ�゙ア",
+                            "フォンターネ, テーオ�゙ア",
+                            "フォンターネ, テーオ�゙ル",
+                            "フォンターネ, テオ�゙ール",
+                            "Fontane, Henri Théodore",
+                            "Lafontaine",
+                            "Fontane, Teodor",
+                            "Fontane, Theodore",
+                            "Fontane, Heinrich Theodor",
+                            "Fontāne, Tēodoa",
+                            "Fūntāna, Tīyūdūr",
+                            "Fontāne, Teodōru",
+                            "Fontane, Th.",
+                            "Fontane-Heyse",
+                            "Fontāne, Teodors",
+                            "Fontanė, Teodoras",
+                            "Fengtana, Taiaoduoer",
+                            "P̕ontane, T̕eodor",
+                            "Fonṭaneh, Teʾodor",
+                            "Fūntāna, Tiʾūdūr",
+                            "Fontane-Heyse, ...",
+                            "Fontane, Henri Theodore",
+                            "Fontane, Teodoa",
+                            "Funtana, Tiyudur",
+                            "Fontane, Teodoru",
+                            "Fontane Heyse",
+                            "Fontane, Teodors",
+                            "Fontane, Teodoras",
+                            "Fonṭaneh, Teodor",
+                            "Funtana, Tiudur",
+                            "Fontane Heyse, ..."
+                        ],
+                        "searchDate_mv": [
+                            "1973"
+                        ],
+                        "filterDateRange_mv": [
+                            "1973"
+                        ],
+                        "categorySub": "Einzelne Einheit / Stücktitel, Band",
+                        "exportDC": "<oai_dc:dc xmlns:oai_dc=\"http://www.openarchives.org/OAI/2.0/oai_dc/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd\">\n  <dc:title>Sämtliche Werke. - Abt. 3, Aufsätze, Kritiken, Erinnerungen ; 4. Autobiographisches : [Erinnerung, Autobiographisches, Memoiren]</dc:title>\n  <dc:creator>Fontane, Theodor (1819-1898)</dc:creator>\n  <dc:contributor>Keitel, Walter</dc:contributor>\n  <dc:contributor>Nürnberger, Helmuth (1930-2017)</dc:contributor>\n  <dc:type>Buch</dc:type>\n  <dc:type>Autobiografisches</dc:type>\n  <dc:type>Band</dc:type>\n  <dc:date>1973</dc:date>\n  <dc:language>Deutsch</dc:language>\n  <dc:format>1367 Seiten</dc:format>\n  <dc:source>https://www.dla-marbach.de/find/opac/id/AK00131455</dc:source>\n  <dc:identifier>3-446-10697-9</dc:identifier>\n  <dc:identifier>3-446-10698-7</dc:identifier>\n  <dc:identifier>107059220X</dc:identifier>\n  <dc:identifier>I (Werke:1962)</dc:identifier>\n  <dc:identifier>https://www.dla-marbach.de/find/opac/id/AK00393487</dc:identifier>\n  <dc:identifier>AK00393487</dc:identifier>\n</oai_dc:dc>",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "searchName_mv": [
+                            "Fontane, Theodor",
+                            "Keitel, Walter",
+                            "Nürnberger, Helmuth"
+                        ],
+                        "parent_display_mv": [
+                            "Sämtliche Werke : [Werkausgabe]"
+                        ],
+                        "parent_titleResponsability_mv": [
+                            "Theodor Fontane. [Hrsg. von Walter Keitel]"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "personBy_id_mv": [
+                            "PE00001324",
+                            "PE00058664",
+                            "PE00054084"
+                        ],
+                        "identifier_id_mv": [
+                            "00059220X"
+                        ],
+                        "item_callNumberItemSuffix_mv": [
+                            "Werke:1962"
+                        ],
+                        "vendor_id_mv": [
+                            "107059220X"
+                        ],
+                        "displayAddition1": "München : Hanser, 1973 - 1367 Seiten",
+                        "personBy_display_mv": [
+                            "Fontane, Theodor (1819-1898)",
+                            "Keitel, Walter",
+                            "Nürnberger, Helmuth (1930-2017)"
+                        ],
+                        "categoryMedium_mv": [
+                            "Band"
+                        ],
+                        "headword_mv": [
+                            "Aufsätze, Kritiken, Erinnerungen"
+                        ],
+                        "searchEntity_id_mv": [
+                            "PE00001324",
+                            "PE00058664",
+                            "PE00054084"
+                        ],
+                        "exportRIS": "TY  - GEN\nA2  - Keitel, Walter\nA2  - Nürnberger, Helmuth\nAU  - Fontane, Theodor\nAV  - nur bibliographischer Nachweis, nicht im Bestand des DLA\nDA  - 1973\nID  - AK00393487\nLA  - Deutsch\nM2  - Buch\nM3  - Autobiografisches\nN1  - Umfang: 1367 Seiten\nPY  - 1973\nSN  - 3-446-10697-9\nSN  - 3-446-10698-7\nTI  - Sämtliche Werke. - Abt. 3, Aufsätze, Kritiken, Erinnerungen ; 4. Autobiographisches : [Erinnerung, Autobiographisches, Memoiren]\nT3  - Sämtliche Werke : [Werkausgabe]\nUR  - https://www.dla-marbach.de/find/opac/id/AK00393487/\nVL  - Abt. 3, Aufsätze, Kritiken, Erinnerungen ; 4\nER  -",
+                        "personBy_role_mv": [
+                            "Verfasser/Urheber",
+                            "Herausgeber",
+                            "Herausgeber"
+                        ],
+                        "personBy_creator_mv": [
+                            "creator",
+                            "contributor",
+                            "contributor"
+                        ],
+                        "dateOrigin": "1973",
+                        "searchNameBy_mv": [
+                            "Fontane, Theodor",
+                            "Keitel, Walter",
+                            "Nürnberger, Helmuth"
+                        ],
+                        "contributor_id_mv": [
+                            "PE00058664",
+                            "PE00054084"
+                        ],
+                        "source": "AK",
+                        "creator_role_mv": [
+                            "Verfasser/Urheber"
+                        ],
+                        "default": [
+                            "2008-04-01",
+                            "Fontane, Theodor (1819-1898)␝Verfasser/Urheber",
+                            "Keitel, Walter␝Herausgeber",
+                            "Nürnberger, Helmuth (1930-2017)␝Herausgeber",
+                            "Hb.4/6:Fon",
+                            "PE00001324",
+                            "2008-04-01",
+                            "Druckschrift",
+                            "Deutsch",
+                            "AU00260661",
+                            "73.4076",
+                            "572p",
+                            "I (Werke:1962). 73.4076. Sämtliche Werke. - Abt. 3, Aufsätze, Kritiken, Erinnerungen ; 4. Autobiographisches : [Erinnerung, Autobiographisches, Memoiren]",
+                            "f-fertig, i-fertig",
+                            "Autobiografisches",
+                            "Fontane, Theodor (1819-1898)",
+                            "13 14",
+                            "Erinnerung, Autobiographisches, Memoiren",
+                            "I",
+                            "Deutsch",
+                            "3-446-10697-9",
+                            "3-446-10698-7",
+                            "Sämtliche Werke. - Abt. 3, Aufsätze, Kritiken, Erinnerungen ; 4. Autobiographisches",
+                            "Teil mit abhängigem Titel",
+                            "Abt. 3, Aufsätze, Kritiken, Erinnerungen ; 4",
+                            "AK00131455",
+                            "Text",
+                            "1",
+                            "Sämtliche Werke. - Abt. 3, Aufsätze, Kritiken, Erinnerungen ; 4. Autobiographisches : [Erinnerung, Autobiographisches, Memoiren]",
+                            "benutzbar",
+                            "Autobiographisches",
+                            "2008-04-01",
+                            "München : Hanser",
+                            "Bibliotheksdokumente",
+                            "1973-01-01T00:00:00Z",
+                            "K10Plus-PPN",
+                            "1367 Seiten",
+                            "Deutschland",
+                            "https://www.dla-marbach.de/find/opac/id/AK00393487",
+                            "1973",
+                            "Keitel, Walter",
+                            "Nürnberger, Helmuth (1930-2017)",
+                            "AK00393487",
+                            "1.0.0",
+                            "Fontane, Theodor (1819-1898)",
+                            "Keitel, Walter",
+                            "Nürnberger, Helmuth (1930-2017)",
+                            "Fontane, Theodor (1819-1898); Keitel, Walter; Nürnberger, Helmuth (1930-2017)",
+                            "Herausgeber",
+                            "Herausgeber",
+                            "(Ln.)",
+                            "Fontane, Theodor (1819-1898)␝Von",
+                            "Keitel, Walter␝Von",
+                            "Nürnberger, Helmuth (1930-2017)␝Von",
+                            "Handbibliothek",
+                            "Abgeschlossen",
+                            "Deutsch␝Original",
+                            "false",
+                            "Druckschrift",
+                            "Buch",
+                            "Fontane, Henri Théodore",
+                            "Lafontaine",
+                            "폰타네, 테오도어",
+                            "폰타네, 테오도르",
+                            "פונטאנה, תיאודור",
+                            "フォンターネ, テオ�゙ア",
+                            "フォンターネ, テーオ�゙ア",
+                            "フォンターネ, テーオ�゙ル",
+                            "フォンターネ, テオ�゙ール",
+                            "Fontane, Henri Théodore",
+                            "Lafontaine",
+                            "Fontane, Teodor",
+                            "Fontane, Theodore",
+                            "Fontane, Heinrich Theodor",
+                            "Fontāne, Tēodoa",
+                            "Fūntāna, Tīyūdūr",
+                            "Fontāne, Teodōru",
+                            "Fontane, Th.",
+                            "Fontane-Heyse",
+                            "Fontāne, Teodors",
+                            "Fontanė, Teodoras",
+                            "Fengtana, Taiaoduoer",
+                            "P̕ontane, T̕eodor",
+                            "Fonṭaneh, Teʾodor",
+                            "Fūntāna, Tiʾūdūr",
+                            "Fontane-Heyse, ...",
+                            "Fontane, Henri Theodore",
+                            "Fontane, Teodoa",
+                            "Funtana, Tiyudur",
+                            "Fontane, Teodoru",
+                            "Fontane Heyse",
+                            "Fontane, Teodors",
+                            "Fontane, Teodoras",
+                            "Fonṭaneh, Teodor",
+                            "Funtana, Tiudur",
+                            "Fontane Heyse, ...",
+                            "1973",
+                            "1973",
+                            "Einzelne Einheit / Stücktitel, Band",
+                            "Bibliotheksmaterialien",
+                            "Fontane, Theodor",
+                            "Keitel, Walter",
+                            "Nürnberger, Helmuth",
+                            "Sämtliche Werke : [Werkausgabe]",
+                            "Theodor Fontane. [Hrsg. von Walter Keitel]",
+                            "Gedrucktes",
+                            "PE00001324",
+                            "PE00058664",
+                            "PE00054084",
+                            "00059220X",
+                            "Werke:1962",
+                            "107059220X",
+                            "München : Hanser, 1973 - 1367 Seiten",
+                            "Fontane, Theodor (1819-1898)",
+                            "Keitel, Walter",
+                            "Nürnberger, Helmuth (1930-2017)",
+                            "Band",
+                            "Aufsätze, Kritiken, Erinnerungen",
+                            "PE00001324",
+                            "PE00058664",
+                            "PE00054084",
+                            "Verfasser/Urheber",
+                            "Herausgeber",
+                            "Herausgeber",
+                            "creator",
+                            "contributor",
+                            "contributor",
+                            "1973",
+                            "Fontane, Theodor",
+                            "Keitel, Walter",
+                            "Nürnberger, Helmuth",
+                            "PE00058664",
+                            "PE00054084",
+                            "AK",
+                            "Verfasser/Urheber"
+                        ],
+                        "score": 13.704604
+                    }
+                ]
+            }
+        }
+    }
+}

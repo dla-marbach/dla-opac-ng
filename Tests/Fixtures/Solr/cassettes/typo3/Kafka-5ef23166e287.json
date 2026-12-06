@@ -1,0 +1,573 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Kafka",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 11540,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "BF00013240",
+                        "display": "D:Kafka, Franz - [Depositum in der A-Reihe, Sammlung]",
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "20190322-0001"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "pdf"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/files/dbst02/public/2019/20190322/20190322-0001.pdf?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01532788"
+                        ],
+                        "displayAddition1": "8 Kästen",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Julie an Kafka, Franz [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00578137",
+                        "displayName": "Kafka, Julie (1856-1934) [Verfasser/in]; Kafka, Franz (1883-1924) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nNur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "1910 - 1917"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Julie an Kafka, Franz [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00578150",
+                        "displayName": "Kafka, Julie (1856-1934) [Verfasser/in]; Kafka, Franz (1883-1924) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nNur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "1918 - 1925"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577798",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "05.05.1918"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577873",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "25.07.1920"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Zamek : román",
+                        "id": "AK00578647",
+                        "displayName": "Kafka, Franz (1883-1924); Kafka, Vladimír (1931-1970)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Praha : Odeon, 1969 - 411 Seiten"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz: Brief an den Vater [Prosa]",
+                        "id": "HS00756363",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]",
+                        "displayAddition2": "D:Kafka, Franz - [Depositum in der A-Reihe, Sammlung]",
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_accessLevel_mv": [
+                            "campus",
+                            "campus"
+                        ],
+                        "filterDigital": true,
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Zylberberg - [Standortkonvolut, Sammlung]",
+                        "id": "HS00233236",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "digitalObject_display_mv": [
+                            "D20050830-58",
+                            "11248-7"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20050830%2fD20050830-58.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11248%2f11248-7.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "13.07.1914",
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20050830%2fD20050830-58.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11248%2f11248-7.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00033390",
+                            "MM00022786"
+                        ]
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577484",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "16.10.1910"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577499",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "22.09.1909"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577501",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "1909"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577509",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "20.12.1909"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577515",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "02.1911"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577520",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "25.02.1911"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577527",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "04.1911"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577549",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "25.03.1913"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577550",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "24.09.1913"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577566",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "28.09.1913"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577569",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "02.10.1913"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577572",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "10.07.1914"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577576",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "21.07.1914"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577591",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "1915"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577615",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "27.04.1915"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577662",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "13.05.1916"
+                    },
+                    {
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "display": "Kafka, Franz an Kafka, Ottla [Briefe]",
+                        "displayAddition2": "A:Kafka, Franz/Miteigentum Bodleian Libraries, Oxford - [Standortkonvolut, Sammlung]",
+                        "id": "HS00577663",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]; Kafka, Ottla (1892-1943) [Adressat/in]",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de",
+                        "displayAddition1": "15.05.1916"
+                    }
+                ]
+            },
+            "highlighting": {
+                "BF00013240": {
+                    "display": [
+                        "D:\\ueeeeKafka\\ueeef, Franz - [Depositum in der A-Reihe, Sammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "HS00578137": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Julie an \\ueeeeKafka\\ueeef, Franz [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Julie (1856-1934) [Verfasser/in]; \\ueeeeKafka\\ueeef, Franz (1883-1924) [Adressat/in]"
+                    ]
+                },
+                "HS00578150": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Julie an \\ueeeeKafka\\ueeef, Franz [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Julie (1856-1934) [Verfasser/in]; \\ueeeeKafka\\ueeef, Franz (1883-1924) [Adressat/in]"
+                    ]
+                },
+                "HS00577798": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577873": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "AK00578647": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924); \\ueeeeKafka\\ueeef, Vladimír (1931-1970)"
+                    ]
+                },
+                "HS00756363": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz: Brief an den Vater [Prosa]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]"
+                    ]
+                },
+                "HS00233236": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577484": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577499": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577501": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577509": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577515": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577520": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577527": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577549": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577550": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577566": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577569": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577572": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577576": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577591": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577615": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577662": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                },
+                "HS00577663": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, Franz an \\ueeeeKafka\\ueeef, Ottla [Briefe]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924) [Verfasser/in]; \\ueeeeKafka\\ueeef, Ottla (1892-1943) [Adressat/in]"
+                    ]
+                }
+            }
+        }
+    }
+}

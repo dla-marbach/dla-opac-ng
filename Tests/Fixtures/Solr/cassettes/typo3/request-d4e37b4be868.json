@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "hes",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "text": {
+                    "hes": {
+                        "numFound": 5,
+                        "suggestions": [
+                            {
+                                "term": "hesse",
+                                "weight": 6668708027625230,
+                                "payload": ""
+                            },
+                            {
+                                "term": "hessen",
+                                "weight": 513857775301843,
+                                "payload": ""
+                            },
+                            {
+                                "term": "hesses",
+                                "weight": 268156032321382,
+                                "payload": ""
+                            },
+                            {
+                                "term": "hess",
+                                "weight": 193020525680608,
+                                "payload": ""
+                            },
+                            {
+                                "term": "hessischen",
+                                "weight": 146600600600820,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

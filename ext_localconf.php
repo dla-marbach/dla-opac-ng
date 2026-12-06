@@ -12,10 +12,10 @@ defined('TYPO3') or die();
     'Find',
     'Find',
     [
-        \Dla\Find\Controller\SearchController::class => 'index, detail, suggest',
+        \Dla\Find\Controller\SearchController::class => 'index, detail',
     ],
     [
-        \Dla\Find\Controller\SearchController::class => 'index, detail, suggest',
+        \Dla\Find\Controller\SearchController::class => 'index, detail',
     ],
     \TYPO3\CMS\Extbase\Utility\ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
 );

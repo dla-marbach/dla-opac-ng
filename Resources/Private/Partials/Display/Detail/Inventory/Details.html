@@ -9,7 +9,7 @@
             <f:render partial="Display/Detail/MediatypeIcon" arguments="{filterType_mv:document.filterType_mv, filterMultipart:document.filterMultipart, filterDigital:document.filterDigital}" />
         </div>
         <div class="ctg-ri-text">
-            <h2>
+            <h1 class="ctg-detail-title">
                 <f:render
                     partial="Display/Field/Inline"
                     arguments="{
@@ -19,7 +19,7 @@
                         field:settings.standardFields.display,
                         separator:''
                     }"/>
-            </h2>
+            </h1>
             <p>
                 <f:if condition="{s:data.valueForKey(array:document.fields, key:settings.standardFields.displayName)}">
                     <f:render

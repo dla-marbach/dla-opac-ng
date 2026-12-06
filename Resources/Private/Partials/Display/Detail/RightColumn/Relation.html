@@ -16,7 +16,7 @@
                 <f:if condition="{iterator.cycle} <= {maxRenderedRelations}">
                     <li>
 
-                        <f:link.action action="detail" arguments="{id:'{relation_id_mv.{iterator.index}}'}" title="{relation}" class="internal">
+                        <f:link.action action="detail" arguments="{id:'{relation_id_mv.{iterator.index}}'}" title="{relation}" class="internal" aria-hidden="true" tabindex="-1">
                             <span class="icon bel-link02"></span>
                         </f:link.action>
 

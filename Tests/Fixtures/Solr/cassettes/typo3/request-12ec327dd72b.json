@@ -1,0 +1,394 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "searchEntity_id_mv:(\"AK00060550\")"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 117,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "display": "Xiangchou : tansuo xinling de zhenqing gaobai - Xin ban 1 shua : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK00371328",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962); Chen, Xiaonan",
+                        "displayAddition1": "Taibei shi : Zhiwen Chubanshe, 2001 - 236, 10 Seiten"
+                    },
+                    {
+                        "display": "Peter Camenzind - Orig.-Ausg., 1. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00374569",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962); Kuhn, Heribert",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "displayAddition1": "Frankfurt am Main : Suhrkamp, 2007 - 215 Seiten"
+                    },
+                    {
+                        "display": "Peter Camenzind - 1. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00375797",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962); Unseld, Siegfried (1924-2002)",
+                        "displayAddition1": "Frankfurt am Main : Suhrkamp, 2007 - 161 Seiten"
+                    },
+                    {
+                        "display": "Der Adoleszenzroman als negativer Entwicklungsroman, dargestellt an Hermann Hesses \"Peter Camenzind\" und \"Unterm Rad\" - Abschrift [der Ausg.] Frankfurt am Main, 1983 : [Hochschulschrift]",
+                        "id": "AK00302860",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hermanni, Anneliese von",
+                        "displayAddition1": "Mülheim am Main : Eigenverl. der Verf., 2006 - 105 Seiten"
+                    },
+                    {
+                        "display": "Peter Camenzind - 7. dr. : [Übersetzung deutschspr. Literatur]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00366615",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962); Graftdijk, Thomas (1949-1992); Leuthold, Fritz (1881-1954); Leuthold, Alice (1889-1957)",
+                        "displayAddition1": "Amsterdam ; Antwerpen : Atlas, 2007 - 182 Seiten"
+                    },
+                    {
+                        "display": "Peter Camenzind : Erzählung - [19. Aufl.]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00354610",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "displayAddition1": "Frankfurt am Main : Suhrkamp, [1992] - 178 Seiten"
+                    },
+                    {
+                        "display": "Zauber der Phantasie : Autorenporträt : [Lesung]",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "id": "AK00034452",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Audiokassette"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962); Westphal, Gert (1920-2002)",
+                        "displayAddition1": "Hamburg : Litraton, 1992 - 1 Tonkassette (88 Min.)"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Peter Camenzind : Roman - 1. basim : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK00211497",
+                        "displayName": "Hesse, Hermann (1877-1962); Şipal, Kâmuran (1926-)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Galatasaray, Istanbul : Can Yayinlari, 2003 - 207 Seiten"
+                    },
+                    {
+                        "display": "Xiang chou - Chu ban . : [Übersetzung deutschspr. Literatur]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00812532",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962); Ke, Li-Fen",
+                        "displayAddition1": "Tai bei shi [Taipeh] : Yuan liu, 2008 - 213 Seiten"
+                    },
+                    {
+                        "display": "Izabrana dela Hermana Hesea. - 1. Herman Laušer. Petar Kamencind. Knulp",
+                        "id": "AK00166547",
+                        "displayName": "Smiljanić, Mihailo; Hesse, Hermann (1877-1962); Vojvodić, Rade; Gluščević, Zoran",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Beograd : Slovo Ljubve, 1979 - 343 Seiten"
+                    },
+                    {
+                        "display": "Izabrana dela Hermana Hesea. - 1. Herman Laušer. Petar Kamencind. Knulp - 2. izd.",
+                        "id": "AK00166600",
+                        "displayName": "Smiljanić, Mihailo; Hesse, Hermann (1877-1962); Gluščević, Zoran; Kragujević-Vujić, Tanja",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Beograd : Narodna Knjiga, 1983 - 330 Seiten"
+                    },
+                    {
+                        "display": "Izabrana dela Hermana Hesea. - 1. Herman Laušer. Petar Kamencind. Knulp - 3. izd.",
+                        "id": "AK00166987",
+                        "displayName": "Smiljanić, Mihailo; Hesse, Hermann (1877-1962); Stevanović, Vidosav (1942-); Gluščević, Zoran",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Beograd : BIGZ, 1985 - 336 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Peter Camenzind : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK00168012",
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Amsterdam : Uitg. De Arbeiderspers, 1990 - 1006 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Peter Camenzind : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK00168533",
+                        "displayName": "Hesse, Hermann (1877-1962); Graftdijk, Tom",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Amsterdam : De Arbeiderspers, 1986 - 176 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "P˙eteris Kamencindas : romanas : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK00168534",
+                        "displayName": "Hesse, Hermann (1877-1962); Macevičius, Juozas",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Vilnius : Alma Littera, 1998 - 155 Seiten"
+                    },
+                    {
+                        "display": "P'et'o K'amench'int'u - 1 p'an 1 swae : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK00168535",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962); W€on, Tang-h€ui",
+                        "displayAddition1": "Soul [Seoul] : Minumsa, 1997 - 224 Seiten"
+                    },
+                    {
+                        "display": "Peter Camenzind : récit : [Übersetzung deutschspr. Literatur]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00168538",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962); Delmas, Fernand",
+                        "displayAddition1": "Paris : Libr. Générale Française, 1991 - 217 Seiten"
+                    },
+                    {
+                        "display": "Peter Camenzind : récit - [Nachdr. der Ausg.] Paris, Calmann-Lévy, 1950 : [Übersetzung deutschspr. Literatur]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00168542",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962); Delmas, Fernand",
+                        "displayAddition1": "Paris : Presses Pocket, 1990 - 189 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Peter Camenzind : récit : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK00168550",
+                        "displayName": "Hesse, Hermann (1877-1962); Delmas, Fernand",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Paris : Calmann-Lévy, 1978 - 217 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Alppien poika : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK00168555",
+                        "displayName": "Hesse, Hermann (1877-1962); Railo, Eino",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Porvoo : Söderström, 1979 - 195 Seiten"
+                    },
+                    {
+                        "display": "Peter Camenzind : [Übersetzung deutschspr. Literatur]",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00168624",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hesse, Hermann (1877-1962); Mendiguren Bereziartu, Xabier",
+                        "displayAddition1": "Euba, Bizkaia : Ibaizabal, 1992 - 151 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Peter Camenzind : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK00168720",
+                        "displayName": "Hesse, Hermann (1877-1962); Ruiz, Jesús",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Esplugues de Llobregat : Plaza & Janés, 1987 - 222 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Peter Camenzind : regény - 2. k. : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK00168721",
+                        "displayName": "Hesse, Hermann (1877-1962); Farkas, Tünde",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Budapest : Cartafilus K., 1995 - 188 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Peter Camenzind : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK00168729",
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Trst : Tržaškega, 1988 - 163 Seiten"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Peter Camenzind : [Übersetzung deutschspr. Literatur]",
+                        "id": "AK00168736",
+                        "displayName": "Hesse, Hermann (1877-1962); Måås, Kerstin",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Stockholm : Wahlström & Widstrand, 1983 - 216 Seiten"
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK00371328": [],
+                "AK00374569": [],
+                "AK00375797": [],
+                "AK00302860": [],
+                "AK00366615": [],
+                "AK00354610": [],
+                "AK00034452": [],
+                "AK00211497": [],
+                "AK00812532": [],
+                "AK00166547": [],
+                "AK00166600": [],
+                "AK00166987": [],
+                "AK00168012": [],
+                "AK00168533": [],
+                "AK00168534": [],
+                "AK00168535": [],
+                "AK00168538": [],
+                "AK00168542": [],
+                "AK00168550": [],
+                "AK00168555": [],
+                "AK00168624": [],
+                "AK00168720": [],
+                "AK00168721": [],
+                "AK00168729": [],
+                "AK00168736": []
+            }
+        }
+    }
+}

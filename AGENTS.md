@@ -12,7 +12,7 @@ Ausführliche Beschreibung der Abläufe: [README.md](README.md).
 
 ## Wo liegt was
 
-- `Classes/` – `Ajax/` (eID-Endpunkte), `Cli/` (Konsolenbefehl `dla_opac_ng:import`), `Controller/` (Plugins DlaStart, DlaCollection, DlaClassification), `Middleware/`, `Service/`, `Updates/` (Upgrade-Wizards), `Utility/`, `ViewHelpers/` (Prefix `dla:`), `Find/` (Such-Plugin)
+- `Classes/` – `Ajax/` (eID-Endpunkte), `Cli/` (Konsolenbefehl `dla_opac_ng:import`), `Controller/` (Plugins DlaStart – Startseite des Katalogs ohne Solr-Anfrage, Startzustand der Instant Search –, DlaCollection, DlaClassification), `Middleware/`, `Service/`, `Updates/` (Upgrade-Wizards), `Utility/`, `ViewHelpers/` (Prefix `dla:`), `Find/` (Such-Plugin)
 - `Configuration/` – `TypoScript/setup.ts` und `constants.ts` (DLA-spezifisch, u.a. `queryFields`; importieren die Basiskonfiguration aus `TypoScript/Find/`), `Services.yaml`, `RequestMiddlewares.php`, `Commands.php`, `TCA/` (in `TCA/Overrides/` u.a. die Registrierung der Plugins als Inhaltselemente)
 - `Resources/Private/` – Fluid-Templates, -Layouts, -Partials; Sprachdateien in `Language/` (XLIFF)
 - `Tests/` – PHPUnit-Tests in `Unit/` und `Find/Unit/`, Test-Hilfen in `Support/`, Solr-Mock-Server und Cassetten in `Fixtures/Solr/`

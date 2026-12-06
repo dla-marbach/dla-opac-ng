@@ -1,0 +1,69 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "facet.field": "filterAuthorityRole_mv",
+            "facet": "on",
+            "facet.mincount": "1",
+            "facet.prefix": "Schiller, Friedrich von (1759-1805)␝",
+            "fq": [
+                "NOT source:(AU OR MM)",
+                "NOT source:(AU OR BE OR MM)",
+                "filterAuthorityRole_mv:(\"Schiller, Friedrich von (1759-1805)␝Verfasser/Urheber\")",
+                "filterLanguageType_mv:(\"Deutsch␝Original\")"
+            ],
+            "q": "schiller",
+            "rows": "0"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 2
+            },
+            "response": {
+                "numFound": 6748,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": []
+            },
+            "facet_counts": {
+                "facet_queries": [],
+                "facet_fields": {
+                    "filterAuthorityRole_mv": [
+                        "Schiller, Friedrich von (1759-1805)␝Verfasser/Urheber",
+                        6748,
+                        "Schiller, Friedrich von (1759-1805)␝Behandelte Person/Körperschaft",
+                        983,
+                        "Schiller, Friedrich von (1759-1805)␝Korrespondent",
+                        31,
+                        "Schiller, Friedrich von (1759-1805)␝Adressat",
+                        18,
+                        "Schiller, Friedrich von (1759-1805)␝Bestandsbildner/Vorbesitzer",
+                        12,
+                        "Schiller, Friedrich von (1759-1805)␝Werktitel Person/Körperschaft",
+                        11,
+                        "Schiller, Friedrich von (1759-1805)␝Dokumentierte Person/Körperschaft",
+                        3,
+                        "Schiller, Friedrich von (1759-1805)␝Übersetzer",
+                        3,
+                        "Schiller, Friedrich von (1759-1805)␝Herausgeber",
+                        1,
+                        "Schiller, Friedrich von (1759-1805)␝Illustrator",
+                        1,
+                        "Schiller, Friedrich von (1759-1805)␝Künstler",
+                        1,
+                        "Schiller, Friedrich von (1759-1805)␝Verfasser der literarischen Vorlage",
+                        1
+                    ]
+                },
+                "facet_ranges": [],
+                "facet_intervals": [],
+                "facet_heatmaps": []
+            }
+        }
+    }
+}

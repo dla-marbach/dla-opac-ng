@@ -1,0 +1,118 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "portrat",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 5,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "displayAddition1": "Erschienen in: Janus : kritische Halbmonatsschrift für deutsche Kultur und Politik. - 1 (1911/12), Seite 177-179",
+                        "display": "Versuch über das literarische Portrat",
+                        "id": "AK00464000",
+                        "displayName": "Hülsen, Hans von (1890-1968)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Westermanns illustrierte deutsche Monatshefte : ein Familienbuch für das gesamte geistige Leben der Gegenwart. - 50 (1881), Seite 129-141 mit 1 Abb.",
+                        "display": "Adolf Wilbrandt [1837-1911] : Ein literarisches Portrat. [Über Wilbrandts Novellen und Lustspiele bis zum Jahre 1881]",
+                        "id": "AK01138530",
+                        "displayName": "Zabel, Eugen (1851-1924)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Die Weltbühne : Wochenschrift für Politik, Kunst, Wirtschaft. - 17,I (1921), Seite 56-57",
+                        "display": "Das Bildnis. [Zu:Gogol \"Das Bildnis\".] Von Peter Panter : [Rezension]",
+                        "id": "AK01075736",
+                        "displayName": "Tucholsky, Kurt (1890-1935)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "PE00662022",
+                        "display": "Grimm, Lukas (1986-)",
+                        "displayAddition1": "Chorleiter, Komponist, Kirchenmusiker",
+                        "filterSource": "Personen",
+                        "filterType_mv": [
+                            "Normdaten"
+                        ],
+                        "gnd_id_mv": [
+                            "1247777499"
+                        ],
+                        "website_description_mv": [
+                            "Internet ; Stand: 16.12.2021"
+                        ],
+                        "website_url_mv": [
+                            "http://www.freiburgerkammerchor.de/portrat-lukas-grimm/"
+                        ]
+                    },
+                    {
+                        "id": "PE00121681",
+                        "display": "Völz, Wolfgang (1930-2018)",
+                        "displayAddition1": "Schauspieler",
+                        "filterSource": "Personen",
+                        "filterType_mv": [
+                            "Normdaten"
+                        ],
+                        "gnd_id_mv": [
+                            "122505913"
+                        ]
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK00464000": {
+                    "display": [
+                        "Versuch über das literarische \\ueeeePortrat\\ueeef"
+                    ]
+                },
+                "AK01138530": {
+                    "display": [
+                        "Adolf Wilbrandt [1837-1911] : Ein literarisches \\ueeeePortrat\\ueeef. [Über Wilbrandts Novellen und Lustspiele bis zum Jahre 1881]"
+                    ]
+                },
+                "AK01075736": [],
+                "PE00662022": [],
+                "PE00121681": []
+            }
+        }
+    }
+}

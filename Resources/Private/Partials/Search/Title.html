@@ -1,0 +1,13 @@
+{namespace s=Dla\Find\ViewHelpers}
+{namespace dla=Dla\DlaOpacNg\ViewHelpers}
+<f:comment>
+    Seitentitel der Trefferliste (siehe PageTitleViewHelper): Suchbegriff und aktive Filter wie in den Filter-Chips statt
+    des Titels der Seite, z.B. "Katalog: kafka · Medientyp: Gedrucktes". Mit set=1 auch für das title-Element. Verwendet
+    von Search/Index.html (data-instant-title) und dem Fragment der Trefferliste, dessen Titel die Instant Search
+    übernimmt.
+</f:comment><f:spaceless>
+<f:variable name="titleQuery" value="{s:data.valueForKey(array:config.query, key:settings.queryFields.0.id)}"/>
+<f:variable name="titleFilters"><f:render partial="Display/List/FilterChips" arguments="{settings:settings, config:config, asText:1}"/></f:variable>
+<f:variable name="titleFormat" value="{f:translate(key:'search.pageTitle', extensionName:'dla_opac_ng')}"/>
+{dla:pageTitle(parts:{0:titleQuery, 1:titleFilters}, format:titleFormat, pageTitle:config.pageTitle, set:set)}
+</f:spaceless>

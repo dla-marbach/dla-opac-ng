@@ -251,17 +251,4 @@ plugin.tx_find {
 
 module.tx_find.settings < plugin.tx_find.settings
 
-tx_find_page = PAGE
-tx_find_page {
-    typeNum = 1369315139
-    10 < tt_content.find_find.20
-    config {
-        disableAllHeaderCode = 1
-        additionalHeaders.10 {
-            header = Content-Type:application/json
-            replace = 1
-        }
-    }
-}
-
 plugin.tx_find.features.requireCHashArgumentForActionArguments = 0

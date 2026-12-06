@@ -1,0 +1,50 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "dürrenmatt physiker",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "text": {
+                    "dürrenmatt physiker": {
+                        "numFound": 4,
+                        "suggestions": [
+                            {
+                                "term": "physiker",
+                                "weight": 18654332683226,
+                                "payload": ""
+                            },
+                            {
+                                "term": "physikers",
+                                "weight": 4836308473429,
+                                "payload": ""
+                            },
+                            {
+                                "term": "physikern",
+                                "weight": 1295439769668,
+                                "payload": ""
+                            },
+                            {
+                                "term": "physikerin",
+                                "weight": 86362651311,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

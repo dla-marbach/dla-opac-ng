@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "pro",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "text": {
+                    "pro": {
+                        "numFound": 5,
+                        "suggestions": [
+                            {
+                                "term": "prosa",
+                                "weight": 26888147859239668,
+                                "payload": ""
+                            },
+                            {
+                                "term": "probleme",
+                                "weight": 3894091947623552,
+                                "payload": ""
+                            },
+                            {
+                                "term": "provenienzmaterial",
+                                "weight": 1858524256217760,
+                                "payload": ""
+                            },
+                            {
+                                "term": "profil",
+                                "weight": 1391734125880539,
+                                "payload": ""
+                            },
+                            {
+                                "term": "problem",
+                                "weight": 883274016285648,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}
