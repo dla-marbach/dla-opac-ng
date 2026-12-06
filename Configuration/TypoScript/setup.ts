@@ -926,8 +926,10 @@ plugin.tx_find {
                 # Beschriftung des Filter-Chips
                 text = nur digitale Medien
                 query = filterDigital:true
-                # ersetzt durch die Facette "Digitale Medien" (Zugang), bleibt für bestehende Links erhalten
+                # ersetzt durch die Facette "Digitale Medien" (Zugang), bleibt für bestehende Links erhalten;
+                # nur Filter, keine Zählung in Solr
                 hidden = 1
+                filterOnly = 1
             }
             11 {
                 id = Medientypen

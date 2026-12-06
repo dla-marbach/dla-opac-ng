@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "dürrenmatt besuch film",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "text": {
+                    "dürrenmatt besuch film": {
+                        "numFound": 5,
+                        "suggestions": [
+                            {
+                                "term": "film",
+                                "weight": 505152420049671,
+                                "payload": ""
+                            },
+                            {
+                                "term": "filmkritik",
+                                "weight": 71922816011995,
+                                "payload": ""
+                            },
+                            {
+                                "term": "films",
+                                "weight": 37965021516418,
+                                "payload": ""
+                            },
+                            {
+                                "term": "filme",
+                                "weight": 29328756385295,
+                                "payload": ""
+                            },
+                            {
+                                "term": "filmzeitschrift",
+                                "weight": 17134350020148,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

@@ -427,6 +427,39 @@ class SolrServiceProviderTest extends UnitTestCase
         self::assertNull($facets['Sprache']->getPrefix());
     }
 
+    /**
+     * Kacheln mit mehreren Werten (Audio & Video): Solr zählt die Kachel selbst (facet.query, oder-verknüpft), weil
+     * die Summe der Einzelwerte Datensätze mit beiden Werten doppelt zählte.
+     */
+    #[Test]
+    public function addFacetQueriesCountsCombinedTilesInSolr()
+    {
+        $query = new Query();
+        $this->injectProperty($this->fixture, 'query', $query);
+        $this->injectProperty($this->fixture, 'settings', [
+            'facetDefaults' => ['fetchMinimum' => 1, 'fetchMaximum' => 50, 'sortOrder' => 'count'],
+            'facets' => [
+                11 => [
+                    'id' => 'Medientypen',
+                    'field' => 'filterType_mv',
+                    'query' => 'filterType_mv:("%s")',
+                    'tiles' => [
+                        10 => ['term' => 'Gedrucktes'],
+                        40 => ['term' => 'Audio,Video', 'combinedFacet' => 'MedientypenHidden'],
+                    ],
+                ],
+            ],
+        ]);
+
+        $this->invokeProtected($this->fixture, 'addFacetQueries', []);
+
+        $facets = $query->getFacetSet()->getFacets();
+        self::assertSame(['Medientypen', 'Medientypen-tiles'], array_keys($facets));
+        $tileQueries = $facets['Medientypen-tiles']->getQueries();
+        self::assertSame(['Medientypen-tiles-40'], array_keys($tileQueries));
+        self::assertSame('filterType_mv:("Audio") OR filterType_mv:("Video")', $tileQueries['Medientypen-tiles-40']->getQuery());
+    }
+
     private function injectProperty(object $object, string $property, $value): void
     {
         $reflection = new \ReflectionProperty($object, $property);

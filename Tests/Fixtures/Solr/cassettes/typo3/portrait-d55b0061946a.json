@@ -1,0 +1,851 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "portrait",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "filterType_mv:(\"Bilder und Objekte\")"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 19371,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "BI00033283",
+                        "display": "Porträt Klabund [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "5941-33"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f5941%2f5941-33.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00048702"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f5941%2f5941-33.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "Vermutl. Anfang bis Mitte der 1920er Jahre",
+                        "displayAddition2": "Inventarnummer: B 1989.0400",
+                        "displayName": "Unbekannt",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00034026",
+                        "display": "Porträt Loriot [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20250423-230"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20250423%2fD20250423-230.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01564107"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20250423%2fD20250423-230.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "20. Februar 2009",
+                        "displayAddition2": "Inventarnummer: B 2025.D 1.0015",
+                        "displayName": "Reinke, Wilhelm W. (1963-); Loriot (1923-2011)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00035114",
+                        "display": "Porträt ... Leipoldt [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "M3491-0"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fM3491%2fM3491-0.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01410799"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fM3491%2fM3491-0.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition2": "Inventarnummer: 3252",
+                        "displayName": "Unbekannt",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00035510",
+                        "display": "Porträt ... Löwenfeld [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "4427-51"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f4427%2f4427-51.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01411094"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f4427%2f4427-51.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition2": "Inventarnummer: B 1976.0246",
+                        "displayName": "Heumann, ...",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00035650",
+                        "display": "Porträt Magda [...] [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "6331-16"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f6331%2f6331-16.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01411382"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f6331%2f6331-16.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1896 oder etwas früher",
+                        "displayAddition2": "Inventarnummer: B 1989.Q 0633",
+                        "displayName": "..., Magda; D. Stahala (Firma)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00035778",
+                        "display": "Porträt ... Manners [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "4501-13"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f4501%2f4501-13.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01411700"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f4501%2f4501-13.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition2": "Inventarnummer: B 1976.Z 1072",
+                        "displayName": "Ellinger, ...",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00036319",
+                        "display": "Porträt Halina ... [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20260407-911"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20260407%2fD20260407-911.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01570747"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20260407%2fD20260407-911.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1943",
+                        "displayAddition2": "Inventarnummer: B 2025.N 1.003.0001",
+                        "displayName": "Unbekannt",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00036931",
+                        "display": "Porträt Muschelkalk [Photographie]",
+                        "displayAddition1": "Vermutl. um 1920",
+                        "displayAddition2": "Inventarnummer: 72.1.12/6 (Handschriften)",
+                        "displayName": "Bender, Hannes",
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00036932",
+                        "display": "Porträt Muschelkalk [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "10207-14A"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f10207%2f10207-14A.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01412906"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f10207%2f10207-14A.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "Vermutl. um 1920",
+                        "displayAddition2": "Inventarnummer: B 1990.E 0030",
+                        "displayName": "Bender, Hannes",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00036933",
+                        "display": "Porträt Muschelkalk [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "10207-16A"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f10207%2f10207-16A.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01412908"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f10207%2f10207-16A.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "Vermutl. um 1920",
+                        "displayAddition2": "Inventarnummer: B 1990.E 0031",
+                        "displayName": "Bender, Hannes",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00036934",
+                        "display": "Porträt Muschelkalk [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "10207-11A"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f10207%2f10207-11A.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01412903"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f10207%2f10207-11A.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "Vermutl. um 1920",
+                        "displayAddition2": "Inventarnummer: B 1990.E 0032",
+                        "displayName": "Bender, Hannes",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00036935",
+                        "display": "Porträt Muschelkalk [Reprophoto]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "10207-15A"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f10207%2f10207-15A.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01412907"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f10207%2f10207-15A.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "Vermutl. um Mitte der 1920er Jahre",
+                        "displayAddition2": "Inventarnummer: B 1990.E 0033",
+                        "displayName": "Unbekannt",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00036936",
+                        "display": "Porträt Muschelkalk [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus",
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "10207-13A",
+                            "10207-12A"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f10207%2f10207-13A.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f10207%2f10207-12A.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01412905",
+                            "MM01412904"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f10207%2f10207-13A.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f10207%2f10207-12A.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "Vermutl. 1950er Jahre",
+                        "displayAddition2": "Inventarnummer: B 1990.E 0034/1-2",
+                        "displayName": "Unbekannt",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00036967",
+                        "display": "Porträt Loriot [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20260826-906"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20260826%2fD20260826-906.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01573355"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20260826%2fD20260826-906.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1966",
+                        "displayAddition2": "Inventarnummer: B 2025.D 1.0018",
+                        "displayName": "Moses, Stefan (1928-2018)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00037226",
+                        "display": "Porträt ... Nordstroem [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "4506-2"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f4506%2f4506-2.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01413181"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f4506%2f4506-2.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition2": "Inventarnummer: B 1976.0237",
+                        "displayName": "Unbekannt",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00037282",
+                        "display": "Porträt ... Nowak [Photographie]",
+                        "displayAddition1": "1891",
+                        "displayAddition2": "Inventarnummer: B 1970.0154",
+                        "displayName": "Atelier Walsleben",
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00037283",
+                        "display": "Porträt ... Nowak [Photographie]",
+                        "displayAddition2": "Inventarnummer: B 1970.0152",
+                        "displayName": "Unbekannt",
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00037284",
+                        "display": "Porträt ... Nowak [Photographie]",
+                        "displayAddition2": "Inventarnummer: B 1970.0153",
+                        "displayName": "Unbekannt",
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00037378",
+                        "display": "Porträt ... Oechsler [Photographie]",
+                        "displayAddition2": "Inventarnummer: 5303",
+                        "displayName": "G. Kutenits (Firma)",
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00015167",
+                        "display": "Porträt Louise [Druckgraphik]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus",
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20140507-311",
+                            "D20140507-310"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20140507%2fD20140507-311.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20140507%2fD20140507-310.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01510903",
+                            "MM01510902"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20140507%2fD20140507-311.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20140507%2fD20140507-310.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1911 (?)",
+                        "displayAddition2": "Inventarnummer: B 2014.0020/3",
+                        "displayName": "Alastair (1887-1969)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00017893",
+                        "display": "Porträt Alastair [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus",
+                            "campus",
+                            "campus",
+                            "campus",
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20190402-313",
+                            "D20190402-314",
+                            "D20190402-315",
+                            "D20190402-316",
+                            "D20190402-317"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20190402%2fD20190402-313.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20190402%2fD20190402-314.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20190402%2fD20190402-315.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20190402%2fD20190402-316.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20190402%2fD20190402-317.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01532946",
+                            "MM01532947",
+                            "MM01532948",
+                            "MM01532949",
+                            "MM01532950"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20190402%2fD20190402-313.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20190402%2fD20190402-314.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20190402%2fD20190402-315.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20190402%2fD20190402-316.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20190402%2fD20190402-317.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition2": "Inventarnummer: B 1996.C 1.004.0004/1-5",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00018342",
+                        "display": "Porträt Alastair [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20190830-326"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20190830%2fD20190830-326.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01534916"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20190830%2fD20190830-326.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition2": "Inventarnummer: B 1983.A 1.003.0001",
+                        "displayName": "Alastair (1887-1969)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00018730",
+                        "display": "Porträt Paracelsus [Medaille]",
+                        "displayAddition1": "1941",
+                        "displayAddition2": "Inventarnummer: B 1964.0168",
+                        "displayName": "Dobner, S.",
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00019238",
+                        "display": "Porträt ... Aicher [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "5407-19"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f5407%2f5407-19.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00034342"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f5407%2f5407-19.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "Vermutl. Mitte 1970er bis Mitte 1980er Jahre",
+                        "displayAddition2": "Inventarnummer: B 1980.0169/4",
+                        "displayName": "Unbekannt",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00019239",
+                        "display": "Porträt ... Aicher [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "5407-20"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f5407%2f5407-20.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00034343"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f5407%2f5407-20.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "Vermutl. Mitte 1970er bis Mitte 1980er Jahre",
+                        "displayAddition2": "Inventarnummer: B 1980.0169/5",
+                        "displayName": "Unbekannt",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    }
+                ]
+            },
+            "highlighting": {
+                "BI00033283": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef Klabund [Photographie]"
+                    ]
+                },
+                "BI00034026": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef Loriot [Photographie]"
+                    ]
+                },
+                "BI00035114": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef ... Leipoldt [Photographie]"
+                    ]
+                },
+                "BI00035510": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef ... Löwenfeld [Photographie]"
+                    ]
+                },
+                "BI00035650": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef Magda [...] [Photographie]"
+                    ]
+                },
+                "BI00035778": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef ... Manners [Photographie]"
+                    ]
+                },
+                "BI00036319": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef Halina ... [Photographie]"
+                    ]
+                },
+                "BI00036931": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef Muschelkalk [Photographie]"
+                    ]
+                },
+                "BI00036932": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef Muschelkalk [Photographie]"
+                    ]
+                },
+                "BI00036933": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef Muschelkalk [Photographie]"
+                    ]
+                },
+                "BI00036934": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef Muschelkalk [Photographie]"
+                    ]
+                },
+                "BI00036935": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef Muschelkalk [Reprophoto]"
+                    ]
+                },
+                "BI00036936": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef Muschelkalk [Photographie]"
+                    ]
+                },
+                "BI00036967": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef Loriot [Photographie]"
+                    ]
+                },
+                "BI00037226": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef ... Nordstroem [Photographie]"
+                    ]
+                },
+                "BI00037282": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef ... Nowak [Photographie]"
+                    ]
+                },
+                "BI00037283": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef ... Nowak [Photographie]"
+                    ]
+                },
+                "BI00037284": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef ... Nowak [Photographie]"
+                    ]
+                },
+                "BI00037378": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef ... Oechsler [Photographie]"
+                    ]
+                },
+                "BI00015167": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef Louise [Druckgraphik]"
+                    ]
+                },
+                "BI00017893": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef Alastair [Photographie]"
+                    ]
+                },
+                "BI00018342": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef Alastair [Photographie]"
+                    ]
+                },
+                "BI00018730": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef Paracelsus [Medaille]"
+                    ]
+                },
+                "BI00019238": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef ... Aicher [Photographie]"
+                    ]
+                },
+                "BI00019239": {
+                    "display": [
+                        "\\ueeeePorträt\\ueeef ... Aicher [Photographie]"
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "goethe",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "text": {
+                    "goethe": {
+                        "numFound": 5,
+                        "suggestions": [
+                            {
+                                "term": "goethe",
+                                "weight": 8111827931035954,
+                                "payload": ""
+                            },
+                            {
+                                "term": "goethes",
+                                "weight": 3439608495098181,
+                                "payload": ""
+                            },
+                            {
+                                "term": "goethe's",
+                                "weight": 557470914214017,
+                                "payload": ""
+                            },
+                            {
+                                "term": "goethezeit",
+                                "weight": 475642302096622,
+                                "payload": ""
+                            },
+                            {
+                                "term": "goetheana",
+                                "weight": 80317265719447,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

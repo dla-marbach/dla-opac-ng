@@ -24,15 +24,22 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
  *       }
  *   }
  *
- * Je Kachel: label, terms, icon, count (Summe der Werte), active, excluded, uri (hinzufügen bzw. aufheben) und
- * excludeUri (ausschließen, nur mit reverseFacet). Kacheln ohne Treffer entfallen, außer sie sind ausgewählt.
+ * Je Kachel: label, terms, icon, count, active, excluded, uri (hinzufügen bzw. aufheben) und excludeUri
+ * (ausschließen, nur mit reverseFacet). Kacheln ohne Treffer entfallen, außer sie sind ausgewählt.
  *
- *   <dla:facetTiles facetInfo="{facetInfo}" values="{facetData.values}" activeFacets="{config.activeFacets}"
- *                   section="{settings.jumpToID}" as="tiles"/>
+ * Die Trefferzahl einer Kachel mit mehreren Werten zählt Solr selbst (counts, Facettenabfrage <id>-tiles mit den
+ * Schlüsseln aus countKey(), siehe SolrServiceProvider::addTileCountQueries()); die Summe der einzelnen Werte zählte Datensätze mit mehreren dieser
+ * Werte doppelt und dient nur als Rückfall.
+ *
+ *   <dla:facetTiles facetInfo="{facetInfo}" values="{facetData.values}" counts="{tileCounts.values}"
+ *                   activeFacets="{config.activeFacets}" section="{settings.jumpToID}" as="tiles"/>
  */
 class FacetTilesViewHelper extends AbstractViewHelper
 {
     private const PREFIX = 'tx_find_find';
+
+    /** Schlüssel der Facettenabfrage mit den Trefferzahlen der Kacheln (an die ID der Facette angehängt) */
+    public const COUNTS_SUFFIX = '-tiles';
 
     /** Der Inhalt ist Fluid-Markup, dessen Variablen Fluid schon beim Rendern maskiert */
     protected $escapeChildren = false;
@@ -43,6 +50,7 @@ class FacetTilesViewHelper extends AbstractViewHelper
     {
         $this->registerArgument('facetInfo', 'array', 'Konfiguration der Facette (id, tiles, reverseFacet)', true);
         $this->registerArgument('values', 'array', 'Facettenwerte (Wert => Anzahl)', false, []);
+        $this->registerArgument('counts', 'array', 'Trefferzahlen der Kacheln mit mehreren Werten (countKey() => Anzahl)', false, []);
         $this->registerArgument('activeFacets', 'array', 'Aktive Facetten', false, []);
         $this->registerArgument('section', 'string', 'Anker der Links', false, '');
         $this->registerArgument('as', 'string', 'Name der Variablen für die Kacheln', false, 'tiles');
@@ -57,7 +65,8 @@ class FacetTilesViewHelper extends AbstractViewHelper
             (array)$this->arguments['facetInfo'],
             (array)($this->arguments['values'] ?? []),
             (array)($this->arguments['activeFacets'] ?? []),
-            (string)$this->arguments['section']
+            (string)$this->arguments['section'],
+            (array)($this->arguments['counts'] ?? [])
         ) : [];
 
         $variables = $this->renderingContext->getVariableProvider();
@@ -70,6 +79,7 @@ class FacetTilesViewHelper extends AbstractViewHelper
 
     /**
      * @param array $query Parameter der aktuellen Anfrage (siehe FacetUriViewHelper::baseFromContext())
+     * @param array $counts Trefferzahlen der Kacheln mit mehreren Werten, Schlüssel siehe countKey()
      * @return list<array{label: string, terms: list<string>, icon: string, count: int, active: bool,
      *                    excluded: bool, uri: string, excludeUri: string}>
      */
@@ -79,21 +89,19 @@ class FacetTilesViewHelper extends AbstractViewHelper
         array $facetInfo,
         array $values,
         array $activeFacets,
-        string $section = ''
+        string $section = '',
+        array $counts = []
     ): array {
         $facetId = (string)($facetInfo['id'] ?? '');
         $config = (array)($facetInfo['tiles'] ?? []);
         ksort($config, SORT_NATURAL);
         $tiles = [];
 
-        foreach ($config as $tileConfig) {
+        foreach ($config as $tileKey => $tileConfig) {
             if (!is_array($tileConfig)) {
                 continue;
             }
-            $terms = array_values(array_filter(
-                array_map('trim', explode(',', (string)($tileConfig['term'] ?? ''))),
-                static fn (string $term): bool => $term !== ''
-            ));
+            $terms = self::terms($tileConfig);
             if ($terms === []) {
                 continue;
             }
@@ -114,6 +122,9 @@ class FacetTilesViewHelper extends AbstractViewHelper
                 if ($combined !== '' && self::modifier($activeFacets, $combined, $term) === null) {
                     $combinedActive = false;
                 }
+            }
+            if (count($terms) > 1 && isset($counts[self::countKey($facetId, (string)$tileKey)])) {
+                $count = (int)$counts[self::countKey($facetId, (string)$tileKey)];
             }
             $allExcluded = count($excluded) === count($terms);
             $active = $combinedActive || $direct !== [];
@@ -170,6 +181,27 @@ class FacetTilesViewHelper extends AbstractViewHelper
         }
 
         return $tiles;
+    }
+
+    /**
+     * Schlüssel der Trefferzahl einer Kachel in Solr (facet.query), eindeutig neben anderen Facettenabfragen
+     */
+    public static function countKey(string $facetId, string $tileKey): string
+    {
+        return $facetId . self::COUNTS_SUFFIX . '-' . $tileKey;
+    }
+
+    /**
+     * Facettenwerte einer Kachel (term, mehrere durch Komma getrennt)
+     *
+     * @return list<string>
+     */
+    public static function terms(array $tileConfig): array
+    {
+        return array_values(array_filter(
+            array_map('trim', explode(',', (string)($tileConfig['term'] ?? ''))),
+            static fn (string $term): bool => $term !== ''
+        ));
     }
 
     /** Modifikator eines aktiven Facettenwerts ('' für ausgewählt, 'not' für ausgeschlossen), sonst null */

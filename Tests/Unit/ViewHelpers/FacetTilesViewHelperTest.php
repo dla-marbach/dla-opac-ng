@@ -61,6 +61,16 @@ class FacetTilesViewHelperTest extends UnitTestCase
     }
 
     #[Test]
+    public function combinedTileTakesCountFromSolrInsteadOfSum(): void
+    {
+        // 13 Datensätze sind Audio und Video zugleich: Solr zählt sie einmal (Facettenabfrage Medientypen-tiles)
+        $tiles = FacetTilesViewHelper::buildTiles('/find', self::QUERY, self::FACET, self::VALUES, [], '', ['Medientypen-tiles-40' => 742]);
+
+        self::assertSame(742, self::tile($tiles, 'Audio & Video')['count']);
+        self::assertSame(18799, self::tile($tiles, 'Gedrucktes')['count']);
+    }
+
+    #[Test]
     public function combinedTileSumsCountsAndSelectsBothValuesOfTheMultiSelectFacet(): void
     {
         $tile = self::tile(FacetTilesViewHelper::buildTiles('/find', self::QUERY, self::FACET, self::VALUES, []), 'Audio & Video');

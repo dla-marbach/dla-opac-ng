@@ -28,6 +28,7 @@ namespace Dla\Find\Service;
  * ************************************************************* */
 
 use Dla\DlaOpacNg\Service\SolrConnection;
+use Dla\DlaOpacNg\ViewHelpers\FacetTilesViewHelper;
 use Solarium\Client;
 use Solarium\Exception\HttpException;
 use Solarium\QueryType\Select\Query\FilterQuery;
@@ -395,6 +396,8 @@ class SolrServiceProvider extends AbstractServiceProvider
                         if (isset($facet['showmissing']) && 1 === intval($facet['showmissing'])) {
                             $queryForFacet->setMissing(true);
                         }
+
+                        $this->addTileCountQueries($facetID, $facet);
                     }
 
                     if (isset($facet['showMissing']) && 1 === intval($facet['showMissing'])) {
@@ -1262,6 +1265,37 @@ class SolrServiceProvider extends AbstractServiceProvider
 
         $this->addSortStringForQuery($sortString);
         $this->addSortOrdersToTemplate($arguments);
+    }
+
+    /**
+     * Kacheln mit mehreren Werten (z.B. Audio & Video, facets.<n>.tiles in setup.ts): Trefferzahl von Solr zählen
+     * lassen (facet.query <id>-tiles, je Kachel oder-verknüpft). Die Summe der einzelnen Werte zählte Datensätze mit
+     * mehreren dieser Werte doppelt. Kostet je Anfrage nur wenige Millisekunden, die Menge je Kachel liegt im
+     * filterCache. Auswertung in FacetTilesViewHelper.
+     */
+    protected function addTileCountQueries(string $facetID, array $facet): void
+    {
+        $template = (string)($facet['query'] ?? '');
+        if (!is_array($facet['tiles'] ?? null) || !str_contains($template, '%s')) {
+            return;
+        }
+
+        $multiQuery = null;
+        foreach ($facet['tiles'] as $tileKey => $tile) {
+            $terms = is_array($tile) ? FacetTilesViewHelper::terms($tile) : [];
+            if (count($terms) < 2) {
+                continue;
+            }
+            $multiQuery ??= $this->query->getFacetSet()->createFacetMultiQuery($facetID . FacetTilesViewHelper::COUNTS_SUFFIX);
+            $multiQuery->createQuery(FacetTilesViewHelper::countKey($facetID, (string)$tileKey), implode(' OR ', array_map(
+                static fn (string $term): string => str_replace('%s', $term, $template),
+                $terms
+            )));
+        }
+
+        if ($multiQuery !== null && 1 === (int)($facet['excludeOwnFilter'] ?? 0)) {
+            $multiQuery->addExclude($this->tagForFacet($facetID));
+        }
     }
 
     /**

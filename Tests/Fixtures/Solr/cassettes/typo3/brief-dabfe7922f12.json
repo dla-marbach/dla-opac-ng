@@ -1,0 +1,522 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "brief",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "filterType_mv:(Audio Video)"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 1225,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "displayAddition1": "Erschienen in: Maria Becker spricht Goethe, Kleist, Lasker-Schüler, Rilke und Schiller : [Lesung]. - (2004)",
+                        "display": "Briefe einer Nonne : 1. Brief. 2. Brief. 4. Brief : [Lesung]",
+                        "id": "AK00234059",
+                        "displayName": "Rilke, Rainer Maria (1875-1926); Becker, Maria (1920-2012)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "display": "Brief an Constance Esmarch : [Brief(e)]",
+                        "id": "AK00061036",
+                        "displayName": "Storm, Theodor (1817-1888); Quadflieg, Christian (1945-2023); Esmarch, Constance",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Erschienen in: Sozusagen grundlos vergnügt : ein literarischer Frühlingsstrauß : [Textsammlung (Anthologie u.a.m.)]. - (1999)"
+                    },
+                    {
+                        "display": "Brief an Julie Récamier : [Brief(e)]",
+                        "id": "AK00063898",
+                        "displayName": "Ampère, Jean-Jacques (1800-1864); Nebbou, Mehdi; Récamier, Julie",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Erschienen in: Weimar, Literarische Begegnungen : Hörtexte der Ausstellung \"Zeitreisen zu Fuss in Weimar\". - (1999)"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Weimar, Literarische Begegnungen : Hörtexte der Ausstellung \"Zeitreisen zu Fuss in Weimar\". - (1999)",
+                        "display": "Brief an Jeanette Wahl : [Brief(e)]",
+                        "id": "AK00063899",
+                        "displayName": "Börne, Ludwig (1786-1837); Diehl, Hans (1940-); Wahl, Jeanette",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Weimar, Literarische Begegnungen : Hörtexte der Ausstellung \"Zeitreisen zu Fuss in Weimar\". - (1999)",
+                        "display": "Brief an Rudolf Christiani : [Brief(e)]",
+                        "id": "AK00063905",
+                        "displayName": "Heine, Heinrich (1797-1856); Noethen, Ulrich (1959-); Christiani, Rudolph (1797-1858)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "display": "[Brief an Klaus Nonnenmann] : [Brief(e)]",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK00821583",
+                        "displayName": "Nonnenmann, Klaus (1922-1993)",
+                        "digitalObject_display_mv": [
+                            "tts-bxnd-nonnenmann_klaus-10-m01-s01-t01-v01.wav",
+                            "tts-bxnd-nonnenmann_klaus-10-m01-s02-t01-v01.wav"
+                        ],
+                        "filterMedium_mv": [
+                            "Tonband"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "[S.l.], [o. J.] - 1 Tonband (38 Min.)",
+                        "digitalObject_id_mv": [
+                            "MM00047937",
+                            "MM00047938"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Wallfahrt zum Dichterfürsten : Auszüge aus \"Weimar literarische Begegnungen\" ; Auszüge aus den Hörtexten der Ausstellung \"Zeitreisen zu Fuß in Weimar\" : [Lesung]. - (1999)",
+                        "display": "Brief an Rudolf Christiani : [Brief(e)]",
+                        "id": "AK00953027",
+                        "displayName": "Heine, Heinrich (1797-1856); Noethen, Ulrich (1959-); Christiani, Rudolph (1797-1858)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Wallfahrt zum Dichterfürsten : Auszüge aus \"Weimar literarische Begegnungen\" ; Auszüge aus den Hörtexten der Ausstellung \"Zeitreisen zu Fuß in Weimar\" : [Lesung]. - (1999)",
+                        "display": "Brief an Jeanette Wahl : [Brief(e)]",
+                        "id": "AK00953029",
+                        "displayName": "Börne, Ludwig (1786-1837); Diehl, Hans (1940-); Wahl, Jeanette",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "display": "Brief an Julie Récamier : [Brief(e)]",
+                        "id": "AK00953030",
+                        "displayName": "Ampère, Jean-Jacques (1800-1864); Nebbou, Mehdi; Récamier, Julie",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Erschienen in: Wallfahrt zum Dichterfürsten : Auszüge aus \"Weimar literarische Begegnungen\" ; Auszüge aus den Hörtexten der Ausstellung \"Zeitreisen zu Fuß in Weimar\" : [Lesung]. - (1999)"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Alles bucklig und bergig, krumm und eckig : das Bild Tübingens in Poesie und Publizistik : [Lesung]. - (1994)",
+                        "display": "Brief : [Lesung]",
+                        "id": "AK00320018",
+                        "displayName": "Hehn, Victor (1813-1890)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Alles bucklig und bergig, krumm und eckig : das Bild Tübingens in Poesie und Publizistik : [Lesung]. - (1994)",
+                        "display": "Brief : [Lesung]",
+                        "id": "AK00320023",
+                        "displayName": "Mörike, Eduard (1804-1875)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Mien Rügen : ein Hörbuch : [Lesung]. - (2005)",
+                        "display": "Brief : [Lesung]",
+                        "id": "AK00320805",
+                        "displayName": "Brahms, Johannes (1833-1897)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "display": "Lieber Joseph Roth : ein Brief : [Brief(e)]",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK00394172",
+                        "displayName": "Konarek, Ernst; Roth, Joseph (1894-1939)",
+                        "filterMedium_mv": [
+                            "Audiokassette"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "[Stuttgart] : SDR, 1992 - 1 Tonkassette (30 Min.)"
+                    },
+                    {
+                        "display": "Brief an Graf Richard Coudenhove-Kalergi : [Brief(e)]",
+                        "id": "AK00090372",
+                        "displayName": "Schnitzler, Arthur (1862-1931); Coudenhove-Kalergi, Richard Nicolaus von (1894-1972)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Erschienen in: Europalesung : Zukunftsvergangenheit : [Textsammlung (Anthologie u.a.m.)]. - (2000)"
+                    },
+                    {
+                        "display": "Brief an Lewes : 28. April 1853 : [Brief(e)]",
+                        "id": "AK00063896",
+                        "displayName": "Thackeray, William Makepeace (1811-1863); Gerber, Jerry; Lewes, ...",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Erschienen in: Weimar, Literarische Begegnungen : Hörtexte der Ausstellung \"Zeitreisen zu Fuss in Weimar\". - (1999)"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Weimar, Literarische Begegnungen : Hörtexte der Ausstellung \"Zeitreisen zu Fuss in Weimar\". - (1999)",
+                        "display": "Brief an Georg Wilhelm Friedrich Hegel : [Brief(e)]",
+                        "id": "AK00063937",
+                        "displayName": "Hölderlin, Friedrich (1770-1843); Bögel, Jens Oliver; Hegel, Georg Wilhelm Friedrich (1770-1831)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Wallfahrt zum Dichterfürsten : Auszüge aus \"Weimar literarische Begegnungen\" ; Auszüge aus den Hörtexten der Ausstellung \"Zeitreisen zu Fuß in Weimar\" : [Lesung]. - (1999)",
+                        "display": "Brief an Georg Wilhelm Friedrich Hegel : [Brief(e)]",
+                        "id": "AK00953010",
+                        "displayName": "Hölderlin, Friedrich (1770-1843); Bögel, Jens Oliver; Hegel, Georg Wilhelm Friedrich (1770-1831)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Wallfahrt zum Dichterfürsten : Auszüge aus \"Weimar literarische Begegnungen\" ; Auszüge aus den Hörtexten der Ausstellung \"Zeitreisen zu Fuß in Weimar\" : [Lesung]. - (1999)",
+                        "display": "Brief an Lewes : 28. April 1853 : [Brief(e)]",
+                        "id": "AK00953033",
+                        "displayName": "Thackeray, William Makepeace (1811-1863); Gerber, Jerry; Lewes, ...",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "display": "Brief einer Unbekannten",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK00369507",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "displayName": "Fontaine, Joan; Jordan, Louis; Christians, Mady; Koch, Howard (1901-1995); Ophüls, Max (1902-1957); Wolf, Josef; Zweig, Stefan (1881-1942)",
+                        "displayAddition1": "[München] : ArtHaus, 2007 - 1 DVD-Video (84 Min.)"
+                    },
+                    {
+                        "displayAddition1": "Hamburg : Litraton - 2 Tonkassetten (102 Min.)",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Lebenslinien : [Brief(e)]",
+                        "id": "AK00034423",
+                        "displayName": "Schumann, Robert (1810-1856); Schumann, Clara (1819-1896); Brahms, Johannes (1833-1897); Zoch-Westphal, Gisela (1930-2023); Westphal, Gert (1920-2002)",
+                        "filterMedium_mv": [
+                            "Audiokassette"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "usageRestrictionNote": "Bitte wählen Sie über den Reiter 'Details' ein Heft oder einen Band aus (über den Link Enthaltene Bände und Hefte)."
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Briefwechsel : [Brief(e)]",
+                        "id": "AK00034763",
+                        "displayName": "Frisch, Max (1911-1991); Dürrenmatt, Friedrich (1921-1990); Griem, Helmut (1932-2004); Schell, Maximilian (1930-2014); Rüedi, Peter; Frisch, Max (1911-1991); Dürrenmatt, Friedrich (1921-1990)",
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "[Zürich] : Kein & Aber Records, 1998 - 1 CD (61 Min.)"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Hell und schnell : komische Gedichte von Heine bis heute ; Live-Mitschnitt : [Lesung]. - (2004)",
+                        "display": "Der letzte Brief",
+                        "id": "AK00231447",
+                        "displayName": "Hammerschlag, Peter (1902-1942)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "display": "Helmuts Brief : Hörspiel",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK00044782",
+                        "displayName": "Widmer, Urs (1938-2014); Zwetkoff, Peter (1925-2012); Sander, Otto (1941-2013); Davis, Christine; Szerda, Andreas",
+                        "filterMedium_mv": [
+                            "Tonband"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "[Baden-Baden] : SWF, 1994 - 1 Tonband (70 Min.)"
+                    },
+                    {
+                        "display": "Brief einer Unbekannten",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK00099310",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Videokassette"
+                        ],
+                        "displayName": "Fontaine, Joan; Jordan, Louis; Christians, Mady; Koch, Howard (1901-1995); Ophüls, Max (1902-1957); Wolf, Josef; Zweig, Stefan (1881-1942)",
+                        "displayAddition1": "[München] : ArtHaus, [2001] - 1 Videokassette (VHS, 72 Min.)"
+                    },
+                    {
+                        "display": "Herzstiche : [Brief(e)]",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "id": "AK00102991",
+                        "filterMedium_mv": [
+                            "Audiokassette",
+                            "Audiodatei"
+                        ],
+                        "displayName": "Cyrano de Bergerac, Savinien de (1619-1655); Roth, Friederike (1948-); Cramer, Heinz von (1924-2009); Kasztura, Daniel; Schepmann, Philipp (1966-); Lang, Thomas",
+                        "digitalObject_display_mv": [
+                            "tts-ed-519-m01-s01-t01-v01.wav"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "displayAddition1": "[Baden-Baden] : SWR, 1999 - 1 Tonkassette (DAT, 86 Min.)",
+                        "digitalObject_id_mv": [
+                            "MM01558553"
+                        ]
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK00234059": {
+                    "display": [
+                        "Briefe einer Nonne : 1. \\ueeeeBrief\\ueeef. 2. \\ueeeeBrief\\ueeef. 4. \\ueeeeBrief\\ueeef : [Lesung]"
+                    ]
+                },
+                "AK00061036": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef an Constance Esmarch : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                },
+                "AK00063898": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef an Julie Récamier : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                },
+                "AK00063899": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef an Jeanette Wahl : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                },
+                "AK00063905": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef an Rudolf Christiani : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                },
+                "AK00821583": {
+                    "display": [
+                        "[\\ueeeeBrief\\ueeef an Klaus Nonnenmann] : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                },
+                "AK00953027": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef an Rudolf Christiani : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                },
+                "AK00953029": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef an Jeanette Wahl : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                },
+                "AK00953030": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef an Julie Récamier : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                },
+                "AK00320018": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef : [Lesung]"
+                    ]
+                },
+                "AK00320023": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef : [Lesung]"
+                    ]
+                },
+                "AK00320805": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef : [Lesung]"
+                    ]
+                },
+                "AK00394172": {
+                    "display": [
+                        "Lieber Joseph Roth : ein \\ueeeeBrief\\ueeef : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                },
+                "AK00090372": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef an Graf Richard Coudenhove-Kalergi : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                },
+                "AK00063896": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef an Lewes : 28. April 1853 : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                },
+                "AK00063937": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef an Georg Wilhelm Friedrich Hegel : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                },
+                "AK00953010": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef an Georg Wilhelm Friedrich Hegel : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                },
+                "AK00953033": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef an Lewes : 28. April 1853 : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                },
+                "AK00369507": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef einer Unbekannten"
+                    ]
+                },
+                "AK00034423": {
+                    "display": [
+                        "Lebenslinien : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                },
+                "AK00034763": {
+                    "display": [
+                        "Briefwechsel : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                },
+                "AK00231447": {
+                    "display": [
+                        "Der letzte \\ueeeeBrief\\ueeef"
+                    ]
+                },
+                "AK00044782": {
+                    "display": [
+                        "Helmuts \\ueeeeBrief\\ueeef : Hörspiel"
+                    ]
+                },
+                "AK00099310": {
+                    "display": [
+                        "\\ueeeeBrief\\ueeef einer Unbekannten"
+                    ]
+                },
+                "AK00102991": {
+                    "display": [
+                        "Herzstiche : [\\ueeeeBrief\\ueeef(e)]"
+                    ]
+                }
+            }
+        }
+    }
+}

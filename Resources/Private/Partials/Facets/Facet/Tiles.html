@@ -5,7 +5,9 @@
     facets.<n>.tiles in setup.ts (siehe FacetTilesViewHelper). Ausgeschlossene Werte bleiben als durchgestrichene
     Kachel stehen, ein Klick hebt den Ausschluss auf.
 </f:comment>
-<dla:facetTiles facetInfo="{facetInfo}" values="{facetData.values}" activeFacets="{config.activeFacets}" section="{settings.jumpToID}" as="tiles">
+<f:comment>Trefferzahlen der Kacheln mit mehreren Werten (z.B. Audio & Video), siehe FacetTilesViewHelper</f:comment>
+<f:variable name="tileCounts" value="{s:data.valueForKey(array:facetResults, key:'{facetInfo.id}-tiles')}"/>
+<dla:facetTiles facetInfo="{facetInfo}" values="{facetData.values}" counts="{tileCounts.values}" activeFacets="{config.activeFacets}" section="{settings.jumpToID}" as="tiles">
     <ul class="facetList ctg-facet-tiles">
         <f:for each="{tiles}" as="tile">
             <f:variable name="tileLabel" value="{f:translate(key:'LLL:{settings.languageRootPath}locallang-facets.xml:facet.{facetInfo.id}.{tile.label}', default:tile.label)}"/>
