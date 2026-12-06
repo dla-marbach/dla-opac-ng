@@ -32,6 +32,19 @@ class InstantFragmentMiddlewareTest extends UnitTestCase
         self::assertSame(self::QUERY, $routing->getQueryArguments());
     }
 
+    /**
+     * Route-Enhancer PageTypeSuffix mit default "/" (Website): Für /find/?type=2026120402 ergibt das Routing
+     * Seitentyp 0, das Fragment kommt trotzdem aus dem Parameter type
+     */
+    #[Test]
+    public function pageTypeComesFromTheTypeParameter(): void
+    {
+        $routing = $this->process(new PageArguments(6, '0', [], [], self::QUERY + ['type' => '2026120402']));
+
+        self::assertSame('2026120402', $routing->getPageType());
+        self::assertSame(self::QUERY, $routing->getQueryArguments());
+    }
+
     #[Test]
     public function otherPageTypesAreLeftUnchanged(): void
     {
@@ -61,7 +74,9 @@ class InstantFragmentMiddlewareTest extends UnitTestCase
                 return new Response();
             }
         };
-        $request = (new ServerRequest('http://example.org/find', 'GET'))->withAttribute('routing', $pageArguments);
+        $request = (new ServerRequest('http://example.org/find/', 'GET'))
+            ->withQueryParams($pageArguments->getQueryArguments())
+            ->withAttribute('routing', $pageArguments);
 
         (new InstantFragmentMiddleware())->process($request, $handler);
 

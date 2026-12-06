@@ -16,6 +16,10 @@ use TYPO3\CMS\Core\Routing\PageArguments;
  * Die Links in den Fragmenten (Pager, Facetten, Sortierung) übernehmen per addQueryString die Parameter der
  * aktuellen Anfrage. Damit sie auf die Trefferliste zeigen und nicht auf das Fragment, wird der Seitentyp nach
  * der cHash-Prüfung aus den Query-Argumenten entfernt; der Seitentyp selbst (und damit das Rendering) bleibt.
+ *
+ * Der Seitentyp kommt aus dem Parameter type der Anfrage. Ein Route-Enhancer vom Typ PageType (z.B. PageTypeSuffix
+ * mit default "/" in der Site-Konfiguration der Website) leitet ihn sonst aus der Endung der URL ab: /find/?type=…
+ * ergäbe Seitentyp 0, also die normale Trefferliste (ohne Parameter mit Weiterleitung auf die Startseite).
  */
 class InstantFragmentMiddleware implements MiddlewareInterface
 {
@@ -30,12 +34,12 @@ class InstantFragmentMiddleware implements MiddlewareInterface
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $pageArguments = $request->getAttribute('routing');
-        if ($pageArguments instanceof PageArguments && in_array($pageArguments->getPageType(), self::PAGE_TYPES, true)) {
+        if ($pageArguments instanceof PageArguments && self::isFragmentRequest($request)) {
             $queryArguments = $pageArguments->getQueryArguments();
             unset($queryArguments['type']);
             $request = $request->withAttribute('routing', new PageArguments(
                 $pageArguments->getPageId(),
-                $pageArguments->getPageType(),
+                (string)$request->getQueryParams()['type'],
                 $pageArguments->getRouteArguments(),
                 $pageArguments->getStaticArguments(),
                 $queryArguments
