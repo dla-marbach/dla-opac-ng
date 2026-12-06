@@ -53,7 +53,11 @@ class InstantFragmentMiddleware implements MiddlewareInterface
         return in_array((string)($request->getQueryParams()['type'] ?? ''), self::PAGE_TYPES, true);
     }
 
-    /** Facetten-Fragment ohne Suche, Filter und andere Parameter (instant-search.js: loadStartFacets) */
+    /**
+     * Facetten-Fragment ohne Suche, Filter und andere Parameter (instant-search.js: loadStartFacets). Argumente aus
+     * Route-Enhancern (z.B. Detailansicht /find/opac/id/…) hat der PageResolver schon in die Query-Parameter
+     * übernommen, solche Anfragen gelten also nicht als Startzustand.
+     */
     public static function isStartFacetsRequest(ServerRequestInterface $request): bool
     {
         return 'GET' === $request->getMethod() && ['type' => self::FACETS_TYPE] === $request->getQueryParams();

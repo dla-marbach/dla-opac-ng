@@ -1,0 +1,396 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 4096321,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "BF00025111",
+                        "display": "COTTA:Briefe - [Bestand des Cotta-Archivs, Archiv]",
+                        "displayAddition1": "583 Kästen",
+                        "displayName": "J.-G.-Cotta'sche Buchhandlung <Stuttgart> (1810-1889); J.-G.-Cotta'sche Buchhandlung Nachfolger <Stuttgart; Berlin> (1889-1956); J. G. Cotta'sche Buchhandlung <Tübingen> (1659-1810)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00036461",
+                        "display": "SUA:Suhrkamp/01 Verlagsleitung/Allgemeine Korrespondenz - [Standortkonvolut]",
+                        "displayAddition1": "314 Kästen",
+                        "displayName": "Suhrkamp-Verlag <Frankfurt, Main> (1950-)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00012044",
+                        "display": "A:Fischer, Samuel Verlag - [Bestand, Archiv, Verlagsarchiv]",
+                        "displayAddition1": "676 Kästen",
+                        "displayName": "S. Fischer-Verlag",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425",
+                        "website_description_mv": [
+                            "Bestandsverzeichnis Lilly Library"
+                        ],
+                        "website_url_mv": [
+                            "https://scholarworks.iu.edu/journals/index.php/bookman/article/view/3802/3514"
+                        ]
+                    },
+                    {
+                        "id": "BF00000003",
+                        "display": "A:Jünger, Ernst - [Bestand, Nachlass]",
+                        "displayAddition1": "529 Kästen",
+                        "displayName": "Jünger, Ernst (1895-1998)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00036176",
+                        "display": "SUA:Suhrkamp/03 Lektorate - [Standortkonvolut]",
+                        "displayAddition1": "85 Kästen",
+                        "displayName": "Suhrkamp-Verlag <Frankfurt, Main> (1950-)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00013177",
+                        "display": "D:Hesse, Hermann - [Depositum in der A-Reihe, Nachlass]",
+                        "displayAddition1": "128 Kästen",
+                        "displayName": "Hesse, Hermann (1877-1962)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00019580",
+                        "display": "G:Tucholsky-Archiv (Marbacher Forschungsbibliothek) - [Geschlossener Bestand der Bibliothek, Nachlass, Autorenbibliothek]",
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "Tucholsky (Kurt-Tucholsky-Archiv)_Aufstellungssystematik"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "pdf"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/files/dbst02/public/2010/20100729/20100729-0005.pdf?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01436475"
+                        ],
+                        "displayAddition1": "13.524 Bände (davon 7.418 Zeitschriften)",
+                        "displayName": "Tucholsky, Kurt (1890-1935); Gerold-Tucholsky, Mary (1898-1987)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nBenutzung bedingt möglich nach vorheriger Terminabsprache. Bitte nehmen Sie Kontakt zu uns auf.\nE-Mail: bibliothek@dla-marbach.de\nTelefon: +49 7144 848 317"
+                    },
+                    {
+                        "id": "BF00012489",
+                        "display": "D:Merkur - [Depositum in der A-Reihe, Archiv, Redaktionsarchiv]",
+                        "displayAddition1": "266 Kästen",
+                        "displayName": "Paeschke, Hans (1911-1991); Moras, Joachim (1902-1961); Merkur <Zeitschrift, Stuttgart u.a.> (1947-)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00019445",
+                        "display": "G:Glück, Franz (Sammlerbibliothek) - [Geschlossener Bestand der Bibliothek, Sammlung, Sammlerbibliothek]",
+                        "displayAddition1": "ca. 20.000 Bände",
+                        "displayName": "Glück, Franz (1899-1981)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nBenutzung bedingt möglich nach vorheriger Terminabsprache. Bitte nehmen Sie Kontakt zu uns auf.\nE-Mail: bibliothek@dla-marbach.de\nTelefon: +49 7144 848 317"
+                    },
+                    {
+                        "id": "BF00000729",
+                        "display": "A:Rühmkorf, Peter - [Bestand, Nachlass]",
+                        "displayAddition1": "603 Kästen, Stand 12.2022",
+                        "displayName": "Rühmkorf, Peter (1929-2008)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00012622",
+                        "display": "A:Raddatz, Fritz J. - [Bestand, Nachlass, Literarisches Archiv]",
+                        "displayAddition1": "83 Kästen plus ca 260 Ordner",
+                        "displayName": "Raddatz, Fritz J. (1931-2015)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00013244",
+                        "display": "A:Piper, Reinhard Verlag - [Bestand, Archiv, Verlagsarchiv]",
+                        "displayAddition1": "231 Kästen, früher: 248 Kästen (davon 220 ehem. Depositum)",
+                        "displayName": "Piper, Reinhard (1879-1953); Piper, Klaus (1911-2000); R. Piper und Co. <München> (1904-)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00049088",
+                        "display": "A:Westermanns Monatshefte - [Bestand, Archiv]",
+                        "displayAddition1": "etwa 200 Kästen",
+                        "displayName": "Westermanns Monatshefte <Zeitschrift, Braunschweig; München> (1906-1987); Westermanns illustrierte deutsche Monatshefte <Zeitschrift, Braunschweig> (1856-1906)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00000271",
+                        "display": "A:Zuckmayer, Carl - [Bestand, Nachlass]",
+                        "displayAddition1": "189 Kästen, mit Standortkonvoluten und Alice Herdan-Zuckmayer",
+                        "displayName": "Zuckmayer, Carl (1896-1977)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00000686",
+                        "display": "A:Kästner, Erich - [Bestand, Nachlass]",
+                        "displayAddition1": "164 Kästen, inkl. Standortkonvolute",
+                        "displayName": "Kästner, Erich (1899-1974)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00018886",
+                        "display": "A:Gadamer, Hans-Georg - [Bestand, Nachlass]",
+                        "displayAddition1": "144 Kästen + 1 kleiner Kasten (Datenträger)",
+                        "displayName": "Gadamer, Hans-Georg (1900-2002)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00012308",
+                        "display": "A:Klages, Ludwig - [Bestand, Nachlass]",
+                        "displayAddition1": "350 Kästen, mit allen dazugeordneten Nachlässen",
+                        "displayName": "Klages, Ludwig (1872-1956)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00022713",
+                        "display": "A:Koselleck, Reinhart - [Bestand, Nachlass]",
+                        "displayAddition1": "259 Kästen inkl. Standortkonvoluten und Krypto",
+                        "displayName": "Koselleck, Reinhart (1923-2006)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00026423",
+                        "display": "G:Koselleck, Reinhart (Historisch-politische Teilbibliothek und Sonderdruck-Sammlung) - [Geschlossener Bestand der Bibliothek, Nachlass, Gelehrtenbibliothek]",
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "Hinweise zur Recherche"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "pdf"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/files/dbst02/public/2013/20130710/20130710-0001.pdf?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01447537"
+                        ],
+                        "displayAddition1": "9.439 Bände",
+                        "displayName": "Koselleck, Reinhart (1923-2006)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nBenutzung bedingt möglich nach vorheriger Terminabsprache. Bitte nehmen Sie Kontakt zu uns auf.\nE-Mail: bibliothek@dla-marbach.de\nTelefon: +49 7144 848 317"
+                    },
+                    {
+                        "id": "BF00046384",
+                        "display": "A:Rilke-Archiv Gernsbach - [Bestand, Teilnachlass]",
+                        "displayAddition1": "120 Kästen",
+                        "displayName": "Rilke, Rainer Maria (1875-1926)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00000691",
+                        "display": "A:Sternberger, Dolf - [Bestand, Nachlass]",
+                        "displayAddition1": "358 Kästen, 1 Mappe, 5 Karteikästen (inklusive Standortkonvolute und Kryptobestand)",
+                        "displayName": "Sternberger, Dolf (1907-1989)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00013915",
+                        "display": "COTTA:Faszikel - [Bestand des Cotta-Archivs, Archiv]",
+                        "displayAddition1": "120 Kästen",
+                        "displayName": "J.-G.-Cotta'sche Buchhandlung Nachfolger <Stuttgart; Berlin> (1889-1956)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00000715",
+                        "display": "A:Scholz, Wilhelm von - [Bestand, Nachlass]",
+                        "displayAddition1": "177 Kästen",
+                        "displayName": "Scholz, Wilhelm von (1874-1969)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00012916",
+                        "display": "A:Wegner, Armin Theophil - [Bestand, Nachlass]",
+                        "displayAddition1": "250 Kästen, mit den Kryptonachlässen",
+                        "displayName": "Wegner, Armin Theophil (1886-1978)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00012266",
+                        "display": "A:Jaspers, Karl - [Bestand, Nachlass]",
+                        "displayName": "Jaspers, Karl (1883-1969)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    }
+                ]
+            },
+            "highlighting": {
+                "BF00025111": [],
+                "BF00036461": [],
+                "BF00012044": [],
+                "BF00000003": [],
+                "BF00036176": [],
+                "BF00013177": [],
+                "BF00019580": [],
+                "BF00012489": [],
+                "BF00019445": [],
+                "BF00000729": [],
+                "BF00012622": [],
+                "BF00013244": [],
+                "BF00049088": [],
+                "BF00000271": [],
+                "BF00000686": [],
+                "BF00018886": [],
+                "BF00012308": [],
+                "BF00022713": [],
+                "BF00026423": [],
+                "BF00046384": [],
+                "BF00000691": [],
+                "BF00013915": [],
+                "BF00000715": [],
+                "BF00012916": [],
+                "BF00012266": []
+            }
+        }
+    }
+}
