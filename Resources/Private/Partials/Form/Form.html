@@ -90,8 +90,7 @@
                                                                              class="inputType-text"
                                                                              aria-label="{f:translate(key:'search.input', extensionName:'dla_opac_ng')}"
                                                                              name="tx_find_find[q][{settings.queryFields.0.id}]"
-                                                                             value="{f:if(condition:hasAlternate, then:queryParameter.term, else:queryParameter)}"
-                                                                             placeholder="{f:translate(key:'LLL:{settings.languageRootPath}locallang-form.xml:input.{settings.queryFields.0.id}.placeholder')}" />
+                                                                             value="{f:if(condition:hasAlternate, then:queryParameter.term, else:queryParameter)}" />
                                                         </f:alias>
                             <span class="dla-visually-hidden" role="status"></span>
                         </div>
