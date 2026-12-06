@@ -1243,13 +1243,15 @@ plugin.tx_find {
 
             # Relevante Namen und Werke zum aktuellen Trefferset (FeaturedNormdataViewHelper): die häufigsten
             # Personen, Körperschaften und Werke, getrennt nach Art (Präfix der ID), nicht als Facette angezeigt.
-            # Je Spalte erscheinen bis zu 10 (ein Wert mehr für Platzhalter wie "Unbekannt").
+            # Je Spalte erscheinen bis zu 10 (ein Wert mehr für Platzhalter wie "Unbekannt"). Im Startzustand ohne Suche
+            # und Filter zeigt die Startseite keine Trefferliste: skipInStartState spart dort die teuerste Zählung.
             99 {
                 id = entitiesPE
                 field = searchEntity_id_mv
                 prefix = PE
                 fetchMaximum = 11
                 hidden = 1
+                skipInStartState = 1
             }
             100 {
                 id = entitiesKS
@@ -1257,6 +1259,7 @@ plugin.tx_find {
                 prefix = KS
                 fetchMaximum = 11
                 hidden = 1
+                skipInStartState = 1
             }
             101 {
                 id = entitiesAK
@@ -1264,6 +1267,7 @@ plugin.tx_find {
                 prefix = AK
                 fetchMaximum = 11
                 hidden = 1
+                skipInStartState = 1
             }
 
         }

@@ -27,3 +27,12 @@ services:
       - name: console.command
         command: 'dla_opac_ng:import'
         description: 'Import new collection hierarchy into database.'
+  # Cache für die Facetten des Startzustands der Instant Search (ext_localconf.php)
+  cache.dla_opac_ng_fragments:
+    class: TYPO3\CMS\Core\Cache\Frontend\FrontendInterface
+    factory: ['@TYPO3\CMS\Core\Cache\CacheManager', 'getCache']
+    arguments: ['dla_opac_ng_fragments']
+
+  Dla\DlaOpacNg\Middleware\InstantFragmentMiddleware:
+    arguments:
+      $cache: '@cache.dla_opac_ng_fragments'

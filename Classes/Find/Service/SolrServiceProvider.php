@@ -296,8 +296,11 @@ class SolrServiceProvider extends AbstractServiceProvider
      * Adds facet queries to $query from setup in TypoScript.
      * Provides the facet setup enriched with the default values when no configuration
      * is present in the »facets« template variable.
+     *
+     * @param bool $startState Facetten des Startzustands: Facetten mit skipInStartState = 1 (z.B. für Relevante
+     *     Namen und Werke, die dort nicht angezeigt werden) zählt Solr nicht
      */
-    protected function addFacetQueries(): void
+    protected function addFacetQueries(bool $startState = false): void
     {
         // Basis für die Abfrage des ältesten Datums (Beginn der Zeitleiste), bevor die Facetten hinzukommen
         $statsquery = clone $this->query;
@@ -319,7 +322,9 @@ class SolrServiceProvider extends AbstractServiceProvider
 
                         // Facetten nur zum Filtern (filterOnly = 1): Die Konfiguration bleibt für Filter und aktive
                         // Facetten erhalten, Solr zählt die Werte aber nicht (spart bei großen Treffermengen Zeit)
-                        if (1 === (int)($facet['filterOnly'] ?? 0)) {
+                        if (1 === (int)($facet['filterOnly'] ?? 0)
+                            || ($startState && 1 === (int)($facet['skipInStartState'] ?? 0))
+                        ) {
                             continue;
                         }
 
@@ -743,7 +748,10 @@ class SolrServiceProvider extends AbstractServiceProvider
             $this->addHighlighting($arguments);
         }
         if (self::FRAGMENT_RESULTS !== $fragment) {
-            $this->addFacetQueries();
+            // Startzustand (Facetten-Fragment ohne Suche und Filter): Die Startseite zeigt keine Trefferliste
+            $this->addFacetQueries(
+                self::FRAGMENT_FACETS === $fragment && [] === $queryParameters && empty($arguments['facet'])
+            );
         }
     }
 
