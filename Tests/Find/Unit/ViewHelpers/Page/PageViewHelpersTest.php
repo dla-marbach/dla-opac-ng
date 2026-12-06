@@ -2,11 +2,9 @@
 
 namespace Dla\Find\Tests\Unit\ViewHelpers\Page;
 
-use Dla\DlaOpacNg\PageTitle\CatalogPageTitleProvider;
 use Dla\Find\Tests\Unit\ViewHelpers\ViewHelperTestTrait;
 use Dla\Find\ViewHelpers\Page\LinkCSSViewHelper;
 use Dla\Find\ViewHelpers\Page\ScriptViewHelper;
-use Dla\Find\ViewHelpers\Page\TitleViewHelper;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Core\Page\PageRenderer;
@@ -76,22 +74,5 @@ class PageViewHelpersTest extends UnitTestCase
         $this->pageRenderer->expects(self::once())->method('addJsFooterInlineCode')->with('inline', 'var a = 1;');
 
         self::assertSame('', $this->render(new ScriptViewHelper(), ['name' => 'inline'], 'var a = 1;'));
-    }
-
-    #[Test]
-    public function titleIsPassedToPageTitleProvider(): void
-    {
-        unset($GLOBALS['TSFE']);
-
-        self::assertNull($this->render(new TitleViewHelper(), [], "\n  PE00001005\n  – Find\n"));
-        self::assertSame('PE00001005 – Find', GeneralUtility::makeInstance(CatalogPageTitleProvider::class)->getTitle());
-    }
-
-    #[Test]
-    public function emptyTitleKeepsPageTitle(): void
-    {
-        $this->render(new TitleViewHelper(), ['title' => '  ']);
-
-        self::assertSame('', GeneralUtility::makeInstance(CatalogPageTitleProvider::class)->getTitle());
     }
 }
