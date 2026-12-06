@@ -1,0 +1,1479 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "\"Der Prozess",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef",
+            "facet.field": [
+                "{!key=Digital}filterDigital",
+                "{!key=Medientypen}filterType_mv",
+                "{!key=FormUndInhalt}filterFormContent_mv",
+                "{!key=Medium}filterMedium_mv",
+                "{!key=Personen}filterAuthority_mv",
+                "{!key=Thema}filterSubject_mv",
+                "{!key=Sprache}filterLanguage_mv",
+                "{!key=Ort}filterLocation_mv",
+                "{!key=Sammlung}filterCollection_mv",
+                "{!key=Datenbestand}filterSource",
+                "{!key=Bibliographie}filterBibliography_mv",
+                "{!key=entitiesPE facet.prefix=PE facet.sort=count facet.limit=11 facet.mincount=1}searchEntity_id_mv",
+                "{!key=entitiesKS facet.prefix=KS facet.sort=count facet.limit=11 facet.mincount=1}searchEntity_id_mv",
+                "{!key=entitiesAK facet.prefix=AK facet.sort=count facet.limit=11 facet.mincount=1}searchEntity_id_mv"
+            ],
+            "f.filterDigital.facet.sort": "count",
+            "f.filterDigital.facet.limit": "50",
+            "f.filterDigital.facet.mincount": "1",
+            "f.filterType_mv.facet.sort": "count",
+            "f.filterType_mv.facet.limit": "50",
+            "f.filterType_mv.facet.mincount": "1",
+            "facet.query": [
+                "{!key=local ex=facet-Zugang}digitalObject_accessLevel_mv:(campus OR sandbox)",
+                "{!key=worldwide ex=facet-Zugang}digitalObject_accessLevel_mv:public",
+                "{!key=Woche ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-7DAYS TO NOW/DAY+1DAY]",
+                "{!key=Monat ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1MONTH TO NOW/DAY+1DAY]",
+                "{!key=Quartal ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-3MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Halbjahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-6MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Jahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1YEAR TO NOW/DAY+1DAY]"
+            ],
+            "f.filterFormContent_mv.facet.sort": "count",
+            "f.filterFormContent_mv.facet.limit": "50",
+            "f.filterFormContent_mv.facet.mincount": "1",
+            "f.filterFormContent_mv.facet.missing": "true",
+            "f.filterMedium_mv.facet.sort": "count",
+            "f.filterMedium_mv.facet.limit": "50",
+            "f.filterMedium_mv.facet.mincount": "1",
+            "f.filterMedium_mv.facet.missing": "true",
+            "f.filterAuthority_mv.facet.sort": "count",
+            "f.filterAuthority_mv.facet.limit": "50",
+            "f.filterAuthority_mv.facet.mincount": "1",
+            "facet.range": "{!key=Zeit}filterDateRange_mv",
+            "f.filterDateRange_mv.facet.range.start": "NOW/YEAR-324YEARS",
+            "f.filterDateRange_mv.facet.range.end": "NOW/DAY+1YEAR",
+            "f.filterDateRange_mv.facet.range.gap": "+6YEAR",
+            "f.filterSubject_mv.facet.sort": "count",
+            "f.filterSubject_mv.facet.limit": "50",
+            "f.filterSubject_mv.facet.mincount": "1",
+            "f.filterSubject_mv.facet.missing": "true",
+            "f.filterLanguage_mv.facet.sort": "count",
+            "f.filterLanguage_mv.facet.limit": "50",
+            "f.filterLanguage_mv.facet.mincount": "1",
+            "f.filterLocation_mv.facet.sort": "count",
+            "f.filterLocation_mv.facet.limit": "50",
+            "f.filterLocation_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.sort": "count",
+            "f.filterCollection_mv.facet.limit": "50",
+            "f.filterCollection_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.missing": "true",
+            "f.filterSource.facet.sort": "count",
+            "f.filterSource.facet.limit": "50",
+            "f.filterSource.facet.mincount": "1",
+            "f.filterSource.facet.missing": "true",
+            "f.filterBibliography_mv.facet.sort": "count",
+            "f.filterBibliography_mv.facet.limit": "50",
+            "f.filterBibliography_mv.facet.mincount": "1",
+            "f.filterBibliography_mv.facet.missing": "true",
+            "facet": "true"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 2698,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "display": "Der Bologna-Prozess und die Veränderung der Hochschullandschaft : [Beiträge zum Symposium \"Der Bologna-Prozess und die Veränderungen in der Hochschullandschaft\", das ... am 2. und 3. Dezember 2005 an der Universität Siegen stattgefunden hat] : [Konferenzschrift]",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "website_url_mv": [
+                            "http://swbplus.bsz-bw.de/bsz262717255inh.pdf",
+                            "http://swbplus.bsz-bw.de/bsz262717255vlg.pdf"
+                        ],
+                        "id": "AK00367856",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltsverzeichnis",
+                            "Verlagsinformation"
+                        ],
+                        "displayName": "Bollenbeck, Georg (1947-2010); Symposium Der Bologna-Prozess und die Veränderungen in der Hochschullandschaft <2005, Siegen>; Universität Siegen (1980-)",
+                        "displayAddition1": "Heidelberg : Synchron, Wiss.-Verl. der Autoren, 2007 - 174 Seiten"
+                    },
+                    {
+                        "filterDigital": true,
+                        "display": "Der ganze Prozess : Ausstellungseröffnung : [Vortrag, Rede]",
+                        "website_url_mv": [
+                            "http://www.dichterlesen.net/veranstaltungen/ausstellungseroeffnung-der-ganze-prozess-2228/"
+                        ],
+                        "id": "AK01359271",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Audiodatei"
+                        ],
+                        "website_description_mv": [
+                            "Veranstaltung bei \"Dichterlesen.net\" nachhören"
+                        ],
+                        "displayName": "Begley, Louis (1933-); Raulff, Ulrich (1950-)",
+                        "digitalObject_display_mv": [
+                            "tts-fr-423-m01-s01-t01-v01.wav"
+                        ],
+                        "displayAddition1": "Marbach am Neckar : Dt. Literaturarchiv, 2013 - 77 Min.",
+                        "digitalObject_id_mv": [
+                            "MM01505639"
+                        ]
+                    },
+                    {
+                        "display": "Kulturwelt. - 2013.11.08. \"Der ganze Prozess\" : die Kafka-Ausstellung im Literaturmuseum der Moderne ; [Interview mit Heike Gfrereis] : [Gespräch, Interview]",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "id": "AK01359276",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Audiodatei"
+                        ],
+                        "displayName": "Knopf, Barbara; Gfrereis, Heike (1968-)",
+                        "digitalObject_display_mv": [
+                            "tts-f-2532-m01-s01-t01-v01.mp2"
+                        ],
+                        "displayAddition1": "[München] : BR, [München] : BR, [2013] - 9 Min.",
+                        "digitalObject_id_mv": [
+                            "MM01505370"
+                        ]
+                    },
+                    {
+                        "display": "Randzeichnungen : Nebenwege des Schreibens ; [... erscheint zur Ausstellung: \"Randzeichen. Drei Annäherungen an den Schöpferischen Prozess\", Literaturmuseum der Moderne, Marbach am Neckar, 28. Januar bis 18. April 2010] : [Ausstellungskatalog]",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK01014002",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Steinfest, Heinrich (1961-); Literaturmuseum der Moderne (2006-)",
+                        "displayAddition1": "Marbach am Neckar : Dt. Schillerges., 2010 - 101 Seiten"
+                    },
+                    {
+                        "display": "Mord als kreativer Prozess : zum Kriminalroman der Gegenwart in Deutschland, Österreich und der Schweiz : [Konferenzschrift]",
+                        "website_url_mv": [
+                            "http://www.bsz-bw.de/rekla/show.php?mode=source&eid=UNI%5F0%5F11773371inh"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00286494",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltsverzeichnis"
+                        ],
+                        "displayName": "Moraldo, Sandro M.",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "displayAddition1": "Heidelberg : Winter, 2005 - 180 Seiten"
+                    },
+                    {
+                        "display": "Der ganze Prozess : 33 Nahaufnahmen von Kafkas Manuskript ; [erscheint zur gleichnamigen Ausstellung \"Der ganze Prozess\", Literaturmuseum der Moderne, Marbach am Neckar, 7. November bis 9. Februar 2014] : [Aufsatzsammlung]",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK01358916",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Gfrereis, Heike (1968-); Begley, Louis (1933-); Alt, Peter-André (1960-); Literaturmuseum der Moderne (2006-)",
+                        "displayAddition1": "Marbach am Neckar : Dt. Schillerges., 2013 - 99 Seiten"
+                    },
+                    {
+                        "display": "Über den Prozess der Aufklärung in Deutschland im 18. Jahrhundert : Personen, Institutionen und Medien : [Konferenzschrift]",
+                        "id": "AK00093517",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Bödeker, Hans Erich (1944-); Herrmann, Ulrich",
+                        "displayAddition1": "Göttingen : Vandenhoeck u. Ruprecht, 1987 - 206 Seiten"
+                    },
+                    {
+                        "display": "Das Theatrum Mundi des Justinus Kerner : Klebealbum, Bilderatlas, Collagenwerk ; [... erscheint zur Ausstellung: \"Randzeichen. Drei Annäherungen an den Schöpferischen Prozess\", Literaturmuseum der Moderne, Marbach am Neckar, 28. Januar bis 18. April 2010] : [Ausstellungskatalog]",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK01014006",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "displayName": "Fix, Andrea (1949-); Literaturmuseum der Moderne (2006-)",
+                        "displayAddition1": "Marbach am Neckar : Dt. Schillerges., 2010 - 103 Seiten"
+                    },
+                    {
+                        "display": "\"Illustrationen\" von Martin Mosebach : [erscheint zur Austellung \"Randzeichen. Drei Annäherungen an den schöpferischen Prozess\", Literaturmuseum der Moderne, Marbach am Neckar, 28. Januar bis 18. April 2010] : [Gespräch, Interview]",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK01014014",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Mosebach, Martin (1951-); Mosebach, Martin (1951-); Gfrereis, Heike (1968-); Ausstellung Randzeichen. Drei Annäherungen an den schöpferischen Prozess <2010, Marbach, Neckar>; Literaturmuseum der Moderne (2006-)",
+                        "displayAddition1": "Marbach am Neckar : Dt. Schillerges., 2010 - 56 Seiten"
+                    },
+                    {
+                        "display": "Mitteilungen des Deutschen Germanisten-Verbandes. - 52 (2005), 1 : Germanistische Mediävistik und \"Bologna-Prozess\" : [Konferenzschrift]",
+                        "id": "AK00241964",
+                        "displayName": "Strohschneider, Peter (1955-)",
+                        "filterMedium_mv": [
+                            "Zeitschriftenheft"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "2005"
+                    },
+                    {
+                        "display": "Noch bis zum 31. Januar 2012 ist im Hermann-Hesse-Höri-Museum in Gaienhofen eine Ausstellung über \"allmende\"-Autor Hermann Kinder zu besichtigen",
+                        "id": "AK01356470",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Allmende : Zeitschrift für Literatur. - 31 (2011), 88 : Literarische Landschaften: Die Schweiz : [Textsammlung (Anthologie u.a.m.)]. - Seite 96"
+                    },
+                    {
+                        "display": "Randzeichen : drei Annäherungen an den schöpferischen Prozess ; Ausstellungseröffnung : [Lesung]",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK01014012",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "filterMedium_mv": [
+                            "Audiodatei"
+                        ],
+                        "displayName": "Gfrereis, Heike (1968-); Fix, Andrea (1949-); Steinfest, Heinrich (1961-); Mosebach, Martin (1951-); Internationale Hugo-Wolf-Gesellschaft <Stuttgart>",
+                        "digitalObject_display_mv": [
+                            "tts-fr-168-m01-s01-t01-v01.wav",
+                            "tts-fr-168-m01-s01-t02-v01.wav",
+                            "tts-fr-168-m01-s01-t03-v01.wav",
+                            "tts-fr-168-m01-s01-t04-v01.wav",
+                            "tts-fr-168-m01-s01-t05-v01.wav"
+                        ],
+                        "displayAddition1": "Marbach a. N. : DLA, 2010 - 77 Min.",
+                        "digitalObject_id_mv": [
+                            "MM01542087",
+                            "MM01542088",
+                            "MM01542089",
+                            "MM01542090",
+                            "MM01542091"
+                        ]
+                    },
+                    {
+                        "display": "Das \"Gesetz\" in Franz Kafkas Roman \"Der Prozeß\" : [Sonderdruck]",
+                        "id": "AK01265930",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Schmidhäuser, Eberhard",
+                        "displayAddition1": "Heidelberg : C. F. Müller, Jurist. Verl., 1993 - Seiten 803 - 817"
+                    },
+                    {
+                        "display": "Unter Sherlock Holmes Fittichen. Kafkas Prozeß-Manuskript in Marbach. [Zu der Ausstellung 'Franz Kafka. Der Proceß. Die Handschrift redet' im Schiller-Nationalmuseum in Marbach a.N., 24.4.-1.7.1990] : [Rezension]",
+                        "id": "AK00438597",
+                        "displayName": "Herbst, Helmut",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Aus dem Antiquariat : Zeitschrift für Antiquare und Büchersammler ; AdA. - (1990), 6. - Seite A 253-257"
+                    },
+                    {
+                        "display": "Malcom Pasley, Franz Kafka. 'Der Prozeß'. Die Handschrift redet. Bearb. von Malcolm Pasley. Mit einem Beitr. von Ulrich Ott. Marbach 1990. (Marbacher Magazin. Nr 52) [Von] Maria Luise Caputo-Mayr : [Rezension]",
+                        "id": "AK00438598",
+                        "displayName": "Caputo-Mayr, Maria Luise (1933-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Modern Austrian literature : a journal devoted to Austrian literature and culture. - 25 (1992), Nr 1, Seite 149-151"
+                    },
+                    {
+                        "display": "Der Prozeß",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "id": "AK00822110",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Schallplatte"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Gründgens, Gustaf (1899-1963); Schnabel, Ernst (1913-1986)",
+                        "displayAddition1": "[Hamburg] : Dt. Grammophon, [ca. 1970] - 1 Schallpl."
+                    },
+                    {
+                        "display": "Der Prozess",
+                        "id": "AK00118527",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Audiokassette",
+                            "Audiodatei"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Gide, André (1869-1951); Barrault, Jean-Louis (1910-1994); Schmidt, Willi (1910-1994); Glücksmann, Joseph (1900-1963); Caspar, Horst (1913-1952); Bernt, Reinhold; Hannemann, Karl",
+                        "digitalObject_display_mv": [
+                            "tts-ed-563-m01-s01-t01-v01.wav"
+                        ],
+                        "displayAddition1": "[Berlin] : NWDR, 1951 - 1 Tonkassette (DAT, 88 Min.)",
+                        "digitalObject_id_mv": [
+                            "MM01552731"
+                        ]
+                    },
+                    {
+                        "display": "Der Prozess",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK00267767",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Videokassette"
+                        ],
+                        "displayName": "Welles, Orson (1915-1985); Kafka, Franz (1883-1924); Tudel, Antoine; Perkins, Anthony (1932-1992); Moreau, Jeanne (1928-)",
+                        "displayAddition1": "Duisburg : Atlas-Film und AV, [ca. 1995] - 1 Videokassette (VHS, 118 Min.)"
+                    },
+                    {
+                        "display": "Der Prozess",
+                        "id": "AK01257511",
+                        "displayName": "Brenner, Wolfgang (1954-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Tatort Tegel : 22 Geschichten von Stars der deutschen Krimiszene - Orig.-Ausg., 1. Aufl. : [Textsammlung (Anthologie u.a.m.)]. - (2007), Seite 47-53"
+                    },
+                    {
+                        "display": "Der Prozess",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK00422913",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "displayName": "Welles, Orson (1915-1985); Kafka, Franz (1883-1924); Perkins, Anthony (1932-1992); Moreau, Jeanne (1928-); Schneider, Romy (1938-1982)",
+                        "displayAddition1": "Hamburg : Universal Pictures Germany, 2008 - 1 DVD-Video (108 Min.)"
+                    },
+                    {
+                        "display": "Der Prozeß",
+                        "id": "AK00898603",
+                        "displayName": "Pfeffer, Gottfried",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "displayAddition1": "Erschienen in: Alternative : Zeitschrift für Literatur und Diskussion. - 4 (1961), 19. - Seite 68-69"
+                    },
+                    {
+                        "display": "Der Prozeß",
+                        "id": "AK01830863",
+                        "displayName": "Kafka, Franz (1883-1924); Tabor, Günther (1925-2002); Wirths, Charles; Höhne, Klaus (1927-2006); Schneider, Fritz (1900-1977); Ortmann, Friedhelm (1927-)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Erschienen in: Die große Hörspiel-Edition : [Textsammlung (Anthologie u.a.m.)]. \\ Franz Kafka. - Berlin : Der Audio Verlag GmbH, © 2023 - 7 CDs (ca. 7 h 23 min)"
+                    },
+                    {
+                        "display": "Der Prozess",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK01674224",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "displayName": "Einem, Gottfried von (1918-1996); Blacher, Boris (1903-1975); Cramer, Heinz von (1924-2009); Kafka, Franz (1883-1924); Laurenz, Michael; Schmeckenbecher, Jochen (1967-); Schmidlechner, Matthäus; Gruber, H. K. (1943-); Österreichischer Rundfunk <Wien> / Symphonieorchester",
+                        "displayAddition1": "Vienna : Capriccio, © 2019 - 2 CDs (104 min)"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Die Weltbühne : Wochenschrift für Politik, Kunst, Wirtschaft. - 22,I (1926), Seite 383-386",
+                        "display": "Der Prozeß : [Über Franz Kafkas \"Prozeß\"]",
+                        "id": "AK00712880",
+                        "displayName": "Tucholsky, Kurt (1890-1935)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Der Prozess : Roman",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "id": "AK00402680",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "displayName": "Kafka, Franz (1883-1924); Brod, Max (1884-1968)",
+                        "displayAddition1": "Berlin : Verlag Die Schmiede, 1925 - 411 Seiten"
+                    }
+                ]
+            },
+            "facet_counts": {
+                "facet_queries": {
+                    "local": 21,
+                    "worldwide": 16,
+                    "Woche": 0,
+                    "Monat": 4,
+                    "Quartal": 8,
+                    "Halbjahr": 12,
+                    "Jahr": 19
+                },
+                "facet_fields": {
+                    "Digital": [
+                        "true",
+                        66
+                    ],
+                    "Medientypen": [
+                        "Gedrucktes",
+                        1885,
+                        "Handschriften",
+                        478,
+                        "Normdaten",
+                        200,
+                        "Audio",
+                        85,
+                        "Video",
+                        26,
+                        "Bilder und Objekte",
+                        22,
+                        "Daten",
+                        2
+                    ],
+                    "FormUndInhalt": [
+                        "Aufsatz",
+                        969,
+                        "Prosa",
+                        272,
+                        "Brief",
+                        242,
+                        "Rezension",
+                        152,
+                        "Hochschulschrift",
+                        140,
+                        "Verschiedenes",
+                        106,
+                        "Rundfunkmanuskript",
+                        67,
+                        "Aufsatzsammlung",
+                        62,
+                        "Sonstige Texte",
+                        61,
+                        "Rundfunkfeature",
+                        47,
+                        "Dokument",
+                        45,
+                        "Lyrik",
+                        41,
+                        "Übersetzung, fremdsprachig",
+                        40,
+                        "Theaterprogramm",
+                        36,
+                        "Dramatisches",
+                        33,
+                        "Konferenzschrift",
+                        33,
+                        "Sonderdruck",
+                        33,
+                        "Lesung",
+                        31,
+                        "Hörspiel",
+                        30,
+                        "Rede / Vortrag",
+                        30,
+                        "Gespräch / Interview",
+                        25,
+                        "Film",
+                        20,
+                        "Bucheinlagen",
+                        19,
+                        "Werke, Teilausgabe",
+                        14,
+                        "Fotografie",
+                        13,
+                        "Gutachten",
+                        12,
+                        "Nachlass",
+                        12,
+                        "Anthologie",
+                        10,
+                        "Ausstellungskatalog",
+                        10,
+                        "Übersetzung, deutsch",
+                        9,
+                        "Oper",
+                        8,
+                        "Diskussion",
+                        7,
+                        "Materialsammlung",
+                        7,
+                        "Autobiografisches",
+                        6,
+                        "Essay",
+                        6,
+                        "Roman",
+                        6,
+                        "Widmung",
+                        6,
+                        "Zeichnung",
+                        6,
+                        "Schulbuch",
+                        5,
+                        "Zeitungsausschnitt",
+                        5,
+                        "Abschrift",
+                        4,
+                        "Bibliografie",
+                        4,
+                        "Faksimile",
+                        4,
+                        "Festschrift",
+                        4,
+                        "Herausgegebenes",
+                        4,
+                        "Zusammenstellung",
+                        4,
+                        "Archiv",
+                        3,
+                        "Bühnenmanuskript",
+                        3,
+                        "Hörspielmanuskript",
+                        3,
+                        "Lied",
+                        3,
+                        null,
+                        526
+                    ],
+                    "Medium": [
+                        "Beitrag",
+                        969,
+                        "Buch",
+                        790,
+                        "Buchumschlag",
+                        66,
+                        "Audio-CD",
+                        37,
+                        "Audiokassette",
+                        31,
+                        "Audiodatei",
+                        27,
+                        "Zeitschriftenheft",
+                        22,
+                        "Mehrteiliges Werk",
+                        16,
+                        "Videokassette",
+                        11,
+                        "E-Book",
+                        9,
+                        "Mikroform",
+                        9,
+                        "Video-DVD",
+                        9,
+                        "CD-ROM",
+                        8,
+                        "Reihe",
+                        4,
+                        "Tonband",
+                        4,
+                        "Videodatei",
+                        4,
+                        "Medienkombination",
+                        3,
+                        "Schallplatte",
+                        2,
+                        "Datenbank",
+                        1,
+                        "Noten",
+                        1,
+                        "Online-Ressource",
+                        1,
+                        "Zeitschriftenband",
+                        1,
+                        "Zeitung",
+                        1,
+                        null,
+                        803
+                    ],
+                    "Personen": [
+                        "Kafka, Franz (1883-1924)",
+                        603,
+                        "Koselleck, Reinhart (1923-2006)",
+                        80,
+                        "Weiss, Peter (1916-1982)",
+                        40,
+                        "Schiller, Friedrich von (1759-1805)",
+                        37,
+                        "Brecht, Bertolt (1898-1956)",
+                        36,
+                        "Hardt, Ernst (1876-1947)",
+                        33,
+                        "Elias, Norbert (1897-1990)",
+                        32,
+                        "Goethe, Johann Wolfgang von (1749-1832)",
+                        31,
+                        "Kracauer, Siegfried (1889-1966)",
+                        30,
+                        "Novak, Helga M. (1935-2013)",
+                        28,
+                        "Unbekannt",
+                        28,
+                        "Tucholsky, Kurt (1890-1935)",
+                        27,
+                        "Frankfurter, Richard",
+                        26,
+                        "Dr. Ernst Reichardt Rechtsanwalt",
+                        25,
+                        "Bense, Max (1910-1990)",
+                        23,
+                        "Döblin, Alfred (1878-1957)",
+                        23,
+                        "Richter, Johann Paul Friedrich (1763-1825)",
+                        23,
+                        "Seghers, Anna (1900-1983)",
+                        23,
+                        "Weismann, Willi (1909-1983)",
+                        23,
+                        "Wieland, Christoph Martin (1733-1813)",
+                        22,
+                        "Reichardt, Ernst",
+                        21,
+                        "Canetti, Elias (1905-1994)",
+                        19,
+                        "Mühsam, Erich (1878-1934)",
+                        17,
+                        "Ossietzky, Carl von (1889-1938)",
+                        17,
+                        "Verschiedene",
+                        17,
+                        "Hölderlin, Friedrich (1770-1843)",
+                        16,
+                        "Mann, Thomas (1875-1955)",
+                        16,
+                        "Suhrkamp-Verlag <Frankfurt, Main> (1950-)",
+                        16,
+                        "Kleist, Heinrich von (1777-1811)",
+                        15,
+                        "Celan, Paul (1920-1970)",
+                        14,
+                        "May, Karl (1842-1912)",
+                        14,
+                        "Schneider, Rolf (1932-)",
+                        14,
+                        "Brod, Max (1884-1968)",
+                        13,
+                        "Dürrenmatt, Friedrich (1921-1990)",
+                        13,
+                        "Glück, Franz (1899-1981)",
+                        13,
+                        "Horváth, Elisabeth von",
+                        13,
+                        "Jaspers, Karl (1883-1969)",
+                        13,
+                        "Pinthus, Kurt (1886-1975)",
+                        13,
+                        "Sternberger, Dolf (1907-1989)",
+                        13,
+                        "Blumenberg, Hans (1920-1996)",
+                        12,
+                        "Herder, Johann Gottfried (1744-1803)",
+                        12,
+                        "Stifter, Adalbert (1805-1868)",
+                        12,
+                        "Genazino, Wilhelm (1943-2018)",
+                        11,
+                        "Harden, Maximilian (1861-1927)",
+                        11,
+                        "Hesse, Hermann (1877-1962)",
+                        11,
+                        "Jünger, Ernst (1895-1998)",
+                        11,
+                        "Kraus, Karl (1874-1936)",
+                        11,
+                        "Musil, Robert (1880-1942)",
+                        11,
+                        "Rilke, Rainer Maria (1875-1926)",
+                        11,
+                        "Unseld, Siegfried (1924-2002)",
+                        11
+                    ],
+                    "Thema": [
+                        "Kafka, Franz (1883-1924)",
+                        500,
+                        "Kafka, Franz <1883-1924>. Der Prozess (Roman : 1925)",
+                        453,
+                        "Erzählende Prosa / Einzelne Werke",
+                        366,
+                        "Sekundärliteratur (nicht weiter differenziert)",
+                        208,
+                        "Bildungswelt, Weltbild / Sonstige Disziplinen",
+                        114,
+                        "Pädagogik",
+                        114,
+                        "Wahrnehmung",
+                        64,
+                        "Andere Bearbeitungen / Einzelne Werke",
+                        55,
+                        "Werk / Einzelne Themen, Motive",
+                        50,
+                        "Deutsche Literaturwissenschaft / Einzelne Themen, Probleme",
+                        49,
+                        "Dramatisches / Einzelne Werke",
+                        48,
+                        "Kafka, Franz <1883-1924>. Das Schloss (Roman : 1926)",
+                        48,
+                        "Einzelne Begriffe aus Ästhetik, Poetik, Stilistik und Rhetorik",
+                        44,
+                        "Wirkungsgeschichte / Aufführungen, Veranstaltungen und Rezitationen auf der Textgrundlage des Autors / Einzelne Werke",
+                        41,
+                        "Bildungswelt, Weltbild / Einzelne Begriffe",
+                        39,
+                        "Der Autor im Schulunterricht / Einzelne Werke",
+                        37,
+                        "Beziehungen / Familie und Zeitgenossen / Einzelne Personen und Gruppen",
+                        35,
+                        "Schiller, Friedrich von (1759-1805)",
+                        33,
+                        "Goethe, Johann Wolfgang von (1749-1832)",
+                        30,
+                        "Einzelne Tagungen zur deutschen Literatur",
+                        29,
+                        "Sachtexte / Einzelne Werke",
+                        29,
+                        "Die Stimme des Autors",
+                        27,
+                        "Kafka, Franz <1883-1924>. Der Verschollene (Roman : 1927)",
+                        27,
+                        "Person und Werk als Thema",
+                        26,
+                        "Weiss, Peter (1916-1982)",
+                        25,
+                        "Kracauer, Siegfried (1889-1966)",
+                        24,
+                        "Brecht, Bertolt (1898-1956)",
+                        23,
+                        "Döblin, Alfred (1878-1957)",
+                        21,
+                        "Tucholsky, Kurt (1890-1935)",
+                        21,
+                        "Werk / Allgemeine Darstellungen",
+                        21,
+                        "Richter, Johann Paul Friedrich (1763-1825)",
+                        19,
+                        "Sonstige Ereignisse",
+                        19,
+                        "Wirkung auf Personen, Gruppen, Institutionen / Einzelne",
+                        19,
+                        "Bildungswelt, Weltbild / Einzelne Personen",
+                        18,
+                        "Erzählende Prosa / Einzelnes",
+                        18,
+                        "Wieland, Christoph Martin (1733-1813)",
+                        18,
+                        "Deutsche Literaturwissenschaft / Einzelne Themen bei einzelnen Autoren",
+                        17,
+                        "Elias, Norbert (1897-1990)",
+                        17,
+                        "Literaturgeschichtsschreibung / Einzelne Probleme",
+                        17,
+                        "Gespräche, Interviews",
+                        16,
+                        "Hölderlin, Friedrich (1770-1843)",
+                        16,
+                        "Werk",
+                        16,
+                        "Aufklärung / Einzelne Themen, Probleme",
+                        15,
+                        "Einzelne Ausstellungen zur deutschen Literatur",
+                        15,
+                        "Geschichte / Einzelne Personen",
+                        15,
+                        "Kleist, Heinrich von (1777-1811)",
+                        15,
+                        "Mann, Thomas (1875-1955)",
+                        15,
+                        "Primärliteratur / Beiträge in Zeitschriften, Zeitungen, Sammelwerken",
+                        15,
+                        "Goethezeit / Einzelne Themen, Probleme",
+                        13,
+                        "Verfilmungen / Einzelne Werke",
+                        13,
+                        null,
+                        1035
+                    ],
+                    "Sprache": [
+                        "Deutsch",
+                        1617,
+                        "Englisch",
+                        67,
+                        "Französisch",
+                        21,
+                        "Italienisch",
+                        16,
+                        "Spanisch",
+                        14,
+                        "Niederländisch",
+                        6,
+                        "Russisch",
+                        6,
+                        "Polnisch",
+                        5,
+                        "Arabisch",
+                        4,
+                        "Schwedisch",
+                        4,
+                        "Tschechisch",
+                        4,
+                        "Portugiesisch",
+                        3,
+                        "Dänisch",
+                        2,
+                        "Altgriechisch (bis 1453)",
+                        1,
+                        "Deutsche Dialekte",
+                        1,
+                        "Jiddisch",
+                        1,
+                        "Katalanisch",
+                        1,
+                        "Koreanisch",
+                        1,
+                        "Kroatisch",
+                        1,
+                        "Latein",
+                        1,
+                        "Norwegisch",
+                        1,
+                        "Rumänisch",
+                        1,
+                        "Ungarisch",
+                        1
+                    ],
+                    "Ort": [
+                        "Berlin",
+                        185,
+                        "München",
+                        160,
+                        "Frankfurt am Main",
+                        111,
+                        "Stuttgart",
+                        58,
+                        "Wien",
+                        47,
+                        "Hamburg",
+                        43,
+                        "Köln",
+                        38,
+                        "Leipzig",
+                        29,
+                        "Weimar",
+                        29,
+                        "Bern",
+                        28,
+                        "New York",
+                        23,
+                        "Heidelberg",
+                        21,
+                        "Bonn",
+                        19,
+                        "Zürich",
+                        19,
+                        "Paris",
+                        18,
+                        "Tübingen",
+                        17,
+                        "Würzburg",
+                        17,
+                        "Basel",
+                        16,
+                        "Mainz",
+                        16,
+                        "Göttingen",
+                        15,
+                        "S.l.",
+                        13,
+                        "Hannover",
+                        12,
+                        "Baden-Baden",
+                        11,
+                        "Düsseldorf",
+                        11,
+                        "Jena",
+                        11,
+                        "London",
+                        11,
+                        "Bielefeld",
+                        8,
+                        "Frankfurt",
+                        8,
+                        "Marbach am Neckar",
+                        8,
+                        "Münster",
+                        8,
+                        "Nürnberg",
+                        8,
+                        "Paderborn",
+                        8,
+                        "Braunschweig",
+                        7,
+                        "New York, NY",
+                        7,
+                        "Darmstadt",
+                        6,
+                        "Erlangen",
+                        6,
+                        "Marburg",
+                        6,
+                        "Prag",
+                        6,
+                        "Berlin (West)",
+                        5,
+                        "Frankfurt a. M.",
+                        5,
+                        "Freiburg im Breisgau",
+                        5,
+                        "Madrid",
+                        5,
+                        "Barcelona",
+                        4,
+                        "Boston",
+                        4,
+                        "Bruxelles",
+                        4,
+                        "Dresden",
+                        4,
+                        "Frankfurt a.M.",
+                        4,
+                        "Hallbergmoos",
+                        4,
+                        "Hollfeld",
+                        4,
+                        "Jerusalem",
+                        4
+                    ],
+                    "Sammlung": [
+                        "A:Hardt, Ernst/Weimar, 1919-1924: Deutsches Nationaltheater, Theaterstreitigkeiten, Prozesse",
+                        54,
+                        "G:Koselleck, Reinhart (Historisch-politische Teilbibliothek und Sonderdruck-Sammlung)",
+                        53,
+                        "B:Balzac, Honoré de/Prozess um \"Contes drolatiques\"",
+                        39,
+                        "A:Diederichs°Eugen-Diederichs-Verlag/Nietzsche-Prozesse",
+                        36,
+                        "SUA:Suhrkamp/01 Verlagsleitung/Autorenkonvolute/Horváth, Ödön von/Prozess",
+                        35,
+                        "A:Bense, Max",
+                        18,
+                        "A:Koselleck, Reinhart",
+                        17,
+                        "C:Koselleck, Reinhart",
+                        16,
+                        "A:Weismann, Willi/Magazin-Prozeß",
+                        15,
+                        "G:Tucholsky-Archiv (Marbacher Forschungsbibliothek)",
+                        15,
+                        "G:Glück, Franz (Sammlerbibliothek)",
+                        13,
+                        "A:Mann, Heinrich/Prozesse",
+                        12,
+                        "G:Pinthus, Kurt (Bibliothek des Autors)",
+                        12,
+                        "H:Elias, Norbert/Bild- und Tonträger",
+                        12,
+                        "A:Novak, Helga M.",
+                        11,
+                        "A:Plievier, Theodor/Stalingrad-Prozeß",
+                        11,
+                        "A:Genazino, Wilhelm/Lektorate",
+                        10,
+                        "A:Sternberger, Dolf/Die Wandlung/Nürnberger Prozesse",
+                        10,
+                        "G:Jean-Paul-Archiv (Bibliothek Eduard Berend)",
+                        10,
+                        "J:Haeften, Hans Bernd von",
+                        10,
+                        "A:Weismann, Willi/Prozeß betr. DDR-Bücher",
+                        9,
+                        "A:Blumenberg, Hans",
+                        8,
+                        "G:Celan, Paul (Bibliothek des Autors)",
+                        8,
+                        "A:Breitbach, Joseph",
+                        7,
+                        "A:Janka, Walter",
+                        7,
+                        "A:Schiller, Friedrich von°Gleichen-Rußwurm, Alexander von/Prozess",
+                        7,
+                        "H:Curtius, Mechthild/Bild- und Tonträger",
+                        7,
+                        "G:Sebald, W. G. (Bibliothek des Autors)",
+                        6,
+                        "A:Langen-Müller/Prozeß Berliner Tageblatt, Münchener Post",
+                        5,
+                        "G:Bovenschen, Silvia (Teilbibliothek der Autorin)",
+                        5,
+                        "G:Hesse, Hermann (Hesse-Archiv / Marbacher Bestand)",
+                        5,
+                        "G:Jünger, Ernst (Bibliothek des Autors / Wilflinger Bestand)",
+                        5,
+                        "A:Heidegger, Martin 1/Prozess Karl Mayer",
+                        4,
+                        "A:Jaspers, Karl/03 Politik",
+                        4,
+                        "A:Jaspers, Karl/04 Geschichte der Philosophie",
+                        4,
+                        "A:Jaspers, Karl/05 Weltgeschichte der Philosophie",
+                        4,
+                        "A:Wegner, Armin Theophil",
+                        4,
+                        "COTTA:Cotta-Archiv (Verlagsproduktion / Stiftung der Stuttgarter Zeitung)",
+                        4,
+                        "G:Jünger, Ernst (Bibliothek des Autors / Marbacher Bestand)",
+                        4,
+                        "G:Vesper, Guntram (Teilbibliothek des Autors)",
+                        4,
+                        "SUA:Suhrkamp",
+                        4,
+                        "A:Andrian, Leopold von",
+                        3,
+                        "A:Bronnen, Arnolt",
+                        3,
+                        "A:Claassen Verlag/Gisevius, Hans Bernd",
+                        3,
+                        "A:Kafka, Franz",
+                        3,
+                        "A:Kurz, Hermann",
+                        3,
+                        "A:Luchterhand Verlag°Benseler/Nicht realisierte Projekte",
+                        3,
+                        "G:Chamisso-Preis-Sammlung (Robert-Bosch-Stiftung / Sammlung Ackermann) / Migrantenliteratur",
+                        3,
+                        "G:Kracauer, Siegfried (Bibliothek des Autors)",
+                        3,
+                        "G:Wolfskehl, Karl (Virtuelle Bibliothek Kiechlinsbergen 1937)",
+                        3,
+                        null,
+                        2028
+                    ],
+                    "Datenbestand": [
+                        "Bibliotheksmaterialien",
+                        1954,
+                        "Handschriften Einzelnachweise",
+                        460,
+                        "Werke",
+                        93,
+                        "Nachlässe und Spezialsammlungen",
+                        61,
+                        "Personen",
+                        45,
+                        "Systematikketten",
+                        40,
+                        "Bilder und Objekte",
+                        22,
+                        "Körperschaften",
+                        12,
+                        "Orte und Sachbegriffe",
+                        10,
+                        "Digitale Nachschlagewerke",
+                        1,
+                        null,
+                        0
+                    ],
+                    "Bibliographie": [
+                        "Döblin-Bibliographie",
+                        18,
+                        "Kracauer-Bibliographie",
+                        15,
+                        "Schiller-Bibliographie",
+                        1,
+                        null,
+                        2664
+                    ],
+                    "entitiesPE": [
+                        "PE00001005",
+                        613,
+                        "PE00000144",
+                        80,
+                        "PE00001142",
+                        42,
+                        "PE00003459",
+                        38,
+                        "PE00001131",
+                        37,
+                        "PE00034281",
+                        37,
+                        "PE00019019",
+                        33,
+                        "PE00000714",
+                        32,
+                        "PE00000863",
+                        31,
+                        "PE00000575",
+                        28,
+                        "PE00003977",
+                        28
+                    ],
+                    "entitiesKS": [
+                        "KS00000089",
+                        37,
+                        "KS00123421",
+                        25,
+                        "KS00000156",
+                        19,
+                        "KS00000608",
+                        17,
+                        "KS00010010",
+                        17,
+                        "KS00000028",
+                        15,
+                        "KS00001261",
+                        15,
+                        "KS00000342",
+                        11,
+                        "KS00001321",
+                        11,
+                        "KS00000045",
+                        10,
+                        "KS00000395",
+                        10
+                    ],
+                    "entitiesAK": [
+                        "AK00032987",
+                        559,
+                        "AK00033188",
+                        56,
+                        "AK00004509",
+                        35,
+                        "AK00253945",
+                        15,
+                        "AK00240514",
+                        12,
+                        "AK00252385",
+                        12,
+                        "AK00248996",
+                        11,
+                        "AK00085236",
+                        8,
+                        "AK01625434",
+                        8,
+                        "AK00000493",
+                        7,
+                        "AK00035174",
+                        7
+                    ]
+                },
+                "facet_ranges": {
+                    "Zeit": {
+                        "counts": [
+                            "1702-01-01T00:00:00Z",
+                            0,
+                            "1708-01-01T00:00:00Z",
+                            1,
+                            "1714-01-01T00:00:00Z",
+                            0,
+                            "1720-01-01T00:00:00Z",
+                            0,
+                            "1726-01-01T00:00:00Z",
+                            0,
+                            "1732-01-01T00:00:00Z",
+                            0,
+                            "1738-01-01T00:00:00Z",
+                            0,
+                            "1744-01-01T00:00:00Z",
+                            0,
+                            "1750-01-01T00:00:00Z",
+                            0,
+                            "1756-01-01T00:00:00Z",
+                            1,
+                            "1762-01-01T00:00:00Z",
+                            1,
+                            "1768-01-01T00:00:00Z",
+                            1,
+                            "1774-01-01T00:00:00Z",
+                            2,
+                            "1780-01-01T00:00:00Z",
+                            4,
+                            "1786-01-01T00:00:00Z",
+                            4,
+                            "1792-01-01T00:00:00Z",
+                            5,
+                            "1798-01-01T00:00:00Z",
+                            6,
+                            "1804-01-01T00:00:00Z",
+                            4,
+                            "1810-01-01T00:00:00Z",
+                            7,
+                            "1816-01-01T00:00:00Z",
+                            6,
+                            "1822-01-01T00:00:00Z",
+                            5,
+                            "1828-01-01T00:00:00Z",
+                            11,
+                            "1834-01-01T00:00:00Z",
+                            4,
+                            "1840-01-01T00:00:00Z",
+                            4,
+                            "1846-01-01T00:00:00Z",
+                            8,
+                            "1852-01-01T00:00:00Z",
+                            5,
+                            "1858-01-01T00:00:00Z",
+                            9,
+                            "1864-01-01T00:00:00Z",
+                            7,
+                            "1870-01-01T00:00:00Z",
+                            8,
+                            "1876-01-01T00:00:00Z",
+                            12,
+                            "1882-01-01T00:00:00Z",
+                            14,
+                            "1888-01-01T00:00:00Z",
+                            16,
+                            "1894-01-01T00:00:00Z",
+                            20,
+                            "1900-01-01T00:00:00Z",
+                            27,
+                            "1906-01-01T00:00:00Z",
+                            82,
+                            "1912-01-01T00:00:00Z",
+                            82,
+                            "1918-01-01T00:00:00Z",
+                            66,
+                            "1924-01-01T00:00:00Z",
+                            99,
+                            "1930-01-01T00:00:00Z",
+                            103,
+                            "1936-01-01T00:00:00Z",
+                            44,
+                            "1942-01-01T00:00:00Z",
+                            64,
+                            "1948-01-01T00:00:00Z",
+                            101,
+                            "1954-01-01T00:00:00Z",
+                            74,
+                            "1960-01-01T00:00:00Z",
+                            122,
+                            "1966-01-01T00:00:00Z",
+                            170,
+                            "1972-01-01T00:00:00Z",
+                            263,
+                            "1978-01-01T00:00:00Z",
+                            288,
+                            "1984-01-01T00:00:00Z",
+                            226,
+                            "1990-01-01T00:00:00Z",
+                            192,
+                            "1996-01-01T00:00:00Z",
+                            158,
+                            "2002-01-01T00:00:00Z",
+                            184,
+                            "2008-01-01T00:00:00Z",
+                            145,
+                            "2014-01-01T00:00:00Z",
+                            126,
+                            "2020-01-01T00:00:00Z",
+                            93,
+                            "2026-01-01T00:00:00Z",
+                            6
+                        ],
+                        "gap": "+6YEAR",
+                        "start": "1702-01-01T00:00:00Z",
+                        "end": "2032-01-01T00:00:00Z"
+                    }
+                },
+                "facet_intervals": [],
+                "facet_heatmaps": []
+            },
+            "highlighting": {
+                "AK00367856": {
+                    "display": [
+                        "\\ueeeeDer\\ueeef Bologna-\\ueeeeProzess\\ueeef und die Veränderung \\ueeeeder\\ueeef Hochschullandschaft : [Beiträge zum Symposium \"\\ueeeeDer\\ueeef Bologna-\\ueeeeProzess\\ueeef und die Veränderungen in \\ueeeeder\\ueeef Hochschullandschaft\", das ... am 2. und 3. "
+                    ],
+                    "displayName": [
+                        "Bollenbeck, Georg (1947-2010); Symposium \\ueeeeDer\\ueeef Bologna-\\ueeeeProzess\\ueeef und die Veränderungen in \\ueeeeder\\ueeef Hochschullandschaft <2005, Siegen>; Universität Siegen (1980-)"
+                    ]
+                },
+                "AK01359271": {
+                    "display": [
+                        "\\ueeeeDer\\ueeef ganze \\ueeeeProzess\\ueeef : Ausstellungseröffnung : [Vortrag, Rede]"
+                    ]
+                },
+                "AK01359276": {
+                    "display": [
+                        "Kulturwelt. - 2013.11.08. \"\\ueeeeDer\\ueeef ganze \\ueeeeProzess\\ueeef\" : die Kafka-Ausstellung im Literaturmuseum \\ueeeeder\\ueeef Moderne ; [Interview mit Heike Gfrereis] : [Gespräch, Interview]"
+                    ]
+                },
+                "AK01014002": {
+                    "display": [
+                        "Drei Annäherungen an den Schöpferischen \\ueeeeProzess\\ueeef\", Literaturmuseum \\ueeeeder\\ueeef Moderne, Marbach am Neckar, 28. Januar bis 18. "
+                    ]
+                },
+                "AK00286494": {
+                    "display": [
+                        "Mord als kreativer \\ueeeeProzess\\ueeef : zum Kriminalroman \\ueeeeder\\ueeef Gegenwart in Deutschland, Österreich und \\ueeeeder\\ueeef Schweiz : [Konferenzschrift]"
+                    ]
+                },
+                "AK01358916": {
+                    "display": [
+                        "\\ueeeeDer\\ueeef ganze \\ueeeeProzess\\ueeef : 33 Nahaufnahmen von Kafkas Manuskript ; [erscheint zur gleichnamigen Ausstellung \"\\ueeeeDer\\ueeef ganze \\ueeeeProzess\\ueeef\", Literaturmuseum \\ueeeeder\\ueeef Moderne, Marbach am Neckar, 7. "
+                    ]
+                },
+                "AK00093517": {
+                    "display": [
+                        "Über den \\ueeeeProzess\\ueeef \\ueeeeder\\ueeef Aufklärung in Deutschland im 18. Jahrhundert : Personen, Institutionen und Medien : [Konferenzschrift]"
+                    ]
+                },
+                "AK01014006": {
+                    "display": [
+                        "Drei Annäherungen an den Schöpferischen \\ueeeeProzess\\ueeef\", Literaturmuseum \\ueeeeder\\ueeef Moderne, Marbach am Neckar, 28. Januar bis 18. "
+                    ]
+                },
+                "AK01014014": {
+                    "display": [
+                        "Drei Annäherungen an den schöpferischen \\ueeeeProzess\\ueeef\", Literaturmuseum \\ueeeeder\\ueeef Moderne, Marbach am Neckar, 28. Januar bis 18. "
+                    ],
+                    "displayName": [
+                        "Drei Annäherungen an den schöpferischen \\ueeeeProzess\\ueeef <2010, Marbach, Neckar>; Literaturmuseum \\ueeeeder\\ueeef Moderne (2006-)"
+                    ]
+                },
+                "AK00241964": [],
+                "AK01356470": [],
+                "AK01014012": [],
+                "AK01265930": {
+                    "display": [
+                        "Das \"Gesetz\" in Franz Kafkas Roman \"\\ueeeeDer\\ueeef \\ueeeeProzeß\\ueeef\" : [Sonderdruck]"
+                    ]
+                },
+                "AK00438597": {
+                    "display": [
+                        "Unter Sherlock Holmes Fittichen. Kafkas \\ueeeeProzeß\\ueeef-Manuskript in Marbach. [Zu \\ueeeeder\\ueeef Ausstellung 'Franz Kafka. \\ueeeeDer\\ueeef Proceß. "
+                    ]
+                },
+                "AK00438598": {
+                    "display": [
+                        "Malcom Pasley, Franz Kafka. '\\ueeeeDer\\ueeef \\ueeeeProzeß\\ueeef'. Die Handschrift redet. Bearb. von Malcolm Pasley. Mit einem Beitr. von Ulrich Ott. "
+                    ]
+                },
+                "AK00822110": {
+                    "display": [
+                        "\\ueeeeDer\\ueeef \\ueeeeProzeß\\ueeef"
+                    ]
+                },
+                "AK00118527": {
+                    "display": [
+                        "\\ueeeeDer\\ueeef \\ueeeeProzess\\ueeef"
+                    ]
+                },
+                "AK00267767": {
+                    "display": [
+                        "\\ueeeeDer\\ueeef \\ueeeeProzess\\ueeef"
+                    ]
+                },
+                "AK01257511": {
+                    "display": [
+                        "\\ueeeeDer\\ueeef \\ueeeeProzess\\ueeef"
+                    ]
+                },
+                "AK00422913": {
+                    "display": [
+                        "\\ueeeeDer\\ueeef \\ueeeeProzess\\ueeef"
+                    ]
+                },
+                "AK00898603": {
+                    "display": [
+                        "\\ueeeeDer\\ueeef \\ueeeeProzeß\\ueeef"
+                    ]
+                },
+                "AK01830863": {
+                    "display": [
+                        "\\ueeeeDer\\ueeef \\ueeeeProzeß\\ueeef"
+                    ]
+                },
+                "AK01674224": {
+                    "display": [
+                        "\\ueeeeDer\\ueeef \\ueeeeProzess\\ueeef"
+                    ]
+                },
+                "AK00712880": {
+                    "display": [
+                        "\\ueeeeDer\\ueeef \\ueeeeProzeß\\ueeef : [Über Franz Kafkas \"\\ueeeeProzeß\\ueeef\"]"
+                    ]
+                },
+                "AK00402680": {
+                    "display": [
+                        "\\ueeeeDer\\ueeef \\ueeeeProzess\\ueeef : Roman"
+                    ]
+                }
+            }
+        }
+    }
+}

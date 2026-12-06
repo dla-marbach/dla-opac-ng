@@ -400,6 +400,33 @@ class SolrServiceProviderTest extends UnitTestCase
         self::assertSame('filterType_mv:(Audio Video)', reset($filters)->getQuery());
     }
 
+    /**
+     * Facetten mit prefix (entitiesPE, entitiesKS, entitiesAK): nur Werte mit diesem Anfang; filterOnly (Normdatum)
+     * wird nicht gezählt.
+     */
+    #[Test]
+    public function addFacetQueriesSetsPrefixAndSkipsFilterOnlyFacets()
+    {
+        $query = new Query();
+        $this->injectProperty($this->fixture, 'query', $query);
+        $this->injectProperty($this->fixture, 'settings', [
+            'facetDefaults' => ['fetchMinimum' => 1, 'fetchMaximum' => 50, 'sortOrder' => 'count'],
+            'facets' => [
+                98 => ['id' => 'Normdatum', 'field' => 'searchEntity_id_mv', 'filterOnly' => 1],
+                99 => ['id' => 'entitiesPE', 'field' => 'searchEntity_id_mv', 'prefix' => 'PE', 'fetchMaximum' => 11],
+                100 => ['id' => 'Sprache', 'field' => 'filterLanguage_mv'],
+            ],
+        ]);
+
+        $this->invokeProtected($this->fixture, 'addFacetQueries', []);
+
+        $facets = $query->getFacetSet()->getFacets();
+        self::assertSame(['entitiesPE', 'Sprache'], array_keys($facets));
+        self::assertSame('PE', $facets['entitiesPE']->getPrefix());
+        self::assertSame(11, $facets['entitiesPE']->getLimit());
+        self::assertNull($facets['Sprache']->getPrefix());
+    }
+
     private function injectProperty(object $object, string $property, $value): void
     {
         $reflection = new \ReflectionProperty($object, $property);

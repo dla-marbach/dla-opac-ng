@@ -6,7 +6,6 @@ page.includeCSS.nouislider = EXT:dla_opac_ng/Resources/Public/CSS/nouislider.css
 page.includeCSS.opac-ng = EXT:dla_opac_ng/Resources/Public/CSS/opac-ng.css
 page.includeCSS.belugino = EXT:dla_opac_ng/Resources/Public/CSS/belugino.css
 page.includeCSS.catalog = EXT:dla_opac_ng/Resources/Public/CSS/catalog.css
-page.includeCSS.tokeninput = EXT:dla_opac_ng/Resources/Public/CSS/token-input.css
 page.includeCSS.videojs = EXT:dla_opac_ng/Resources/Public/CSS/video.js/video-js.min.css
 
 # JavaScript-Basisbliotheken im Header laden wegen inline-<script>-Blöcken in Templates
@@ -22,14 +21,12 @@ page.includeJSFooter.jquery-restore = EXT:dla_opac_ng/Resources/Public/JavaScrip
 page.includeJSFooter.jquery-restore.forceOnTop = 1
 
 # Weitere JavaScript-Bibliotheken im Footer laden
-page.includeJSFooter.tokeninput = EXT:dla_opac_ng/Resources/Public/JavaScript/jquery.tokeninput.js
 page.includeJSFooter.jscookie = EXT:dla_opac_ng/Resources/Public/JavaScript/js.cookie.min.js
 page.includeJSFooter.jspdf = EXT:dla_opac_ng/Resources/Public/JavaScript/jspdf.min.js
 page.includeJSFooter.dla_slideshow = EXT:dla_opac_ng/Resources/Public/JavaScript/dla-slideshow.js
 page.includeJSFooter.dla_mediaplayer = EXT:dla_opac_ng/Resources/Public/JavaScript/dla-mediaplayer.js
 
 # Projektspezifisches JavaScript ebenfalls im Footer
-page.includeJSFooter.autocomplete = EXT:dla_opac_ng/Resources/Public/JavaScript/autocomplete.js
 page.includeJSFooter.dla_opac_ng = EXT:dla_opac_ng/Resources/Public/JavaScript/dla-opac-ng.js
 page.includeJSFooter.decisiontree = EXT:dla_opac_ng/Resources/Public/JavaScript/decisiontree.js
 # Instant Search: Trefferliste und Facetten ohne Neuladen der Seite austauschen (nur auf der Trefferliste aktiv)
@@ -132,9 +129,9 @@ plugin.tx_find {
             0 {
                 # definiert das Solr-Feld für die Standardsuche
                 id = default
-                # Suchtext ohne Maskierung als q an den Solr-Handler /instant (SolrServiceProvider::SEARCH_HANDLER),
-                # ausgewählte Namen und Werke (searchEntity_id_mv:<ID>) als fq. query nur noch für den Export
-                # über den Datendienst (buildDataserviceQuery in dla-opac-ng.js)
+                # Suchtext ohne Maskierung als q an den Solr-Handler /instant (SolrServiceProvider::SEARCH_HANDLER);
+                # Namen und Werke sucht die Facette Normdatum über die ID. query nur noch für den Export über den
+                # Datendienst (buildDataserviceQuery in dla-opac-ng.js)
                 query = %s
             }
             # {0:'parent_id_mv:(\'{id}\') AND parent_type_mv:(\'Einzelbestandteil \/ unselbständiges Werk\')', 1:1}
@@ -1229,13 +1226,39 @@ plugin.tx_find {
                 filterOnly = 1
             }
 
-            # Facette zur Selektion der beiden relevantesten Normdatentreffern zum aktuellen Trefferset
-            99 {
-                id = entities
+            # Suche nach einem Namen oder Werk über die ID (Button in "Tipp: Relevante Namen & Werke", Filter-Chip
+            # mit dem aufgelösten Namen). Ersetzt die früheren Token searchEntity_id_mv:<ID> im Suchschlitz, alte
+            # Links leitet SearchController::redirectEntityTokens() hierher um.
+            98 {
+                id = Normdatum
                 field = searchEntity_id_mv
-                # Wir benötigen nur die ersten zwei Treffer
-                fetchMaximum = 2
-                # nicht als Facette anzeigen
+                query = searchEntity_id_mv:("%s")
+                hidden = 1
+                filterOnly = 1
+            }
+
+            # Relevante Namen und Werke zum aktuellen Trefferset (FeaturedNormdataViewHelper): die häufigsten
+            # Personen, Körperschaften und Werke, getrennt nach Art (Präfix der ID), nicht als Facette angezeigt.
+            # Je Spalte erscheinen bis zu 10 (ein Wert mehr für Platzhalter wie "Unbekannt").
+            99 {
+                id = entitiesPE
+                field = searchEntity_id_mv
+                prefix = PE
+                fetchMaximum = 11
+                hidden = 1
+            }
+            100 {
+                id = entitiesKS
+                field = searchEntity_id_mv
+                prefix = KS
+                fetchMaximum = 11
+                hidden = 1
+            }
+            101 {
+                id = entitiesAK
+                field = searchEntity_id_mv
+                prefix = AK
+                fetchMaximum = 11
                 hidden = 1
             }
 

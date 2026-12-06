@@ -69,7 +69,7 @@ $(document).on('click', '[data-details-toggle]', function(){
     $(this).attr('aria-expanded', String(details.is(':visible')));
 });
 
-// Sortierung und Trefferzahl: Klick auf den versteckten Link der gewählten Option (Toolbar.html, ResultColumn.html);
+// Trefferzahl pro Seite: Klick auf den versteckten Link der gewählten Option (ResultColumn.html);
 // die Instant Search fängt ihn wie andere Links ab, sonst folgt ihm der Browser
 function followOptionLink(prefix, select) {
     var link = document.getElementById(prefix + select.selectedIndex);
@@ -78,8 +78,17 @@ function followOptionLink(prefix, select) {
     }
 }
 
-$(document).on('change', '[data-sort]', function(){
-    followOptionLink('sortUri', this);
+// Sortierung (Toolbar.html, details): bei Klick daneben, Escape und nach der Auswahl schließen
+$(document).on('click', function (e) {
+    $('details.ctg-sort[open]').filter(function () {
+        return !this.contains(e.target) || $(e.target).closest('.ctg-sort-menu a').length > 0;
+    }).prop('open', false);
+});
+$(document).on('keydown', 'details.ctg-sort[open]', function (e) {
+    if (e.key === 'Escape') {
+        this.open = false;
+        $(this).children('summary').trigger('focus');
+    }
 });
 
 $(document).ready(function(){
@@ -94,26 +103,32 @@ $(document).ready(function(){
     });
 });
 
-// Suchschlitz leeren (Text und ausgewählte Namen und Werke). Auf der Trefferliste sucht instant-search.js
-// daraufhin neu (change am Suchfeld), die Facetten bleiben erhalten; ohne JavaScript führt der Link zur leeren Suche.
+// Suchschlitz leeren. Auf der Trefferliste sucht instant-search.js daraufhin neu (dla:search-cleared), die
+// Facetten bleiben erhalten; ohne JavaScript führt der Link zur leeren Suche. Den Anfangszustand setzt Form.html.
 $(document).ready(function(){
     var $field = $('.searchForm .inputType-text');
     function updateResetIcon() {
-        var hasInput = $('.token-input-input-token input').val() || $('.token-input-token').length > 0;
-        $('.reset-search-icon').css('display', hasInput ? 'inline-block' : '');
+        $('.reset-search-icon').css('display', $field.val() ? 'inline-block' : '');
     }
-    // Anfangszustand setzt Form.html: jquery.tokeninput.js füllt das Suchfeld erst nach diesem Handler
-    $(document).on('input', '.token-input-input-token input', updateResetIcon);
-    $field.on('change', updateResetIcon);
+    $field.on('input dla:search-synced', updateResetIcon);
     $('.reset-search-icon').on('click', function (e) {
         e.preventDefault();
-        if ($field.data('tokenInputObject')) {
-            $field.tokenInput('clear');
-        }
-        $('.token-input-input-token input').val('').trigger('focus');
+        $field.val('').trigger('focus');
         updateResetIcon();
-        $field.trigger('change');
+        $field.trigger('dla:search-cleared');
     });
+});
+
+// "Tipp: Relevante Namen & Werke": je vier weitere Karten einblenden, Fokus auf die erste neue (mobil zuerst die
+// zweite Karte, die nur catalog.css ausblendet)
+$(document).on('click', '.ctg-featured-more', function () {
+    var $list = $(this).siblings('.ctg-featured-list');
+    var $first = $list.children(':visible').length === 1 ? $list.children().eq(1) : $();
+    var $hidden = $list.addClass('ctg-featured-expanded').children('[hidden]');
+    $first.add($hidden.slice(0, 4).prop('hidden', false)).first().find('.ctg-featured-link').trigger('focus');
+    if ($hidden.length <= 4) {
+        $(this).remove();
+    }
 });
 
 $(document).on('click', '.dla-toggle-facets', function(e){

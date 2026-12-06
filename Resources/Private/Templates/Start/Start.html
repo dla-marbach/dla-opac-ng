@@ -18,9 +18,6 @@
 
 <f:render partial="Page/Standard" arguments="{_all}"/>
 
-<f:comment>Werkzeugzeile der Trefferliste, gefüllt von der Instant Search</f:comment>
-<div class="row ctg-toolbar" data-instant-target="toolbar" hidden></div>
-
 <div class="row ctg-follow-content" id="content-area"
      data-instant-search="1"
      data-instant-start-url="{startUrl}"
@@ -30,7 +27,11 @@
      data-instant-start-title="{startTitle}"
      data-instant-list-title="{listTitle}"
      data-instant-languages="{languages}">
-    <section class="small-9 column ctg-content-column" hidden></section>
+    <f:comment>Werkzeugzeile und Treffer, gefüllt von der Instant Search</f:comment>
+    <section class="small-9 column ctg-content-column" hidden>
+        <div class="ctg-toolbar" data-instant-target="toolbar" hidden></div>
+        <div class="ctg-results" data-instant-target="results"></div>
+    </section>
     <aside class="small-3 column ctg-facet-colum"></aside>
 </div>
 </div>

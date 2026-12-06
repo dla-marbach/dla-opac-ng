@@ -56,7 +56,7 @@ class SolrServiceProvider extends AbstractServiceProvider
      */
     public const SEARCH_HANDLER = 'instant';
 
-    /** Ausgewählte Namen und Werke im Suchschlitz (Autovervollständigung, jquery.tokeninput.js) */
+    /** Namen und Werke im Suchtext alter Links (frühere Auswahl über jquery.tokeninput.js, siehe SearchController) */
     private const ENTITY_TOKEN_PATTERN = '/(?<![\\w:])searchEntity_id_mv:(\\w+)/';
 
     protected ?string $action = null;
@@ -382,6 +382,10 @@ class SolrServiceProvider extends AbstractServiceProvider
                                 ->setMinCount($facet['fetchMinimum'])
                                 ->setLimit($facet['fetchMaximum'])
                                 ->setSort($facet['sortOrder']);
+                            // nur Werte mit diesem Anfang, z.B. Normdaten einer Art (PE, KS, AK) in searchEntity_id_mv
+                            if ('' !== (string)($facet['prefix'] ?? '')) {
+                                $queryForFacet->setPrefix((string)$facet['prefix']);
+                            }
                         }
 
                         if (isset($facet['excludeOwnFilter']) && 1 == $facet['excludeOwnFilter']) {

@@ -1,0 +1,403 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "searchEntity_id_mv:(\"PE00000565\")"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 2158,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "displayAddition1": "München : Hueber",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Autor, Werk und Kritik : Inhaltsangaben, Kritiken und Textproben für den Literaturunterricht",
+                        "id": "AK00395188",
+                        "displayName": "Uhlig, Gudrun",
+                        "filterMedium_mv": [
+                            "Mehrteiliges Werk"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "Bitte wählen Sie über den Reiter 'Details' ein Heft oder einen Band aus (über den Link Enthaltene Bände und Hefte)."
+                    },
+                    {
+                        "display": "Gespräch mit Heinz Ludwig Arnold",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "id": "AK00370560",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Arnold, Heinz Ludwig (1940-2011)",
+                        "displayAddition1": "Zürich : Im Verlag der Arche, 1976 - 85 Seiten",
+                        "item_provenance_mv": [
+                            false,
+                            true
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Portrait eines Planeten : Friedrich Dürrenmatt - Director's cut, Neufassung 2006",
+                        "id": "AK00372268",
+                        "displayName": "Kerr-Dürrenmatt, Charlotte (1927-2011)",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "displayAddition1": "Zürich : Diogenes, 2007 - 2 DVD-Videos (194 Min.)"
+                    },
+                    {
+                        "display": "Dürrenmatt und die Mythen : Zeichnungen und Originalmanusripte Collection Charlotte Kerr Dürrenmatt ; [... Ausstellung Les Mythes de Dürrenmatt, dessins et manuscriptes ... 19. November 2005 bis zum 12. März 2006] : [Ausstellungskatalog]",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK00375821",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Kerr-Dürrenmatt, Charlotte (1927-2011); Fondation Martin Bodmer; Ausstellung Les Mythes de Dürrenmatt. Dessins et Manuscrits Collection Charlotte Kerr Dürrenmatt <2005 - 2006, Cologny>",
+                        "displayAddition1": "Milano : Skira, 2005 - 206 Seiten"
+                    },
+                    {
+                        "display": "Der Pensionierte : Fragment eines Kriminalromans : [Lesung]",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "id": "AK00387915",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Audiokassette"
+                        ],
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Ganz, Bruno (1941-2019); Ahrem, Regine (1958-)",
+                        "displayAddition1": "Berlin : Solo, 1997 - 1 Tonkassette (90 Min.)"
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Das Versprechen : Requiem auf den Kriminalroman",
+                        "id": "AK00387932",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Baumgartner, Walter; Stalder, Rudolf; Abgottspon, Franziskus (1941-); Matter, Franz",
+                        "filterMedium_mv": [
+                            "Audiokassette"
+                        ],
+                        "usageRestrictionNote": "Bitte wählen Sie über den Reiter 'Details' ein Heft oder einen Band aus (über den Link Enthaltene Bände und Hefte).",
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Mainhardt : Steinbach"
+                    },
+                    {
+                        "display": "Das Versprechen : Requiem auf den Kriminalroman. - 1.",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK00387933",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Baumgartner, Walter; Stalder, Rudolf; Abgottspon, Franziskus (1941-); Matter, Franz",
+                        "filterMedium_mv": [
+                            "Audiokassette"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Mainhardt : Steinbach, [1997] - 1 Tonkassette"
+                    },
+                    {
+                        "display": "Das Versprechen : Requiem auf den Kriminalroman. - 2.",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK00387934",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Baumgartner, Walter; Stalder, Rudolf; Abgottspon, Franziskus (1941-); Matter, Franz",
+                        "filterMedium_mv": [
+                            "Audiokassette"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Mainhardt : Steinbach, [1997] - 1 Tonkassette"
+                    },
+                    {
+                        "display": "Das Versprechen : Requiem auf den Kriminalroman. - 3.",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK00387935",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Baumgartner, Walter; Stalder, Rudolf; Abgottspon, Franziskus (1941-); Matter, Franz",
+                        "filterMedium_mv": [
+                            "Audiokassette"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Mainhardt : Steinbach, [1997] - 1 Tonkassette"
+                    },
+                    {
+                        "display": "Dances of death : Wedekind, Brecht, Dürrenmatt, and the satiric tradition - 1. ed.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00388898",
+                        "displayName": "Chick, Edson M.",
+                        "displayAddition1": "Columbia, S.C. : Camden House, 1984 - VII, 181 Seiten"
+                    },
+                    {
+                        "display": "Zuschauer im Drama : Brecht - Dürrenmatt - Handke",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00389208",
+                        "displayName": "Angermeyer, Hans C.",
+                        "displayAddition1": "Frankfurt am Main : Athenäum Verl., 1971 - 144 Seiten"
+                    },
+                    {
+                        "displayAddition1": "München [u.a.] : Langen ; Müller, 1964 - 368 Seiten",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Herakles : [vollständige Dramentexte]",
+                        "id": "AK00379753",
+                        "displayName": "Schondorff, Joachim (1912-1987); Euripides (-0480--0406); Sophokles (-0497--0406); Seneca, Lucius Annaeus, Philosophus (-0004-0065); Wieland, Christoph Martin (1733-1813); Klinger, Friedrich Maximilian von (1752-1831); Wedekind, Frank (1864-1918); Pound, Ezra (1885-1972); Dürrenmatt, Friedrich (1921-1990)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Die besten klassischen und modernen Hundegeschichten",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch",
+                            "Buchumschlag"
+                        ],
+                        "id": "AK00379876",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Beardsley, Aubrey (1872-1898)",
+                        "displayAddition1": "Zürich : Diogenes, 1973 - 375 Seiten",
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Theaterstimmen : 60 legendäre Schauspieler im Originalton von 1901 bis 2006 : [Lesung]. - (2007)",
+                        "display": "Der Besuch der alten Dame",
+                        "id": "AK00380063",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Giehse, Therese (1898-1975)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "display": "Der Besuch der alten Dame : eine tragische Komödie in drei Akten",
+                        "filterType_mv": [
+                            "Video"
+                        ],
+                        "id": "AK00381059",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Cremer, Ludwig (1909-1982); Flickenschildt, Elisabeth (1905-1977); Wanka, Rolf; Taube, Robert",
+                        "displayAddition1": "[S.l.] : ARD DVD, 2008 - 1 DVD-Video (113 Min.)"
+                    },
+                    {
+                        "displayAddition1": "[S.l.] : ARD DVD, 2008 - 1 DVD-Video (122 Min.)",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Die Physiker",
+                        "id": "AK00381064",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Giehse, Therese (1898-1975); Knuth, Gustav (1901-1987); Lowitz, Siegfried (1914-1999); Umgelter, Fritz (1922-1981)",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Colloquium Helveticum : cahiers suisses de littérature générale et comparée. - 37. 2006 (2007) : Literatur & Wissen(schaft) = Littérature et savoirs = Literature & sciences. - Seite 283-307",
+                        "display": "Schauen, Richten, Vollstrecken : eine literaturtheoretische Lektüre der Dürrenmattschen Kriminalgeschichten",
+                        "id": "AK00383923",
+                        "displayName": "Ruf, Oliver",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "1985 - III, 206, II, II Seiten",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Friedrich Dürrenmatts Komödiengestaltung als Mittel seiner Gesellschaftskritik : [Hochschulschrift]",
+                        "id": "AK00384632",
+                        "displayName": "Hesse, Gilbert Hermann",
+                        "filterMedium_mv": [
+                            "Mikroform",
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Hodler - Giacometti - Dürrenmatt : [Ausstellung ; Katalog] : [Ausstellungskatalog]",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK00294319",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Hodler, Ferdinand (1853-1918); Giacometti, Alberto (1901-1966); Dürrenmatt, Friedrich (1921-1990); Stadtgalerie <Klagenfurt>",
+                        "displayAddition1": "Klagenfurt : Stadtgalerie Klagenfurt, 2002 - 144 Seiten"
+                    },
+                    {
+                        "display": "Erläuterungen zu Friedrich Dürrenmatt, Der Verdacht - 1. Aufl.",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "id": "AK00294422",
+                        "displayName": "Matzkowski, Bernd (1952-)",
+                        "displayAddition1": "Hollfeld : Bange, 2005 - 97 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Malibu : Undena Publ., 1983 - VI, 219 Seiten",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Play Dürrenmatt",
+                        "id": "AK00294483",
+                        "displayName": "Lazar, Moshé",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "display": "Dürrenmatts Endspiele : [anlässlich der Ausstellung \"Friedrich Dürrenmatt - Endspiele\" im Centre Dürrenmatt Neuchâtel (6. April - 26. Oktober 2003)] : [Aufsatzsammlung]",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "id": "AK00295038",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Bühler, Pierre; Weber, Ulrich; Ausstellung Friedrich Dürrenmatt - Endspiele <2003, Neuchâtel>; Centre Dürrenmatt <Neuchâtel>",
+                        "displayAddition1": "Neuchâtel : Centre Dürrenmatt, 2003 - 75 Seiten"
+                    },
+                    {
+                        "displayAddition1": "Erschienen in: Vom Denken und Schreiben über Gott und die Welt : Friedrich Dürrenmatt - das letzte Interview : [Gespräch, Interview]. - (2000)",
+                        "display": "Der Literaturwissenschaftler Peter von Matt zum zehnten Todestag von Friedrich Dürrenmatt am 14.12.2000 : [Lesung]",
+                        "id": "AK00297455",
+                        "displayName": "Matt, Peter von (1937-2025)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "displayAddition1": "Zürich : Diogenes Hörbuch, 2006 - 4 CDs (257 Min.)",
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Das Versprechen - Ungekürzte Lesung : [Lesung]",
+                        "id": "AK00298012",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Korte, Hans (1929-2016); Colbow, Ingo",
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "filterSource": "Bibliotheksmaterialien",
+                        "display": "Labyrinth : aus den \"Stoffen I-III\" : [Lesung]",
+                        "id": "AK00298013",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Reichmann, Wolfgang (1932-1991); Düben, Otto (1928-)",
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "filterType_mv": [
+                            "Audio"
+                        ],
+                        "displayAddition1": "Zürich : Diogenes Hörbuch, 2006 - 2 CDs (124 Min.)"
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK00395188": [],
+                "AK00370560": [],
+                "AK00372268": [],
+                "AK00375821": [],
+                "AK00387915": [],
+                "AK00387932": [],
+                "AK00387933": [],
+                "AK00387934": [],
+                "AK00387935": [],
+                "AK00388898": [],
+                "AK00389208": [],
+                "AK00379753": [],
+                "AK00379876": [],
+                "AK00380063": [],
+                "AK00381059": [],
+                "AK00381064": [],
+                "AK00383923": [],
+                "AK00384632": [],
+                "AK00294319": [],
+                "AK00294422": [],
+                "AK00294483": [],
+                "AK00295038": [],
+                "AK00297455": [],
+                "AK00298012": [],
+                "AK00298013": []
+            }
+        }
+    }
+}

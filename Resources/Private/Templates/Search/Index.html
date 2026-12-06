@@ -34,17 +34,21 @@
             <f:render partial="Page/Standard" arguments="{_all}"/>
 
 
-            <f:comment>Werkzeugzeile (Trefferzahl, aktive Filter, Sortierung, Download), von der Instant Search ausgetauscht</f:comment>
-            <div class="row ctg-toolbar" data-instant-target="toolbar">
-                <f:render partial="Search/Toolbar" arguments="{_all}"/>
-            </div>
-
             <f:comment>Startseite des Katalogs (Plugin DlaStart): Ziel der Instant Search, wenn alle Filter aufgehoben sind</f:comment>
             <f:variable name="startUrl"><f:if condition="{settings.mainPageUid}"><f:uri.page pageUid="{settings.mainPageUid}"/></f:if></f:variable>
             <!--TYPO3SEARCH_begin-->
             <div class="row ctg-follow-content" id="content-area" data-instant-search="1" data-instant-start-url="{startUrl}" data-instant-locale="{f:translate(key:'search.locale', extensionName:'dla_opac_ng')}">
                 <section class="small-9 column ctg-content-column">
-                    <f:render partial="Search/ResultColumn" arguments="{_all}"/>
+                    <f:comment>
+                        Werkzeugzeile (Trefferzahl, aktive Filter, Sortierung, Download) über den Treffern, damit die
+                        Facetten wie auf der Startseite oben beginnen; beides tauscht die Instant Search aus
+                    </f:comment>
+                    <div class="ctg-toolbar" data-instant-target="toolbar">
+                        <f:render partial="Search/Toolbar" arguments="{_all}"/>
+                    </div>
+                    <div class="ctg-results" data-instant-target="results">
+                        <f:render partial="Search/ResultColumn" arguments="{_all}"/>
+                    </div>
                 </section>
 
                 <aside class="small-3 column ctg-facet-colum">

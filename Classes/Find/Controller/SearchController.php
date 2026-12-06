@@ -30,6 +30,7 @@ namespace Dla\Find\Controller;
  * ************************************************************* */
 
 use Dla\DlaOpacNg\Utility\PageRecordUtility;
+use Dla\DlaOpacNg\ViewHelpers\FeaturedNormdataViewHelper;
 use Psr\Http\Message\ResponseInterface;
 use Dla\Find\Service\ServiceProviderInterface;
 use Dla\Find\Service\SolrServiceProvider;
@@ -115,7 +116,7 @@ class SearchController extends ActionController
      */
     public function indexAction(): ResponseInterface
     {
-        $startPageRedirect = $this->redirectToStartPage();
+        $startPageRedirect = $this->redirectToStartPage() ?? $this->redirectEntityTokens();
         if (null !== $startPageRedirect) {
             return $startPageRedirect;
         }
@@ -192,6 +193,40 @@ class SearchController extends ActionController
             }
         }
         return $this->htmlResponse();
+    }
+
+    /**
+     * Namen und Werke als Token im Suchschlitz (searchEntity_id_mv:<ID>, frühere Auswahl über jquery.tokeninput.js,
+     * z.B. in Lesezeichen): dauerhafte Weiterleitung auf denselben Filter als Facette Normdatum (Filter-Chip), der
+     * übrige Suchtext bleibt im Suchschlitz.
+     */
+    protected function redirectEntityTokens(): ?ResponseInterface
+    {
+        $mainField = (string)($this->settings['queryFields'][0]['id'] ?? 'default');
+        $text = $this->requestArguments['q'][$mainField] ?? null;
+        if (!is_string($text)) {
+            return null;
+        }
+        [$searchText, $entityIDs] = SolrServiceProvider::splitSearchText($text);
+        if ([] === $entityIDs) {
+            return null;
+        }
+
+        $query = $this->request->getQueryParams();
+        unset($query['cHash']);
+        if ('' === $searchText) {
+            unset($query['tx_find_find']['q'][$mainField]);
+        } else {
+            $query['tx_find_find']['q'][$mainField] = $searchText;
+        }
+        foreach ($entityIDs as $entityID) {
+            $query['tx_find_find']['facet'][FeaturedNormdataViewHelper::FILTER_FACET][$entityID] = 1;
+        }
+        $uri = $this->request->getUri()
+            ->withQuery(http_build_query($query, '', '&', PHP_QUERY_RFC3986))
+            ->withFragment('');
+
+        return new RedirectResponse((string)$uri, 301);
     }
 
     /**

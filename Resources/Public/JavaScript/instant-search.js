@@ -2,9 +2,8 @@
  * Instant Search für den Katalog.
  *
  * Kopf (alle Seiten mit dem Suchformular, Partials/Form/Form.html):
- *   - Namen und Werke als Chips unter dem Suchschlitz (Vorschläge von /?autocomplete=1; die Liste von
- *     jquery.tokeninput.js bleibt aus). Tastatur: Pfeil nach unten vom Suchschlitz in die Chips, Pfeiltasten
- *     zwischen den Chips, Pfeil nach oben oder Escape zurück in den Suchschlitz.
+ *   - Suchschlitz als einfaches Textfeld; Namen und Werke bietet "Tipp: Relevante Namen & Werke" in der
+ *     Trefferliste an (Suche über die ID als Filter-Chip, Partials/Display/List/FeaturedNormdata.html).
  *   - Erweiterte Suche: Felder (q[author] usw.) wirken als Filter und erscheinen als Chips in der Werkzeugzeile;
  *     auf der Trefferliste sofort, auf anderen Seiten mit Enter bzw. beim Absenden des Suchformulars.
  *   - Linktexte redaktioneller Einstiege (tx_find_find[q][raw]) werden als Bezeichnung des Filter-Chips gemerkt.
@@ -19,7 +18,7 @@
  *   Abgefangen werden:
  *     - Links in Treffer- und Facettenspalte und in der Werkzeugzeile, die auf die Trefferliste dieser Seite führen
  *     - Sortierung und Trefferzahl pro Seite (über dlaNavigate in dla-opac-ng.js)
- *     - das Suchformular: Absenden, Eingabe (verzögert), Hinzufügen/Entfernen von Namen und Werken, Leeren
+ *     - das Suchformular: Absenden, Eingabe (verzögert), Leeren
  *   Mehr laden hängt die folgenden Seiten an (der Pager bleibt ohne JavaScript). Wie viele Seiten geladen sind und
  *   die Scrollposition stehen im History-Eintrag, damit die Position beim Zurückkehren (z.B. von einer
  *   Detailseite) wiederhergestellt wird.
@@ -44,14 +43,11 @@
     var FACETS_TYPE = '2026120402';
     var PREFIX = 'tx_find_find';
     var TYPING_DELAY = 300;
-    var SUGGEST_DELAY = 150;
     var EXTENDED_DELAY = 400;
-    // Trennzeichen der Namen und Werke im Suchfeld, wie tokenDelimiter in jquery.tokeninput.js
-    var TOKEN_DELIMITER = ' ';
     // sessionStorage: Linktext eines redaktionellen Einstiegs zur Abfrage q[raw]
     var RAW_LABEL_KEY = 'dla-instant-raw:';
-    // Textfeld des Suchschlitzes (jquery.tokeninput.js)
-    var TEXT_INPUT = '.searchForm .token-input-input-token input';
+    // Textfeld des Suchschlitzes
+    var TEXT_INPUT = '.searchForm .inputType-text';
 
     var area = null;
     // Pfad der Trefferliste (auf der Startseite eine andere Seite als die aktuelle)
@@ -87,9 +83,6 @@
     var numberFormat = null;
 
     // Kopf
-    var suggestList = null;
-    var suggestTimer = null;
-    var suggestController = null;
     var extendedToggle = null;
     var extendedPanel = null;
     var extendedRows = null;
@@ -382,15 +375,17 @@
         if (column) {
             column.inert = false;
         }
-        if (results && column) {
+        // Treffer unter der Werkzeugzeile (beide in der Trefferspalte)
+        var resultsTarget = area.querySelector('[data-instant-target="results"]');
+        if (results && resultsTarget) {
             // Relevante Namen und Werke bis zum Facetten-Fragment stehen lassen
-            var oldNormdata = column.querySelector('[data-instant-target="normdata"]');
+            var oldNormdata = resultsTarget.querySelector('[data-instant-target="normdata"]');
             var newNormdata = results.querySelector('[data-instant-target="normdata"]');
             if (oldNormdata && newNormdata) {
                 newNormdata.replaceWith(oldNormdata);
             }
-            replaceContent(column, results);
-            markWatchlist(column);
+            replaceContent(resultsTarget, results);
+            markWatchlist(resultsTarget);
         }
         updateMore();
 
@@ -696,6 +691,8 @@
         if (!isListUrl(url)) {
             return false;
         }
+        // z.B. "Nach dieser Person suchen" leert den Suchschlitz
+        syncFormWithUrl(url);
         typingPushed = false;
         load(url, $.extend({history: 'push', scroll: true, single: true}, options || {}));
         return true;
@@ -973,19 +970,13 @@
 
     // Suchformular
 
-    function tokenInput() {
-        return $('.searchForm .inputType-text').first();
-    }
-
     function textInput() {
         return document.querySelector(TEXT_INPUT);
     }
 
     function queryFromForm() {
-        var tokens = tokenIds().join(TOKEN_DELIMITER);
         var input = textInput();
-        var text = $.trim(input ? input.value : '');
-        return {name: tokenInput().attr('name'), value: $.trim(tokens + ' ' + text), tokens: tokens};
+        return {name: input ? input.name : '', value: $.trim(input ? input.value : '')};
     }
 
     /**
@@ -1078,181 +1069,6 @@
         }
     }
 
-    // Kopf: Namen und Werke
-
-    function tokenIds() {
-        var hidden = tokenInput();
-        return hidden.data('tokenInputObject') ? $.map(hidden.tokenInput('get'), function (token) {
-            return token.id;
-        }) : [];
-    }
-
-    function clearSuggestions() {
-        // Hinweis aus data-empty-text per CSS
-        suggestList.replaceChildren();
-    }
-
-    function renderSuggestions(items) {
-        var tokens = tokenIds();
-        var entities = items.filter(function (item) {
-            return isEntitySuggestion(item) && tokens.indexOf(item.id) === -1;
-        });
-        if (!entities.length) {
-            var none = document.createElement('span');
-            none.className = 'ctg-hd-suggest-hint';
-            none.textContent = suggestList.getAttribute('data-none-text') || '';
-            suggestList.replaceChildren(none);
-            return;
-        }
-        var addTitle = suggestList.getAttribute('data-add-title') || '%s';
-        suggestList.replaceChildren.apply(suggestList, entities.map(function (item, index) {
-            var button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'ctg-hd-suggest-chip';
-            // nur der erste Chip per Tab erreichbar, weiter mit den Pfeiltasten
-            button.tabIndex = index === 0 ? 0 : -1;
-            // Icon und Text wie die Token im Suchschlitz (autocomplete.js)
-            button.title = addTitle.replace('%s', DlaNormdataChip.fill(button, item));
-            button.addEventListener('click', function () {
-                addEntity(item);
-            });
-            return button;
-        }));
-    }
-
-    function requestSuggestions() {
-        window.clearTimeout(suggestTimer);
-        if (suggestController) {
-            suggestController.abort();
-            suggestController = null;
-        }
-        var input = textInput();
-        var text = input ? $.trim(input.value) : '';
-        if (!text) {
-            clearSuggestions();
-            return;
-        }
-        // Mehrere Wörter: parallel auch nur das letzte Wort abfragen ("rilke kaf" -> Kafka); der ganze Text hat
-        // Vorrang, wenn er Namen und Werke liefert ("thomas mann")
-        var words = text.split(/\s+/);
-        var lastWord = words.length > 1 ? words[words.length - 1] : '';
-        suggestTimer = window.setTimeout(function () {
-            suggestController = new AbortController();
-            var signal = suggestController.signal;
-            var requests = [fetchSuggestions(text, signal)];
-            if (lastWord.length > 1) {
-                requests.push(fetchSuggestions(lastWord, signal));
-            }
-            Promise.all(requests)
-                .then(function (results) {
-                    if (signal.aborted) {
-                        return;
-                    }
-                    var items = results[0];
-                    if (results[1] && !items.some(isEntitySuggestion)) {
-                        items = results[1];
-                    }
-                    renderSuggestions(items);
-                })
-                .catch(function () {
-                    // Vorschläge sind optional
-                });
-        }, SUGGEST_DELAY);
-    }
-
-    /** Vorschläge der Autovervollständigung (Begriffe und Namen und Werke); bei Fehlern eine leere Liste */
-    function fetchSuggestions(text, signal) {
-        var url = new URL('/', window.location.href);
-        url.searchParams.set('autocomplete', '1');
-        url.searchParams.set('q', text.toLowerCase());
-        return fetch(url.href, {credentials: 'same-origin', signal: signal, headers: {'Accept': 'application/json'}})
-            .then(function (response) {
-                if (!response.ok) {
-                    throw new Error('HTTP ' + response.status);
-                }
-                return response.json();
-            })
-            .then(function (items) {
-                return Array.isArray(items) ? items : [];
-            }, function (error) {
-                if (signal.aborted) {
-                    throw error;
-                }
-                return [];
-            });
-    }
-
-    function isEntitySuggestion(item) {
-        return Boolean(item) && item.autocomplete === '0' && /^searchEntity_id_mv:/.test(item.id);
-    }
-
-    /** Namen oder Werk in den Suchschlitz übernehmen (auf der Trefferliste sucht die Instant Search neu) */
-    function addEntity(item) {
-        var hidden = tokenInput();
-        if (!hidden.data('tokenInputObject')) {
-            return;
-        }
-        hidden.tokenInput('add', item);
-        hidden.trigger('change');
-        clearSuggestions();
-        var input = textInput();
-        if (input) {
-            input.focus();
-        }
-    }
-
-    /** Pfeiltasten gehören dem Suchschlitz und den Chips (vor jquery.tokeninput.js, Capture-Phase) */
-    function onHeaderKeydown(event) {
-        var input = textInput();
-        var target = event.target;
-        if (input && target === input) {
-            // ohne Text wählen die Pfeiltasten wie bisher Namen und Werke im Suchschlitz aus
-            if (!input.value) {
-                return;
-            }
-            if (event.key === 'ArrowDown') {
-                var chips = suggestList.querySelectorAll('.ctg-hd-suggest-chip');
-                event.preventDefault();
-                event.stopPropagation();
-                if (chips.length) {
-                    // immer beim ersten Chip beginnen
-                    chips.forEach(function (chip, index) {
-                        chip.tabIndex = index === 0 ? 0 : -1;
-                    });
-                    chips[0].focus();
-                }
-            } else if (event.key === 'ArrowUp') {
-                event.stopPropagation();
-            }
-            return;
-        }
-        if (!target.classList || !target.classList.contains('ctg-hd-suggest-chip')) {
-            return;
-        }
-        var chips = Array.prototype.slice.call(suggestList.querySelectorAll('.ctg-hd-suggest-chip'));
-        var index = chips.indexOf(target);
-        var next = null;
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-            next = chips[index + 1];
-        } else if (event.key === 'ArrowLeft') {
-            next = chips[index - 1];
-        } else if (event.key === 'Home') {
-            next = chips[0];
-        } else if (event.key === 'End') {
-            next = chips[chips.length - 1];
-        } else if ((event.key === 'ArrowUp' || event.key === 'Escape') && input) {
-            event.preventDefault();
-            input.focus();
-            return;
-        }
-        if (next) {
-            event.preventDefault();
-            target.tabIndex = -1;
-            next.tabIndex = 0;
-            next.focus();
-        }
-    }
-
     // Kopf: erweiterte Suche
 
     function extendedFields() {
@@ -1302,6 +1118,12 @@
         var max = parseInt(extendedPanel.getAttribute('data-max-rows'), 10) || 5;
         extendedPanel.querySelector('.ctg-hd-extended-add').disabled = extendedRows.children.length >= max;
         extendedToggle.classList.toggle('ctg-hd-extended-active', hasExtendedValues());
+        // X der einzigen Zeile: erweiterte Suche leeren und schließen
+        var label = extendedPanel.getAttribute(extendedRows.children.length > 1 ? 'data-remove-label' : 'data-close-label') || '';
+        extendedRows.querySelectorAll('.ctg-hd-extended-remove').forEach(function (button) {
+            button.title = label;
+            button.setAttribute('aria-label', label);
+        });
     }
 
     /**
@@ -1374,11 +1196,12 @@
             }
         });
         row.querySelector('.ctg-hd-extended-remove').addEventListener('click', function () {
+            if (extendedRows.children.length === 1) {
+                clearExtended();
+                return;
+            }
             var hadValue = !!$.trim(input.value);
             row.remove();
-            if (!extendedRows.children.length) {
-                addExtendedRow(null, '');
-            }
             extendedRows.querySelector('input').focus();
             if (hadValue) {
                 applyExtended(false);
@@ -1388,6 +1211,21 @@
         });
         extendedRows.appendChild(row);
         return row;
+    }
+
+    /** Erweiterte Suche leeren (auch "Nur Datensätze ohne Datum") und schließen, Fokus zurück auf den Schalter */
+    function clearExtended() {
+        var hadValues = hasExtendedValues();
+        extendedRows.replaceChildren();
+        addExtendedRow(null, '');
+        extendedNoDate.checked = false;
+        setExtendedOpen(false);
+        extendedToggle.focus();
+        if (hadValues) {
+            applyExtended(false);
+        } else {
+            updateExtendedState();
+        }
     }
 
     /** Felder aus der URL übernehmen (Laden, Zurück/Vor, Entfernen eines Chips), nicht während der Eingabe */
@@ -1443,18 +1281,6 @@
         extendedNoDate.addEventListener('change', function () {
             applyExtended(false);
         });
-        extendedPanel.querySelector('.ctg-hd-extended-clear').addEventListener('click', function () {
-            var hadValues = hasExtendedValues();
-            extendedRows.replaceChildren();
-            addExtendedRow(null, '');
-            extendedNoDate.checked = false;
-            extendedRows.querySelector('input').focus();
-            if (hadValues) {
-                applyExtended(false);
-            } else {
-                updateExtendedState();
-            }
-        });
         syncExtended(new URL(window.location.href), true);
     }
 
@@ -1494,23 +1320,11 @@
     }
 
     function initHeader() {
-        var row = document.querySelector('.ctg-hd-suggest');
+        var row = document.querySelector('.ctg-hd-extended-item');
         if (!row) {
             return;
         }
-        suggestList = row.querySelector('.ctg-hd-suggest-list');
         row.hidden = false;
-
-        $(document).on('input', TEXT_INPUT, requestSuggestions);
-        // Vorschläge zum Suchtext einer geladenen Suche beim ersten Fokus
-        $(document).on('focusin', TEXT_INPUT, function () {
-            if (!suggestList.children.length && $.trim(this.value)) {
-                requestSuggestions();
-            }
-        });
-        // Namen und Werke hinzugefügt oder entfernt, Suchfeld geleert
-        $(document).on('change', '.searchForm .inputType-text', requestSuggestions);
-        document.addEventListener('keydown', onHeaderKeydown, true);
         document.addEventListener('click', rememberRawLabel, true);
 
         initExtended();
@@ -1567,14 +1381,6 @@
         // Suchformular
         $(document).on('submit', '.searchForm', function (event) {
             event.preventDefault();
-            // jquery.tokeninput.js hängt beim Absenden den Text an das versteckte Feld an und sperrt weitere
-            // Absendungen: beides zurücksetzen, die Anfrage wird hier aus Token und Text gebildet
-            $(this).removeData('submitted');
-            var query = queryFromForm();
-            var hidden = tokenInput();
-            if (hidden.data('tokenInputObject')) {
-                hidden.val(query.tokens);
-            }
             window.clearTimeout(extendedTimer);
             typingPushed = false;
             search('push', true);
@@ -1585,9 +1391,8 @@
             scrollToHeader();
         });
 
-        // Namen und Werke hinzugefügt oder entfernt (jquery.tokeninput.js löst change am versteckten Feld aus),
         // Suchfeld geleert (dla-opac-ng.js); keine Detailansicht bei einem Treffer, meist wird weitergetippt
-        $(document).on('change', '.searchForm .inputType-text', function () {
+        $(document).on('dla:search-cleared', TEXT_INPUT, function () {
             typingPushed = false;
             search('push', false);
         });
@@ -1613,23 +1418,11 @@
         });
     }
 
-    /**
-     * Nach Zurück/Vor: Text im Suchfeld an die URL anpassen. false, wenn sich die Namen und Werke (Token)
-     * unterscheiden; die Seite wird dann neu geladen, damit jquery.tokeninput.js sie wiederherstellt.
-     */
+    /** Nach Zurück/Vor und beim Folgen eines Links: Text im Suchfeld an die URL anpassen */
     function syncFormWithUrl(url) {
         var query = queryFromForm();
-        var value = url.searchParams.get(query.name || PREFIX + '[q][default]') || '';
-        // wie jquery.tokeninput.js beim Laden der Seite
-        var entities = value.match(/searchEntity_id_mv:\w*/g) || [];
-        if (entities.join(TOKEN_DELIMITER) !== query.tokens) {
-            return false;
-        }
-        var text = value;
-        entities.forEach(function (entity) {
-            text = text.replace(entity, '');
-        });
-        $(TEXT_INPUT).val($.trim(text));
+        $(TEXT_INPUT).val($.trim(url.searchParams.get(query.name || PREFIX + '[q][default]') || ''));
+        $(TEXT_INPUT).trigger('dla:search-synced');
         return true;
     }
 

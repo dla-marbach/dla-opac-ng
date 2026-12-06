@@ -1,0 +1,1468 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Kafka",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "filterType_mv:(\"Bilder und Objekte\")"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef",
+            "facet.field": [
+                "{!key=Digital}filterDigital",
+                "{!key=Medientypen}filterType_mv",
+                "{!key=FormUndInhalt}filterFormContent_mv",
+                "{!key=Medium}filterMedium_mv",
+                "{!key=Personen}filterAuthority_mv",
+                "{!key=Thema}filterSubject_mv",
+                "{!key=Sprache}filterLanguage_mv",
+                "{!key=Ort}filterLocation_mv",
+                "{!key=Sammlung}filterCollection_mv",
+                "{!key=Datenbestand}filterSource",
+                "{!key=Bibliographie}filterBibliography_mv",
+                "{!key=entitiesPE facet.prefix=PE facet.sort=count facet.limit=11 facet.mincount=1}searchEntity_id_mv",
+                "{!key=entitiesKS facet.prefix=KS facet.sort=count facet.limit=11 facet.mincount=1}searchEntity_id_mv",
+                "{!key=entitiesAK facet.prefix=AK facet.sort=count facet.limit=11 facet.mincount=1}searchEntity_id_mv"
+            ],
+            "f.filterDigital.facet.sort": "count",
+            "f.filterDigital.facet.limit": "50",
+            "f.filterDigital.facet.mincount": "1",
+            "f.filterType_mv.facet.sort": "count",
+            "f.filterType_mv.facet.limit": "50",
+            "f.filterType_mv.facet.mincount": "1",
+            "facet.query": [
+                "{!key=local ex=facet-Zugang}digitalObject_accessLevel_mv:(campus OR sandbox)",
+                "{!key=worldwide ex=facet-Zugang}digitalObject_accessLevel_mv:public",
+                "{!key=Woche ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-7DAYS TO NOW/DAY+1DAY]",
+                "{!key=Monat ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1MONTH TO NOW/DAY+1DAY]",
+                "{!key=Quartal ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-3MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Halbjahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-6MONTHS TO NOW/DAY+1DAY]",
+                "{!key=Jahr ex=facet-NeuImKatalog}filterRecent:[NOW/DAY-1YEAR TO NOW/DAY+1DAY]"
+            ],
+            "f.filterFormContent_mv.facet.sort": "count",
+            "f.filterFormContent_mv.facet.limit": "50",
+            "f.filterFormContent_mv.facet.mincount": "1",
+            "f.filterFormContent_mv.facet.missing": "true",
+            "f.filterMedium_mv.facet.sort": "count",
+            "f.filterMedium_mv.facet.limit": "50",
+            "f.filterMedium_mv.facet.mincount": "1",
+            "f.filterMedium_mv.facet.missing": "true",
+            "f.filterAuthority_mv.facet.sort": "count",
+            "f.filterAuthority_mv.facet.limit": "50",
+            "f.filterAuthority_mv.facet.mincount": "1",
+            "facet.range": "{!key=Zeit}filterDateRange_mv",
+            "f.filterDateRange_mv.facet.range.start": "NOW/YEAR-122YEARS",
+            "f.filterDateRange_mv.facet.range.end": "NOW/DAY+1YEAR",
+            "f.filterDateRange_mv.facet.range.gap": "+2YEAR",
+            "f.filterSubject_mv.facet.sort": "count",
+            "f.filterSubject_mv.facet.limit": "50",
+            "f.filterSubject_mv.facet.mincount": "1",
+            "f.filterSubject_mv.facet.missing": "true",
+            "f.filterLanguage_mv.facet.sort": "count",
+            "f.filterLanguage_mv.facet.limit": "50",
+            "f.filterLanguage_mv.facet.mincount": "1",
+            "f.filterLocation_mv.facet.sort": "count",
+            "f.filterLocation_mv.facet.limit": "50",
+            "f.filterLocation_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.sort": "count",
+            "f.filterCollection_mv.facet.limit": "50",
+            "f.filterCollection_mv.facet.mincount": "1",
+            "f.filterCollection_mv.facet.missing": "true",
+            "f.filterSource.facet.sort": "count",
+            "f.filterSource.facet.limit": "50",
+            "f.filterSource.facet.mincount": "1",
+            "f.filterSource.facet.missing": "true",
+            "f.filterBibliography_mv.facet.sort": "count",
+            "f.filterBibliography_mv.facet.limit": "50",
+            "f.filterBibliography_mv.facet.mincount": "1",
+            "f.filterBibliography_mv.facet.missing": "true",
+            "facet": "true"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 109,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "BI00008269",
+                        "display": "Bleistift mit Kafka-Portrait [Gegenstand]",
+                        "displayAddition2": "Inventarnummer: B 2009.0096",
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00009039",
+                        "display": "Franz und Ottla Kafka [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20110207-100"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20110207%2fD20110207-100.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01440227"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20110207%2fD20110207-100.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "Etwa 1914",
+                        "displayAddition2": "Inventarnummer: B 2007.N 0008",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00031495",
+                        "display": "Illustration zu 'Franz Kafka: Brief an den Vater' [Zeichnung]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20241204-803"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-803.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01565984"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20241204%2fD20241204-803.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1951",
+                        "displayAddition2": "Inventarnummer: B 2018.0117",
+                        "displayName": "Rabitz, Hellmuth (1903-1987)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00015271",
+                        "display": "Illustration zu 'Franz Kafka: Der Prozess' [Zeichnung]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus",
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20141006-100",
+                            "D20141006-101"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20141006%2fD20141006-100.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20141006%2fD20141006-101.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01513256",
+                            "MM01513258"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20141006%2fD20141006-100.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20141006%2fD20141006-101.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "2013",
+                        "displayAddition2": "Inventarnummer: B 2014.0027/01-10",
+                        "displayName": "Rosalie (1953-2017)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032616",
+                        "display": "Porträt Franz Kafka [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "7577-4"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f7577%2f7577-4.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00020548"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f7577%2f7577-4.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "Ca. 1922",
+                        "displayAddition2": "Inventarnummer: B 1994.0951",
+                        "displayName": "Unbekannt",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00034220",
+                        "display": "Porträt Franz Kafka [Druckgraphik]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20260714-900"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20260714%2fD20260714-900.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01572733"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20260714%2fD20260714-900.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "um 1965",
+                        "displayAddition2": "Inventarnummer: B 2025.0016",
+                        "displayName": "Mařanová, Jarmila (1922-)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00035461",
+                        "display": "Illustration zu 'Franz Kafka: Der Prozess' [Collage]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus",
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20260701-810",
+                            "D20260701-811"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20260701%2fD20260701-810.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20260701%2fD20260701-811.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01572504",
+                            "MM01572505"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20260701%2fD20260701-810.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20260701%2fD20260701-811.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1994",
+                        "displayAddition2": "Inventarnummer: B 2024.0040",
+                        "displayName": "Crumb, Robert (1943-)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00009871",
+                        "display": "Illustrationen zu 'Franz Kafka: Die Verwandlung' [Zeichnung]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "campus",
+                            "public",
+                            "public",
+                            "public",
+                            "campus",
+                            "public",
+                            "public",
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20120306-117",
+                            "D20120306-116",
+                            "D20120306-115",
+                            "D20120306-114",
+                            "D20120306-113",
+                            "D20120306-112",
+                            "D20120306-111",
+                            "D20120306-110",
+                            "D20120309-118"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20120306%2fD20120306-117.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20120306%2fD20120306-116.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20120306%2fD20120306-115.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20120306%2fD20120306-114.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20120306%2fD20120306-113.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20120306%2fD20120306-112.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20120306%2fD20120306-111.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20120306%2fD20120306-110.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20120309%2fD20120309-118.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01448093",
+                            "MM01448091",
+                            "MM01448090",
+                            "MM01448088",
+                            "MM01448084",
+                            "MM01448078",
+                            "MM01448075",
+                            "MM01448074",
+                            "MM01448096"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20120306%2fD20120306-117.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20120306%2fD20120306-116.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20120306%2fD20120306-115.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20120306%2fD20120306-114.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20120306%2fD20120306-113.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20120306%2fD20120306-112.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20120306%2fD20120306-111.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20120306%2fD20120306-110.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20120309%2fD20120309-118.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1931",
+                        "displayAddition2": "Inventarnummer: B 2012.0004/1-9",
+                        "displayName": "Lilienfeld, Rosy (1896-1942)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00011041",
+                        "display": "Illustration zu 'Franz Kafka: Le Chasseur Gracchus' [Frottage]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20130820-304"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20130820%2fD20130820-304.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01504124"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20130820%2fD20130820-304.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1972 oder davor",
+                        "displayAddition2": "Inventarnummer: B 2012.0136",
+                        "displayName": "Ernst, Max (1891-1976)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00014898",
+                        "display": "Illustration zu 'Franz Kafka: Die Verwandlung' [Druckgraphik]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus",
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20131010-332",
+                            "D20131010-333"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20131010%2fD20131010-332.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20131010%2fD20131010-333.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01505253",
+                            "MM01505254"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20131010%2fD20131010-332.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20131010%2fD20131010-333.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1927",
+                        "displayAddition2": "Inventarnummer: B 2013.0087",
+                        "displayName": "Coester, Otto (1902-1990)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00016239",
+                        "display": "Portrait Franz Kafka [Photographie]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20150812-300"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20150812%2fD20150812-300.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01517122"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20150812%2fD20150812-300.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1910",
+                        "displayAddition2": "Inventarnummer: B 2015.0069",
+                        "displayName": "Schlosser Wenisch",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00000311",
+                        "display": "Kassette mit Photographien einzelner an Franz Kafka erinnernden Örtlichkeiten in Prag [Photographie]",
+                        "displayAddition1": "1999",
+                        "displayAddition2": "Inventarnummer: B 1999.0355",
+                        "displayName": "Scholz, Christian (1951-)",
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00001702",
+                        "display": "Portrait Franz Kafka [Druckgraphik]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "10403-8"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f10403%2f10403-8.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00021226"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f10403%2f10403-8.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1991",
+                        "displayAddition2": "Inventarnummer: B 2001.0170",
+                        "displayName": "Hellmessen, Helmut (1924-)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00002938",
+                        "display": "Portrait Franz Kafka [Druckgraphik]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "11270-5"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11270%2f11270-5.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00022911"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11270%2f11270-5.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "um 1965",
+                        "displayAddition2": "Inventarnummer: B 2003.0175",
+                        "displayName": "Mařanová, Jarmila (1922-)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00002940",
+                        "display": "Illustrationen zu 'Franz Kafka: Eine Kreuzung' [Druckgraphik]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus",
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "11335-6",
+                            "11335-7"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11335%2f11335-6.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11335%2f11335-7.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00023832",
+                            "MM00023833"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11335%2f11335-6.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11335%2f11335-7.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1956",
+                        "displayAddition2": "Inventarnummer: B 2003.0176/1-9",
+                        "displayName": "Maillet, Léo (1902-1990)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00002941",
+                        "display": "Illustrationen zu Franz Kafka [Druckgraphik]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "11335-8"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11335%2f11335-8.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00023850"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11335%2f11335-8.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1967",
+                        "displayAddition2": "Inventarnummer: B 2003.0177/1-6",
+                        "displayName": "Kremer, Marta",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00002986",
+                        "display": "Illustration zu 'Franz Kafka: Die Verwandlung' [Druckgraphik]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "11269-12"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11269%2f11269-12.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00022910"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11269%2f11269-12.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1966",
+                        "displayAddition2": "Inventarnummer: B 2003.0203",
+                        "displayName": "Cremer, Fritz (1906-1993)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00003002",
+                        "display": "Illustration zu 'Franz Kafka: Kleider' [Druckgraphik]",
+                        "displayAddition1": "1973",
+                        "displayAddition2": "Inventarnummer: B 2003.0207",
+                        "displayName": "Ullrich, Ingeborg (1943-)",
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00003003",
+                        "display": "Illustration zu 'Franz Kafka: Der Aufbruch' [Druckgraphik]",
+                        "displayAddition1": "1974",
+                        "displayAddition2": "Inventarnummer: B 2003.0208",
+                        "displayName": "Prüssen, Eduard (1930-2019)",
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00003004",
+                        "display": "Illustration zu 'Franz Kafka: Der Prozess' [Druckgraphik]",
+                        "displayAddition1": "1972",
+                        "displayAddition2": "Inventarnummer: B 2003.0209/1",
+                        "displayName": "Herbst, Winfried (1940-)",
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00003005",
+                        "display": "Illustration zu 'Franz Kafka: Eine Kreuzung' [Druckgraphik]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "11487-3"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11487%2f11487-3.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00026239"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11487%2f11487-3.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1935",
+                        "displayAddition2": "Inventarnummer: B 2003.0210",
+                        "displayName": "Fronius, Hans (1903-1988)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00003006",
+                        "display": "Portrait Franz Kafka [Druckgraphik]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "11487-5"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11487%2f11487-5.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00026237"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11487%2f11487-5.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1967",
+                        "displayAddition2": "Inventarnummer: B 2003.0211",
+                        "displayName": "Mařanová, Jarmila (1922-)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00003007",
+                        "display": "Prag. Goldschmiedegässchen [Druckgraphik]",
+                        "displayAddition1": "1967",
+                        "displayAddition2": "Inventarnummer: B 2003.0212",
+                        "displayName": "Mařanová, Jarmila (1922-)",
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00003016",
+                        "display": "Prag. Goldenes Gäßchen [Druckgraphik]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "11755-6"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11755%2f11755-6.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00033077"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11755%2f11755-6.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1973",
+                        "displayAddition2": "Inventarnummer: B 2003.0217",
+                        "displayName": "Horák, Pavel (1934-)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00003017",
+                        "display": "Illustration zu 'Franz Kafka: Ein Landarzt' [Druckgraphik]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "11755-12"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11755%2f11755-12.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00033080"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2f11755%2f11755-12.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition1": "1974",
+                        "displayAddition2": "Inventarnummer: B 2003.0218",
+                        "displayName": "Bajorat, Archibald (1923-)",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    }
+                ]
+            },
+            "facet_counts": {
+                "facet_queries": {
+                    "local": 55,
+                    "worldwide": 2,
+                    "Woche": 0,
+                    "Monat": 0,
+                    "Quartal": 0,
+                    "Halbjahr": 0,
+                    "Jahr": 0
+                },
+                "facet_fields": {
+                    "Digital": [
+                        "true",
+                        55
+                    ],
+                    "Medientypen": [
+                        "Bilder und Objekte",
+                        109
+                    ],
+                    "FormUndInhalt": [
+                        "Druckgrafik",
+                        70,
+                        "Fotografie",
+                        18,
+                        "Zeichnung",
+                        16,
+                        "Collage",
+                        3,
+                        "Fotomappe DLA",
+                        3,
+                        "Gegenstand",
+                        3,
+                        "Aquarell",
+                        2,
+                        "Exlibris",
+                        2,
+                        "Fotoalbum",
+                        2,
+                        "Grafikmappe",
+                        2,
+                        "Medaille",
+                        2,
+                        "Plakat",
+                        2,
+                        "Frottage",
+                        1,
+                        "Gouache",
+                        1,
+                        "Graphik-Sammlung",
+                        1,
+                        "Nachlass",
+                        1,
+                        "Pastell",
+                        1,
+                        "Scherenschnitt",
+                        1,
+                        null,
+                        0
+                    ],
+                    "Medium": [
+                        null,
+                        109
+                    ],
+                    "Personen": [
+                        "Kafka, Franz (1883-1924)",
+                        88,
+                        "Van Vliet, Claire (1933-)",
+                        37,
+                        "Mařanová, Jarmila (1922-)",
+                        8,
+                        "Rabitz, Hellmuth (1903-1987)",
+                        7,
+                        "Verschiedene",
+                        5,
+                        "Deutsches Literaturarchiv Marbach (2005-)",
+                        3,
+                        "Escher, Rolf (1936-)",
+                        3,
+                        "Grau, Peter (1928-2016)",
+                        3,
+                        "Tremmel, Jens (1966-)",
+                        3,
+                        "Haas, Willy (1891-1973)",
+                        2,
+                        "Herbst, Winfried (1940-)",
+                        2,
+                        "Makarewitsch, Igor (1943-)",
+                        2,
+                        "Michaelis, Mathias (1948-)",
+                        2,
+                        "Rothe, Wolfgang (1929-2026)",
+                        2,
+                        "Sahl, Hans (1902-1993)",
+                        2,
+                        "Tripp, Jan Peter (1945-)",
+                        2,
+                        "Unbekannt",
+                        2,
+                        "Adler, Hans Günther (1910-1988)",
+                        1,
+                        "Arnold, Dorothea",
+                        1,
+                        "Atget, Eugène (1856-1927)",
+                        1,
+                        "Bajorat, Archibald (1923-)",
+                        1,
+                        "Bauer, Jerry (1934-2010)",
+                        1,
+                        "Bauer, Jürgen (1963-)",
+                        1,
+                        "Bauer, Wilfried (1944-2005)",
+                        1,
+                        "Begley, Louis (1933-)",
+                        1,
+                        "Benn, Gottfried (1886-1956)",
+                        1,
+                        "Binder, Hannes (1947-)",
+                        1,
+                        "Blümel, Michael (1967-)",
+                        1,
+                        "Brecht, Bertolt (1898-1956)",
+                        1,
+                        "Burkhardt, Hermann (1928-)",
+                        1,
+                        "Busch, Ernst (1900-1980)",
+                        1,
+                        "Carl Hanser Verlag (1928-)",
+                        1,
+                        "Coester, Otto (1902-1990)",
+                        1,
+                        "Cremer, Fritz (1906-1993)",
+                        1,
+                        "Crumb, Robert (1943-)",
+                        1,
+                        "Ernst, Max (1891-1976)",
+                        1,
+                        "Esch & Stein (Firma)",
+                        1,
+                        "Feigl, Friedrich (1884-1965)",
+                        1,
+                        "Fleisser, Marieluise (1901-1974)",
+                        1,
+                        "Friedländer, Saul (1932-)",
+                        1,
+                        "Fronius, Hans (1903-1988)",
+                        1,
+                        "Furtwängler, Felix Martin (1954-)",
+                        1,
+                        "Gerold-Tucholsky, Mary (1898-1987)",
+                        1,
+                        "Gnatzy, Matthias (1948-)",
+                        1,
+                        "Goller, Hedwig (1920-2015)",
+                        1,
+                        "Graetz, Paul (1890-1937)",
+                        1,
+                        "Grass, Günter (1927-2015)",
+                        1,
+                        "Groß, Friederike (1965-)",
+                        1,
+                        "Gudmundsson, Einar Már (1954-)",
+                        1,
+                        "Hassiepen, Peter-Andreas",
+                        1
+                    ],
+                    "Thema": [
+                        "Kafka, Franz (1883-1924)",
+                        87,
+                        "Kafka, Franz <1883-1924>. Ein Landarzt (Erzählung : 1918)",
+                        17,
+                        "Kafka, Franz <1883-1924>. Die Verwandlung (Erzählung : 1915)",
+                        8,
+                        "Kafka, Franz <1883-1924>. Gespräch mit dem Beter (Erzählung : 1909)",
+                        7,
+                        "Kafka, Franz <1883-1924>. Der Prozess (Roman : 1925)",
+                        5,
+                        "Burg Prag",
+                        3,
+                        "Deutsches Literaturarchiv Marbach",
+                        3,
+                        "Kafka, Franz <1883-1924>. In der Strafkolonie (Erzählung : 1919)",
+                        3,
+                        "Prag",
+                        3,
+                        "Goldenes Gässchen <Prag>",
+                        2,
+                        "Kafka, Franz <1883-1924>. Das Stadtwappen (Erzählung : 1931)",
+                        2,
+                        "Kafka, Franz <1883-1924>. Der Jäger Gracchus (Erzählung : 1917)",
+                        2,
+                        "Kafka, Franz <1883-1924>. Der Verschollene (Roman : 1927)",
+                        2,
+                        "Kafka, Franz <1883-1924>. Die Wahrheit über Sancho Pansa (Erzählung : 1931)",
+                        2,
+                        "Kafka, Franz <1883-1924>. Ein Hungerkünstler (Erzählung : 1922)",
+                        2,
+                        "Kafka, Franz <1883-1924>. Eine Kreuzung (Prosa : 1931)",
+                        2,
+                        "Kafka, Franz <1883-1924>. Tagebücher (1909-1923)",
+                        2,
+                        "Kafka, Franz <1883-1924>. Vor dem Gesetz (Erzählung : 1915)",
+                        2,
+                        "Altstädter Ring <Prag>",
+                        1,
+                        "Atget, Eugène (1856-1927)",
+                        1,
+                        "Begley, Louis (1933-)",
+                        1,
+                        "Benn, Gottfried (1886-1956)",
+                        1,
+                        "Brecht, Bertolt (1898-1956)",
+                        1,
+                        "Busch, Ernst (1900-1980)",
+                        1,
+                        "Fleisser, Marieluise (1901-1974)",
+                        1,
+                        "Friedländer, Saul (1932-)",
+                        1,
+                        "Gabel",
+                        1,
+                        "Graetz, Paul (1890-1937)",
+                        1,
+                        "Grass, Günter (1927-2015)",
+                        1,
+                        "Gudmundsson, Einar Már (1954-)",
+                        1,
+                        "Hein, Christoph (1944-)",
+                        1,
+                        "Heine, Heinrich (1797-1856)",
+                        1,
+                        "Heym, Georg (1887-1912)",
+                        1,
+                        "Ibsen, Henrik (1828-1906)",
+                        1,
+                        "Jacques, Norbert (1880-1954)",
+                        1,
+                        "Jaffe, Rona (1931-2005)",
+                        1,
+                        "Jens, Walter (1923-2013)",
+                        1,
+                        "Jensen, Johannes Vilhelm (1873-1950)",
+                        1,
+                        "Kaas, Harald (1940-1989)",
+                        1,
+                        "Kabakov, Il'ja I. (1933-)",
+                        1,
+                        "Kafka, Franz <1883-1924>. Beim Bau der Chinesischen Mauer (Erzählung : 1930)",
+                        1,
+                        "Kafka, Franz <1883-1924>. Brief an den Vater (1952)",
+                        1,
+                        "Kafka, Franz <1883-1924>. Das Schloss (Roman : 1926)",
+                        1,
+                        "Kafka, Franz <1883-1924>. Das Schweigen der Sirenen (Erzählung : 1917)",
+                        1,
+                        "Kafka, Franz <1883-1924>. Das Urteil (Erzählung : 1913)",
+                        1,
+                        "Kafka, Franz <1883-1924>. Der Aufbruch (Erzählung : 1936)",
+                        1,
+                        "Kafka, Franz <1883-1924>. Der Berg Sinai (1961)",
+                        1,
+                        "Kafka, Franz <1883-1924>. Der Gruftwächter (Drama : 1916-1917)",
+                        1,
+                        "Kafka, Franz <1883-1924>. Der Heizer (Erzählung : 1913)",
+                        1,
+                        "Kafka, Franz <1883-1924>. Der Schacht zu Babel",
+                        1,
+                        null,
+                        6
+                    ],
+                    "Sprache": [],
+                    "Ort": [
+                        "Burg Prag",
+                        3,
+                        "Prag",
+                        3,
+                        "Goldenes Gässchen <Prag>",
+                        2,
+                        "Altstädter Ring <Prag>",
+                        1,
+                        "Neuer Jüdischer Friedhof <Prag>",
+                        1
+                    ],
+                    "Sammlung": [
+                        "J:Haas, Willy",
+                        2,
+                        "J:Sahl, Hans",
+                        2,
+                        "J:Adler, Hans Günther",
+                        1,
+                        "J:Carl-Hanser-Verlag",
+                        1,
+                        "J:Fischer, Samuel Verlag (Verlagsarchiv)",
+                        1,
+                        "J:Leisegang, Dieter",
+                        1,
+                        "J:Mörike, Eduard (Sammlung Klaus Berge)",
+                        1,
+                        "J:Tucholsky, Kurt",
+                        1,
+                        "J:Westphal, Gert",
+                        1,
+                        null,
+                        98
+                    ],
+                    "Datenbestand": [
+                        "Bilder und Objekte",
+                        109,
+                        null,
+                        0
+                    ],
+                    "Bibliographie": [
+                        null,
+                        109
+                    ],
+                    "entitiesPE": [
+                        "PE00001005",
+                        88,
+                        "PE00140254",
+                        37,
+                        "PE00141145",
+                        8,
+                        "PE00682942",
+                        7,
+                        "PE00051970",
+                        5,
+                        "PE00048022",
+                        3,
+                        "PE00119894",
+                        3,
+                        "PE00178480",
+                        3,
+                        "PE00002610",
+                        2,
+                        "PE00003814",
+                        2,
+                        "PE00007807",
+                        2
+                    ],
+                    "entitiesKS": [
+                        "KS00055968",
+                        3,
+                        "KS00002913",
+                        1,
+                        "KS00011786",
+                        1,
+                        "KS00051872",
+                        1,
+                        "KS00063693",
+                        1,
+                        "KS00158006",
+                        1
+                    ],
+                    "entitiesAK": [
+                        "AK00039987",
+                        17,
+                        "AK00000493",
+                        8,
+                        "AK00215090",
+                        7,
+                        "AK00032987",
+                        5,
+                        "AK00003055",
+                        3,
+                        "AK00004509",
+                        2,
+                        "AK00047100",
+                        2,
+                        "AK00057716",
+                        2,
+                        "AK00085236",
+                        2,
+                        "AK00159520",
+                        2,
+                        "AK00214772",
+                        2
+                    ]
+                },
+                "facet_ranges": {
+                    "Zeit": {
+                        "counts": [
+                            "1904-01-01T00:00:00Z",
+                            0,
+                            "1906-01-01T00:00:00Z",
+                            1,
+                            "1908-01-01T00:00:00Z",
+                            0,
+                            "1910-01-01T00:00:00Z",
+                            2,
+                            "1912-01-01T00:00:00Z",
+                            2,
+                            "1914-01-01T00:00:00Z",
+                            2,
+                            "1916-01-01T00:00:00Z",
+                            1,
+                            "1918-01-01T00:00:00Z",
+                            1,
+                            "1920-01-01T00:00:00Z",
+                            1,
+                            "1922-01-01T00:00:00Z",
+                            3,
+                            "1924-01-01T00:00:00Z",
+                            1,
+                            "1926-01-01T00:00:00Z",
+                            2,
+                            "1928-01-01T00:00:00Z",
+                            2,
+                            "1930-01-01T00:00:00Z",
+                            2,
+                            "1932-01-01T00:00:00Z",
+                            1,
+                            "1934-01-01T00:00:00Z",
+                            2,
+                            "1936-01-01T00:00:00Z",
+                            1,
+                            "1938-01-01T00:00:00Z",
+                            1,
+                            "1940-01-01T00:00:00Z",
+                            1,
+                            "1942-01-01T00:00:00Z",
+                            1,
+                            "1944-01-01T00:00:00Z",
+                            1,
+                            "1946-01-01T00:00:00Z",
+                            2,
+                            "1948-01-01T00:00:00Z",
+                            1,
+                            "1950-01-01T00:00:00Z",
+                            8,
+                            "1952-01-01T00:00:00Z",
+                            1,
+                            "1954-01-01T00:00:00Z",
+                            1,
+                            "1956-01-01T00:00:00Z",
+                            3,
+                            "1958-01-01T00:00:00Z",
+                            2,
+                            "1960-01-01T00:00:00Z",
+                            3,
+                            "1962-01-01T00:00:00Z",
+                            28,
+                            "1964-01-01T00:00:00Z",
+                            8,
+                            "1966-01-01T00:00:00Z",
+                            12,
+                            "1968-01-01T00:00:00Z",
+                            5,
+                            "1970-01-01T00:00:00Z",
+                            10,
+                            "1972-01-01T00:00:00Z",
+                            15,
+                            "1974-01-01T00:00:00Z",
+                            3,
+                            "1976-01-01T00:00:00Z",
+                            2,
+                            "1978-01-01T00:00:00Z",
+                            1,
+                            "1980-01-01T00:00:00Z",
+                            2,
+                            "1982-01-01T00:00:00Z",
+                            1,
+                            "1984-01-01T00:00:00Z",
+                            1,
+                            "1986-01-01T00:00:00Z",
+                            1,
+                            "1988-01-01T00:00:00Z",
+                            1,
+                            "1990-01-01T00:00:00Z",
+                            2,
+                            "1992-01-01T00:00:00Z",
+                            2,
+                            "1994-01-01T00:00:00Z",
+                            2,
+                            "1996-01-01T00:00:00Z",
+                            0,
+                            "1998-01-01T00:00:00Z",
+                            4,
+                            "2000-01-01T00:00:00Z",
+                            1,
+                            "2002-01-01T00:00:00Z",
+                            0,
+                            "2004-01-01T00:00:00Z",
+                            0,
+                            "2006-01-01T00:00:00Z",
+                            2,
+                            "2008-01-01T00:00:00Z",
+                            0,
+                            "2010-01-01T00:00:00Z",
+                            1,
+                            "2012-01-01T00:00:00Z",
+                            6,
+                            "2014-01-01T00:00:00Z",
+                            1,
+                            "2016-01-01T00:00:00Z",
+                            0,
+                            "2018-01-01T00:00:00Z",
+                            0,
+                            "2020-01-01T00:00:00Z",
+                            0,
+                            "2022-01-01T00:00:00Z",
+                            0,
+                            "2024-01-01T00:00:00Z",
+                            0,
+                            "2026-01-01T00:00:00Z",
+                            0
+                        ],
+                        "gap": "+2YEAR",
+                        "start": "1904-01-01T00:00:00Z",
+                        "end": "2028-01-01T00:00:00Z"
+                    }
+                },
+                "facet_intervals": [],
+                "facet_heatmaps": []
+            },
+            "highlighting": {
+                "BI00008269": {
+                    "display": [
+                        "Bleistift mit \\ueeeeKafka\\ueeef-Portrait [Gegenstand]"
+                    ]
+                },
+                "BI00009039": {
+                    "display": [
+                        "Franz und Ottla \\ueeeeKafka\\ueeef [Photographie]"
+                    ]
+                },
+                "BI00031495": {
+                    "display": [
+                        "Illustration zu 'Franz \\ueeeeKafka\\ueeef: Brief an den Vater' [Zeichnung]"
+                    ]
+                },
+                "BI00015271": {
+                    "display": [
+                        "Illustration zu 'Franz \\ueeeeKafka\\ueeef: Der Prozess' [Zeichnung]"
+                    ]
+                },
+                "BI00032616": {
+                    "display": [
+                        "Porträt Franz \\ueeeeKafka\\ueeef [Photographie]"
+                    ]
+                },
+                "BI00034220": {
+                    "display": [
+                        "Porträt Franz \\ueeeeKafka\\ueeef [Druckgraphik]"
+                    ]
+                },
+                "BI00035461": {
+                    "display": [
+                        "Illustration zu 'Franz \\ueeeeKafka\\ueeef: Der Prozess' [Collage]"
+                    ]
+                },
+                "BI00009871": {
+                    "display": [
+                        "Illustrationen zu 'Franz \\ueeeeKafka\\ueeef: Die Verwandlung' [Zeichnung]"
+                    ]
+                },
+                "BI00011041": {
+                    "display": [
+                        "Illustration zu 'Franz \\ueeeeKafka\\ueeef: Le Chasseur Gracchus' [Frottage]"
+                    ]
+                },
+                "BI00014898": {
+                    "display": [
+                        "Illustration zu 'Franz \\ueeeeKafka\\ueeef: Die Verwandlung' [Druckgraphik]"
+                    ]
+                },
+                "BI00016239": {
+                    "display": [
+                        "Portrait Franz \\ueeeeKafka\\ueeef [Photographie]"
+                    ]
+                },
+                "BI00000311": {
+                    "display": [
+                        "Kassette mit Photographien einzelner an Franz \\ueeeeKafka\\ueeef erinnernden Örtlichkeiten in Prag [Photographie]"
+                    ]
+                },
+                "BI00001702": {
+                    "display": [
+                        "Portrait Franz \\ueeeeKafka\\ueeef [Druckgraphik]"
+                    ]
+                },
+                "BI00002938": {
+                    "display": [
+                        "Portrait Franz \\ueeeeKafka\\ueeef [Druckgraphik]"
+                    ]
+                },
+                "BI00002940": {
+                    "display": [
+                        "Illustrationen zu 'Franz \\ueeeeKafka\\ueeef: Eine Kreuzung' [Druckgraphik]"
+                    ]
+                },
+                "BI00002941": {
+                    "display": [
+                        "Illustrationen zu Franz \\ueeeeKafka\\ueeef [Druckgraphik]"
+                    ]
+                },
+                "BI00002986": {
+                    "display": [
+                        "Illustration zu 'Franz \\ueeeeKafka\\ueeef: Die Verwandlung' [Druckgraphik]"
+                    ]
+                },
+                "BI00003002": {
+                    "display": [
+                        "Illustration zu 'Franz \\ueeeeKafka\\ueeef: Kleider' [Druckgraphik]"
+                    ]
+                },
+                "BI00003003": {
+                    "display": [
+                        "Illustration zu 'Franz \\ueeeeKafka\\ueeef: Der Aufbruch' [Druckgraphik]"
+                    ]
+                },
+                "BI00003004": {
+                    "display": [
+                        "Illustration zu 'Franz \\ueeeeKafka\\ueeef: Der Prozess' [Druckgraphik]"
+                    ]
+                },
+                "BI00003005": {
+                    "display": [
+                        "Illustration zu 'Franz \\ueeeeKafka\\ueeef: Eine Kreuzung' [Druckgraphik]"
+                    ]
+                },
+                "BI00003006": {
+                    "display": [
+                        "Portrait Franz \\ueeeeKafka\\ueeef [Druckgraphik]"
+                    ]
+                },
+                "BI00003007": [],
+                "BI00003016": [],
+                "BI00003017": {
+                    "display": [
+                        "Illustration zu 'Franz \\ueeeeKafka\\ueeef: Ein Landarzt' [Druckgraphik]"
+                    ]
+                }
+            }
+        }
+    }
+}

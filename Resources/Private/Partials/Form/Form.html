@@ -1,8 +1,8 @@
 {namespace s=Dla\Find\ViewHelpers}
 {namespace dla=Dla\DlaOpacNg\ViewHelpers}
 <f:comment>
-    Kopf des Katalogs mit Hilfe, Merkliste und Suchschlitz (Suchtext und ausgewählte Namen und Werke, siehe
-    queryFields.0 in setup.ts). Auf der Trefferliste sucht instant-search.js schon während der Eingabe; die
+    Kopf des Katalogs mit Merkliste, Feedback, Suchschlitz (queryFields.0 in setup.ts) und darunter erweiterter
+    Suche, Bestandsübersicht und Hilfe. Auf der Trefferliste sucht instant-search.js schon während der Eingabe; die
     Ladeanzeige ist ein Balken am unteren Rand des Kopfes (CSS).
 </f:comment>
 <f:comment>Fehlermeldungen der Suche (Form/QueryError.html) stehen in Page/Standard.html</f:comment>
@@ -35,10 +35,10 @@
                 <div class="ctg-hd-meta-menu">
                     <ul>
                         <li>
-                            <f:link.page pageUid="{settings.helpUid}" title="{f:translate(key:'Hilfe und Auskunft', extensionName:'dla_opac_ng')}"><span class="icon bel-info"></span><f:translate key='Hilfe und Auskunft' extensionName='dla_opac_ng'/></f:link.page>
+                            <a href="#" id="watchlist" title="<f:translate key='Merkliste' extensionName='dla_opac_ng'/>"><span class="icon bel-stern01"></span><f:translate key='Merkliste' extensionName='dla_opac_ng'/> </a><span class="watchlist-counter">(0)</span>
                         </li>
                         <li>
-                            <a href="#" id="watchlist" title="<f:translate key='Merkliste' extensionName='dla_opac_ng'/>"><span class="icon bel-stern01"></span><f:translate key='Merkliste' extensionName='dla_opac_ng'/> </a><span class="watchlist-counter">(0)</span>
+                            <a href="mailto:opac@dla-marbach.de?subject=Feedback%20zum%20Online-Katalog" title="<f:translate key='Feedback' extensionName='dla_opac_ng'/>"><span class="icon bel-sprache01"></span><f:translate key='Feedback' extensionName='dla_opac_ng'/></a>
                         </li>
                         <f:comment>
                         <li>
@@ -101,56 +101,64 @@
                         </div>
                     </div>
                 </form>
-                <f:comment>
-                    Unter dem Suchschlitz: Namen und Werke zur Eingabe als Chips (Vorschläge von /?autocomplete=1, statt
-                    der Liste von jquery.tokeninput.js) und die erweiterte Suche. Beides braucht JavaScript
-                    (instant-search.js blendet die Zeile ein).
-                </f:comment>
-                <div class="ctg-hd-suggest" hidden>
-                    <div class="ctg-hd-suggest-names" role="group" aria-label="{f:translate(key:'search.suggest.names', extensionName:'dla_opac_ng')}">
-                        <span class="ctg-hd-suggest-label"><f:translate key="search.suggest.names" extensionName="dla_opac_ng"/></span>
-                        <div class="ctg-hd-suggest-list"
-                             data-empty-text="{f:translate(key:'search.suggest.hint', extensionName:'dla_opac_ng')}"
-                             data-none-text="{f:translate(key:'search.suggest.none', extensionName:'dla_opac_ng')}"
-                             data-add-title="{f:translate(key:'search.suggest.add', extensionName:'dla_opac_ng', arguments:{0:'%s'})}"></div>
-                    </div>
-                    <button type="button" class="ctg-hd-extended-toggle" aria-expanded="false" aria-controls="c{config.uid}-extended">
-                        <span class="icon bel-regler01" aria-hidden="true"></span><span class="ctg-hd-link-text"><f:translate key="search.extended" extensionName="dla_opac_ng"/></span>
-                    </button>
-                </div>
-                <f:comment>
-                    Erweiterte Suche: Felder (settings.extendedSearch in setup.ts) wirken sofort als Filter und erscheinen
-                    als Chips in der Werkzeugzeile. Die Zeilen legt instant-search.js aus der Vorlage an.
-                </f:comment>
-                <div class="ctg-hd-extended" id="c{config.uid}-extended" data-max-rows="{settings.extendedSearch.maxRows}" hidden>
-                    <div class="ctg-hd-extended-rows"></div>
-                    <template class="ctg-hd-extended-row-template">
-                        <div class="ctg-hd-extended-row">
-                            <select aria-label="{f:translate(key:'search.extended.field', extensionName:'dla_opac_ng')}">
-                                <f:for each="{settings.extendedSearch.fields}" as="field">
-                                    <option value="{field.id}"{f:if(condition: field.date, then: ' data-date="1"') -> f:format.raw()}><f:translate key="search.fieldselector.{field.id}" extensionName="dla_opac_ng"/></option>
-                                </f:for>
-                            </select>
-                            <input type="text"
-                                   aria-label="{f:translate(key:'search.extended.term', extensionName:'dla_opac_ng')}"
-                                   data-placeholder="{f:translate(key:'search.extended.term', extensionName:'dla_opac_ng')}"
-                                   data-placeholder-date="{f:translate(key:'search.extended.datePlaceholder', extensionName:'dla_opac_ng')}"/>
-                            <button type="button" class="ctg-hd-extended-remove" title="{f:translate(key:'search.extended.remove', extensionName:'dla_opac_ng')}" aria-label="{f:translate(key:'search.extended.remove', extensionName:'dla_opac_ng')}">
-                                <span class="icon bel-ende01" aria-hidden="true"></span>
-                            </button>
-                        </div>
-                    </template>
-                    <div class="ctg-hd-extended-footer">
-                        <button type="button" class="ctg-hd-extended-add">
-                            <span class="icon bel-plus01" aria-hidden="true"></span><span class="ctg-hd-link-text"><f:translate key="search.extended.add" extensionName="dla_opac_ng"/></span>
-                        </button>
-                        <label class="ctg-hd-extended-nodate">
-                            <input type="checkbox"/> <f:translate key="search.extended.noDate" extensionName="dla_opac_ng"/>
-                        </label>
-                        <button type="button" class="ctg-hd-extended-clear"><f:translate key="search.extended.clear" extensionName="dla_opac_ng"/></button>
-                    </div>
-                </div>
             </section>
+
+            <f:comment>
+                Unter dem Suchschlitz wie vor der Instant Search: erweiterte Suche, Bestandsübersicht, Hilfe & Auskunft.
+                Die erweiterte Suche braucht JavaScript (instant-search.js blendet den Schalter ein).
+            </f:comment>
+            <section class="ctg-hd-addon">
+                <ul>
+                    <li class="ctg-hd-extended-item" hidden>
+                        <button type="button" class="ctg-hd-extended-toggle" aria-expanded="false" aria-controls="c{config.uid}-extended">
+                            <span class="icon bel-regler01" aria-hidden="true"></span><span class="ctg-hd-addon-term"><f:translate key="search.extended" extensionName="dla_opac_ng"/></span>
+                        </button>
+                    </li>
+                    <li>
+                        <f:link.page pageUid="{settings.collectionUid}">
+                            <span class="icon bel-inhalt" aria-hidden="true"></span><span class="ctg-hd-addon-term"><f:translate key="Bestandsübersicht" extensionName="dla_opac_ng"/></span>
+                        </f:link.page>
+                    </li>
+                    <li>
+                        <f:link.page pageUid="{settings.helpUid}">
+                            <span class="icon bel-info" aria-hidden="true"></span><span class="ctg-hd-addon-term"><f:translate key="Hilfe und Auskunft" extensionName="dla_opac_ng"/></span>
+                        </f:link.page>
+                    </li>
+                </ul>
+            </section>
+
+            <f:comment>
+                Erweiterte Suche: Felder (settings.extendedSearch in setup.ts) wirken sofort als Filter und erscheinen
+                als Chips in der Werkzeugzeile. Die Zeilen legt instant-search.js aus der Vorlage an.
+            </f:comment>
+            <f:comment>Bei nur einem Feld leert das X die erweiterte Suche und schließt sie (data-close-label)</f:comment>
+            <div class="ctg-hd-extended" id="c{config.uid}-extended" data-max-rows="{settings.extendedSearch.maxRows}" data-remove-label="{f:translate(key:'search.extended.remove', extensionName:'dla_opac_ng')}" data-close-label="{f:translate(key:'search.extended.close', extensionName:'dla_opac_ng')}" hidden>
+                <div class="ctg-hd-extended-rows"></div>
+                <template class="ctg-hd-extended-row-template">
+                    <div class="ctg-hd-extended-row">
+                        <select aria-label="{f:translate(key:'search.extended.field', extensionName:'dla_opac_ng')}">
+                            <f:for each="{settings.extendedSearch.fields}" as="field">
+                                <option value="{field.id}"{f:if(condition: field.date, then: ' data-date="1"') -> f:format.raw()}><f:translate key="search.fieldselector.{field.id}" extensionName="dla_opac_ng"/></option>
+                            </f:for>
+                        </select>
+                        <input type="text"
+                               aria-label="{f:translate(key:'search.extended.term', extensionName:'dla_opac_ng')}"
+                               data-placeholder="{f:translate(key:'search.extended.term', extensionName:'dla_opac_ng')}"
+                               data-placeholder-date="{f:translate(key:'search.extended.datePlaceholder', extensionName:'dla_opac_ng')}"/>
+                        <button type="button" class="ctg-hd-extended-remove" title="{f:translate(key:'search.extended.remove', extensionName:'dla_opac_ng')}" aria-label="{f:translate(key:'search.extended.remove', extensionName:'dla_opac_ng')}">
+                            <span class="icon bel-ende01" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </template>
+                <div class="ctg-hd-extended-footer">
+                    <button type="button" class="ctg-hd-extended-add">
+                        <span class="icon bel-plus01" aria-hidden="true"></span><span class="ctg-hd-link-text"><f:translate key="search.extended.add" extensionName="dla_opac_ng"/></span>
+                    </button>
+                    <label class="ctg-hd-extended-nodate">
+                        <input type="checkbox"/> <f:translate key="search.extended.noDate" extensionName="dla_opac_ng"/>
+                    </label>
+                </div>
+            </div>
 
         </figure>
 

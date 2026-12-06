@@ -1,8 +1,8 @@
 {namespace s=Dla\Find\ViewHelpers}
 {namespace dla=Dla\DlaOpacNg\ViewHelpers}
 <f:comment>
-    Aktive Filter als Chips (siehe FilterChipsViewHelper): Facettenwerte, ausgeschlossene Werte (durchgestrichen)
-    und Suchfelder außer dem Suchschlitz. Redaktionelle Einstiege und Verknüpfungen von Detailseiten
+    Aktive Filter als Chips (siehe FilterChipsViewHelper): Facettenwerte, ausgeschlossene Werte (durchgestrichen),
+    die Suche nach einem Namen oder Werk (Facette Normdatum) und Suchfelder außer dem Suchschlitz. Redaktionelle Einstiege und Verknüpfungen von Detailseiten
     (tx_find_find[q][raw] usw.) heißen "Auswahl", die Abfrage steht in data-query. "alle Filter aufheben" erst ab
     zwei Chips.
 </f:comment>
@@ -34,6 +34,13 @@
                             <f:then>
                                 <f:variable name="chipValue" value="{chip.text}"/>
                             </f:then>
+                            <f:else if="{chip.facetId} == 'Normdatum'">
+                                <f:comment>Suche nach einem Namen oder Werk über die ID: Art (Präfix der ID) und Name</f:comment>
+                                <f:variable name="entityType" value="{chip.term -> f:format.crop(maxCharacters:2, append:'', respectWordBoundaries:0, respectHtml:0)}"/>
+                                <f:variable name="chipLabel" value="{f:translate(key:'search.entity.{entityType}', extensionName:'dla_opac_ng', default:chipLabel)}"/>
+                                <dla:normdataResolver id="{chip.term}" valueAs="entity"/>
+                                <f:variable name="chipValue" value="{f:if(condition:entity.display, then:'{entity.display -> f:format.htmlentitiesDecode()}', else:chip.term)}"/>
+                            </f:else>
                             <f:else if="{chip.facetId} == 'Zeit'">
                                 <dla:activeFacet text="{chip.term}" as="output"/>
                                 <f:variable name="chipValue" value="{output}"/>

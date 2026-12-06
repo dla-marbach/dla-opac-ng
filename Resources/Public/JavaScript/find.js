@@ -2,8 +2,8 @@
  * JavaScript for the TYPO3 find extension.
  *
  * Passes underlying query information using POST to enable result paging on detail pages
- * (onclick="return tx_find.detailViewWithPaging(this)" in the templates). Search form, facets and
- * autocomplete are handled by instant-search.js, decisiontree.js and autocomplete.js.
+ * (onclick="return tx_find.detailViewWithPaging(this)" in the templates). Search form and facets are
+ * handled by instant-search.js and decisiontree.js.
  *
  * 2013-2019 Sven-S. Porst <ssp-web@earthlingsoft.net>
  */

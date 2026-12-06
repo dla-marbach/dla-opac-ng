@@ -147,12 +147,20 @@ JavaScript funktioniert die Suche wie gewohnt mit Seitenaufrufen.
   leiten mit 301 auf die Trefferliste weiter, die Trefferliste ohne Parameter mit 302 auf die Startseite.
   Lokal enthält die Seite `Katalog` zwei HTML-Inhaltselemente in Spalte 1 als Ersatz für die DCEs, dazu englische
   Übersetzungen der Katalogseiten unter `/en/catalogue` (wie im Produktivsystem).
-- Vorfilter über dem Suchfeld entfallen (Einschränkungen über die Facetten); die erweiterte Suche ist ein Panel
-  unter dem Suchschlitz, ihre Felder (`settings.extendedSearch`) wirken als Filter.
-- Unter dem Suchschlitz schlägt die Zeile „Namen & Werke“ passende Normdaten als Chips vor (Autovervollständigung,
-  per Tastatur mit Pfeil runter erreichbar); die Liste von jquery.tokeninput.js ist abgeschaltet. Bei mehreren
-  Wörtern fragt das JavaScript parallel auch nur das letzte Wort ab und nimmt dessen Vorschläge, wenn der ganze
-  Text keine Namen und Werke liefert („rilke kaf“ → Kafka).
+- Der Kopf bleibt wie bisher (Merkliste und Feedback oben; unter dem Suchschlitz erweiterte Suche,
+  Bestandsübersicht, Hilfe & Auskunft), nur die Vorfilter über dem Suchfeld entfallen (Einschränkungen über die
+  Facetten). Die erweiterte Suche ist ein Panel unter dem Kopf, ihre Felder (`settings.extendedSearch`) wirken als
+  Filter.
+- Die Werkzeugzeile (Trefferzahl, Filter-Chips, Sortierung, Download) steht über den Treffern in der linken Spalte,
+  damit die Facetten wie auf der Startseite oben beginnen und beim Wechsel nicht springen. Sortierung und Download
+  sind Kästen wie „merken“ in der Trefferliste; die Sortierung öffnet ihre Optionen als Links (`details`, ohne
+  JavaScript bedienbar).
+- Der Suchschlitz ist ein einfaches Textfeld (ohne Autovervollständigung). Namen und Werke bietet „Tipp: Relevante
+  Namen & Werke“ über der Trefferliste an: zwei Spalten Namen (Personen und Körperschaften) und Werke, die häufigsten
+  im Trefferset (versteckte Facetten mit Präfix PE, KS, AK auf `searchEntity_id_mv`). Je Spalte zwei Karten (mobil
+  eine), „mehr zeigen“ blendet bis zu zehn ein. Der Titel führt zur Detailseite, „Nach dieser Person suchen“ usw.
+  setzt den Filter `Normdatum` (Filter-Chip) und leert den Suchschlitz. Alte Links mit `searchEntity_id_mv:ID` im
+  Suchtext leiten mit 301 auf diesen Filter weiter.
 - Statt Blättern hängt „Mehr laden“ die nächste Seite an die Trefferliste an (bis `maxResultWindow`). Zurück aus
   der Detailansicht oder nach Neuladen stellt das JavaScript die geladene Länge und die Scrollposition wieder her
   (History-State). Ohne JavaScript bleibt das Blättern.
