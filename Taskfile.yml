@@ -111,7 +111,7 @@ tasks:
       - task: link_ext
       - '{{.COMPOSER}} require "dla/dla_opac_ng:@dev" --no-interaction --no-progress'
       # Der Datenbank-Dump stammt aus TYPO3 v12: Tabellen an die installierte TYPO3-Version anpassen und
-      # Upgrade-Wizards ausführen (u.a. Plugins von list_type auf CType umstellen)
+      # Upgrade-Wizards von TYPO3 ausführen
       - '{{.PHP}} ../.devfiles/update-schema.php'
       - '{{.PHP}} vendor/bin/typo3 upgrade:run --no-interaction'
       - cp -f ../.devfiles/systematik.tsv systematik.tsv

@@ -357,26 +357,6 @@ PHP 8.4. TYPO3 14.3 setzt PHP 8.3 voraus, weil erst `fluidtypo3/vhs` 8 TYPO3 v14
 PHPUnit-Tests verwenden ohne weitere Angabe TYPO3 12, mit `TYPO3_VERSION=13` bzw. `TYPO3_VERSION=14` eine andere
 Version (siehe [Installation](#installation) und [PHPUnit](#phpunit)).
 
-### Plugins als Inhaltselemente (Upgrade-Wizard)
-
-TYPO3 v14 kennt das Inhaltselement "Plugin" (CType `list` mit `list_type`) nicht mehr. Die vier Plugins der Extension
-(`find_find`, `dlaopacng_dlastart`, `dlaopacng_dlacollection`, `dlaopacng_dlaclassification`) sind deshalb in allen
-TYPO3-Versionen eigene Inhaltselemente (CType = Plugin-Signatur). Vorhandene Inhaltselemente und die Berechtigungen der
-Backend-Benutzergruppen stellt ein Upgrade-Wizard um:
-
-```
-vendor/bin/typo3 upgrade:run dlaOpacNg_pluginListTypeToCType
-```
-
-* Unter TYPO3 v12 und v13 werden noch nicht umgestellte Inhaltselemente weiterhin ausgegeben; der Wizard kann also
-  nach dem Update der Extension in Ruhe ausgeführt werden. Im Backend lassen sich solche Elemente erst nach der
-  Umstellung wieder sinnvoll bearbeiten.
-* **Vor dem Upgrade auf TYPO3 v14 muss der Wizard gelaufen sein** (spätestens unter v14 vor der Datenbankanalyse, die
-  das Feld `list_type` entfernt).
-* Im HTML ändert sich dadurch nur die Klasse des umgebenden Elements von `frame-type-list` in
-  `frame-type-<Plugin-Signatur>`. Eigenes TypoScript, das `tt_content.list.20.find_find` verwendet, muss auf
-  `tt_content.find_find.20` umgestellt werden.
-
 ## Herkunft und Credits
 
 Das Such-Plugin (Code unter [Classes/Find](Classes/Find), [Tests/Find](Tests/Find),
