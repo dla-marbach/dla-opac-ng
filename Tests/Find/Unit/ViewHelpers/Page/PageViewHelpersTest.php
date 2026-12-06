@@ -2,6 +2,7 @@
 
 namespace Dla\Find\Tests\Unit\ViewHelpers\Page;
 
+use Dla\DlaOpacNg\PageTitle\CatalogPageTitleProvider;
 use Dla\Find\Tests\Unit\ViewHelpers\ViewHelperTestTrait;
 use Dla\Find\ViewHelpers\Page\LinkCSSViewHelper;
 use Dla\Find\ViewHelpers\Page\ScriptViewHelper;
@@ -78,23 +79,19 @@ class PageViewHelpersTest extends UnitTestCase
     }
 
     #[Test]
-    public function titleDoesNothingWithoutTypoScriptFrontendController(): void
+    public function titleIsPassedToPageTitleProvider(): void
     {
         unset($GLOBALS['TSFE']);
 
-        self::assertNull($this->render(new TitleViewHelper(), ['title' => 'Treffer – Find']));
+        self::assertNull($this->render(new TitleViewHelper(), [], "\n  PE00001005\n  – Find\n"));
+        self::assertSame('PE00001005 – Find', GeneralUtility::makeInstance(CatalogPageTitleProvider::class)->getTitle());
     }
 
     #[Test]
-    public function titleReplacesPageTitleInRenderedContent(): void
+    public function emptyTitleKeepsPageTitle(): void
     {
-        $GLOBALS['TSFE'] = new \stdClass();
-        $GLOBALS['TSFE']->content = '<html><head><title>Katalog: Find</title></head></html>';
-        $GLOBALS['TSFE']->page = ['title' => 'Find'];
+        $this->render(new TitleViewHelper(), ['title' => '  ']);
 
-        $this->render(new TitleViewHelper(), [], 'PE00001005 – Find');
-
-        self::assertSame('<html><head><title>Katalog: PE00001005 – Find</title></head></html>', $GLOBALS['TSFE']->content);
-        unset($GLOBALS['TSFE']);
+        self::assertSame('', GeneralUtility::makeInstance(CatalogPageTitleProvider::class)->getTitle());
     }
 }

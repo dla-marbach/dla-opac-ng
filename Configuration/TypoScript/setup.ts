@@ -1389,6 +1389,17 @@ config {
 
 page.config.contentObjectExceptionHandler = 0
 
+# Seitentitel der Trefferliste und der Detailansicht (Suchbegriff und Filter bzw. Titel des Datensatzes statt des
+# Titels der Seite), gesetzt von dla:pageTitle; vor dem Titel des Seitendatensatzes und dem SEO-Titel
+config.pageTitleProviders.dlaOpacNg {
+    provider = Dla\DlaOpacNg\PageTitle\CatalogPageTitleProvider
+    before = record, seo
+}
+
+# Name der Website im Seitentitel (wie ihn TYPO3 ergänzt), für die Instant Search (data-instant-site-title)
+lib.dlaWebsiteTitle = TEXT
+lib.dlaWebsiteTitle.data = siteLanguage:websiteTitle // site:websiteTitle
+
 # Instant Search: Fragmente der Trefferliste als eigene Seitentypen der Seite mit dem Such-Plugin
 # (z.B. /find?type=2026120401&tx_find_find[q][default]=Kafka). Gerendert werden dieselben Partials wie in der
 # Trefferliste, jeweils in <template data-instant-region="…">-Blöcken, die das JavaScript austauscht.

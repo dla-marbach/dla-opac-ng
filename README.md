@@ -172,6 +172,11 @@ JavaScript funktioniert die Suche wie gewohnt mit Seitenaufrufen.
 - Auf schmalen Bildschirmen (bis 640 px) öffnet „Filter“ in der Werkzeugzeile die Facetten als Seitenleiste von
   rechts (schließen mit ×, Escape, Klick daneben oder „N Treffer anzeigen“). Im Startzustand stehen die Facetten
   weiter unter den redaktionellen Inhalten.
+- Seitentitel: Suchbegriff und Filter (Texte der Filter-Chips) bzw. Titel des Datensatzes statt des Titels der Seite,
+  z.B. „Katalog: kafka · Medientyp: Gedrucktes - DLA Marbach“ (Übersetzung `search.pageTitle`), gekürzt nach 100 bzw. 80 Zeichen; den Namen der Website
+  ergänzt TYPO3 wie auf allen Seiten. Ohne Trefferzahl, damit Lesezeichen und Verlauf ruhig bleiben. Gesetzt über
+  einen PageTitleProvider (`config.pageTitleProviders.dlaOpacNg`, [PageTitleViewHelper](Classes/ViewHelpers/PageTitleViewHelper.php));
+  die Instant Search übernimmt den Titel aus dem Fragment der Trefferliste.
 - Zahlen formatiert das JavaScript in der Sprache der Seite (`data-instant-locale` aus dem XLIFF-Schlüssel
   `search.locale`), weil das Site-Package auch auf englischen Seiten `<html lang="de">` ausgibt.
 

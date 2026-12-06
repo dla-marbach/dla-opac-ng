@@ -5,11 +5,16 @@
     die Suche nach einem Namen oder Werk (Facette Normdatum) und Suchfelder außer dem Suchschlitz. Redaktionelle Einstiege und Verknüpfungen von Detailseiten
     (tx_find_find[q][raw] usw.) heißen "Auswahl", die Abfrage steht in data-query. "alle Filter aufheben" erst ab
     zwei Chips.
+
+    Mit asText="1" nur die Namen der Chips als Text, getrennt durch " · ", ausgeschlossene Werte mit "nicht" (Seitentitel,
+    siehe Search/Title.html).
 </f:comment>
 <dla:filterChips facets="{settings.facets}" activeFacets="{config.activeFacets}" mainField="{settings.queryFields.0.id}" section="{settings.jumpToID}" as="chips" resetAs="resetUri">
     <f:if condition="{chips}">
+        <f:if condition="!{asText}">
         <ul class="ctg-filter-chips" aria-label="{f:translate(key:'search.filters', extensionName:'dla_opac_ng')}">
-            <f:for each="{chips}" as="chip">
+        </f:if>
+            <f:for each="{chips}" as="chip" iteration="chipIteration">
                 <f:if condition="{chip.type} == 'query'">
                     <f:then>
                         <f:variable name="fieldLabel" value="{f:translate(key:'search.fieldselector.{chip.field}', extensionName:'dla_opac_ng')}"/>
@@ -56,6 +61,15 @@
                     </f:else>
                 </f:if>
                 <f:variable name="chipName" value="{f:if(condition:chipValue, then:'{chipLabel}: {chipValue}', else:chipLabel)}"/>
+                <f:if condition="{asText}">
+                    <f:then>
+                        <f:if condition="{chipIteration.isFirst}"><f:else> · </f:else></f:if>
+                        <f:if condition="{chip.excluded} && {chipValue}">
+                            <f:then>{chipLabel}: <f:translate key="search.filters.excluded" extensionName="dla_opac_ng" arguments="{0:chipValue}"/></f:then>
+                            <f:else>{chipName}</f:else>
+                        </f:if>
+                    </f:then>
+                    <f:else>
                 <li class="ctg-chip{f:if(condition:chip.excluded, then:' ctg-chip-excluded')}" data-field="{chip.field}" data-query="{f:if(condition:chip.field, then:chip.term)}">
                     <a href="{chip.uri}" rel="nofollow" title="{f:translate(key:'remove filter %s', extensionName:'dla_opac_ng', arguments:{0:chipName})}">
                         <span class="ctg-chip-label">{chipLabel}<f:if condition="{chipValue}">:</f:if></span>
@@ -63,12 +77,16 @@
                         <span class="icon bel-ende01" aria-hidden="true"></span>
                     </a>
                 </li>
+                    </f:else>
+                </f:if>
             </f:for>
-            <f:if condition="{f:count(subject: chips)} > 1">
+            <f:if condition="!{asText} && {f:count(subject: chips)} > 1">
                 <li class="ctg-chip-reset">
                     <a href="{resetUri}" rel="nofollow"><f:translate key="search.filters.reset" extensionName="dla_opac_ng"/></a>
                 </li>
             </f:if>
+        <f:if condition="!{asText}">
         </ul>
+        </f:if>
     </f:if>
 </dla:filterChips>

@@ -52,6 +52,19 @@ class EntityServiceTest extends UnitTestCase
     }
 
     #[Test]
+    public function getEntityAsksSolrOnlyOncePerId(): void
+    {
+        // z.B. Filter-Chip und Seitentitel derselben Seite
+        $connection = $this->createMock(SolrConnection::class);
+        $connection->expects(self::once())->method('request')
+            ->willReturn(['response' => ['docs' => [['id' => 'PE1', 'display' => 'Name']]]]);
+        $service = new EntityService($connection);
+
+        self::assertSame('Name', $service->getEntity('PE1')['display']);
+        self::assertSame('Name', $service->getEntity('PE1')['display']);
+    }
+
+    #[Test]
     public function getEntityCardsResolvesAllIdsWithOneRequest(): void
     {
         $connection = $this->createMock(SolrConnection::class);

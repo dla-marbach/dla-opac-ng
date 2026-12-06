@@ -69,6 +69,9 @@
     var pendingOptions = null;
     // Trefferzahl der angezeigten Liste
     var shownNumfound = null;
+    // Seitentitel: Teil vor und nach dem Titel der Seite (Name der Website, siehe initTitle) und Titel der Liste
+    var titleFrame = null;
+    var shownTitle = '';
     var typingTimer = null;
     // Während einer Eingabe nur einen History-Eintrag anlegen, danach ersetzen (je Eingabefeld)
     var typingPushed = false;
@@ -350,6 +353,10 @@
         if (area.classList.contains('instant-start')) {
             setStartState(false);
         }
+        // Seitentitel mit Suchbegriff und Filtern (Search/Title.html), nach dem History-Eintrag: gilt für diesen
+        var titleTemplate = doc.querySelector('template[data-instant-region="title"]');
+        shownTitle = titleTemplate ? $.trim(titleTemplate.getAttribute('data-title') || '') : '';
+        setTitle(shownTitle);
         // Fehlermeldung der Suche (Form/QueryError.html in Page/Standard.html) ersetzen oder leeren
         var errorTarget = document.querySelector('[data-instant-target="error"]');
         if (errorTarget) {
@@ -809,7 +816,6 @@
             languages = {};
         }
         chrome = {
-            title: document.title,
             startTitle: area.getAttribute('data-instant-start-title') || '',
             listTitle: area.getAttribute('data-instant-list-title') || '',
             links: []
@@ -845,17 +851,40 @@
         }
     }
 
+    /**
+     * Seitentitel vorbereiten: TYPO3 setzt den Titel der Seite (current) vor oder hinter den Namen der Website
+     * (data-instant-site-title, mit Trenner, je nach Konfiguration). Der Name der Website entscheidet, auf welcher
+     * Seite der austauschbare Teil steht, auch wenn er darin vorkommt (z.B. Suche nach "Marbach").
+     */
+    function initTitle(current) {
+        var title = document.title;
+        var site = area.getAttribute('data-instant-site-title') || '';
+        var fits = site && current && current.length + site.length <= title.length;
+        var at = -1;
+        if (current && title === current) {
+            at = 0;
+        } else if (fits && title.indexOf(current) === 0 && title.slice(-site.length) === site) {
+            at = 0;
+        } else if (fits && title.indexOf(site) === 0 && title.slice(-current.length) === current) {
+            at = title.length - current.length;
+        } else if (current) {
+            at = title.lastIndexOf(current);
+        }
+        titleFrame = at > -1 ? {before: title.substring(0, at), after: title.substring(at + current.length)} : null;
+    }
+
+    /** Titel der Seite im Dokumenttitel ersetzen (z.B. Suchbegriff und Filter statt "Find") */
+    function setTitle(title) {
+        if (titleFrame && title) {
+            document.title = titleFrame.before + title + titleFrame.after;
+        }
+    }
+
     function updateChrome(start) {
         if (!chrome) {
             return;
         }
-        // Seitentitel der Startseite im Dokumenttitel ersetzen (letztes Vorkommen, der Name der Website kann ihn
-        // ebenfalls enthalten)
-        var at = chrome.title.lastIndexOf(chrome.startTitle);
-        if (chrome.startTitle && chrome.listTitle && at > -1) {
-            document.title = start ? chrome.title
-                : chrome.title.substring(0, at) + chrome.listTitle + chrome.title.substring(at + chrome.startTitle.length);
-        }
+        setTitle(start ? chrome.startTitle : shownTitle || chrome.listTitle);
         chrome.links.forEach(function (item) {
             item.link.setAttribute('href', start ? item.href : item.list + window.location.search);
         });
@@ -1449,6 +1478,7 @@
         initDrawer();
         if (startDocument) {
             moveStartContent();
+            initTitle(area.getAttribute('data-instant-start-title') || '');
             initChrome();
             shownKey = urlKey(startUrl);
             setStartState(true);
@@ -1458,6 +1488,8 @@
         }
         shownKey = urlKey(url);
         shownUrl = url;
+        shownTitle = $.trim(area.getAttribute('data-instant-title') || '');
+        initTitle(shownTitle);
         shownNumfound = $('.dataservice-search-download').attr('data-numfound') || null;
         updateMore();
         labelRawChips();

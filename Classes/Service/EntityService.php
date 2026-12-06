@@ -6,6 +6,9 @@ class EntityService
 {
     private const MAX_ENTITIES_PER_REQUEST = 200;
 
+    /** Bereits gelesene Namen und Werke (getEntity) je ID, z.B. Filter-Chip und Seitentitel derselben Seite */
+    private array $entities = [];
+
     public function __construct(
         private readonly SolrConnection $solrConnection = new SolrConnection()
     ) {
@@ -69,6 +72,10 @@ class EntityService
 
     public function getEntity($id): array
     {
+        if (isset($this->entities[$id])) {
+            return $this->entities[$id];
+        }
+
         // Array of entity facts
         $entity = [];
 
@@ -79,7 +86,7 @@ class EntityService
             $entity = $this->card((array)$json['response']['docs'][0]);
         }
 
-        return $entity;
+        return $this->entities[$id] = $entity;
     }
 
     /**
