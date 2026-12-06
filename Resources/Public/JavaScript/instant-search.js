@@ -29,7 +29,8 @@
  *   nachgeladenen Facetten (Fragment, keine Facettenlinks im HTML für Suchmaschinen). Beim Suchen wechselt die
  *   Seite ohne Neuladen auf die Trefferliste (data-instant-list-url, per History API), ohne Suche und Filter wieder
  *   zurück. Titel, Brotkrümelnavigation und Sprachumschalter folgen dem Zustand. Auf der Trefferliste selbst führt
- *   das Aufheben aller Filter auf die Startseite (data-instant-start-url).
+ *   das Aufheben aller Filter auf die Startseite (data-instant-start-url). Ausdrückliches Absenden ohne Suchbegriff
+ *   und Filter (Lupe, Enter) zeigt dagegen die Trefferliste aller Datensätze (z.B. für den Download).
  *
  * Proof of Work: Ohne gültiges Cookie antwortet ProofOfWorkMiddleware auf Fragmente mit 403 und der Aufgabe als
  * JSON. Sie wird im Hintergrund gelöst, danach wird die Anfrage wiederholt.
@@ -595,7 +596,8 @@
      */
     function load(url, options) {
         var mode = options.history || 'push';
-        if (isStartState(url)) {
+        // options.all: Trefferliste auch ohne Suchbegriff und Filter (Absenden des Suchformulars)
+        if (!options.all && isStartState(url)) {
             if (startDocument) {
                 showStart(mode, options);
                 return;
@@ -1052,8 +1054,9 @@
      * @param {string} historyMode push|replace
      * @param {boolean} single bei genau einem Treffer die Detailansicht öffnen (nicht beim Tippen)
      * @param {boolean} typing Suche während der Eingabe
+     * @param {boolean} all Trefferliste auch ohne Suchbegriff und Filter (statt Startzustand)
      */
-    function searchWith(url, historyMode, single, typing) {
+    function searchWith(url, historyMode, single, typing, all) {
         window.clearTimeout(typingTimer);
         if (path(url) !== listPath) {
             window.location.assign(url.href);
@@ -1071,11 +1074,11 @@
             return;
         }
         // dieselbe Suche mit veralteten Facetten: neu laden, ohne weiteren History-Eintrag
-        load(url, {history: same ? 'replace' : historyMode, single: single, typing: !!typing});
+        load(url, {history: same ? 'replace' : historyMode, single: single, typing: !!typing, all: !!all});
     }
 
-    function search(historyMode, single, typing) {
-        searchWith(targetUrl(), historyMode, single, typing);
+    function search(historyMode, single, typing, all) {
+        searchWith(targetUrl(), historyMode, single, typing, all);
     }
 
     function searchWhileTyping() {
@@ -1407,12 +1410,12 @@
             }
         });
 
-        // Suchformular
+        // Suchformular: Absenden ohne Suchbegriff zeigt alle Datensätze (Leeren des Suchfelds den Startzustand)
         $(document).on('submit', '.searchForm', function (event) {
             event.preventDefault();
             window.clearTimeout(extendedTimer);
             typingPushed = false;
-            search('push', true);
+            search('push', true, false, true);
         });
 
         $(document).on('input', TEXT_INPUT, function () {
@@ -1438,7 +1441,8 @@
                 return;
             }
             typingPushed = false;
-            load(url, {history: 'none', restore: event.state});
+            // Startzustand steht als Startseite im Verlauf, die Trefferliste ohne Suchbegriff nur nach dem Absenden
+            load(url, {history: 'none', restore: event.state, all: path(url) === listPath});
         });
 
         // Scrollposition für Zurück (z.B. von einer Detailseite) und Neuladen merken
