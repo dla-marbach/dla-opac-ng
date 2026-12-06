@@ -31,6 +31,8 @@ page.includeJSFooter.dla_opac_ng = EXT:dla_opac_ng/Resources/Public/JavaScript/d
 page.includeJSFooter.decisiontree = EXT:dla_opac_ng/Resources/Public/JavaScript/decisiontree.js
 # Instant Search: Trefferliste und Facetten ohne Neuladen der Seite austauschen (nur auf der Trefferliste aktiv)
 page.includeJSFooter.instant_search = EXT:dla_opac_ng/Resources/Public/JavaScript/instant-search.js
+# Wortergänzung im Suchschlitz (Ghost Text, Versuch)
+page.includeJSFooter.search_completion = EXT:dla_opac_ng/Resources/Public/JavaScript/search-completion.js
 
 # Generell wird die gesamte Konfiguration in "plugin.tx_find" gebündelt
 plugin.tx_find {

@@ -288,6 +288,28 @@ li.ctg-search-term a:hover {
     padding: 0;
 }
 
+/* Wortergänzung (search-completion.js): liegt über dem Textfeld, die Eingabe selbst unsichtbar wiederholt */
+.ctg-search-autocomplete {
+    position: relative;
+}
+
+.ctg-ghost {
+    position: absolute;
+    box-sizing: border-box;
+    overflow: hidden;
+    white-space: pre;
+    text-align: left;
+    pointer-events: none;
+}
+
+.ctg-ghost-typed {
+    color: transparent;
+}
+
+.ctg-ghost-rest {
+    color: #767676;
+}
+
 .ctg-search-autocomplete-button {
     display: table-cell;
     vertical-align: bottom;
@@ -1468,8 +1490,11 @@ figure.ctg-header .ctg-search-autocomplete { height: auto; }
     line-height: 1.3;
     text-decoration: none;
 }
+/* nur der Text unterstrichen, nicht die Lupe (im Flex-Container gilt die Unterstreichung des Links für alle Kinder) */
 .ctg-featured-filter:hover,
-.ctg-featured-filter:focus-visible { color: #b61f24; text-decoration: underline; }
+.ctg-featured-filter:focus-visible { color: #b61f24; text-decoration: none; }
+.ctg-featured-filter:hover .ctg-featured-filter-text,
+.ctg-featured-filter:focus-visible .ctg-featured-filter-text { text-decoration: underline; }
 /* ohne die feste Icon-Breite der Website; das Zeichen hat seitlich Leerraum: Lupe bündig mit dem Titel, wenig
    Abstand zum Text */
 .ctg-featured-filter .icon { width: auto; margin: 0 0 0 -.34em; font-size: 1.2rem !important; }

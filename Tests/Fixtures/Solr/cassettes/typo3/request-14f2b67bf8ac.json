@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "fa",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "text": {
+                    "fa": {
+                        "numFound": 5,
+                        "suggestions": [
+                            {
+                                "term": "familie",
+                                "weight": 2640969877097543,
+                                "payload": ""
+                            },
+                            {
+                                "term": "faust",
+                                "weight": 1718616761093561,
+                                "payload": ""
+                            },
+                            {
+                                "term": "fassung",
+                                "weight": 1676730875207612,
+                                "payload": ""
+                            },
+                            {
+                                "term": "fall",
+                                "weight": 1071328689515860,
+                                "payload": ""
+                            },
+                            {
+                                "term": "familienblatt",
+                                "weight": 897523853752001,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

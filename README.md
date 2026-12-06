@@ -124,7 +124,7 @@ JavaScript funktioniert die Suche wie gewohnt mit Seitenaufrufen.
 - Solr: Trefferlisten verwenden den Request-Handler `/instant` (Relevanzranking, Wortanfänge, Synonyme und
   ausgeschlossene vertrauliche Datensätze sind dort fest eingestellt, siehe `config/solr/solrconfig.xml` in
   dla-opac-transform). TYPO3 übergibt den Text im Suchfeld unverändert als `q` (keine Feldsyntax, kein Maskieren);
-  ausgewählte Namen und Werke aus der Autovervollständigung (`searchEntity_id_mv:<ID>`) und die übrigen Suchfelder
+  ausgewählte Namen und Werke (Filter `Normdatum`, `searchEntity_id_mv`) und die übrigen Suchfelder
   aus `queryFields` (z.B. Verknüpfungen der Detailansicht) kommen als `fq`, siehe
   `SolrServiceProvider::createQueryForArguments()`.
 - [Resources/Public/JavaScript/instant-search.js](Resources/Public/JavaScript/instant-search.js) lädt zwei
@@ -155,7 +155,12 @@ JavaScript funktioniert die Suche wie gewohnt mit Seitenaufrufen.
   damit die Facetten wie auf der Startseite oben beginnen und beim Wechsel nicht springen. Sortierung und Download
   sind Kästen wie „merken“ in der Trefferliste; die Sortierung öffnet ihre Optionen als Links (`details`, ohne
   JavaScript bedienbar).
-- Der Suchschlitz ist ein einfaches Textfeld (ohne Autovervollständigung). Namen und Werke bietet „Tipp: Relevante
+- Wortergänzung im Suchschlitz (Ghost Text, Versuch): Ein grauer Text ergänzt das letzte Wort, Tab oder Pfeil
+  rechts übernimmt ihn, Escape blendet ihn aus
+  ([search-completion.js](Resources/Public/JavaScript/search-completion.js)). Die Vorschläge kommen aus dem
+  Solr-Wörterbuch `text` (häufige Wörter und Wortfolgen aus `display`) über `/?tx_dlaopacng_completion=<Text>`
+  ([Classes/Ajax/Completion.php](Classes/Ajax/Completion.php)).
+- Der Suchschlitz bietet keine Vorschlagsliste. Namen und Werke bietet „Tipp: Relevante
   Namen & Werke“ über der Trefferliste an: zwei Spalten Namen (Personen und Körperschaften) und Werke, die häufigsten
   im Trefferset (versteckte Facetten mit Präfix PE, KS, AK auf `searchEntity_id_mv`). Je Spalte zwei Karten (mobil
   eine), „mehr zeigen“ blendet bis zu zehn ein. Der Titel führt zur Detailseite, „Nach dieser Person suchen“ usw.

@@ -25,6 +25,15 @@ return [
                 'typo3/cms-frontend/prepare-tsfe-rendering',
             ],
         ],
+        'Dla/dla_opac_ng/ajax/completion' => [
+            'target' => \Dla\DlaOpacNg\Ajax\Completion::class,
+            'after' => [
+                'typo3/cms-frontend/page-argument-validator',
+            ],
+            'before' => [
+                'typo3/cms-frontend/prepare-tsfe-rendering',
+            ],
+        ],
         'Dla/dla_opac_ng/ajax/getentities' => [
             'target' => \Dla\DlaOpacNg\Ajax\GetEntities::class,
             'after' => [
