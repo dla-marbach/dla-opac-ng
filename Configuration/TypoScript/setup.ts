@@ -127,6 +127,14 @@ plugin.tx_find {
         # Der Index "0" beschreibt den Standardsuchschlitz, weitere Indizes zusätzliche Suchfelder, die als
         # Filter (fq) wirken (z.B. Verknüpfungen der Detailansicht).
         # Zur Erläuterung der Parameter siehe die typo3-find-Dokumentation auf GitHub.
+        #
+        # Verknüpfungen der Normdaten-Detailseiten (detail_…): Wo sich eine Verknüpfung genau mit Facetten abbilden
+        # lässt, verlinken die Detailseiten die Trefferliste mit diesen Facetten (dla:searchLink, Filter-Chips wie
+        # "Von: Schiller, Friedrich von (1759-1805)" und "Medientyp: Gedrucktes"). Ältere Links mit dem Suchfeld
+        # leitet SearchController::redirectFacetQueryFields() auf die Facetten um, die "facets" angibt
+        # (Facetten-ID = Wert oder Liste von Werten, Platzhalter %1$s wie in "query"). Die übrigen Suchfelder
+        # bleiben Abfragen; die Bezeichnung ihres Filter-Chips steht in den Sprachdateien unter
+        # search.fieldselector.<id>, der Wert ist der Name des Normdatums.
         queryFields {
             0 {
                 # definiert das Solr-Feld für die Standardsuche
@@ -190,18 +198,30 @@ plugin.tx_find {
                 # query = personBy_id_mv:("%1$s") AND NOT category:("Werktitel" OR "Ton- und Bildträger") AND NOT personBy_role_mv:("Widmungsempfänger" OR "Adressat" OR "Gefeierter") AND
                 query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Gedrucktes"))
                 noescape = 1
+                facets {
+                    filterAuthorityRelation_mv = %1$s
+                    Medientypen = Gedrucktes
+                }
             }
             112 {
                 id = detail_von_handschriften
                 # query = personBy_id_mv:("%1$s") AND source:("HS")
                 query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Handschriften"))
                 noescape = 1
+                facets {
+                    filterAuthorityRelation_mv = %1$s
+                    Medientypen = Handschriften
+                }
             }
             113 {
                 id = detail_von_bundo
                 # query = personBy_id_mv:("%1$s") AND source:("BI")
                 query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Bilder und Objekte"))
                 noescape = 1
+                facets {
+                    filterAuthorityRelation_mv = %1$s
+                    Medientypen = Bilder und Objekte
+                }
             }
             114 {
                 id = detail_von_aundv
@@ -209,17 +229,32 @@ plugin.tx_find {
                 query = (filterAuthorityRelation_mv:("%1$s") AND (filterType_mv:("Audio") OR filterType_mv:("Video")))
 
                 noescape = 1
+                facets {
+                    filterAuthorityRelation_mv = %1$s
+                    MedientypenHidden {
+                        10 = Audio
+                        20 = Video
+                    }
+                }
             }
             1141 {
                 id = detail_daten
                 query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Daten"))
                 noescape = 1
+                facets {
+                    filterAuthorityRelation_mv = %1$s
+                    Medientypen = Daten
+                }
             }
             115 {
                 id = detail_an_gedrucktes
                 # query = personBy_id_mv:("%1$s") AND NOT category:("Werktitel" OR "Ton- und Bildträger") AND personBy_role_mv:("Widmungsempfänger" OR "Adressat" OR "Gefeierter")
                 query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Gedrucktes"))
                 noescape = 1
+                facets {
+                    filterAuthorityRelation_mv = %1$s
+                    Medientypen = Gedrucktes
+                }
             }
             116 {
                 id = detail_an_handschriften
@@ -233,32 +268,64 @@ plugin.tx_find {
                 # query = personTo_id_mv:("%1$s") AND source:("BI")
                 query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Bilder und Objekte"))
                 noescape = 1
+                facets {
+                    filterAuthorityRelation_mv = %1$s
+                    Medientypen = Bilder und Objekte
+                }
             }
             118 {
                 id = detail_an_aundv
                 # query = personBy_id_mv:("%1$s") AND category:("Ton- und Bildträger") AND personBy_role_mv:("Widmungsempfänger" OR "Adressat" OR "Gefeierter")
                 query = (filterAuthorityRelation_mv:("%1$s") AND (filterType_mv:("Audio") OR filterType_mv:("Video")))
                 noescape = 1 
+                facets {
+                    filterAuthorityRelation_mv = %1$s
+                    MedientypenHidden {
+                        10 = Audio
+                        20 = Video
+                    }
+                }
             }
             119 {
                 id = detail_ueber_gedrucktes
                 query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Gedrucktes") AND source:("AK"))
                 noescape = 1
+                facets {
+                    filterAuthorityRelation_mv = %1$s
+                    Medientypen = Gedrucktes
+                    Datenbestand = Bibliotheksmaterialien
+                }
             }
             120 {
                 id = detail_ueber_handschriften
                 query = (filterAuthorityRelation_mv:("%1$s") AND source:("HS"))
                 noescape = 1
+                facets {
+                    filterAuthorityRelation_mv = %1$s
+                    Medientypen = Handschriften
+                    Datenbestand = Handschriften Einzelnachweise
+                }
             }
             121 {
                 id = detail_ueber_bundo
                 query = (filterAuthorityRelation_mv:("%1$s") AND source:("BI"))
                 noescape = 1
+                facets {
+                    filterAuthorityRelation_mv = %1$s
+                    Medientypen = Bilder und Objekte
+                }
             }
             122 {
                 id = detail_ueber_aundv
                 query = (filterAuthorityRelation_mv:("%1$s") AND (filterType_mv:("Audio") OR filterType_mv:("Video")))
                 noescape = 1
+                facets {
+                    filterAuthorityRelation_mv = %1$s
+                    MedientypenHidden {
+                        10 = Audio
+                        20 = Video
+                    }
+                }
             }
             123 {
                 id = detail_ueber_bestaende
@@ -275,11 +342,19 @@ plugin.tx_find {
                 # query = personAt_id_mv:("%1$s") AND source:("BI")
                 query = (filterAuthorityRelation_mv:("%1$s") AND filterType_mv:("Bilder und Objekte"))
                 noescape = 1
+                facets {
+                    filterAuthorityRelation_mv = %1$s
+                    Medientypen = Bilder und Objekte
+                }
             }
             126 {
                 id = detail_unter_exemplare
                 query = filterAuthorityRelation_mv:("%1$s") AND source:("AK")
                 noescape = 1
+                facets {
+                    filterAuthorityRelation_mv = %1$s
+                    Datenbestand = Bibliotheksmaterialien
+                }
             }
 
             127 {
@@ -332,6 +407,10 @@ plugin.tx_find {
                 id = detail_werke_in_handschriften
                 query = work_id_mv:("%1$s") AND source:("HS")
                 noescape = 1
+                facets {
+                    Normdatum = %1$s
+                    Medientypen = Handschriften
+                }
             }
             142 {
                 id = detail_werke_in_aundv
@@ -365,11 +444,19 @@ plugin.tx_find {
                 id = detail_werke_ueber_handschriften
                 query = work_id_mv:("%1$s") AND source:("HS")
                 noescape = 1
+                facets {
+                    Normdatum = %1$s
+                    Medientypen = Handschriften
+                }
             }
             149 {
                 id = detail_werke_ueber_bundo
                 query = work_id_mv:("%1$s") AND source:("BI")
                 noescape = 1
+                facets {
+                    Normdatum = %1$s
+                    Medientypen = Bilder und Objekte
+                }
             }
             150 {
                 id = detail_werke_ueber_aundv
@@ -444,6 +531,11 @@ plugin.tx_find {
                 id = detail_ks_an_handschriften
                 query = (corporationTo_id_mv:("%1$s") AND source:("HS")) OR (filterAuthorityRelation_mv:("%2$s") AND source:("AK"))
                 noescape = 1
+                # Altlinks: zweiter Wert ist Name␝An
+                facets {
+                    filterAuthorityRelation_mv = %2$s
+                    Medientypen = Handschriften
+                }
             }
             166 {
                 id = detail_ks_an_bundo
@@ -494,6 +586,10 @@ plugin.tx_find {
                 id = detail_ks_unter_exemplare
                 query = filterAuthorityRelation_mv:("%1$s") AND source:("AK")
                 noescape = 1
+                facets {
+                    filterAuthorityRelation_mv = %1$s
+                    Datenbestand = Bibliotheksmaterialien
+                }
             }
 
             176 {

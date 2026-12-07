@@ -29,6 +29,7 @@ namespace Dla\Find\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use Dla\DlaOpacNg\Utility\FacetSelectionUtility;
 use Dla\DlaOpacNg\Utility\PageRecordUtility;
 use Dla\DlaOpacNg\ViewHelpers\FeaturedNormdataViewHelper;
 use Psr\Http\Message\ResponseInterface;
@@ -116,7 +117,7 @@ class SearchController extends ActionController
      */
     public function indexAction(): ResponseInterface
     {
-        $startPageRedirect = $this->redirectToStartPage() ?? $this->redirectEntityTokens();
+        $startPageRedirect = $this->redirectToStartPage() ?? $this->redirectEntityTokens() ?? $this->redirectFacetQueryFields();
         if (null !== $startPageRedirect) {
             return $startPageRedirect;
         }
@@ -221,6 +222,51 @@ class SearchController extends ActionController
         }
         foreach ($entityIDs as $entityID) {
             $query['tx_find_find']['facet'][FeaturedNormdataViewHelper::FILTER_FACET][$entityID] = 1;
+        }
+        $uri = $this->request->getUri()
+            ->withQuery(http_build_query($query, '', '&', PHP_QUERY_RFC3986))
+            ->withFragment('');
+
+        return new RedirectResponse((string)$uri, 301);
+    }
+
+    /**
+     * Suchfelder, die als Auswahl von Facettenwerten definiert sind (queryFields.<n>.facets, frühere Verknüpfungen
+     * der Normdaten-Detailseiten wie tx_find_find[q][detail_von_gedrucktes], z.B. in Lesezeichen): dauerhafte
+     * Weiterleitung auf dieselbe Suche mit den Facetten (Filter-Chips), siehe FacetSelectionUtility::fromQueryField().
+     */
+    protected function redirectFacetQueryFields(): ?ResponseInterface
+    {
+        $queryFields = [];
+        foreach ((array)($this->settings['queryFields'] ?? []) as $queryField) {
+            if (is_array($queryField) && isset($queryField['id'])) {
+                $queryFields[(string)$queryField['id']] = $queryField;
+            }
+        }
+
+        $query = $this->request->getQueryParams();
+        $redirect = false;
+        foreach (($this->requestArguments['q'] ?? []) as $field => $value) {
+            $selection = isset($queryFields[(string)$field])
+                ? FacetSelectionUtility::fromQueryField($queryFields[(string)$field], $value)
+                : null;
+            if (null === $selection) {
+                continue;
+            }
+            unset($query['tx_find_find']['q'][$field]);
+            $query['tx_find_find'] = array_replace_recursive(
+                (array)($query['tx_find_find'] ?? []),
+                FacetSelectionUtility::linkArguments($selection)
+            );
+            $redirect = true;
+        }
+        if (!$redirect) {
+            return null;
+        }
+
+        unset($query['cHash']);
+        if ([] === ($query['tx_find_find']['q'] ?? null)) {
+            unset($query['tx_find_find']['q']);
         }
         $uri = $this->request->getUri()
             ->withQuery(http_build_query($query, '', '&', PHP_QUERY_RFC3986))

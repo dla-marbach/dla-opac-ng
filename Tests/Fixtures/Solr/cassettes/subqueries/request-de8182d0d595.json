@@ -1,0 +1,32 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/select",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "*:*",
+            "start": "0",
+            "rows": "0",
+            "fl": "*,score",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "filterAuthorityRelation_mv:(\"Goethe, Johann Wolfgang von (1749-1832)␝Von\")",
+                "filterType_mv:(\"Audio\" OR \"Video\")"
+            ]
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 2452,
+                "start": 0,
+                "maxScore": 1,
+                "numFoundExact": true,
+                "docs": []
+            }
+        }
+    }
+}

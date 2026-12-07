@@ -2,9 +2,10 @@
 {namespace dla=Dla\DlaOpacNg\ViewHelpers}
 <f:comment>
     Aktive Filter als Chips (siehe FilterChipsViewHelper): Facettenwerte, ausgeschlossene Werte (durchgestrichen),
-    die Suche nach einem Namen oder Werk (Facette Normdatum) und Suchfelder außer dem Suchschlitz. Redaktionelle Einstiege und Verknüpfungen von Detailseiten
-    (tx_find_find[q][raw] usw.) heißen "Auswahl", die Abfrage steht in data-query. "alle Filter aufheben" erst ab
-    zwei Chips.
+    die Suche nach einem Namen oder Werk (Facette Normdatum) und Suchfelder außer dem Suchschlitz. Suchfelder mit
+    Übersetzung search.fieldselector.<id> zeigen diese als Bezeichnung, Verknüpfungen von Detailseiten (detail_…) dazu
+    den Namen des Normdatums. Redaktionelle Einstiege (tx_find_find[q][raw]) und andere Suchfelder heißen "Auswahl",
+    die Abfrage steht in data-query. "alle Filter aufheben" erst ab zwei Chips.
 
     Mit asText="1" nur die Namen der Chips als Text, getrennt durch " · ", ausgeschlossene Werte mit "nicht" (Seitentitel,
     siehe Search/Title.html).
@@ -23,9 +24,15 @@
                                 <f:variable name="chipLabel" value="{f:translate(key:'search.fieldselector.label_not_date', extensionName:'dla_opac_ng')}"/>
                                 <f:variable name="chipValue" value=""/>
                             </f:then>
+                            <f:else if="{fieldLabel} && {chip.entityId}">
+                                <f:comment>Verknüpfung einer Detailseite mit der ID eines Normdatums: dessen Name</f:comment>
+                                <f:variable name="chipLabel" value="{fieldLabel}"/>
+                                <dla:normdataResolver id="{chip.entityId}" valueAs="entity"/>
+                                <f:variable name="chipValue" value="{f:if(condition:entity.display, then:'{entity.display -> f:format.htmlentitiesDecode()}', else:chip.term)}"/>
+                            </f:else>
                             <f:else if="{fieldLabel}">
                                 <f:variable name="chipLabel" value="{fieldLabel}"/>
-                                <f:variable name="chipValue" value="{chip.term}"/>
+                                <f:variable name="chipValue" value="{chip.name}"/>
                             </f:else>
                             <f:else>
                                 <f:variable name="chipLabel" value="{f:translate(key:'search.filters.selection', extensionName:'dla_opac_ng')}"/>
@@ -35,6 +42,7 @@
                     </f:then>
                     <f:else>
                         <f:variable name="chipLabel" value="{f:translate(key:'search.facet.{chip.facetId}', extensionName:'dla_opac_ng', default:chip.facetLabel)}"/>
+                        <f:variable name="relationLabel"><f:if condition="{chip.relation}"><f:translate key="search.relation.{chip.relation}" extensionName="dla_opac_ng"/></f:if></f:variable>
                         <f:if condition="{chip.term} == 'true' && {chip.text}">
                             <f:then>
                                 <f:variable name="chipValue" value="{chip.text}"/>
@@ -49,6 +57,11 @@
                             <f:else if="{chip.facetId} == 'Zeit'">
                                 <dla:activeFacet text="{chip.term}" as="output"/>
                                 <f:variable name="chipValue" value="{output}"/>
+                            </f:else>
+                            <f:else if="{chip.facetId} == 'filterAuthorityRelation_mv' && {relationLabel}">
+                                <f:comment>Name in einer Relation (Von, An, Über, Unter), z.B. "Von: Schiller, Friedrich von (1759-1805)"</f:comment>
+                                <f:variable name="chipLabel" value="{relationLabel}"/>
+                                <f:variable name="chipValue" value="{chip.name}"/>
                             </f:else>
                             <f:else if="{chip.facetId} == 'filterAuthorityRelation_mv' || {chip.facetId} == 'filterAuthorityRole_mv' || {chip.facetId} == 'filterLanguageType_mv' || {chip.facetId} == 'filterLocationType_mv'">
                                 <dla:activeFacet text="{chip.term}" function="decisionTree" as="output"/>

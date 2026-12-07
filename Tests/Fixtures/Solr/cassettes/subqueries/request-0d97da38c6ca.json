@@ -1,0 +1,32 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/select",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "*:*",
+            "start": "0",
+            "rows": "0",
+            "fl": "*,score",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "searchEntity_id_mv:(\"AK01600972\")",
+                "filterType_mv:(\"Handschriften\")"
+            ]
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 1,
+                "start": 0,
+                "maxScore": 1,
+                "numFoundExact": true,
+                "docs": []
+            }
+        }
+    }
+}

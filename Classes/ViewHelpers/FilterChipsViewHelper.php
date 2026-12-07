@@ -14,7 +14,8 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
  * Zusammengefasste Kacheln (facets.<n>.tiles mit combinedFacet, z.B. Audio & Video) erscheinen als ein Chip,
  * wenn alle ihre Werte ausgewählt sind.
  *
- * Je Chip: type (facet|query), facetId, facetLabel, field, term, text (Switch-Facetten), excluded, uri.
+ * Je Chip: type (facet|query), facetId, facetLabel, field, term, name und relation (term "Name␝Von" geteilt, sonst
+ * name = term), text (Switch-Facetten), entityId (Suchfeld mit der ID eines Normdatums als Wert), excluded, uri.
  *
  *   <dla:filterChips facets="{settings.facets}" activeFacets="{config.activeFacets}" mainField="default"
  *                    section="{settings.jumpToID}" as="chips" resetAs="resetUri">…</dla:filterChips>
@@ -22,6 +23,9 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 class FilterChipsViewHelper extends AbstractViewHelper
 {
     private const PREFIX = 'tx_find_find';
+
+    /** ID eines Normdatums (Person, Körperschaft, Werk, Sachbegriff, Kette …) als Wert eines Suchfelds */
+    private const ENTITY_ID = '/^[A-Z]{2}\d{8}$/';
 
     /** Der Inhalt ist Fluid-Markup, dessen Variablen Fluid schon beim Rendern maskiert */
     protected $escapeChildren = false;
@@ -70,7 +74,7 @@ class FilterChipsViewHelper extends AbstractViewHelper
     /**
      * @param array $query Parameter der aktuellen Anfrage (siehe FacetUriViewHelper::baseFromContext())
      * @return list<array{type: string, facetId: string, facetLabel: string, field: string, term: string,
-     *                    text: string, excluded: bool, uri: string}>
+     *                    name: string, relation: string, text: string, entityId: string, excluded: bool, uri: string}>
      */
     public static function buildChips(
         string $path,
@@ -136,14 +140,16 @@ class FilterChipsViewHelper extends AbstractViewHelper
 
         foreach ((array)($query[self::PREFIX]['q'] ?? []) as $field => $value) {
             $field = (string)$field;
-            if ($field === $mainField || !is_string($value) || trim($value) === '') {
+            $term = self::queryTerm($value);
+            if ($field === $mainField || $term === '') {
                 continue;
             }
             $target = $query;
             unset($target[self::PREFIX]['q'][$field]);
             $chips[] = self::chip('query', [
                 'field' => $field,
-                'term' => trim($value),
+                'term' => $term,
+                'entityId' => preg_match(self::ENTITY_ID, $term) === 1 ? $term : '',
                 'uri' => self::listUri($path, $target, $mainField, $section),
             ]);
         }
@@ -176,8 +182,28 @@ class FilterChipsViewHelper extends AbstractViewHelper
         return FacetUriViewHelper::finishUri($path, $query, $section);
     }
 
+    /**
+     * Wert eines Suchfelds: Text oder, bei Suchfeldern mit mehreren Platzhaltern (z.B. detail_weitere_gedrucktes mit
+     * ID und Name), der erste nicht leere Wert.
+     */
+    private static function queryTerm(mixed $value): string
+    {
+        foreach (is_array($value) ? $value : [$value] as $part) {
+            if (is_string($part) && trim($part) !== '') {
+                return trim($part);
+            }
+        }
+
+        return '';
+    }
+
     private static function chip(string $type, array $values): array
     {
+        // Werte mit Relation oder Funktion (Facetten filterAuthorityRelation_mv, filterAuthorityRole_mv und
+        // entsprechende Suchfelder): "Name␝Von" → name "Name", relation "Von"
+        $parts = explode('␝', (string)($values['term'] ?? ''), 2);
+        $values += ['name' => trim($parts[0]), 'relation' => trim($parts[1] ?? '')];
+
         return $values + [
             'type' => $type,
             'facetId' => '',
@@ -185,6 +211,7 @@ class FilterChipsViewHelper extends AbstractViewHelper
             'field' => '',
             'term' => '',
             'text' => '',
+            'entityId' => '',
             'excluded' => false,
             'uri' => '',
         ];
