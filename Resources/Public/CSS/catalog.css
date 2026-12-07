@@ -324,6 +324,9 @@ catalog home - teaser
     height: 250px;
     background: #000;
     display: table;
+    /* feste Breite: lange Wörter (z.B. „Bestandsübersicht“) machen die Tabelle sonst auf schmalen Bildschirmen breiter
+       als die Spalte, die Seite lässt sich dann seitlich verschieben */
+    table-layout: fixed;
     width: 100%;
     vertical-align: bottom;
     margin-bottom: 1rem;
@@ -338,6 +341,9 @@ catalog home - teaser
     display: table-cell;
     vertical-align: bottom;
 }
+
+.ctg-image-teaser h3,
+.ctg-image-teaser h4 { overflow-wrap: break-word; hyphens: auto; }
 
 .ctg-image-teaser h3 {
     background: #fff;
@@ -665,6 +671,10 @@ li.ctg-result-item {
 .ctg-ri-icon .icon {
     font-size: 3rem !important;
 }
+/* Ein zweites Icon (Partials/Display/Detail/MediatypeIcon.html) liegt per negativem Rand über dem ersten. Das setzt
+   einen Umbruch nach dem ersten Icon voraus, der sonst nur bei 50px Spaltenbreite zufällig entsteht (schmaler:
+   8 %, das zweite Icon rutscht neben das erste) */
+.ctg-ri-icon .icon:first-child { margin-right: 100%; }
 
 .ctg-ri-text {
     display: table-cell;
@@ -672,6 +682,8 @@ li.ctg-result-item {
     vertical-align: top;
     padding: 0.5rem 1rem 1rem 1rem;
     box-sizing: border-box;
+    /* lange Wörter notfalls umbrechen, sonst schieben sie auf schmalen Bildschirmen die Aktionen über den Rand */
+    overflow-wrap: anywhere;
 }
 
 .ctg-ri-text h2 a {
@@ -1616,18 +1628,14 @@ figure.ctg-header .ctg-search-autocomplete { height: auto; }
     line-height: 1.1;
     text-decoration: none;
 }
-.ctg-facet .ctg-tile-link:hover,
 .ctg-facet .ctg-tile-link:focus-visible { background: #f0f0f0; outline: none; text-decoration: none; }
 .ctg-facet .ctg-tile-link .icon { width: auto; height: 1.6rem; margin: 0; color: #000; font-size: 2.6rem !important; line-height: 1.6rem !important; text-align: center; }
-.ctg-facet .ctg-tile-link:hover .icon,
 .ctg-facet .ctg-tile-link:focus-visible .icon { color: #b61f24; }
 /* wie die übrigen Facettenwerte (14px), zentriert unter dem Icon */
 .ctg-facet .ctg-tile-count { display: block; width: 100%; color: #b61f24; font-size: .875rem; line-height: 1.4; text-align: center; white-space: nowrap; }
 .ctg-facet .ctg-tile-active .ctg-tile-link { background: #b61f24; }
-.ctg-facet .ctg-tile-active .ctg-tile-link:hover,
 .ctg-facet .ctg-tile-active .ctg-tile-link:focus-visible { background: #a31a21; }
 .ctg-facet .ctg-tile-active .icon,
-.ctg-facet .ctg-tile-active .ctg-tile-link:hover .icon,
 .ctg-facet .ctg-tile-active .ctg-tile-link:focus-visible .icon,
 .ctg-facet .ctg-tile-active .ctg-tile-count { color: #fff; }
 .ctg-facet .ctg-tile-excluded .ctg-tile-link { opacity: .45; }
@@ -1664,10 +1672,20 @@ figure.ctg-header .ctg-search-autocomplete { height: auto; }
     transition: opacity .1s;
 }
 .ctg-facet .ctg-tile-exclude .icon { margin: 0; line-height: 1 !important; }
-.ctg-facet .ctg-tile-exclude:hover,
-.ctg-facet .ctg-tile-exclude:focus-visible { color: #b61f24; text-decoration: none; }
-.ctg-facet .ctg-tile:hover .ctg-tile-exclude,
-.ctg-facet .ctg-tile-exclude:focus-visible { opacity: 1; }
+.ctg-facet .ctg-tile-exclude:focus-visible { color: #b61f24; text-decoration: none; opacity: 1; }
+/* Hover nur mit Maus: Auf Touch-Geräten (iOS) gilt der erste Tipp sonst nur dem Hover, der die Ausschluss-Schaltfläche
+   einblendet; die Kachel wäre erst beim zweiten Tipp gewählt. Dort ist die Schaltfläche deshalb immer sichtbar. */
+@media (hover: hover) {
+    .ctg-facet .ctg-tile-link:hover { background: #f0f0f0; text-decoration: none; }
+    .ctg-facet .ctg-tile-link:hover .icon { color: #b61f24; }
+    .ctg-facet .ctg-tile-active .ctg-tile-link:hover { background: #a31a21; }
+    .ctg-facet .ctg-tile-active .ctg-tile-link:hover .icon { color: #fff; }
+    .ctg-facet .ctg-tile-exclude:hover { color: #b61f24; text-decoration: none; }
+    .ctg-facet .ctg-tile:hover .ctg-tile-exclude { opacity: 1; }
+}
+@media (hover: none) {
+    .ctg-facet .ctg-tile-exclude { opacity: 1; }
+}
 
 /* ---------- Facettenlisten ---------- */
 
