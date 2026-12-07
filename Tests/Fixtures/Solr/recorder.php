@@ -128,6 +128,21 @@ $scenarios['resultlist-goethe'] = [
     'query' => $solariumDefaults + ['q' => 'goethe', 'rows' => '5'],
 ];
 
+// Facetten für "Tipp: Relevante Namen & Werke" (setup.ts, entitiesName und entitiesWork; Felder aus
+// dla-opac-transform, erst nach dem Neuindexieren vorhanden).
+$scenarios['featured-normdata-goethe'] = [
+    'path' => '/solr/internformat/select',
+    'query' => $solariumDefaults + [
+        'q' => 'goethe',
+        'rows' => '0',
+        'facet' => 'true',
+        'facet.field' => ['searchEntityName_id_mv', 'searchEntityWork_id_mv'],
+        'facet.limit' => '11',
+        'facet.mincount' => '1',
+        'facet.sort' => 'count',
+    ],
+];
+
 
 /**
  * Baut einen rohen Query-String, der auch mehrfach vorkommende Parameter (z.B. suggest.dictionary) unterstützt.

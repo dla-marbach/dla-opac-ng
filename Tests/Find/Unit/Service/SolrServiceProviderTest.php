@@ -401,8 +401,7 @@ class SolrServiceProviderTest extends UnitTestCase
     }
 
     /**
-     * Facetten mit prefix (entitiesPE, entitiesKS, entitiesAK): nur Werte mit diesem Anfang; filterOnly (Normdatum)
-     * wird nicht gezählt.
+     * Facetten mit prefix: nur Werte mit diesem Anfang; filterOnly (Normdatum) wird nicht gezählt.
      */
     #[Test]
     public function addFacetQueriesSetsPrefixAndSkipsFilterOnlyFacets()

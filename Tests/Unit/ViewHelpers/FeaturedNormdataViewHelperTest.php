@@ -9,31 +9,39 @@ use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 /**
- * "Tipp: Relevante Namen & Werke": Spalten aus den Facetten entitiesPE, entitiesKS und entitiesAK und Links für die
- * Suche nach genau einem Namen oder Werk.
+ * "Tipp: Relevante Namen & Werke": Spalten aus den Facetten entitiesName und entitiesWork und Links für die Suche
+ * nach genau einem Namen oder Werk.
  */
 class FeaturedNormdataViewHelperTest extends UnitTestCase
 {
     #[Test]
-    public function columnsMergePersonsAndCorporationsByCount(): void
+    public function columnsTakeTheTypeFromTheIdPrefix(): void
+    {
+        $columns = FeaturedNormdataViewHelper::columns(['PE1' => 50, 'KS1' => 20], ['AK1' => 7], []);
+
+        self::assertSame(['PE1', 'KS1'], array_column($columns['names'], 'id'));
+        self::assertSame(['PE', 'KS'], array_column($columns['names'], 'type'));
+        self::assertSame([50, 20], array_column($columns['names'], 'count'));
+        self::assertSame([['id' => 'AK1', 'type' => 'AK', 'count' => 7]], $columns['works']);
+    }
+
+    /** Solr sortiert gleiche Anzahlen nach ID (KS vor PE) */
+    #[Test]
+    public function columnsPutPersonsBeforeCorporationsWithTheSameCount(): void
     {
         $columns = FeaturedNormdataViewHelper::columns(
-            ['PE1' => 50, 'PE2' => 10],
-            ['KS1' => 20, 'KS2' => 10],
-            ['AK1' => 7],
+            ['PE1' => 50, 'KS2' => 10, 'KS1' => 10, 'PE3' => 10, 'PE2' => 10, 'KS3' => 5],
+            [],
             []
         );
 
-        self::assertSame(['PE1', 'KS1', 'PE2', 'KS2'], array_column($columns['names'], 'id'));
-        self::assertSame(['PE', 'KS', 'PE', 'KS'], array_column($columns['names'], 'type'));
-        self::assertSame([50, 20, 10, 10], array_column($columns['names'], 'count'));
-        self::assertSame([['id' => 'AK1', 'type' => 'AK', 'count' => 7]], $columns['works']);
+        self::assertSame(['PE1', 'PE3', 'PE2', 'KS2', 'KS1', 'KS3'], array_column($columns['names'], 'id'));
     }
 
     #[Test]
     public function columnsSkipSelectedEntities(): void
     {
-        $columns = FeaturedNormdataViewHelper::columns(['PE1' => 50, 'PE2' => 10], [], ['AK1' => 7, 'AK2' => 3], ['PE1', 'AK2']);
+        $columns = FeaturedNormdataViewHelper::columns(['PE1' => 50, 'PE2' => 10], ['AK1' => 7, 'AK2' => 3], ['PE1', 'AK2']);
 
         self::assertSame(['PE2'], array_column($columns['names'], 'id'));
         self::assertSame(['AK1'], array_column($columns['works'], 'id'));
@@ -47,7 +55,7 @@ class FeaturedNormdataViewHelperTest extends UnitTestCase
             $persons['PE' . $i] = 100 - $i;
         }
 
-        $columns = FeaturedNormdataViewHelper::columns($persons, [], [], []);
+        $columns = FeaturedNormdataViewHelper::columns($persons, [], []);
 
         self::assertCount(FeaturedNormdataViewHelper::LIMIT + 1, $columns['names']);
         self::assertSame([], $columns['works']);
