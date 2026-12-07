@@ -1,0 +1,91 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/select",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "start": "0",
+            "fl": "*,score",
+            "q": "goethe",
+            "rows": "0",
+            "facet": "true",
+            "facet.field": [
+                "searchEntityName_id_mv",
+                "searchEntityWork_id_mv"
+            ],
+            "facet.limit": "11",
+            "facet.mincount": "1",
+            "facet.sort": "count"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 61336,
+                "start": 0,
+                "maxScore": 81.569664,
+                "numFoundExact": true,
+                "docs": []
+            },
+            "facet_counts": {
+                "facet_queries": [],
+                "facet_fields": {
+                    "searchEntityName_id_mv": [
+                        "PE00000863",
+                        33872,
+                        "PE00034281",
+                        1748,
+                        "PE00001233",
+                        933,
+                        "PE00063047",
+                        818,
+                        "KS00021741",
+                        565,
+                        "KS00011400",
+                        446,
+                        "PE00000140",
+                        400,
+                        "KS00001261",
+                        393,
+                        "PE00050357",
+                        388,
+                        "PE00039252",
+                        380,
+                        "KS00000426",
+                        371
+                    ],
+                    "searchEntityWork_id_mv": [
+                        "AK00032651",
+                        2234,
+                        "AK00033009",
+                        802,
+                        "AK00037144",
+                        545,
+                        "AK00036645",
+                        483,
+                        "AK00036644",
+                        463,
+                        "AK00033181",
+                        407,
+                        "AK00034496",
+                        383,
+                        "AK00003418",
+                        338,
+                        "AK00037041",
+                        270,
+                        "AK00035637",
+                        263,
+                        "AK00103349",
+                        245
+                    ]
+                },
+                "facet_ranges": [],
+                "facet_intervals": [],
+                "facet_heatmaps": []
+            }
+        }
+    }
+}

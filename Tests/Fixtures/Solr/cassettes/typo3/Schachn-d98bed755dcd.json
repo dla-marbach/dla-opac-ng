@@ -1,0 +1,378 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Schachn",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 161,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "HS01075464",
+                        "display": "Camatin-Schachner, Melitta an Palm, Erwin Walter [Briefe]",
+                        "displayAddition2": "A:Domin, Hilde°Palm - [Kryptobestand, Teilnachlass]",
+                        "displayName": "Camatin-Schachner, Melitta [Verfasser/in]; Palm, Erwin Walter (1910-1988) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Nur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "AK01153305",
+                        "display": "Dorothea Macheiner : [Photo]",
+                        "displayAddition1": "Erschienen in: Morgen : Kultur - Niederösterreich - Europa. - 11 (1987), Seite 95",
+                        "displayName": "Schachner, ...",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00394465",
+                        "display": "Das Generationsproblem in der Geistesgeschichte : mit einem Exkurs über den Hainbund : [Hochschulschrift]",
+                        "displayAddition1": "Gießen : Münchow, 1937 - 110 Seiten",
+                        "displayName": "Schachner, Walter",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01201469",
+                        "display": "Erziehung zum geistigen Widerstand : das jüdische Landschulheim Herrlingen 1933 - 1939 - 1. Aufl.",
+                        "displayAddition1": "Frankfurt am Main : dipa-Verl., 1986 - 266 Seiten",
+                        "displayName": "Schachne, Lucie",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "HS00882015",
+                        "display": "Schachner, Johann: Todesanzeige [Dokumente]",
+                        "displayAddition1": "24.02.1970",
+                        "displayAddition2": "A:Pleyer, Wilhelm - [Bestand, Nachlass]",
+                        "displayName": "Schachner, Johann (-1970) [Dokumentierte Person]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00882016",
+                        "display": "Schachner, Marie: Todesanzeige [Dokumente]",
+                        "displayAddition1": "04.02.1972",
+                        "displayAddition2": "A:Pleyer, Wilhelm - [Bestand, Nachlass]",
+                        "displayName": "Schachner, Marie (-1972) [Dokumentierte Person]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "AK00885978",
+                        "display": "Dorothea Macheiner : [Photo]",
+                        "displayAddition1": "Erschienen in: Morgen : Kultur - Niederösterreich - Europa. - 11 (1987), Seite 95",
+                        "displayName": "Schachner, ...",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "HS01363783",
+                        "display": "Tergit, Gabriele an Schachne, ... [Briefe]",
+                        "displayAddition1": "21.06.1967",
+                        "displayAddition2": "A:Tergit, Gabriele - [Bestand, Nachlass]",
+                        "displayName": "Tergit, Gabriele (1894-1982) [Verfasser/in]; Schachne, ... [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Nur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "AK01769759",
+                        "display": "Bis zum Wendepunkt : eine Fußballnovelle - Leicht bearbeitete Neuausgabe",
+                        "displayAddition1": "Klagenfurt : Sisyphus, 2021 - 99 Seiten",
+                        "displayName": "Kröpfl, Heinz (1968-); Schachner, Walter",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "HS00088887",
+                        "display": "Schachner, Sômadêvi an Wolfskehl, Karl [Briefe]",
+                        "displayAddition1": "29.09.1929",
+                        "displayAddition2": "A:Wolfskehl, Karl - [Bestand, Teilnachlass]",
+                        "displayName": "Schachner, Sômadêvi [Verfasser/in]; Wolfskehl, Karl (1869-1948) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Nur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "AK00159120",
+                        "display": "Im Schatten der Titanen : Familie und Selbstmord in Klaus Manns erster Autobiographie \"Kind dieser Zeit\"",
+                        "displayAddition1": "Würzburg : Königshausen & Neumann, 2000 - 573 Seiten",
+                        "displayName": "Schachner, Rainer",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00800721",
+                        "display": "Der Gipfel : [Erzählende Prosa. Aus dem Russ. übers. von Irena Brezná.]",
+                        "displayAddition1": "Erschienen in: Poesie : Zeitschr. für Literatur. - 8 (1980), H.1, Seite 13",
+                        "displayName": "Schachnovitsch, Genrich; Brežna, Irena (1950-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "HS00491328",
+                        "display": "Schachno, Josef an Wolfskehl, Karl [Briefe]",
+                        "displayAddition1": "28.01.1903",
+                        "displayAddition2": "A:Wolfskehl, Karl - [Bestand, Teilnachlass]",
+                        "displayName": "Schachno, Josef [Verfasser/in]; Wolfskehl, Karl (1869-1948) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Nur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "HS00567185",
+                        "display": "Schachner, Sonia an Wolfskehl, Karl [Briefe]",
+                        "displayAddition1": "1931",
+                        "displayAddition2": "D:Wolfskehl, Karl - [Depositum in der A-Reihe, Teilnachlass]",
+                        "displayName": "Schachner, Sonia [Verfasser/in]; Wolfskehl, Karl (1869-1948) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Nur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "HS00569699",
+                        "display": "Schachnowitz, S. an Susman, Margarete [Briefe]",
+                        "displayAddition1": "10.12.1946",
+                        "displayAddition2": "A:Susman, Margarete - [Bestand, Nachlass]",
+                        "displayName": "Schachnowitz, S. [Verfasser/in]; Susman, Margarete (1872-1966) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Nur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "HS01243571",
+                        "display": "Schachner, Rudolf Joseph an Braun, Isabella [Briefe]",
+                        "displayAddition1": "25.03.1871 - 28.05.1873",
+                        "displayAddition2": "COTTA:Briefe - [Bestand des Cotta-Archivs, Archiv]",
+                        "displayName": "Schachner, Rudolf Joseph (1816-1896) [Verfasser/in]; Braun, Isabella (1836-1899) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "AK01763456",
+                        "display": "Die biblische Geschichte : für israelitische Schulen erzählt. Neu bearbeitet und mit Bildern aus der nachbiblischen Zeit bis zur Gegenwart ergänzt von S. Schachnowitz. Mit einer Karte von Palästina",
+                        "displayAddition1": "Genève : Éditions Migdal, April 1944 - 315 Seiten",
+                        "displayName": "Stern, Ludwig; Schachnowitz, S.",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "HS01226275",
+                        "display": "Suhrkamp-Verlag <Frankfurt, Main> - Schachner, Klaus [Br. Wechsel]",
+                        "displayAddition1": "1985 - 1987",
+                        "displayAddition2": "SUA:Suhrkamp/03 Lektorate/Internationales/England und USA - [Standortkonvolut]",
+                        "displayName": "Schachner, Klaus [Korrespondenzpartner/in]; Suhrkamp-Verlag <Frankfurt, Main> (1950-) [Korrespondenzpartner]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nNur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "HS00562674",
+                        "display": "Camartin, Iso an Domin, Hilde [Briefe]",
+                        "displayAddition1": "1981 - 1992",
+                        "displayAddition2": "A:Domin, Hilde - [Bestand, Nachlass]",
+                        "displayName": "Camartin, Iso (1944-) [Verfasser/in]; Domin, Hilde (1909-2006) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Nur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "HS00540264",
+                        "display": "Camartin, Iso an Domin, Hilde [Briefe]",
+                        "displayAddition1": "1995",
+                        "displayAddition2": "A:Domin, Hilde/Nachkrieg und Unfrieden - [Standortkonvolut, Nachlass]",
+                        "displayName": "Camartin, Iso (1944-) [Verfasser/in]; Domin, Hilde (1909-2006) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Nur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "AK01349182",
+                        "display": "Martin Walsers Goetheroman \"Ein liebender Mann\" : Dichtung und historische Wahrheit",
+                        "displayAddition1": "Würzburg : Königshausen & Neumann, 2012 - 153 Seiten",
+                        "displayName": "Schachner, Christiane C.",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltsverzeichnis",
+                            "Inhaltstext"
+                        ],
+                        "website_url_mv": [
+                            "http://d-nb.info/1023172909/04",
+                            "http://deposit.d-nb.de/cgi-bin/dokserv?id=4053947&prov=M&dok%5Fvar=1&dok%5Fext=htm"
+                        ]
+                    },
+                    {
+                        "id": "AK00006343",
+                        "display": "Zur österreichischen Literatur seit 1945 : eine kommentierte Auswahl-Bibliographie",
+                        "displayAddition1": "Wien : Dokumentationsstelle für neuere österreichische Literatur im Literaturhaus, 1995 - 245 Seiten",
+                        "displayName": "Schachner, Klaus",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "HS01243569",
+                        "display": "Schachner, Rudolf Joseph an J.-G.-Cotta'sche Buchhandlung <Stuttgart> [Briefe]",
+                        "displayAddition1": "17.06.1877",
+                        "displayAddition2": "COTTA:Briefe - [Bestand des Cotta-Archivs, Archiv]",
+                        "displayName": "Schachner, Rudolf Joseph (1816-1896) [Verfasser/in]; Braun, Otto (1824-1900) [Adressat/in]; J.-G.-Cotta'sche Buchhandlung <Stuttgart> (1810-1889) [Adressat]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "AK01817682",
+                        "display": "Land of two Christmases",
+                        "displayAddition1": "New York : Oxford University Press, 1965 - 12 ungezählte Blätter",
+                        "displayName": "Pitt, Harriett Philmus; Schachner, Erwin",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "HS01091632",
+                        "display": "Suhrkamp-Verlag <Frankfurt, Main> - Schachner, Walter [Br. Wechsel]",
+                        "displayAddition1": "1974",
+                        "displayAddition2": "SUA:Suhrkamp/03 Lektorate/Borchers - [Standortkonvolut]",
+                        "displayName": "Schachner, Walter [Korrespondenzpartner/in]; Borchers, Elisabeth (1926-2013) [Korrespondenzpartner/in]; Suhrkamp-Verlag <Frankfurt, Main> (1950-) [Korrespondenzpartner]; Insel Verlag Anton Kippenberg <Frankfurt am Main> (1960-1991) [Korrespondenzpartner]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nNur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    }
+                ]
+            },
+            "highlighting": {
+                "HS01075464": [],
+                "AK01153305": [],
+                "AK00394465": [],
+                "AK01201469": [],
+                "HS00882015": [],
+                "HS00882016": [],
+                "AK00885978": [],
+                "HS01363783": [],
+                "AK01769759": [],
+                "HS00088887": [],
+                "AK00159120": [],
+                "AK00800721": [],
+                "HS00491328": [],
+                "HS00567185": [],
+                "HS00569699": [],
+                "HS01243571": [],
+                "AK01763456": [],
+                "HS01226275": [],
+                "HS00562674": [],
+                "HS00540264": [],
+                "AK01349182": [],
+                "AK00006343": [],
+                "HS01243569": [],
+                "AK01817682": [],
+                "HS01091632": []
+            }
+        }
+    }
+}
