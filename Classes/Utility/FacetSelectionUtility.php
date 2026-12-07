@@ -57,8 +57,42 @@ final class FacetSelectionUtility
     }
 
     /**
-     * Filter für Solr (fq), wie sie der SolrServiceProvider für die aktiven Facetten bildet. Unbekannte Facetten
-     * ergeben null: Die Auswahl ließe sich auf der Trefferliste nicht herstellen.
+     * Argumente des Such-Plugins für einen Link auf die Trefferliste mit dieser Auswahl: Facetten, oder dieselben
+     * Filter als Suchfeld raw, wenn sich ein Wert nicht als Facette übertragen lässt (isTransportable()).
+     *
+     * @param array $facetSettings konfigurierte Facetten (settings.facets)
+     */
+    public static function searchArguments(array $facetSettings, array $selection): array
+    {
+        $filterQueries = self::isTransportable($selection) ? null : self::filterQueries($facetSettings, $selection);
+
+        return null === $filterQueries || [] === $filterQueries
+            ? self::linkArguments($selection)
+            : ['q' => ['raw' => implode(' AND ', $filterQueries)]];
+    }
+
+    /**
+     * Ob sich die Auswahl als Facetten in der URL übertragen lässt: Die Werte sind Array-Schlüssel
+     * (tx_find_find[facet][<ID>][<Wert>]=1), PHP schneidet einen Schlüssel aber am ersten "]" ab (z.B. Namen wie
+     * "Allmende <Zeitschrift, Sigmaringen [u.a.]>").
+     */
+    public static function isTransportable(array $selection): bool
+    {
+        foreach (self::normalize($selection) as $terms) {
+            foreach ($terms as $term) {
+                if (str_contains($term, ']')) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Filter für Solr (fq), wie sie der SolrServiceProvider für die aktiven Facetten bildet (facetQuery(),
+     * multiSelectQuery()). Unbekannte Facetten ergeben null: Die Auswahl ließe sich auf der Trefferliste nicht
+     * herstellen.
      *
      * @param array $facetSettings konfigurierte Facetten (settings.facets)
      * @return list<string>|null
@@ -71,18 +105,42 @@ final class FacetSelectionUtility
             if (null === $config) {
                 return null;
             }
-            $pattern = (string)($config['query'] ?? (($config['field'] ?? $facetId) . ':"%s"'));
-            if ('multi_select_facet' === ($config['facettype'] ?? '') && str_contains($pattern, '"%s"')) {
-                $quoted = array_map(static fn (string $term): string => '"' . self::escapePhrase($term) . '"', $terms);
-                $filterQueries[] = str_replace('"%s"', implode(' OR ', $quoted), $pattern);
+            $pattern = (string)($config['query'] ?? (($config['field'] ?? $facetId) . ':%s'));
+            if ('multi_select_facet' === ($config['facettype'] ?? '')) {
+                $filterQueries[] = self::multiSelectQuery($pattern, $terms);
                 continue;
             }
             foreach ($terms as $term) {
-                $filterQueries[] = sprintf($pattern, self::escapePhrase($term));
+                $filterQueries[] = self::facetQuery($pattern, $term);
             }
         }
 
         return $filterQueries;
+    }
+
+    /**
+     * Filter für einen Facettenwert aus dem Muster der Facette (facets.<n>.query, z.B. filterType_mv:("%s")). Steht
+     * der Platzhalter in Anführungszeichen, werden Anführungszeichen und Backslashes im Wert maskiert.
+     */
+    public static function facetQuery(string $pattern, string $term): string
+    {
+        return sprintf($pattern, str_contains($pattern, '"%s"') ? self::escapePhrase($term) : $term);
+    }
+
+    /**
+     * Filter für mehrere oder-verknüpfte Werte einer Facette mit facettype = multi_select_facet, z.B.
+     * filterType_mv:("Audio" OR "Video").
+     *
+     * @param list<string> $terms
+     */
+    public static function multiSelectQuery(string $pattern, array $terms): string
+    {
+        if (!str_contains($pattern, '"%s"')) {
+            return sprintf($pattern, implode(' OR ', $terms));
+        }
+        $quoted = array_map(static fn (string $term): string => '"' . self::escapePhrase($term) . '"', $terms);
+
+        return str_replace('"%s"', implode(' OR ', $quoted), $pattern);
     }
 
     /**
@@ -91,8 +149,8 @@ final class FacetSelectionUtility
      *
      * @param array $queryField Konfiguration des Suchfelds
      * @param mixed $value Wert des Suchfelds aus der Anfrage (Text oder Liste)
-     * @return array<string, list<string>>|null null, wenn das Suchfeld keine Facetten definiert oder keinen Wert hat
-     *                                          (wie die Abfrage, die ohne Wert nicht filtert)
+     * @return array<string, list<string>>|null null, wenn das Suchfeld keine Facetten definiert oder ein in den
+     *                                          Facetten verwendeter Platzhalter keinen Wert hat
      */
     public static function fromQueryField(array $queryField, mixed $value): ?array
     {
@@ -100,21 +158,24 @@ final class FacetSelectionUtility
             return null;
         }
         $values = array_values(array_map(
-            static fn ($part): string => is_scalar($part) ? (string)$part : '',
+            static fn ($part): string => is_scalar($part) ? trim((string)$part) : '',
             is_array($value) ? $value : [$value]
         ));
-        if ('' === trim(implode('', $values))) {
-            return null;
-        }
-        $replacements = [];
-        foreach ($values as $index => $replacement) {
-            $replacements['%' . ($index + 1) . '$s'] = $replacement;
-        }
 
         $selection = [];
         foreach ($queryField['facets'] as $facetId => $terms) {
             foreach (is_array($terms) ? $terms : [$terms] as $term) {
-                $selection[(string)$facetId][] = strtr((string)$term, $replacements);
+                $term = (string)$term;
+                $complete = true;
+                $term = (string)preg_replace_callback('/%(\d+)\$s/', static function (array $match) use ($values, &$complete): string {
+                    $replacement = $values[(int)$match[1] - 1] ?? '';
+                    $complete = $complete && '' !== $replacement;
+                    return $replacement;
+                }, $term);
+                if (!$complete) {
+                    return null;
+                }
+                $selection[(string)$facetId][] = $term;
             }
         }
 

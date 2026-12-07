@@ -33,6 +33,7 @@ use Solarium\Client;
 use Solarium\Exception\HttpException;
 use Solarium\QueryType\Select\Query\FilterQuery;
 use Solarium\QueryType\Select\Query\Query;
+use Dla\DlaOpacNg\Utility\FacetSelectionUtility;
 use Dla\Find\Utility\FrontendUtility;
 use Dla\Find\Utility\LoggerUtility;
 use Dla\Find\Utility\SearchLimitUtility;
@@ -219,8 +220,7 @@ class SolrServiceProvider extends AbstractServiceProvider
         $activeFacets = $this->getActiveFacets($arguments);
         $activeFacetsForTemplate = [];
         foreach ($activeFacets as $facetID => $facets) {
-            $concatFacetTerm = "";
-            $i = 0;
+            $multiSelectTerms = [];
             foreach ($facets as $facetTerm => $facetInfo) {
                 $facetQuery = $this->getFacetQuery($this->getFacetConfig($facetID), $facetInfo['term']);
                 if (isset($facetInfo['modifier']) && $facetInfo['modifier'] == 'not') {
@@ -229,12 +229,7 @@ class SolrServiceProvider extends AbstractServiceProvider
 
                 // multi select facet
                 if (isset($facetInfo['config']['facettype']) && $facetInfo['config']['facettype'] == 'multi_select_facet') {
-                    if ($concatFacetTerm == "") {
-                        $concatFacetTerm = $facetTerm;
-                    } else {
-                        $concatFacetTerm = $concatFacetTerm . ' ' .$facetTerm;
-                    }
-                    $i++;
+                    $multiSelectTerms[] = (string)$facetTerm;
                 }
 
                 if (isset($facetInfo['config']['queryStyle']) && 'and' === $facetInfo['config']['queryStyle']) {
@@ -269,8 +264,9 @@ class SolrServiceProvider extends AbstractServiceProvider
 
                         if (isset($facetInfo['config']['facettype']) && $facetInfo['config']['facettype'] == 'multi_select_facet') {
 
-                            if ($i == count($facets)) {
-                                $facetQuery = str_replace('"%s"', $concatFacetTerm, $facetInfo['config']['query']);
+                            if (count($multiSelectTerms) === count($facets)) {
+                                // alle Werte oder-verknüpft, wie FacetSelectionUtility (Zählung der Verknüpfungen)
+                                $facetQuery = FacetSelectionUtility::multiSelectQuery((string)$facetInfo['config']['query'], $multiSelectTerms);
                                 $this->query->createFilterQuery($queryInfo)->setQuery($facetQuery);
                             } else {
                                 // Filter erst mit dem letzten Wert (alle oder-verknüpft), aktiv sind aber alle Werte
@@ -887,7 +883,8 @@ class SolrServiceProvider extends AbstractServiceProvider
                 // Hack: convert strings »RANGE XX TO YY« Solr style range queries »[XX TO YY]«
                 // (because PHP loses ] in array keys during URL parsing)
                 $queryTerm = preg_replace('#RANGE (.*) TO (.*)#', '[\1 TO \2]', $queryTerm);
-                $queryString = sprintf($queryPattern, $queryTerm);
+                // Werte in Anführungszeichen maskiert, wie FacetSelectionUtility (Zählung der Verknüpfungen)
+                $queryString = FacetSelectionUtility::facetQuery($queryPattern, $queryTerm);
             }
         } else {
             $this->logger->warning(

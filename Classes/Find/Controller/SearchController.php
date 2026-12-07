@@ -234,6 +234,8 @@ class SearchController extends ActionController
      * Suchfelder, die als Auswahl von Facettenwerten definiert sind (queryFields.<n>.facets, frühere Verknüpfungen
      * der Normdaten-Detailseiten wie tx_find_find[q][detail_von_gedrucktes], z.B. in Lesezeichen): dauerhafte
      * Weiterleitung auf dieselbe Suche mit den Facetten (Filter-Chips), siehe FacetSelectionUtility::fromQueryField().
+     * Ohne Weiterleitung bleibt das Suchfeld, wenn ein Wert fehlt, sich nicht als Facette übertragen lässt oder eine
+     * der Facetten schon gewählt ist.
      */
     protected function redirectFacetQueryFields(): ?ResponseInterface
     {
@@ -250,7 +252,12 @@ class SearchController extends ActionController
             $selection = isset($queryFields[(string)$field])
                 ? FacetSelectionUtility::fromQueryField($queryFields[(string)$field], $value)
                 : null;
-            if (null === $selection) {
+            // Nur ohne Verlust: Werte mit "]" überstehen die URL als Facette nicht, und eine bereits gewählte
+            // Zielfacette würde die Verknüpfung der Werte ändern (z.B. oder-verknüpfte Mehrfachauswahl, "nicht")
+            if (null === $selection
+                || !FacetSelectionUtility::isTransportable($selection)
+                || [] !== array_intersect_key($selection, (array)($query['tx_find_find']['facet'] ?? []))
+            ) {
                 continue;
             }
             unset($query['tx_find_find']['q'][$field]);

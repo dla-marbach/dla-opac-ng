@@ -22,7 +22,9 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
  * z.B. {MedientypenHidden: {0: 'Audio', 1: 'Video'}}. Siehe FacetSelectionUtility.
  *
  * Die Zahl ermittelt eine Solr-Anfrage mit den Filtern, die auch die Trefferliste setzt (ohne Suchtext, mit
- * settings.additionalFilters). Unbekannte Facetten oder Fehler ergeben 0.
+ * settings.additionalFilters). Unbekannte Facetten oder Fehler ergeben 0. Werte mit "]" (z.B. "Allmende
+ * <Zeitschrift, Sigmaringen [u.a.]>") lassen sich nicht als Facette in der URL übertragen; dann verlinkt der Link
+ * dieselben Filter als Suchfeld raw.
  */
 class SearchLinkViewHelper extends AbstractViewHelper
 {
@@ -44,9 +46,10 @@ class SearchLinkViewHelper extends AbstractViewHelper
         if ($variables->exists($name)) {
             $variables->remove($name);
         }
+        $facetSettings = (array)($settings['facets'] ?? []);
         $variables->add($name, [
-            'arguments' => FacetSelectionUtility::linkArguments($selection),
-            'count' => $this->count(FacetSelectionUtility::filterQueries((array)($settings['facets'] ?? []), $selection), $settings),
+            'arguments' => FacetSelectionUtility::searchArguments($facetSettings, $selection),
+            'count' => $this->count(FacetSelectionUtility::filterQueries($facetSettings, $selection), $settings),
         ]);
 
         return '';

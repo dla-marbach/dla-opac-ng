@@ -31,6 +31,11 @@ class SearchControllerFacetQueryFieldsTest extends UnitTestCase
             'facets' => ['Normdatum' => '%1$s', 'Medientypen' => 'Bilder und Objekte'],
         ],
         ['id' => 'detail_all', 'query' => 'personBy_id_mv:("%1$s")'],
+        [
+            'id' => 'detail_ks_an_handschriften',
+            'query' => '(corporationTo_id_mv:("%1$s") AND source:("HS")) OR (filterAuthorityRelation_mv:("%2$s") AND source:("AK"))',
+            'facets' => ['filterAuthorityRelation_mv' => '%2$s', 'Medientypen' => 'Handschriften'],
+        ],
     ];
 
     private function redirect(array $query): ?ResponseInterface
@@ -85,15 +90,15 @@ class SearchControllerFacetQueryFieldsTest extends UnitTestCase
     {
         $response = $this->redirect(['tx_find_find' => [
             'q' => ['default' => 'Brief', 'detail_werke_ueber_bundo' => 'AK00032651', 'detail_all' => 'PE00034281'],
-            'facet' => ['Medientypen' => ['Gedrucktes' => '1']],
+            'facet' => ['FormUndInhalt' => ['Brief' => '1']],
         ]]);
 
         self::assertSame(
             'https://example.org/find?tx_find_find%5Bq%5D%5Bdefault%5D=Brief'
             . '&tx_find_find%5Bq%5D%5Bdetail_all%5D=PE00034281'
-            . '&tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BGedrucktes%5D=1'
-            . '&tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BBilder%20und%20Objekte%5D=1'
-            . '&tx_find_find%5Bfacet%5D%5BNormdatum%5D%5BAK00032651%5D=1',
+            . '&tx_find_find%5Bfacet%5D%5BFormUndInhalt%5D%5BBrief%5D=1'
+            . '&tx_find_find%5Bfacet%5D%5BNormdatum%5D%5BAK00032651%5D=1'
+            . '&tx_find_find%5Bfacet%5D%5BMedientypen%5D%5BBilder%20und%20Objekte%5D=1',
             $response?->getHeaderLine('Location')
         );
     }
@@ -105,6 +110,13 @@ class SearchControllerFacetQueryFieldsTest extends UnitTestCase
             'Abfrage ohne Facetten' => [['tx_find_find' => ['q' => ['detail_all' => 'PE00034281']]]],
             'Facetten' => [['tx_find_find' => ['facet' => ['Medientypen' => ['Gedrucktes' => '1']]]]],
             'unbekanntes Suchfeld' => [['tx_find_find' => ['q' => ['detail_unbekannt' => 'x']]]],
+            'Zielfacette schon gewählt' => [['tx_find_find' => [
+                'q' => ['detail_von_aundv' => 'Schiller, Friedrich von (1759-1805)␝Von'],
+                'facet' => ['MedientypenHidden' => ['Audio' => '1']],
+            ]]],
+            'Wert mit ]' => [['tx_find_find' => ['q' => ['detail_von_aundv' => 'Allmende <Zeitschrift, Sigmaringen [u.a.]> (1981-2001)␝Von']]]],
+            'leerer zweiter Wert' => [['tx_find_find' => ['q' => ['detail_ks_an_handschriften' => ['KS00011400', '']]]]],
+            'fehlender zweiter Wert' => [['tx_find_find' => ['q' => ['detail_ks_an_handschriften' => ['KS00011400']]]]],
         ];
     }
 

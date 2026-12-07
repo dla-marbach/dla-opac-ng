@@ -90,4 +90,52 @@ class FacetSelectionUtilityTest extends UnitTestCase
         self::assertNull(FacetSelectionUtility::fromQueryField(['id' => 'detail_all', 'query' => 'x:"%1$s"'], 'PE00034281'));
         self::assertNull(FacetSelectionUtility::fromQueryField($queryField, ''));
     }
+
+    #[Test]
+    public function queryFieldWithoutAllPlaceholderValuesIsNotConverted(): void
+    {
+        $queryField = ['facets' => ['filterAuthorityRelation_mv' => '%2$s', 'Medientypen' => 'Handschriften']];
+
+        self::assertNull(FacetSelectionUtility::fromQueryField($queryField, ['KS00011400', '']));
+        self::assertNull(FacetSelectionUtility::fromQueryField($queryField, ['KS00011400']));
+        self::assertSame(
+            ['filterAuthorityRelation_mv' => ['Cotta␝An'], 'Medientypen' => ['Handschriften']],
+            FacetSelectionUtility::fromQueryField($queryField, ['KS00011400', 'Cotta␝An'])
+        );
+    }
+
+    #[Test]
+    public function valuesWithClosingBracketCannotBeTransportedAsFacets(): void
+    {
+        self::assertTrue(FacetSelectionUtility::isTransportable(['filterAuthorityRelation_mv' => self::SCHILLER_VON]));
+        self::assertFalse(FacetSelectionUtility::isTransportable([
+            'filterAuthorityRelation_mv' => 'Allmende <Zeitschrift, Sigmaringen [u.a.]> (1981-2001)␝An',
+            'Medientypen' => 'Handschriften',
+        ]));
+    }
+
+    #[Test]
+    public function searchArgumentsFallBackToRawQueryForValuesWithClosingBracket(): void
+    {
+        self::assertSame(
+            ['facet' => ['filterAuthorityRelation_mv' => [self::SCHILLER_VON => 1], 'Medientypen' => ['Gedrucktes' => 1]]],
+            FacetSelectionUtility::searchArguments(self::FACETS, ['filterAuthorityRelation_mv' => self::SCHILLER_VON, 'Medientypen' => 'Gedrucktes'])
+        );
+        self::assertSame(
+            ['q' => ['raw' => 'filterAuthorityRelation_mv:("Allmende <Zeitschrift, Sigmaringen [u.a.]> (1981-2001)␝An")'
+                . ' AND filterType_mv:("Handschriften")']],
+            FacetSelectionUtility::searchArguments(self::FACETS, [
+                'filterAuthorityRelation_mv' => 'Allmende <Zeitschrift, Sigmaringen [u.a.]> (1981-2001)␝An',
+                'Medientypen' => 'Handschriften',
+            ])
+        );
+    }
+
+    #[Test]
+    public function facetQueryEscapesOnlyQuotedValues(): void
+    {
+        self::assertSame('filterType_mv:("a \\"b\\"")', FacetSelectionUtility::facetQuery('filterType_mv:("%s")', 'a "b"'));
+        self::assertSame('filterDateRange_mv:[1900 TO 2000]', FacetSelectionUtility::facetQuery('filterDateRange_mv:%s', '[1900 TO 2000]'));
+        self::assertSame('filterSource:(AK OR HS)', FacetSelectionUtility::multiSelectQuery('filterSource:(%s)', ['AK', 'HS']));
+    }
 }

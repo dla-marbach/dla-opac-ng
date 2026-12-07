@@ -397,7 +397,47 @@ class SolrServiceProviderTest extends UnitTestCase
         self::assertSame(['Audio', 'Video'], array_keys($active['MedientypenHidden']));
         $filters = $query->getFilterQueries();
         self::assertCount(1, $filters);
-        self::assertSame('filterType_mv:(Audio Video)', reset($filters)->getQuery());
+        self::assertSame('filterType_mv:("Audio" OR "Video")', reset($filters)->getQuery());
+    }
+
+    /**
+     * Facettenwerte mit Leerzeichen oder Anführungszeichen (z.B. Namen von Veranstaltungen in der Relation):
+     * Werte in Anführungszeichen maskiert, Mehrfachfacetten mit Phrasen, wie bei der Zählung der Verknüpfungen
+     * (FacetSelectionUtility).
+     */
+    #[Test]
+    public function addFacetFiltersQuotesAndEscapesValues()
+    {
+        $query = new Query();
+        $this->injectProperty($this->fixture, 'query', $query);
+        $this->injectProperty($this->fixture, 'settings', [
+            'facets' => [
+                70 => [
+                    'id' => 'DatenbestandHidden',
+                    'facettype' => 'multi_select_facet',
+                    'field' => 'filterSource',
+                    'query' => 'filterSource:("%s")',
+                ],
+                90 => [
+                    'id' => 'filterAuthorityRelation_mv',
+                    'field' => 'filterAuthorityRelation_mv',
+                    'query' => 'filterAuthorityRelation_mv:("%s")',
+                ],
+            ],
+        ]);
+
+        $this->invokeProtected($this->fixture, 'addFacetFilters', [['facet' => [
+            'DatenbestandHidden' => ['Bibliotheksmaterialien' => '1', 'Handschriften Einzelnachweise' => '1'],
+            'filterAuthorityRelation_mv' => ['Das "Prinzip Erinnerung" (Veranstaltung)␝Über' => '1'],
+        ]]]);
+
+        self::assertSame(
+            [
+                'filterSource:("Bibliotheksmaterialien" OR "Handschriften Einzelnachweise")',
+                'filterAuthorityRelation_mv:("Das \\"Prinzip Erinnerung\\" (Veranstaltung)␝Über")',
+            ],
+            array_values(array_map(static fn ($filter) => $filter->getQuery(), $query->getFilterQueries()))
+        );
     }
 
     /**
