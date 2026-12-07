@@ -34,6 +34,15 @@
  *   das Aufheben aller Filter auf die Startseite (data-instant-start-url). Ausdrückliches Absenden ohne Suchbegriff
  *   und Filter (Lupe, Enter) zeigt dagegen die Trefferliste aller Datensätze (z.B. für den Download).
  *
+ * Detailseite (Templates/Search/Detail.html, Platzhalter data-detail-context):
+ *   Beim Klick auf einen Treffer werden die Trefferliste (URL) und die Position des Treffers im sessionStorage
+ *   übergeben und auf der Detailseite in deren History-Eintrag übernommen (auch für Neuladen und Zurück/Vor). Die
+ *   Leiste mit "Zurück zur Ergebnisliste", Position, vorigem und nächstem Treffer, Suchbegriff und Filtern kommt
+ *   als Fragment (Seitentyp 2026120403) mit der Suche als tx_find_find[underlyingQuery]; die Detailseite selbst ist
+ *   eine normale Seite ohne Suchparameter. "Zurück zur Ergebnisliste" geht im Verlauf so viele Schritte zurück, wie
+ *   seit der Trefferliste geblättert wurde: Nachgeladene Treffer und Scrollposition bleiben erhalten. Suchschlitz
+ *   und erweiterte Suche zeigen die Suche der Trefferliste, eine neue Suche behält ihre Filter wie dort.
+ *
  * Proof of Work: Ohne gültiges Cookie antwortet ProofOfWorkMiddleware auf Fragmente mit 403 und der Aufgabe als
  * JSON. Sie wird im Hintergrund gelöst, danach wird die Anfrage wiederholt.
  * Bei anderen Fehlern (z.B. Solr nicht erreichbar) wird die Seite normal geladen.
@@ -44,6 +53,7 @@
     // Seitentypen der Fragmente, siehe setup.ts und Classes/Middleware/InstantFragmentMiddleware.php
     var RESULTS_TYPE = '2026120401';
     var FACETS_TYPE = '2026120402';
+    var DETAIL_TYPE = '2026120403';
     var PREFIX = 'tx_find_find';
     var TYPING_DELAY = 300;
     var EXTENDED_DELAY = 400;
@@ -53,6 +63,8 @@
     var RAW_LABEL_KEY = 'dla-instant-raw:';
     // Textfeld des Suchschlitzes
     var TEXT_INPUT = '.searchForm .inputType-text';
+    // sessionStorage: Suchkontext für die nächste Detailseite (Klick auf einen Treffer, Blättern)
+    var DETAIL_NAV_KEY = 'dla-detail-nav';
 
     var area = null;
     // Pfad der Trefferliste (auf der Startseite eine andere Seite als die aktuelle)
@@ -89,6 +101,9 @@
     var proofOfWork = null;
     // Zahlenformat der Seitensprache (data-instant-locale); <html lang> ist im Site-Package immer "de"
     var numberFormat = null;
+
+    // Detailseite: Suchkontext {state: {list, position, steps}, list: URL der Trefferliste}
+    var detailContext = null;
 
     // Kopf
     var extendedToggle = null;
@@ -338,22 +353,6 @@
         return result;
     }
 
-    /** Suchanfrage für das Blättern in der Detailansicht (find.js, wie FrontendUtility::addQueryInformationAsJavaScript) */
-    function updateUnderlyingQuery(url) {
-        if (typeof window.underlyingQuery === 'undefined') {
-            return;
-        }
-        var args = pluginArguments(url);
-        var query = Object.create(null);
-        query.q = args.q || Object.create(null);
-        ['facet', 'count', 'sort'].forEach(function (key) {
-            if (typeof args[key] !== 'undefined') {
-                query[key] = args[key];
-            }
-        });
-        window.underlyingQuery = query;
-    }
-
     function applyResults(doc, url) {
         if (area.classList.contains('instant-start')) {
             setStartState(false);
@@ -400,8 +399,6 @@
             markWatchlist(resultsTarget);
         }
         updateMore();
-
-        updateUnderlyingQuery(url);
     }
 
     function applyFacets(doc) {
@@ -1023,8 +1020,9 @@
         var name = query.name || PREFIX + '[q][default]';
         var url = pageUrl((pendingUrl || window.location).href);
         if (!isListUrl(url)) {
-            // z.B. erster Aufruf ohne Parameter oder Detailseite: Ziel des Formulars verwenden
-            url = pageUrl($('.searchForm').attr('action') || window.location.href);
+            // Detailseite: Suche der Trefferliste, aus der sie geöffnet wurde (Filter bleiben wie dort); sonst, z.B.
+            // beim ersten Aufruf ohne Parameter, Ziel des Formulars
+            url = pageUrl(detailContext ? detailContext.list.href : ($('.searchForm').attr('action') || window.location.href));
         }
         var remove = [];
         url.searchParams.forEach(function (value, key) {
@@ -1382,9 +1380,10 @@
 
         initExtended();
 
-        // ohne Trefferliste: Felder der erweiterten Suche beim Absenden mitnehmen
+        // ohne Trefferliste: Felder der erweiterten Suche (und auf der Detailseite die Filter der Suche) beim
+        // Absenden mitnehmen
         $(document).on('submit', '.searchForm', function (event) {
-            if (!area && hasExtendedValues()) {
+            if (!area && (hasExtendedValues() || detailContext)) {
                 event.preventDefault();
                 window.location.assign(extendedUrl().href);
             }
@@ -1394,9 +1393,13 @@
     // Trefferliste
 
     function bind() {
+        // Treffer öffnen: Suche und Position für die Detailseite merken (vor dem Handler unten, der Links zur
+        // Trefferliste abfängt)
+        document.addEventListener('click', rememberDetail);
+
         // Links in Treffer- und Facettenspalte und in der Werkzeugzeile (Filter-Chips)
         document.addEventListener('click', function (event) {
-            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            if (!plainClick(event)) {
                 return;
             }
             var link = event.target.closest('a[href]');
@@ -1480,11 +1483,152 @@
         return true;
     }
 
+    // Detailseite: Suchkontext
+
+    /** Klick ohne Zusatztasten mit der linken Maustaste (öffnet den Link im selben Fenster) */
+    function plainClick(event) {
+        return !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+    }
+
+    /** sessionStorage, falls verfügbar (z.B. nicht bei gesperrtem Speicher) */
+    function withStorage(action) {
+        try {
+            return action(window.sessionStorage);
+        } catch (error) {
+            return null;
+        }
+    }
+
+    /** Suchkontext für die Detailseite url übergeben (siehe initDetail) */
+    function rememberNavigation(url, list, position, steps) {
+        var value = JSON.stringify({path: path(url), list: list, position: position, steps: steps});
+        withStorage(function (storage) {
+            storage.setItem(DETAIL_NAV_KEY, value);
+        });
+    }
+
+    /** Trefferliste: Klick auf einen Link zur Detailseite eines Treffers (Titel, Vorschaubild, Details) */
+    function rememberDetail(event) {
+        if (!plainClick(event)) {
+            return;
+        }
+        var link = event.target.closest('a[href]');
+        var item = link ? link.closest('li.ctg-result-item') : null;
+        if (!item || link.target || !area.contains(item) || !item.parentElement) {
+            return;
+        }
+        var url = new URL(link.href, window.location.href);
+        var id = item.id.replace(/^.*-result-/, '');
+        if (!id || url.origin !== window.location.origin || isListUrl(url)
+            || decodeURIComponent(url.pathname + url.search).indexOf(id) < 0) {
+            return;
+        }
+        var list = item.parentElement;
+        var items = Array.prototype.filter.call(list.children, function (child) {
+            return child.matches('li.ctg-result-item');
+        });
+        var position = (parseInt(list.getAttribute('start'), 10) || 1) + items.indexOf(item);
+        rememberNavigation(url, pageUrl(window.location.href).href, position, 1);
+    }
+
+    /** URL des Fragments mit der Leiste: diese Detailseite, die Suche der Trefferliste als underlyingQuery */
+    function detailFragmentUrl() {
+        var url = pageUrl(window.location.href);
+        detailContext.list.searchParams.forEach(function (value, key) {
+            var match = /^tx_find_find\[(q|facet|sort|count)\]((?:\[[^\]]*\])*)$/.exec(key);
+            if (match) {
+                url.searchParams.append(PREFIX + '[underlyingQuery][' + match[1] + ']' + match[2], value);
+            }
+        });
+        url.searchParams.set(PREFIX + '[underlyingQuery][position]', String(detailContext.state.position));
+        return url;
+    }
+
+    /** Suchkontext dieser Detailseite: aus dem History-Eintrag (Neuladen, Zurück/Vor) oder vom Klick davor */
+    function detailState(nav) {
+        var state = window.history.state && window.history.state.dlaDetail;
+        if (state) {
+            return state;
+        }
+        try {
+            nav = nav ? JSON.parse(nav) : null;
+        } catch (error) {
+            nav = null;
+        }
+        if (!nav || nav.path !== path(window.location) || typeof nav.list !== 'string' || !(nav.position > 0)) {
+            return null;
+        }
+        state = {list: nav.list, position: nav.position, steps: parseInt(nav.steps, 10) || 0};
+        saveState({dlaDetail: state});
+        return state;
+    }
+
+    function initDetail() {
+        // nur für die unmittelbar folgende Seite
+        var nav = withStorage(function (storage) {
+            var value = storage.getItem(DETAIL_NAV_KEY);
+            storage.removeItem(DETAIL_NAV_KEY);
+            return value;
+        });
+        var target = document.querySelector('[data-detail-context]');
+        var state = target ? detailState(nav) : null;
+        if (!state) {
+            return;
+        }
+        var list = new URL(state.list, window.location.href);
+        if (list.origin !== window.location.origin) {
+            return;
+        }
+        detailContext = {state: state, list: list};
+        listPath = path(list);
+
+        // Kopf wie auf der Trefferliste: Suchbegriff und Felder der erweiterten Suche
+        syncFormWithUrl(list);
+        syncExtended(list, true);
+
+        target.addEventListener('click', function (event) {
+            var link = plainClick(event) ? event.target.closest('a[href]') : null;
+            if (!link) {
+                return;
+            }
+            var steps = parseInt(state.steps, 10) || 0;
+            if (link.hasAttribute('data-detail-back')) {
+                // zurück zum History-Eintrag der Trefferliste: mit nachgeladenen Treffern und Scrollposition
+                if (steps > 0 && window.history.length > steps) {
+                    event.preventDefault();
+                    window.history.go(-steps);
+                }
+            } else if (link.hasAttribute('data-detail-position')) {
+                rememberNavigation(new URL(link.href, window.location.href), state.list,
+                    parseInt(link.getAttribute('data-detail-position'), 10), steps + 1);
+            }
+        });
+
+        fetchFragment(detailFragmentUrl(), DETAIL_TYPE, new AbortController().signal).then(function (doc) {
+            var pager = region(doc, 'pager');
+            if (!pager || !pager.querySelector('.ctg-info-actions')) {
+                return;
+            }
+            // Ziel ohne JavaScript bzw. für einen neuen Tab: die Trefferliste wie zuletzt angezeigt
+            var back = pager.querySelector('[data-detail-back]');
+            if (back) {
+                back.href = list.href;
+            }
+            target.replaceChildren(pager);
+            target.hidden = false;
+        }).catch(function (error) {
+            if (window.console) {
+                window.console.warn('Instant Search (Detailseite): ' + error.message);
+            }
+        });
+    }
+
     window.DlaInstantSearch = {navigate: navigate};
 
     $(function () {
         area = document.querySelector('#content-area[data-instant-search]');
         initHeader();
+        initDetail();
         if (!area) {
             return;
         }

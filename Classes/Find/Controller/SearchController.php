@@ -35,7 +35,6 @@ use Psr\Http\Message\ResponseInterface;
 use Dla\Find\Service\ServiceProviderInterface;
 use Dla\Find\Service\SolrServiceProvider;
 use Dla\Find\Utility\ArrayUtility;
-use Dla\Find\Utility\FrontendUtility;
 use Dla\Find\Utility\SearchLimitUtility;
 use TYPO3\CMS\Core\Http\HtmlResponse;
 use TYPO3\CMS\Core\Http\PropagateResponseException;
@@ -70,30 +69,6 @@ class SearchController extends ActionController
     {
         $arguments = $this->searchProvider->getRequestArguments();
         $detail = $this->searchProvider->getDocumentById($id);
-
-        if (isset($this->requestArguments['underlyingQuery']) && is_array($this->requestArguments['underlyingQuery'])) {
-            $underlyingQueryInfo = $this->requestArguments['underlyingQuery'];
-            $assetCollector = GeneralUtility::makeInstance(\TYPO3\CMS\Core\Page\AssetCollector::class);
-            $assetCollector->addInlineJavaScript(
-                'my_identifier',
-                FrontendUtility::addQueryInformationAsJavaScript(
-                    $underlyingQueryInfo['q'] ?? [],
-                    $this->settings,
-                    (int) $underlyingQueryInfo['position'],
-                    $arguments
-                ),
-                [],
-                ['priority' => true]
-            );
-//            $this->response->addAdditionalHeaderData(
-//                FrontendUtility::addQueryInformationAsJavaScript(
-//                    $underlyingQueryInfo['q'],
-//                    $this->settings,
-//                    (int) $underlyingQueryInfo['position'],
-//                    $arguments
-//                )
-//            );
-        }
 
         $this->addStandardAssignments();
 
@@ -134,19 +109,6 @@ class SearchController extends ActionController
                     ->getManagerForProperty('robots')
                     ->addProperty('robots', 'noindex, nofollow', [], true);
             }
-
-            $assetCollector = GeneralUtility::makeInstance(\TYPO3\CMS\Core\Page\AssetCollector::class);
-            $assetCollector->addInlineJavaScript(
-                'my_identifier',
-                FrontendUtility::addQueryInformationAsJavaScript(
-                    $this->searchProvider->getRequestArguments()['q'] ?? [],
-                    $this->settings,
-                    null,
-                    $this->searchProvider->getRequestArguments()
-                ),
-                [],
-                ['priority' => true]
-            );
 
             $this->addStandardAssignments();
             $defaultQuery = $this->searchProvider->getDefaultQuery();

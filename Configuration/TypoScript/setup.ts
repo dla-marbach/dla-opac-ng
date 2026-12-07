@@ -14,7 +14,6 @@ page.includeJS.videojs = EXT:dla_opac_ng/Resources/Public/JavaScript/video.js/vi
 page.includeJS.jquery-save = EXT:dla_opac_ng/Resources/Public/JavaScript/jquery-save.js
 page.includeJS.nouislider = EXT:dla_opac_ng/Resources/Public/JavaScript/nouislider.js
 page.includeJS.chart = EXT:dla_opac_ng/Resources/Public/JavaScript/Chart-2.7.2.min.js
-page.includeJS.find = EXT:dla_opac_ng/Resources/Public/JavaScript/find.js
 
 # Eigene jQuery-Instanz wiederherstellen, falls die Website im Footer ein anderes jQuery lädt
 page.includeJSFooter.jquery-restore = EXT:dla_opac_ng/Resources/Public/JavaScript/jquery-restore.js
@@ -1403,6 +1402,8 @@ lib.dlaWebsiteTitle.data = siteLanguage:websiteTitle // site:websiteTitle
 # Resources/Public/JavaScript/instant-search.js.
 #  - 2026120401: Trefferliste ohne Facetten (Solr zählt keine Facetten, schnell)
 #  - 2026120402: Facetten und Relevante Namen und Werke ohne Treffer (rows=0)
+#  - 2026120403: Detailansicht mit Suchkontext (tx_find_find[underlyingQuery]): Leiste zum Blättern und Zurück zur
+#                Trefferliste (Components/DetailResultPager), die instant-search.js auf der Detailseite nachlädt
 tx_find_instant_results = PAGE
 tx_find_instant_results {
     typeNum = 2026120401
@@ -1423,4 +1424,11 @@ tx_find_instant_facets {
     typeNum = 2026120402
     10.settings.fragment = facets
     10.view.templateRootPaths.20 = EXT:dla_opac_ng/Resources/Private/Templates/Fragment/Facets/
+}
+
+tx_find_instant_detail < tx_find_instant_results
+tx_find_instant_detail {
+    typeNum = 2026120403
+    10.settings.fragment = detail
+    10.view.templateRootPaths.20 = EXT:dla_opac_ng/Resources/Private/Templates/Fragment/Detail/
 }

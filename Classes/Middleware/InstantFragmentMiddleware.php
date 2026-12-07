@@ -15,7 +15,7 @@ use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 
 /**
- * Fragmente der Instant Search (Seitentypen tx_find_instant_results/-facets in setup.ts).
+ * Fragmente der Instant Search (Seitentypen tx_find_instant_results/-facets/-detail in setup.ts).
  *
  * Die Links in den Fragmenten (Pager, Facetten, Sortierung) übernehmen per addQueryString die Parameter der
  * aktuellen Anfrage. Damit sie auf die Trefferliste zeigen und nicht auf das Fragment, wird der Seitentyp nach
@@ -33,7 +33,7 @@ use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 class InstantFragmentMiddleware implements MiddlewareInterface
 {
     /** Seitentypen der Fragmente, siehe Configuration/TypoScript/setup.ts */
-    public const PAGE_TYPES = ['2026120401', '2026120402'];
+    public const PAGE_TYPES = ['2026120401', '2026120402', '2026120403'];
 
     /** Seitentyp des Facetten-Fragments */
     public const FACETS_TYPE = '2026120402';

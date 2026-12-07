@@ -27,58 +27,12 @@ namespace Dla\Find\Utility;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3Fluid\Fluid\Core\ViewHelper\TagBuilder;
 
 /**
  * Utility for JavaScripts, Views, ...
  */
 class FrontendUtility
 {
-    /**
-     * Stores information about the active query in the »underlyingQuery« JavaScript variable.
-     *
-     * @param array    $query
-     * @param int|null $position  of the record in the result list
-     * @param array    $arguments overrides $this->requestArguments if set
-     */
-    public static function addQueryInformationAsJavaScript(array $query, array $settings, $position = null, $arguments = []): string
-    {
-        if ($settings['paging']['detailPagePaging']) {
-//            $scriptTag = GeneralUtility::makeInstance(TagBuilder::class, 'script');
-//            $scriptTag->addAttribute('type', 'text/javascript');
-
-            if (array_key_exists('underlyingQuery', $arguments)) {
-                $arguments = $arguments['underlyingQuery'];
-            }
-
-            $underlyingQuery = ['q' => $query];
-            if (array_key_exists('facet', $arguments)) {
-                $underlyingQuery['facet'] = $arguments['facet'];
-            }
-
-            if (null !== $position) {
-                $underlyingQuery['position'] = $position;
-            }
-
-            if (isset($arguments['count'])) {
-                $underlyingQuery['count'] = $arguments['count'];
-            }
-
-            if (isset($arguments['sort'])) {
-                $underlyingQuery['sort'] = $arguments['sort'];
-            }
-
-//            $scriptTag->setContent('var underlyingQuery = '.json_encode($underlyingQuery).';');
-
-            return 'var underlyingQuery = '.json_encode($underlyingQuery).';';
-
-//            return $scriptTag->render();
-        }
-
-        return '';
-    }
-
     /**
      * @param $underlyingQueryInfo
      *

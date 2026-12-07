@@ -36,11 +36,16 @@ class FilterChipsViewHelper extends AbstractViewHelper
         $this->registerArgument('section', 'string', 'Anker der Links', false, '');
         $this->registerArgument('as', 'string', 'Name der Variablen für die Chips', false, 'chips');
         $this->registerArgument('resetAs', 'string', 'Name der Variablen für "alle Filter aufheben"', false, 'resetUri');
+        $this->registerArgument('query', 'mixed', 'Parameter des Such-Plugins statt derer der Anfrage (Detailansicht: underlyingQuery)', false, null);
     }
 
     public function render(): string
     {
         $base = FacetUriViewHelper::baseFromContext($this->renderingContext);
+        if (is_array($this->arguments['query'])) {
+            $base ??= ['path' => '', 'query' => []];
+            $base['query'][self::PREFIX] = $this->arguments['query'];
+        }
         $chips = [];
         $resetUri = '';
         if ($base !== null) {

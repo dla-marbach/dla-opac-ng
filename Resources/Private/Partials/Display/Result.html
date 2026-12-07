@@ -30,11 +30,7 @@
             <f:link.action
                     action="detail"
                     arguments="{id:document.id}"
-                    section="{settings.jumpToID}"
-                    onclick="{f:if(
-                condition:'{settings.paging.detailPagePaging} == 1',
-                then:'return tx_find.detailViewWithPaging(this);'
-      )}">
+                    section="{settings.jumpToID}">
                 <f:if condition="{s:data.valueForKey(array:document.fields, key:settings.standardFields.display)}">
                     <f:then>
                         <f:render
@@ -153,11 +149,7 @@
                     <f:link.action
                             action="detail"
                             arguments="{id:document.id}"
-                            section=""
-                            onclick="{f:if(
-                    condition:'{settings.paging.detailPagePaging} == 1',
-                    then:'return tx_find.detailViewWithPaging(this);'
-                    )}">
+                            section="">
                         <f:translate key='detail.more_details' extensionName='dla_opac_ng'/>
                     </f:link.action>
                 </div>
@@ -171,11 +163,7 @@
                 <f:link.action
                         action="detail"
                         arguments="{id:document.id}"
-                        section="tabaccess"
-                        onclick="{f:if(
-                condition:'{settings.paging.detailPagePaging} == 1',
-                then:'return tx_find.detailViewWithPaging(this);'
-                )}">
+                        section="tabaccess">
                     Zur Bestellung
                 </f:link.action>
                 <br/>
@@ -239,11 +227,7 @@
                     <f:link.action
                             action="detail"
                             arguments="{id:document.id}"
-                            section="tabaccess"
-                            onclick="{f:if(
-                    condition:'{settings.paging.detailPagePaging} == 1',
-                    then:'return tx_find.detailViewWithPaging(this);'
-                    )}">
+                            section="tabaccess">
                         Zum Exemplar
                     </f:link.action>
                 </div>

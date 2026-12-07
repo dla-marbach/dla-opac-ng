@@ -119,6 +119,7 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
             'Facetten mit Suchanfrage' => [['type' => '2026120402', 'tx_find_find' => ['q' => ['default' => 'Kafka']]]],
             'Treffer ohne Parameter des Such-Plugins' => [['type' => '2026120401']],
             'Facetten ohne Parameter des Such-Plugins' => [['type' => '2026120402']],
+            'Suchkontext der Detailansicht' => [['type' => '2026120403', 'tx_find_find' => ['underlyingQuery' => ['q' => ['default' => 'Kafka'], 'position' => '2']]]],
         ];
     }
 

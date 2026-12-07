@@ -851,6 +851,17 @@ catalog detailview
     text-align: right;
 }
 
+/* Suchkontext der Detailansicht: Suchbegriff und Filter unter der Leiste (Components/DetailResultPager) */
+.ctg-detail-query {
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+    color: #555;
+}
+
+.ctg-detail-query-label {
+    font-weight: bold;
+}
+
 .ctg-detailview-head {
     width: 100%;
     display: table;
@@ -1274,6 +1285,11 @@ max 650px
 
     .ctg-info-actions {
         position: relative;
+    }
+
+    /* "Zurück zur Ergebnisliste" darf umbrechen (Platz neben den Pfeilen) */
+    .ctg-info-actions .ctg-button-textnicon {
+        height: auto;
     }
 
     .ctg-ia-scnd-detail {

@@ -1,0 +1,11 @@
+{namespace s=Dla\Find\ViewHelpers}
+{namespace dla=Dla\DlaOpacNg\ViewHelpers}
+<f:comment>
+    Fragment der Detailansicht (Seitentyp 2026120403, siehe setup.ts): Leiste mit Suchkontext (Zurück zur Trefferliste,
+    Position, voriger und nächster Treffer, Suchbegriff und Filter) für die Suche in tx_find_find[underlyingQuery].
+    instant-search.js lädt sie auf der Detailseite nach. Steht der Datensatz nicht (mehr) an der übergebenen Position,
+    bleibt das Fragment leer.
+</f:comment>
+<f:if condition="{document}">
+<template data-instant-region="pager"><f:render partial="Components/DetailResultPager" arguments="{_all}"/></template>
+</f:if>

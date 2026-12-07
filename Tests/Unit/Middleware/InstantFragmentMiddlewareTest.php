@@ -51,6 +51,23 @@ class InstantFragmentMiddlewareTest extends UnitTestCase
         self::assertSame(self::QUERY, $routing->getQueryArguments());
     }
 
+    /**
+     * Suchkontext der Detailansicht (/find/opac/id/…/?type=2026120403&tx_find_find[underlyingQuery]…): Die
+     * Argumente der Route (Datensatz) bleiben, damit die Links zum Blättern auf Detailseiten ohne Seitentyp zeigen
+     */
+    #[Test]
+    public function detailFragmentKeepsRouteArguments(): void
+    {
+        $route = ['tx_find_find' => ['action' => 'detail', 'controller' => 'Search', 'id' => 'HS00592439']];
+        $query = ['tx_find_find' => ['underlyingQuery' => ['q' => ['default' => 'Kafka'], 'position' => '2']]];
+        $routing = $this->process(new PageArguments(6, '0', $route, [], $query + ['type' => '2026120403']));
+
+        self::assertSame('2026120403', $routing->getPageType());
+        self::assertSame($route, $routing->getRouteArguments());
+        // PageArguments sortiert die Parameter
+        self::assertEquals($query, $routing->getQueryArguments());
+    }
+
     #[Test]
     public function otherPageTypesAreLeftUnchanged(): void
     {

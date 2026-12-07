@@ -7,9 +7,10 @@
     zwei Chips.
 
     Mit asText="1" nur die Namen der Chips als Text, getrennt durch " · ", ausgeschlossene Werte mit "nicht" (Seitentitel,
-    siehe Search/Title.html).
+    siehe Search/Title.html). pluginQuery: Parameter der Suche statt der Anfrage (Detailansicht: underlyingQuery, siehe
+    Components/DetailResultPager).
 </f:comment>
-<dla:filterChips facets="{settings.facets}" activeFacets="{config.activeFacets}" mainField="{settings.queryFields.0.id}" section="{settings.jumpToID}" as="chips" resetAs="resetUri">
+<dla:filterChips facets="{settings.facets}" activeFacets="{config.activeFacets}" mainField="{settings.queryFields.0.id}" section="{settings.jumpToID}" query="{pluginQuery}" as="chips" resetAs="resetUri">
     <f:if condition="{chips}">
         <f:if condition="!{asText}">
         <ul class="ctg-filter-chips" aria-label="{f:translate(key:'search.filters', extensionName:'dla_opac_ng')}">

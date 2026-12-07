@@ -2,12 +2,10 @@
 namespace Dla\DlaOpacNg\Controller;
 
 use Dla\DlaOpacNg\Utility\PageRecordUtility;
-use Dla\Find\Utility\FrontendUtility;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\UriInterface;
 use TYPO3\CMS\Core\Domain\Repository\PageRepository;
 use TYPO3\CMS\Core\Http\RedirectResponse;
-use TYPO3\CMS\Core\Page\AssetCollector;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use TYPO3\CMS\Core\TypoScript\TypoScriptService;
@@ -55,14 +53,6 @@ class StartController extends \Dla\Find\Controller\SearchController
 
         $page = PageRecordUtility::fromRequest($this->request);
         $startUid = (int)($page['uid'] ?? 0);
-
-        // wie auf der Trefferliste (Blättern in der Detailansicht, find.js)
-        GeneralUtility::makeInstance(AssetCollector::class)->addInlineJavaScript(
-            'my_identifier',
-            FrontendUtility::addQueryInformationAsJavaScript([], $this->settings),
-            [],
-            ['priority' => true]
-        );
 
         $this->view->assignMultiple([
             // für das Suchformular (Partials/Form/Form.html)

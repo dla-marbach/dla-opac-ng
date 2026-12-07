@@ -20,7 +20,15 @@
     <f:variable name="detailDisplay" value="{s:data.valueForKey(array:document.fields, key:settings.standardFields.display)}"/>
     <f:variable name="detailTitle" value="{dla:pageTitle(text:detailDisplay, format:titleFormat, pageTitle:config.pageTitle, maxLength:80, set:1)}"/>
     <f:render partial="Page/Standard" arguments="{_all}" />
-    <f:render partial="Components/DetailResultPager" arguments="{_all}" />
+    <f:comment>
+        Suchkontext: Ältere Links mit underlyingQuery in der Anfrage zeigen die Leiste direkt. Sonst lädt
+        instant-search.js sie in den Platzhalter, wenn die Detailseite aus der Trefferliste (oder per Blättern) geöffnet
+        wurde; die Detailseite selbst bleibt so für alle gleich.
+    </f:comment>
+    <f:if condition="{arguments.underlyingQuery}">
+        <f:then><f:render partial="Components/DetailResultPager" arguments="{_all}" /></f:then>
+        <f:else><f:if condition="{settings.paging.detailPagePaging}"><div class="ctg-detail-context" data-detail-context hidden></div></f:if></f:else>
+    </f:if>
 
     <!--TYPO3SEARCH_begin-->
 

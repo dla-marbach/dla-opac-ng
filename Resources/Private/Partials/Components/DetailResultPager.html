@@ -1,11 +1,16 @@
 {namespace s=Dla\Find\ViewHelpers}
+{namespace dla=Dla\DlaOpacNg\ViewHelpers}
 <f:comment>
-  Creates the result pager used on detail pages.
+  Leiste der Detailansicht mit Suchkontext (tx_find_find[underlyingQuery]): Zurück zur Trefferliste, Position,
+  voriger und nächster Treffer, darunter Suchbegriff und Filter. Die Detailseite lädt sie per Fragment nach
+  (Seitentyp 2026120403, Templates/Fragment/Detail), instant-search.js übergibt die Suche und merkt sich die
+  Position im Verlauf (data-detail-back, data-detail-position). Ältere Links mit underlyingQuery in der Anfrage
+  zeigen die Leiste direkt.
 </f:comment>
 
 <f:if condition="{settings.paging.detailPagePaging}">
   <f:if condition="{arguments.underlyingQuery}">
-    <div class="row ctg-info-actions">
+    <div class="row ctg-info-actions" role="navigation" aria-label="{f:translate(key:'detail.resultNavigation', extensionName:'dla_opac_ng')}">
       <div class="small-6 column">
           <f:format.raw>
             <s:data.newArray
@@ -29,20 +34,13 @@
                 section="c{config.uid}-result-{document.fields.id}"
 
                 class="ctg-button ctg-button-textnicon"
-                data="{'mobile-label': '{f:translate(key: \'Return to results list mobile\', extensionName: \'dla_opac_ng\')}'}"
+                data="{'mobile-label': '{f:translate(key: \'Return to results list mobile\', extensionName: \'dla_opac_ng\')}', 'detail-back': '1'}"
                 additionalAttributes="{rel: 'nofollow'}">
                 <span class="icon bel-ende02"></span><f:translate key="Return to results list" extensionName="dla_opac_ng"/>
               </f:link.action>
             </s:data.newArray>
           </f:format.raw>
 
-        <f:comment>
-          TODO: The new Design doesn't contain this.
-
-          <span class="query">
-            <f:render partial="Components/QueryString" arguments="{query:arguments.underlyingQuery.q, facets:arguments.underlyingQuery.facets}"/>
-          </span>
-        </f:comment>
       </div>
 
       <div class="small-6 column ctg-ia-scnd-detail">
@@ -52,7 +50,7 @@
             {arguments.underlyingQuery.position}
           </strong>
           <f:translate key="of" extensionName="dla_opac_ng"/>
-          {results.numfound}
+          {dla:compactNumber(value:results.numfound, compact:0)}
         </span>
 
 
@@ -64,12 +62,12 @@
                 section="{settings.jumpToID}"
 
                 class="ctg-button"
-                onclick="return tx_find.detailViewWithPaging(this, {document-previous-number});"
+                data="{'detail-position': document-previous-number}"
                 title="{f:translate(key:'previous', extensionName:'dla_opac_ng')}: {s:data.valueForKey(array:document-previous.fields, key:settings.standardFields.title)}"
               ><span class="icon bel-pfeil-r01"></span></f:link.action>
             </f:then>
             <f:else>
-              <a class="ctg-button ctg-bu-disable" title="{f:translate(key:'previous', extensionName:'dla_opac_ng')}"><span class="icon bel-pfeil-r01"></span></a>
+              <a class="ctg-button ctg-bu-disable" role="link" aria-disabled="true" title="{f:translate(key:'previous', extensionName:'dla_opac_ng')}"><span class="icon bel-pfeil-r01"></span></a>
             </f:else>
           </f:if>
           <f:if condition="{document-next}">
@@ -80,15 +78,26 @@
                 section="{settings.jumpToID}"
 
                 class="ctg-button"
-                onclick="return tx_find.detailViewWithPaging(this, {document-next-number});" title="{f:translate(key:'next', extensionName:'dla_opac_ng')}: {s:data.valueForKey(array:document-next.fields, key:settings.standardFields.title)}"
+                data="{'detail-position': document-next-number}"
+                title="{f:translate(key:'next', extensionName:'dla_opac_ng')}: {s:data.valueForKey(array:document-next.fields, key:settings.standardFields.title)}"
               ><span class="icon bel-pfeil-l01"></span></f:link.action>
             </f:then>
             <f:else>
-              <a class="ctg-button ctg-bu-disable" title="{f:translate(key:'next', extensionName:'dla_opac_ng')}"><span class="icon bel-pfeil-l01"></span></a>
+              <a class="ctg-button ctg-bu-disable" role="link" aria-disabled="true" title="{f:translate(key:'next', extensionName:'dla_opac_ng')}"><span class="icon bel-pfeil-l01"></span></a>
             </f:else>
           </f:if>
 
       </div>
+
+      <f:comment>Suchbegriff und Filter wie im Seitentitel der Trefferliste (Display/List/FilterChips als Text)</f:comment>
+      <f:variable name="contextQuery" value="{s:data.valueForKey(array:config.query, key:settings.queryFields.0.id)}"/>
+      <f:variable name="contextFilters"><f:spaceless><f:render partial="Display/List/FilterChips" arguments="{settings:settings, config:config, asText:1, pluginQuery:arguments.underlyingQuery}"/></f:spaceless></f:variable>
+      <f:if condition="{contextQuery} || {contextFilters}">
+        <p class="small-12 column ctg-detail-query">
+          <span class="ctg-detail-query-label"><f:translate key="detail.searchContext" extensionName="dla_opac_ng"/></span>
+          <f:if condition="{contextQuery}">{contextQuery}<f:if condition="{contextFilters}"> · </f:if></f:if>{contextFilters -> f:format.raw()}
+        </p>
+      </f:if>
     </div>
   </f:if>
 </f:if>
