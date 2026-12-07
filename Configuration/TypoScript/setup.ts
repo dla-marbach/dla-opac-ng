@@ -178,6 +178,13 @@ plugin.tx_find {
                 noescape = 1
             }
 
+            106 {
+            # Einzelobjekte eines Bestands: Exemplare (source:AU) sowie Handschriften und Bilder, die direkt verknüpft sind
+                id = relation_subinventory_objects
+                query = collection_id_mv:("%1$s")
+                noescape = 1
+            }
+
             110 {
                 id = relation_inside_biokey
                 query = parent_id_mv:("%1$s")

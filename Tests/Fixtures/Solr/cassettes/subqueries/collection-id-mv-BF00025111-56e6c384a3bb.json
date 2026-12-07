@@ -1,0 +1,27 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/select",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "collection_id_mv:(\"BF00025111\")",
+            "start": "0",
+            "rows": "0",
+            "fl": "*,score"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 39424,
+                "start": 0,
+                "maxScore": 3.187536,
+                "numFoundExact": true,
+                "docs": []
+            }
+        }
+    }
+}
