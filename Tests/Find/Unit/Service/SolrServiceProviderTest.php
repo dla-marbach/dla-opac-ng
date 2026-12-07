@@ -401,6 +401,31 @@ class SolrServiceProviderTest extends UnitTestCase
     }
 
     /**
+     * Unbekannte Facetten-IDs in der URL (veraltete Links, Bots) werden ignoriert, statt die Seite mit einem
+     * TypeError (HTTP 500) abzubrechen; bekannte Facetten derselben Anfrage wirken weiter.
+     */
+    #[Test]
+    public function addFacetFiltersIgnoresUnknownFacets()
+    {
+        $query = new Query();
+        $this->injectProperty($this->fixture, 'query', $query);
+        $this->injectProperty($this->fixture, 'settings', [
+            'facets' => [
+                100 => ['id' => 'Sprache', 'field' => 'filterLanguage_mv', 'query' => 'filterLanguage_mv:("%s")'],
+            ],
+        ]);
+
+        $active = $this->invokeProtected($this->fixture, 'addFacetFilters', [
+            ['facet' => ['gibtsnicht' => ['x' => '1'], 'Sprache' => ['ger' => '1']]],
+        ]);
+
+        self::assertSame(['Sprache'], array_keys($active));
+        $filters = $query->getFilterQueries();
+        self::assertCount(1, $filters);
+        self::assertSame('filterLanguage_mv:("ger")', reset($filters)->getQuery());
+    }
+
+    /**
      * Facetten mit prefix: nur Werte mit diesem Anfang; filterOnly (Normdatum) wird nicht gezählt.
      */
     #[Test]
