@@ -1426,9 +1426,10 @@ tx_find_instant_facets {
     10.view.templateRootPaths.20 = EXT:dla_opac_ng/Resources/Private/Templates/Fragment/Facets/
 }
 
+# Detailansicht: wie das Treffer-Fragment ohne Facetten und Datumsstatistik (settings.fragment = results), die
+# Leiste braucht nur den Datensatz und seine Nachbarn
 tx_find_instant_detail < tx_find_instant_results
 tx_find_instant_detail {
     typeNum = 2026120403
-    10.settings.fragment = detail
     10.view.templateRootPaths.20 = EXT:dla_opac_ng/Resources/Private/Templates/Fragment/Detail/
 }

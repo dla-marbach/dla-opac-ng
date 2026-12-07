@@ -1544,8 +1544,12 @@
         return url;
     }
 
-    /** Suchkontext dieser Detailseite: aus dem History-Eintrag (Neuladen, Zurück/Vor) oder vom Klick davor */
-    function detailState(nav) {
+    /**
+     * Suchkontext dieser Detailseite: aus dem History-Eintrag (Neuladen, Zurück/Vor), vom Klick davor oder aus der
+     * direkt gerenderten Leiste (ältere Links mit underlyingQuery). steps: Schritte zurück bis zur Trefferliste,
+     * 0 = unbekannt (dann gilt der Link "Zurück zur Ergebnisliste" selbst).
+     */
+    function detailState(nav, target) {
         var state = window.history.state && window.history.state.dlaDetail;
         if (state) {
             return state;
@@ -1555,10 +1559,15 @@
         } catch (error) {
             nav = null;
         }
-        if (!nav || nav.path !== path(window.location) || typeof nav.list !== 'string' || !(nav.position > 0)) {
+        var back = target.querySelector('.ctg-info-actions [data-detail-back]');
+        var current = parseInt(target.getAttribute('data-detail-current') || '', 10);
+        if (nav && nav.path === path(window.location) && typeof nav.list === 'string' && nav.position > 0) {
+            state = {list: nav.list, position: nav.position, steps: parseInt(nav.steps, 10) || 0};
+        } else if (back && current > 0) {
+            state = {list: back.href, position: current, steps: 0};
+        } else {
             return null;
         }
-        state = {list: nav.list, position: nav.position, steps: parseInt(nav.steps, 10) || 0};
         saveState({dlaDetail: state});
         return state;
     }
@@ -1571,7 +1580,7 @@
             return value;
         });
         var target = document.querySelector('[data-detail-context]');
-        var state = target ? detailState(nav) : null;
+        var state = target ? detailState(nav, target) : null;
         if (!state) {
             return;
         }
@@ -1582,6 +1591,19 @@
         detailContext = {state: state, list: list};
         listPath = path(list);
 
+        // Sprung zu einem Anker der Seite (z.B. Vorschaubild zu #digitales-objekt) legt einen History-Eintrag ohne
+        // Suchkontext an: einen Schritt weiter von der Trefferliste entfernt. Bei Zurück/Vor gilt der Eintrag selbst.
+        window.addEventListener('hashchange', function () {
+            var current = window.history.state && window.history.state.dlaDetail;
+            if (!current) {
+                var steps = parseInt(state.steps, 10) || 0;
+                current = $.extend({}, state, {steps: steps > 0 ? steps + 1 : 0});
+                saveState({dlaDetail: current});
+            }
+            state = current;
+            detailContext.state = current;
+        });
+
         // Kopf wie auf der Trefferliste: Suchbegriff und Felder der erweiterten Suche
         syncFormWithUrl(list);
         syncExtended(list, true);
@@ -1591,6 +1613,7 @@
             if (!link) {
                 return;
             }
+            // steps 0: Trefferliste im Verlauf unbekannt, auch nicht nach dem Blättern
             var steps = parseInt(state.steps, 10) || 0;
             if (link.hasAttribute('data-detail-back')) {
                 // zurück zum History-Eintrag der Trefferliste: mit nachgeladenen Treffern und Scrollposition
@@ -1600,10 +1623,14 @@
                 }
             } else if (link.hasAttribute('data-detail-position')) {
                 rememberNavigation(new URL(link.href, window.location.href), state.list,
-                    parseInt(link.getAttribute('data-detail-position'), 10), steps + 1);
+                    parseInt(link.getAttribute('data-detail-position'), 10), steps > 0 ? steps + 1 : 0);
             }
         });
 
+        // direkt gerenderte Leiste (ältere Links mit underlyingQuery)
+        if (target.querySelector('.ctg-info-actions')) {
+            return;
+        }
         fetchFragment(detailFragmentUrl(), DETAIL_TYPE, new AbortController().signal).then(function (doc) {
             var pager = region(doc, 'pager');
             if (!pager || !pager.querySelector('.ctg-info-actions')) {
