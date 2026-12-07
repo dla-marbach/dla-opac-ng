@@ -1174,6 +1174,10 @@ class SolrServiceProvider extends AbstractServiceProvider
     {
         $facetQueries = [];
         $facetConfig = $this->getFacetConfig($facetID);
+        // Unbekannte Facette (z.B. veralteter Link oder Bot): ignorieren statt mit TypeError abzubrechen
+        if (null === $facetConfig) {
+            return;
+        }
         foreach (array_keys($facetSelection) as $facetTerm => $facetStatus) {
             $facetInfo = [
                 'id' => $facetID,
