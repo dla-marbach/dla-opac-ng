@@ -30,7 +30,7 @@ class SolrServiceProviderFacetsTest extends UnitTestCase
     #[Test]
     public function searchesAndFiltersCountAllFacets(): void
     {
-        $all = ['Thema', 'entitiesPE'];
+        $all = ['Thema', 'entitiesName'];
 
         self::assertSame($all, $this->facetKeys('facets', ['q' => ['default' => 'Kafka']]));
         self::assertSame($all, $this->facetKeys('facets', ['facet' => ['Thema' => ['Lyrik' => 1]]]));
@@ -52,8 +52,7 @@ class SolrServiceProviderFacetsTest extends UnitTestCase
             'facetDefaults' => ['fetchMinimum' => 1, 'fetchMaximum' => 50, 'sortOrder' => 'count'],
             'facets' => [
                 10 => ['id' => 'Thema', 'field' => 'filterSubject_mv', 'query' => 'filterSubject_mv:("%s")'],
-                20 => ['id' => 'entitiesPE', 'field' => 'searchEntity_id_mv', 'prefix' => 'PE', 'hidden' => 1,
-                    'skipInStartState' => 1],
+                20 => ['id' => 'entitiesName', 'field' => 'searchEntityName_id_mv', 'hidden' => 1, 'skipInStartState' => 1],
             ],
         ]);
         $provider->setRequestArguments($arguments);

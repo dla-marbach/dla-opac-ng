@@ -11,7 +11,7 @@ use TYPO3\CMS\Core\Http\JsonResponse;
 
 /**
  * Wortergänzung im Suchschlitz (Ghost Text, search-completion.js): Vorschläge des Solr-Wörterbuchs "text"
- * (FreeTextLookupFactory auf "display", siehe dla-opac-transform config/solr/solrconfig.xml).
+ * (FreeTextLookupFactory auf "display", siehe dla-opac-transform config/solr/configset/solrconfig.xml).
  *
  * Aufruf: /?tx_dlaopacng_completion=<letzte Wörter der Eingabe>, Antwort: JSON-Liste der Vorschläge
  * (kleingeschrieben, ein oder mehrere Wörter), z.B. ["schachnovelle","schachner"].

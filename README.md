@@ -62,8 +62,8 @@ Umgebungsvariablen konfiguriert:
 | `SOLR_CORE` | `internformat` | Name des Cores |
 | `SOLR_TIMEOUT` | `10` | optional, Timeout in Sekunden (Standard: 10) |
 
-Trefferlisten verwenden den Request-Handler `/instant` aus `config/solr/solrconfig.xml` in dla-opac-transform; die
-Solr-Konfiguration muss vor einer neuen Version dieser Extension eingespielt sein.
+Trefferlisten verwenden den Request-Handler `/instant` aus `config/solr/configset/solrconfig.xml` in dla-opac-transform;
+die Solr-Konfiguration muss vor einer neuen Version dieser Extension eingespielt sein.
 
 Die Facetten der Katalog-Startseite (Fragment ohne Suche und Filter) werden je Sprache eine Stunde
 zwischengespeichert (Cache `dla_opac_ng_fragments`, Gruppe `pages`). Nach einem neuen Solr-Index sofort

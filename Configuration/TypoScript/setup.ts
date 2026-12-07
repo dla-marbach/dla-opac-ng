@@ -1242,29 +1242,21 @@ plugin.tx_find {
             }
 
             # Relevante Namen und Werke zum aktuellen Trefferset (FeaturedNormdataViewHelper): die häufigsten
-            # Personen, Körperschaften und Werke, getrennt nach Art (Präfix der ID), nicht als Facette angezeigt.
-            # Je Spalte erscheinen bis zu 10 (ein Wert mehr für Platzhalter wie "Unbekannt"). Im Startzustand ohne Suche
-            # und Filter zeigt die Startseite keine Trefferliste: skipInStartState spart dort die teuerste Zählung.
+            # Namen (Personen und Körperschaften) und Werke, nicht als Facette angezeigt. Eigene Felder aus der
+            # Datentransformation (Teilmengen von searchEntity_id_mv): Solr liest so nur die IDs der jeweiligen Art
+            # statt aller IDs je Facette. Je Spalte erscheinen bis zu 10 (ein Wert mehr für Platzhalter wie
+            # "Unbekannt"). Im Startzustand ohne Suche und Filter zeigt die Startseite keine Trefferliste:
+            # skipInStartState spart dort die teuerste Zählung.
             99 {
-                id = entitiesPE
-                field = searchEntity_id_mv
-                prefix = PE
+                id = entitiesName
+                field = searchEntityName_id_mv
                 fetchMaximum = 11
                 hidden = 1
                 skipInStartState = 1
             }
             100 {
-                id = entitiesKS
-                field = searchEntity_id_mv
-                prefix = KS
-                fetchMaximum = 11
-                hidden = 1
-                skipInStartState = 1
-            }
-            101 {
-                id = entitiesAK
-                field = searchEntity_id_mv
-                prefix = AK
+                id = entitiesWork
+                field = searchEntityWork_id_mv
                 fetchMaximum = 11
                 hidden = 1
                 skipInStartState = 1
