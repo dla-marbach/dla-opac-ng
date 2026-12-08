@@ -23,6 +23,14 @@ class StatisticsCollector implements SingletonInterface
     public const AREA_CLASSIFICATION = 'classification';
 
     /**
+     * Auslöser einer Trefferliste: ganze Seite, Fragment der Instant Search (Absenden, Klick, Mehr laden, Zurück)
+     * oder Fragment während der Eingabe im Suchschlitz (instant-search.js, Kopfzeile X-Instant-Typing).
+     */
+    public const TRIGGER_PAGE = 'page';
+    public const TRIGGER_INSTANT = 'instant';
+    public const TRIGGER_TYPING = 'typing';
+
+    /**
      * Maximale Länge von Suchbegriffen, Facettenwerten u.ä. in der Statistik.
      */
     public const MAX_STRING_LENGTH = 100;
@@ -48,19 +56,19 @@ class StatisticsCollector implements SingletonInterface
     }
 
     /**
-     * Trefferliste: genutzte Suchfelder, Facetten, Sortierung, Seite und Trefferzahl.
+     * Trefferliste: genutzte Suchfelder, Facetten, Sortierung, Seite, Trefferzahl und Auslöser (TRIGGER_*).
      */
-    public function recordSearch(array $arguments, array $settings, ?int $numFound, bool $extendedSearch): void
+    public function recordSearch(array $arguments, array $settings, ?int $numFound, string $trigger = self::TRIGGER_PAGE): void
     {
         $data = [];
 
         $emptyQuery = SearchLimitUtility::isEmptyQuery($arguments, $settings);
         $data['e'] = $emptyQuery ? 1 : 0;
-        $data['x'] = $extendedSearch ? 1 : 0;
+        $data['v'] = $trigger;
 
+        $fields = [];
         $query = $arguments['q'] ?? [];
         if (is_array($query)) {
-            $fields = [];
             foreach ($query as $fieldId => $value) {
                 if (!SearchLimitUtility::isEmptyQuery(['q' => [$fieldId => $value]], $settings)) {
                     $fields[] = self::truncate((string)$fieldId);
@@ -76,6 +84,7 @@ class StatisticsCollector implements SingletonInterface
         } else {
             $term = $query;
         }
+        $data['x'] = array_intersect($fields, self::extendedSearchFields($settings)) !== [] ? 1 : 0;
         if (!$emptyQuery && is_scalar($term)) {
             $normalized = self::normalizeTerm((string)$term);
             if ($normalized !== '') {
@@ -134,6 +143,24 @@ class StatisticsCollector implements SingletonInterface
         }
 
         $this->record($area, $data);
+    }
+
+    /**
+     * Felder der erweiterten Suche unter dem Suchschlitz (settings.extendedSearch.fields, not_date für
+     * „ohne Datum“, siehe instant-search.js).
+     *
+     * @return string[]
+     */
+    private static function extendedSearchFields(array $settings): array
+    {
+        $fields = ['not_date'];
+        foreach ((array)($settings['extendedSearch']['fields'] ?? []) as $field) {
+            if (is_array($field) && isset($field['id']) && is_scalar($field['id'])) {
+                $fields[] = self::truncate((string)$field['id']);
+            }
+        }
+
+        return $fields;
     }
 
     public function hasEntries(): bool

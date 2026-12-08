@@ -132,24 +132,27 @@ Die Extension erfasst eine datensparsame Nutzungsstatistik des Katalogs. Angezei
 Was erfasst wird:
 
 * Trefferlisten: Suchfelder, Facetten und Facettenwerte (auch Ausschlüsse), Trefferzahl (auch 0 Treffer),
-  Ergebnisseite, Sortierung, Treffer pro Seite, einfache/erweiterte Suche, Sucheinstieg (Seiten-ID) sowie
-  normalisierte Suchbegriffe
+  Ergebnisseite, Sortierung, Treffer pro Seite, einfache/erweiterte Suche (Felder unter dem Suchschlitz,
+  `extendedSearch.fields`), Sucheinstieg (Seiten-ID), Auslöser (Seitenaufruf, Instant Search, Instant Search während
+  der Eingabe) sowie normalisierte Suchbegriffe. Bei der Instant Search zählt nur das Treffer-Fragment, das
+  Facetten-Fragment derselben Suche nicht; „Mehr laden“ zählt wie Blättern als Folgeseite.
 * Detailseiten (`/find/opac/id/…`): Datensatz-ID (nur bei vorhandenen Datensätzen), Aufruf aus einer Trefferliste
   oder direkt, PDF-Ausgabe
 * Startseite, Bestandsübersicht und Systematik: Einstieg, Datensatz, Knoten oder Suche
-* AJAX-Endpunkte: Autovervollständigung, Entscheidungsbaum, Normdaten, Merklisten-Export und Baumaktionen
+* AJAX-Endpunkte: Wortergänzung im Suchschlitz, Entscheidungsbaum, Normdaten, Merklisten-Export und Baumaktionen
   (nur der Endpunkt, keine Eingaben)
 * Für alle Aufrufe: Stunde, Sprache, Herkunft als Kategorie (eigene Website, andere Website, ohne) sowie die
   Zuordnung extern, intern oder Bot
-* Proof-of-Work: ausgestellte und gelöste Challenges pro Tag
+* Proof-of-Work: ausgestellte (Seite mit der Sicherheitsprüfung und Aufgaben der Instant Search) und gelöste
+  Challenges pro Tag
 
 Datenschutz:
 
 * IP-Adressen, User-Agents, Cookies und URLs werden nicht gespeichert.
 * Ob ein Zugriff intern ist (`campusRanges`, `sandboxRanges`, `staffRanges`) oder von einem Bot stammt
   (User-Agent), wird nur während des Requests ausgewertet.
-* Requests, die von der Proof-of-Work-Middleware mit der Challenge-Seite beantwortet werden, erreichen die
-  Statistik nicht und zählen nicht als Zugriffe. Sie erscheinen nur in den Zählern für ausgestellte Challenges.
+* Requests, die von der Proof-of-Work-Middleware mit der Challenge-Seite (bzw. bei Fragmenten der Instant Search
+  mit der Aufgabe als JSON) beantwortet werden, erreichen die Statistik nicht und zählen nicht als Zugriffe. Sie erscheinen nur in den Zählern für ausgestellte Challenges.
 * Suchbegriffe erscheinen im Backend-Modul und in den Monatsdateien erst ab einer Mindesthäufigkeit. In den
   Tagesdateien werden sie nach Ablauf der Aufbewahrungsdauer gelöscht.
 * Da keine personenbezogenen Daten verarbeitet werden, ist keine Einwilligung nötig. Ein kurzer Hinweis auf die
@@ -210,6 +213,12 @@ Hinweise zur Auswertung:
 * Besucherzahlen gibt es nicht. Die Zahl der gelösten Challenges dient als Ersatz für neue Browser-Sitzungen
   (externe Zugriffe, das Cookie gilt 24 Stunden).
 * Seiten, die ein Reverse-Proxy vor TYPO3 aus dem Cache ausliefert, werden nicht gezählt.
+* Instant Search während der Eingabe: Jede Tipp-Pause (300 ms) lädt eine Trefferliste und zählt als Suche, auch
+  Zwischenstände wie „goet“ vor „goethe“. Diese Suchen sind am Auslöser „Instant Search während der Eingabe“ zu
+  erkennen (Kopfzeile `X-Instant-Typing` aus `instant-search.js`). Ihre Suchbegriffe werden mitgezählt, weil die
+  meisten Suchen ohne Absenden auskommen; die Mindesthäufigkeit blendet seltene Zwischenstände aus.
+* Fragmente der Instant Search werden von der Seite selbst geladen, ihre Herkunft ist deshalb immer „eigene
+  Website“. Die Herkunft von außen zeigt der erste Seitenaufruf (z.B. Startseite oder Trefferliste).
 
 ### Lokal testen
 

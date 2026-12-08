@@ -27,7 +27,7 @@ const SECTIONS = [
     tables: [
       { id: 'fields' }, { id: 'facets' }, { id: 'facetValues', facetSelect: true }, { id: 'results', ordered: true },
       { id: 'pages', ordered: true }, { id: 'filters', ordered: true }, { id: 'mode' }, { id: 'form' },
-      { id: 'sort' }, { id: 'count' }, { id: 'entry' }, { id: 'terms', terms: true }, { id: 'zeroTerms', terms: true },
+      { id: 'trigger' },      { id: 'sort' }, { id: 'count' }, { id: 'entry' }, { id: 'terms', terms: true }, { id: 'zeroTerms', terms: true },
     ],
   },
   {

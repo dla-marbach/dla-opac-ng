@@ -6,6 +6,7 @@ namespace Dla\DlaOpacNg\Tests\Unit\Statistics;
 
 use Dla\DlaOpacNg\Statistics\StatisticsAggregator;
 use Dla\DlaOpacNg\Statistics\StatisticsConfiguration;
+use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 class StatisticsAggregatorTest extends UnitTestCase
@@ -25,14 +26,12 @@ class StatisticsAggregatorTest extends UnitTestCase
         parent::tearDown();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function rawFilesOfSeveralHostsAreSummedUpAndDeleted(): void
     {
         $this->writeRaw('2026102714-web1', [
             ['a' => 'search', 'pid' => 12, 'l' => 'de', 'r' => 'int', 'in' => 0, 'bot' => 0,
-                'd' => ['e' => 0, 'x' => 0, 'qf' => ['default'], 't' => 'schiller', 'f' => ['Medientypen' => ['Buch' => 1]], 'p' => 1, 'n' => 0]],
+                'd' => ['e' => 0, 'v' => 'typing', 'x' => 0, 'qf' => ['default'], 't' => 'schiller', 'f' => ['Medientypen' => ['Buch' => 1]], 'p' => 1, 'n' => 0]],
             ['a' => 'search', 'l' => 'de', 'r' => 'int', 'in' => 0, 'bot' => 0, 'd' => ['e' => 1, 'x' => 0, 'p' => 4, 'n' => 2000]],
             ['a' => 'pow:issued'],
             ['a' => 'pow:issued'],
@@ -61,6 +60,8 @@ class StatisticsAggregatorTest extends UnitTestCase
         self::assertSame(2, $search['hours'][14]);
         self::assertSame(['1' => 1, '3-5' => 1], $search['pages']);
         self::assertSame(['text' => 1, 'browse' => 1], $search['mode']);
+        // ohne Auslöser (v): ganze Seite
+        self::assertSame(['typing' => 1, 'page' => 1], $search['trigger']);
         self::assertSame(['0' => 1, '>1000' => 1], $search['results']);
         self::assertSame(['schiller' => 1], $search['terms']);
         self::assertSame(['schiller' => 1], $search['zeroTerms']);
@@ -81,9 +82,7 @@ class StatisticsAggregatorTest extends UnitTestCase
         self::assertArrayNotHasKey('hours', $month['audiences']['ext']['search']);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function currentAndJustFinishedHoursAreLeftForLaterRuns(): void
     {
         $this->writeRaw('2026102715-web1', [['a' => 'start', 'in' => 0, 'bot' => 0]]);
@@ -99,9 +98,7 @@ class StatisticsAggregatorTest extends UnitTestCase
         self::assertCount(1, glob($this->directory . '/raw/*'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function abortedRunKeepsRawFilesAndIsCompletedWithoutCountingTwice(): void
     {
         $record = ['a' => 'start', 'in' => 0, 'bot' => 0];
@@ -129,9 +126,7 @@ class StatisticsAggregatorTest extends UnitTestCase
         self::assertSame([], glob($this->directory . '/raw/*'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function currentHourCanBeAggregatedRepeatedly(): void
     {
         $record = ['a' => 'start', 'in' => 0, 'bot' => 0];
@@ -146,9 +141,7 @@ class StatisticsAggregatorTest extends UnitTestCase
         self::assertSame([], glob($this->directory . '/raw/*'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function runningDaysKeepExactCountsAndAreCappedWhenComplete(): void
     {
         $records = [];
@@ -174,9 +167,7 @@ class StatisticsAggregatorTest extends UnitTestCase
         self::assertSame(20, $ids[StatisticsAggregator::OTHER_KEY]);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function dimensionsAreCappedWithRemainderInOther(): void
     {
         $records = [];
@@ -194,9 +185,7 @@ class StatisticsAggregatorTest extends UnitTestCase
         self::assertSame(20, $ids[StatisticsAggregator::OTHER_KEY]);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function monthFilesOnlyKeepFrequentTerms(): void
     {
         $records = [];
@@ -216,9 +205,7 @@ class StatisticsAggregatorTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function termsAreRemovedFromOldDayFiles(): void
     {
         $this->writeRaw('2026070110-web1', [['a' => 'search', 'in' => 0, 'bot' => 0, 'd' => ['e' => 0, 't' => 'alt', 'p' => 1, 'n' => 0]]]);
@@ -233,9 +220,7 @@ class StatisticsAggregatorTest extends UnitTestCase
         self::assertSame(1, $day['audiences']['ext']['search']['hits']);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function termsOfTheRunningMonthAreKeptDespiteShortRetention(): void
     {
         $records = array_fill(0, 5, ['a' => 'search', 'in' => 0, 'bot' => 0, 'd' => ['e' => 0, 't' => 'goethe', 'p' => 1, 'n' => 3]]);

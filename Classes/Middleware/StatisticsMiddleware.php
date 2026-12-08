@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Dla\DlaOpacNg\Middleware;
 
+use Dla\DlaOpacNg\Ajax\Completion;
 use Dla\DlaOpacNg\Statistics\RawLogWriter;
 use Dla\DlaOpacNg\Statistics\StatisticsCollector;
 use Dla\DlaOpacNg\Statistics\StatisticsConfiguration;
@@ -136,14 +137,11 @@ class StatisticsMiddleware implements MiddlewareInterface
      */
     private function detectAjaxArea(array $queryParams): ?array
     {
-        if (isset($queryParams['q'], $queryParams['autocomplete'])) {
-            return ['ajax:autocomplete', []];
+        if (isset($queryParams[Completion::PARAMETER]) && is_string($queryParams[Completion::PARAMETER])) {
+            return ['ajax:completion', []];
         }
         if (isset($queryParams['q'], $queryParams['p'], $queryParams['decisiontree'])) {
             return ['ajax:decisiontree', []];
-        }
-        if (isset($queryParams['q'], $queryParams['getEntity'])) {
-            return ['ajax:entity', []];
         }
         if (isset($queryParams['q'], $queryParams['getEntities'])) {
             return ['ajax:entities', []];

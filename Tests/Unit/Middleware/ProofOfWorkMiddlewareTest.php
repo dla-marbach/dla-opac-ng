@@ -203,9 +203,9 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
         $this->setEnvironmentVariable('opacStatsEnabled', '1');
         $GLOBALS['TYPO3_CONF_VARS']['SYS']['encryptionKey'] = 'test-key';
 
-        $package = $this->createMock(PackageInterface::class);
+        $package = $this->createStub(PackageInterface::class);
         $package->method('getPackagePath')->willReturn(dirname(__DIR__, 3) . '/');
-        $packageManager = $this->createMock(PackageManager::class);
+        $packageManager = $this->createStub(PackageManager::class);
         $packageManager->method('isPackageActive')->willReturn(true);
         $packageManager->method('getPackage')->willReturn($package);
         ExtensionManagementUtility::setPackageManager($packageManager);

@@ -7,6 +7,7 @@ namespace Dla\DlaOpacNg\Tests\Unit\Middleware;
 use Dla\DlaOpacNg\Middleware\StatisticsMiddleware;
 use Dla\DlaOpacNg\Statistics\RawLogWriter;
 use Dla\DlaOpacNg\Statistics\StatisticsCollector;
+use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
@@ -52,9 +53,7 @@ class StatisticsMiddlewareTest extends UnitTestCase
         parent::tearDown();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function recordedAreaIsWrittenWithoutIpAddressOrUserAgent(): void
     {
         $request = $this->createRequest('203.0.113.7', self::BROWSER)
@@ -77,9 +76,7 @@ class StatisticsMiddlewareTest extends UnitTestCase
         self::assertStringNotContainsString('Mozilla', $raw);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function internalNetworksAndBotsAreFlagged(): void
     {
         $this->process($this->createRequest('10.1.2.3', self::BROWSER), 200, $this->recordStart());
@@ -92,9 +89,7 @@ class StatisticsMiddlewareTest extends UnitTestCase
         self::assertSame(['none', 'none', 'none'], array_column($lines, 'r'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function nothingIsWrittenForErrorsPrefetchHeadOrWhenDisabled(): void
     {
         $this->process($this->createRequest('203.0.113.7', self::BROWSER), 404, $this->recordStart());
@@ -109,13 +104,11 @@ class StatisticsMiddlewareTest extends UnitTestCase
         self::assertFalse(GeneralUtility::makeInstance(StatisticsCollector::class)->hasEntries());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function ajaxEndpointsAreCountedWithoutInput(): void
     {
         $request = $this->createRequest('203.0.113.7', self::BROWSER)
-            ->withQueryParams(['q' => 'geheime eingabe', 'autocomplete' => '1']);
+            ->withQueryParams(['tx_dlaopacng_completion' => 'geheime eingabe']);
         $this->process($request, 200, static function (): void {
         });
         $request = $this->createRequest('203.0.113.7', self::BROWSER)
@@ -124,7 +117,7 @@ class StatisticsMiddlewareTest extends UnitTestCase
         });
 
         $lines = $this->readLines();
-        self::assertSame(['ajax:autocomplete', 'ajax:classification'], array_column($lines, 'a'));
+        self::assertSame(['ajax:completion', 'ajax:classification'], array_column($lines, 'a'));
         self::assertSame(['m' => 'getNodes'], $lines[1]['d']);
         self::assertArrayNotHasKey('d', $lines[0]);
     }

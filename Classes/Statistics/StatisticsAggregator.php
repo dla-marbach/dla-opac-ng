@@ -302,6 +302,7 @@ class StatisticsAggregator
         self::increment($stats, 'pages', self::bucket($page, [1 => '1', 2 => '2', 5 => '3-5', 10 => '6-10'], '11+'));
         self::increment($stats, 'mode', empty($data['e']) ? 'text' : 'browse');
         self::increment($stats, 'form', empty($data['x']) ? 'simple' : 'extended');
+        self::increment($stats, 'trigger', $data['v'] ?? StatisticsCollector::TRIGGER_PAGE);
 
         foreach ((array)($data['qf'] ?? []) as $field) {
             self::increment($stats, 'fields', $field);

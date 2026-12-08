@@ -32,8 +32,8 @@ namespace Dla\Find\Controller;
 use Dla\DlaOpacNg\Utility\FacetSelectionUtility;
 use Dla\DlaOpacNg\Utility\PageRecordUtility;
 use Dla\DlaOpacNg\ViewHelpers\FeaturedNormdataViewHelper;
-use Psr\Http\Message\ResponseInterface;
 use Dla\DlaOpacNg\Statistics\StatisticsCollector;
+use Psr\Http\Message\ResponseInterface;
 use Dla\Find\Service\ServiceProviderInterface;
 use Dla\Find\Service\SolrServiceProvider;
 use Dla\Find\Utility\ArrayUtility;
@@ -161,12 +161,7 @@ class SearchController extends ActionController
             $defaultQuery = $this->searchProvider->getDefaultQuery();
             $defaultResultSet = $defaultQuery['results'] ?? null;
 
-            GeneralUtility::makeInstance(StatisticsCollector::class)->recordSearch(
-                $this->requestArguments,
-                $this->settings,
-                $defaultResultSet?->getNumFound(),
-                (bool)$this->searchProvider->isExtendedSearch()
-            );
+            $this->recordSearchStatistics($defaultResultSet?->getNumFound());
 
             // redirect to detail if only one item found and search is configured to redirect
             // (nicht in den Fragmenten der Instant Search: dort bleibt der einzelne Treffer in der Liste)
@@ -209,6 +204,28 @@ class SearchController extends ActionController
             }
         }
         return $this->htmlResponse();
+    }
+
+    /**
+     * Nutzungsstatistik: Das Facetten-Fragment der Instant Search gehört zur selben Suche wie das Treffer-Fragment
+     * und zählt nicht noch einmal.
+     */
+    protected function recordSearchStatistics(?int $numFound): void
+    {
+        $fragment = (string)($this->settings['fragment'] ?? '');
+        if (SolrServiceProvider::FRAGMENT_FACETS === $fragment) {
+            return;
+        }
+
+        $trigger = StatisticsCollector::TRIGGER_PAGE;
+        if ('' !== $fragment) {
+            $trigger = '' !== $this->request->getHeaderLine('X-Instant-Typing')
+                ? StatisticsCollector::TRIGGER_TYPING
+                : StatisticsCollector::TRIGGER_INSTANT;
+        }
+
+        GeneralUtility::makeInstance(StatisticsCollector::class)
+            ->recordSearch($this->requestArguments, $this->settings, $numFound, $trigger);
     }
 
     /**
