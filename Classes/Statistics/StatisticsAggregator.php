@@ -12,6 +12,7 @@ namespace Dla\DlaOpacNg\Statistics;
  *   {
  *     "date": "2026-10-27" | "month": "2026-10",
  *     "sources": ["2026102714-web1", ...],          (nur Tagesdateien: verarbeitete Rohdateien)
+ *     "capped": true,                               (nur Tagesdateien: abgeschlossen, auf TOP_N gekürzt)
  *     "pow": {"issued": n, "solved": n},
  *     "audiences": {
  *       "ext" | "int" | "bot": {
@@ -81,8 +82,6 @@ class StatisticsAggregator
         $now ??= new \DateTimeImmutable();
         $result = ['files' => 0, 'records' => 0, 'days' => [], 'months' => []];
 
-        $today = $now->setTimezone(StatisticsConfiguration::getTimezone())->format('Y-m-d');
-
         $filesByDay = [];
         foreach ($this->findRawFiles($now, $includeCurrentHour) as $file => $hourInfo) {
             $file = $this->claimRawFile($file);
@@ -103,12 +102,6 @@ class StatisticsAggregator
                 }
                 $processed[] = $file;
             }
-
-            // Erst abgeschlossene Tage kappen: Bis dahin bleiben die Zähler exakt, sonst hinge die Rangliste
-            // davon ab, wann aggregiert wurde.
-            if ($day < $today) {
-                self::capDimensions($dayData['audiences']);
-            }
             $this->writeJson($this->getDayFile($day), $dayData);
 
             $result['days'][] = $day;
@@ -118,7 +111,6 @@ class StatisticsAggregator
         foreach ($result['months'] as $month) {
             $this->rebuildMonth($month);
         }
-        $result['months'] = array_values($result['months']);
 
         // Rohdateien erst löschen, wenn Tages- und Monatsdateien geschrieben sind. Bricht ein Lauf vorher ab,
         // zählt der nächste die Dateien nicht erneut (»sources«), baut aber die Monate neu auf.
@@ -127,7 +119,14 @@ class StatisticsAggregator
         }
         $result['files'] = count($processed);
 
-        $this->pruneTerms($now);
+        $pendingDays = $this->findPendingDays();
+        foreach ($this->finalizeDays($now, $pendingDays) as $month) {
+            $this->rebuildMonth($month);
+            $result['months'][$month] = $month;
+        }
+        $result['months'] = array_values($result['months']);
+
+        $this->pruneTerms($now, $pendingDays);
 
         return $result;
     }
@@ -251,7 +250,8 @@ class StatisticsAggregator
     {
         $handle = @fopen($file, 'rb');
         if ($handle === false) {
-            return 0;
+            // Abbrechen: Die Datei bleibt (umbenannt) liegen und wird im nächsten Lauf verarbeitet.
+            throw new \RuntimeException('Cannot read statistics file ' . $file, 1793000003);
         }
 
         $records = 0;
@@ -406,21 +406,58 @@ class StatisticsAggregator
     }
 
     /**
-     * Entfernt Suchbegriffe aus Tagesdateien, die älter als die Aufbewahrungsdauer sind und zu einem
-     * abgeschlossenen Monat gehören. Die Monatsdateien behalten die Begriffe ab der Mindesthäufigkeit.
+     * Schließt Tage ab, deren Stunden alle verarbeitet sind: Erst dann wird auf TOP_N Werte je Merkmal gekürzt.
+     * Bis dahin bleiben die Zähler exakt, sonst hinge die Rangliste davon ab, wann aggregiert wurde.
+     *
+     * @param array<string, true> $pendingDays Tage mit noch nicht verarbeiteten Rohdateien
+     * @return string[] Monate der abgeschlossenen Tage
      */
-    private function pruneTerms(\DateTimeImmutable $now): void
+    private function finalizeDays(\DateTimeImmutable $now, array $pendingDays): array
+    {
+        $settledDay = $this->settledUntil($now)->format('Y-m-d');
+        $months = [];
+
+        foreach (glob($this->directory . '/days/*.json') ?: [] as $dayFile) {
+            $day = basename($dayFile, '.json');
+            if ($day >= $settledDay || isset($pendingDays[$day])) {
+                continue;
+            }
+            $dayData = $this->readJson($dayFile);
+            if ($dayData === null || !empty($dayData['capped'])) {
+                continue;
+            }
+            self::capDimensions($dayData['audiences']);
+            $dayData['capped'] = true;
+            $this->writeJson($dayFile, $dayData);
+            $months[substr($day, 0, 7)] = substr($day, 0, 7);
+        }
+
+        return array_values($months);
+    }
+
+    /**
+     * Entfernt Suchbegriffe aus Tagesdateien, die älter als die Aufbewahrungsdauer sind und zu einem vollständig
+     * zusammengefassten Monat gehören. Die Monatsdateien behalten die Begriffe ab der Mindesthäufigkeit.
+     *
+     * @param array<string, true> $pendingDays Tage mit noch nicht verarbeiteten Rohdateien
+     */
+    private function pruneTerms(\DateTimeImmutable $now, array $pendingDays): void
     {
         $limit = $now->setTimezone(StatisticsConfiguration::getTimezone())
             ->modify('-' . $this->termsRetentionDays . ' days')
             ->format('Y-m-d');
 
-        $currentMonth = $now->setTimezone(StatisticsConfiguration::getTimezone())->format('Y-m');
+        // Laufender Monat (bis zum Ende der Schonfrist) und Monate mit noch offenen Rohdateien: Deren
+        // Monatsdatei wird noch neu aufgebaut und braucht dafür die Begriffe der Tagesdateien.
+        $openMonths = [$this->settledUntil($now)->format('Y-m') => true];
+        foreach (array_keys($pendingDays) as $day) {
+            $openMonths[substr($day, 0, 7)] = true;
+        }
+        $firstOpenMonth = min(array_keys($openMonths));
 
         foreach (glob($this->directory . '/days/*.json') ?: [] as $dayFile) {
             $day = basename($dayFile, '.json');
-            // Nur Tage abgeschlossener Monate bereinigen, sonst fehlten die Begriffe beim nächsten Monatsaufbau.
-            if ($day >= $limit || substr($day, 0, 7) >= $currentMonth) {
+            if ($day >= $limit || substr($day, 0, 7) >= $firstOpenMonth) {
                 continue;
             }
             $dayData = $this->readJson($dayFile);
@@ -468,6 +505,32 @@ class StatisticsAggregator
     }
 
     /**
+     * Zeitpunkt, bis zu dem alle Stunden regulär (ohne --include-current-hour) verarbeitet werden: Tage und Monate
+     * davor sind abgeschlossen.
+     */
+    private function settledUntil(\DateTimeImmutable $now): \DateTimeImmutable
+    {
+        return $now->setTimezone(StatisticsConfiguration::getTimezone())->modify('-' . self::GRACE_PERIOD . ' seconds');
+    }
+
+    /**
+     * Tage, für die noch Rohdateien vorliegen (noch nicht fällig oder nicht verarbeitet).
+     *
+     * @return array<string, true>
+     */
+    private function findPendingDays(): array
+    {
+        $days = [];
+        foreach (glob($this->directory . '/' . RawLogWriter::RAW_DIRECTORY . '/*.ndjson') ?: [] as $file) {
+            if (preg_match(self::RAW_FILE_PATTERN, basename($file), $matches) === 1) {
+                $days[sprintf('%s-%s-%s', $matches[1], $matches[2], $matches[3])] = true;
+            }
+        }
+
+        return $days;
+    }
+
+    /**
      * @return array<string, array{day: string, hour: int}>
      */
     private function findRawFiles(\DateTimeImmutable $now, bool $includeCurrentHour): array
@@ -493,17 +556,22 @@ class StatisticsAggregator
 
     private function createDay(string $day): array
     {
-        return ['date' => $day, 'sources' => [], 'pow' => ['issued' => 0, 'solved' => 0], 'audiences' => []];
+        return ['date' => $day, 'sources' => [], 'capped' => false, 'pow' => ['issued' => 0, 'solved' => 0], 'audiences' => []];
     }
 
+    /**
+     * Liest eine Tages- bzw. Monatsdatei; null nur, wenn sie fehlt. Eine unlesbare oder beschädigte Datei bricht
+     * den Lauf ab, statt sie mit leeren Zählern zu überschreiben (die Rohdateien früherer Läufe sind gelöscht).
+     */
     private function readJson(string $file): ?array
     {
         if (!is_file($file)) {
             return null;
         }
-        $data = json_decode((string)file_get_contents($file), true);
+        $json = @file_get_contents($file);
+        $data = $json === false ? null : json_decode($json, true);
         if (!is_array($data)) {
-            return null;
+            throw new \RuntimeException('Cannot read statistics file ' . $file, 1793000004);
         }
         $data['sources'] ??= [];
         $data['audiences'] ??= [];

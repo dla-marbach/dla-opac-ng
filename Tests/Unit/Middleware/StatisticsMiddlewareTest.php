@@ -116,10 +116,17 @@ class StatisticsMiddlewareTest extends UnitTestCase
         $this->process($request, 200, static function (): void {
         });
 
+        $request = $this->createRequest('203.0.113.7', self::BROWSER)
+            ->withQueryParams(['type' => 'collection', 'action' => 'beliebiger Text', 'collection' => '1']);
+        $this->process($request, 200, static function (): void {
+        });
+
         $lines = $this->readLines();
-        self::assertSame(['ajax:completion', 'ajax:classification'], array_column($lines, 'a'));
+        self::assertSame(['ajax:completion', 'ajax:classification', 'ajax:collection'], array_column($lines, 'a'));
         self::assertSame(['m' => 'getNodes'], $lines[1]['d']);
         self::assertArrayNotHasKey('d', $lines[0]);
+        // unbekannte Aktion: nur der Endpunkt
+        self::assertArrayNotHasKey('d', $lines[2]);
     }
 
     private function recordStart(): \Closure

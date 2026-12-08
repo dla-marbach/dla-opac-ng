@@ -121,16 +121,24 @@ function isoDate(date) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
+/**
+ * Leeres Objekt ohne Prototyp: Schlüssel aus den Daten (z.B. Facettenwerte wie "__proto__") werden dort zu
+ * normalen Eigenschaften und können Object.prototype nicht verändern.
+ */
+function dict() {
+  return Object.create(null);
+}
+
 /** Zählerstände rekursiv addieren (wie StatisticsAggregator::mergeCounts). */
 function mergeCounts(target, source) {
   for (const [key, value] of Object.entries(source || {})) {
     if (value !== null && typeof value === 'object') {
-      if (typeof target[key] !== 'object' || target[key] === null) {
-        target[key] = {};
+      if (!Object.hasOwn(target, key) || typeof target[key] !== 'object' || target[key] === null) {
+        target[key] = dict();
       }
       mergeCounts(target[key], value);
     } else if (typeof value === 'number') {
-      target[key] = num(target[key]) + value;
+      target[key] = num(Object.hasOwn(target, key) ? target[key] : 0) + value;
     }
   }
   return target;
@@ -138,13 +146,13 @@ function mergeCounts(target, source) {
 
 /** Bereiche der gewählten Zielgruppen (extern, intern, Bots) zusammenfassen. */
 function mergedAreas() {
-  const merged = {};
+  const merged = dict();
   for (const [audience, areas] of Object.entries(state.data.audiences || {})) {
     if (!state.audiences.has(audience)) {
       continue;
     }
     for (const [area, stats] of Object.entries(areas)) {
-      merged[area] = mergeCounts(merged[area] || {}, stats);
+      merged[area] = mergeCounts(merged[area] || dict(), stats);
     }
   }
   return merged;
@@ -155,7 +163,7 @@ function areaRows(merged) {
 }
 
 function sumDimension(merged, areas, dimension) {
-  const sum = {};
+  const sum = dict();
   for (const area of areas) {
     mergeCounts(sum, merged[area]?.[dimension]);
   }

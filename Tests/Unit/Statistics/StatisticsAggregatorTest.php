@@ -239,6 +239,99 @@ class StatisticsAggregatorTest extends UnitTestCase
         self::assertSame(['goethe' => 5], $this->readJson('months/2026-10.json')['audiences']['ext']['search']['terms']);
     }
 
+    #[Test]
+    public function unreadableRawFileAbortsTheRunAndIsKeptForTheNextOne(): void
+    {
+        $this->writeRaw('2026102709-web1', [['a' => 'start', 'in' => 0, 'bot' => 0]]);
+        // bereits umbenannte Generation, die nicht geöffnet werden kann
+        symlink($this->directory . '/fehlt.ndjson', $this->directory . '/raw/2026102710-web1+abc.ndjson');
+
+        try {
+            $this->createAggregator()->aggregate($this->now('2026-10-27 16:00:00'));
+            self::fail('Exception expected');
+        } catch (\RuntimeException $exception) {
+            self::assertSame(1793000003, $exception->getCode());
+        }
+
+        self::assertTrue(is_link($this->directory . '/raw/2026102710-web1+abc.ndjson'));
+        self::assertCount(2, glob($this->directory . '/raw/*'));
+        self::assertFileDoesNotExist($this->directory . '/days/2026-10-27.json');
+    }
+
+    #[Test]
+    public function corruptDayFileAbortsTheRunInsteadOfBeingOverwritten(): void
+    {
+        mkdir($this->directory . '/days');
+        file_put_contents($this->directory . '/days/2026-10-27.json', '{"date":"2026-10-27", abgeschnitten');
+        $this->writeRaw('2026102710-web1', [['a' => 'start', 'in' => 0, 'bot' => 0]]);
+
+        try {
+            $this->createAggregator()->aggregate($this->now('2026-10-27 16:00:00'));
+            self::fail('Exception expected');
+        } catch (\RuntimeException $exception) {
+            self::assertSame(1793000004, $exception->getCode());
+        }
+
+        self::assertSame('{"date":"2026-10-27", abgeschnitten', file_get_contents($this->directory . '/days/2026-10-27.json'));
+        self::assertCount(1, glob($this->directory . '/raw/*'));
+    }
+
+    #[Test]
+    public function completedDayIsCappedWithoutNewRawFiles(): void
+    {
+        $records = [];
+        for ($i = 0; $i < StatisticsAggregator::TOP_N + 20; $i++) {
+            $records[] = ['a' => 'detail', 'in' => 0, 'bot' => 0, 'd' => ['id' => 'ID-' . $i]];
+        }
+        $this->writeRaw('2026102722-web1', $records);
+        $this->createAggregator()->aggregate($this->now('2026-10-27 23:30:00'));
+        self::assertCount(StatisticsAggregator::TOP_N + 20, $this->readJson('days/2026-10-27.json')['audiences']['ext']['detail']['records']);
+
+        // keine Rohdatei für 23 Uhr, der Tag ist trotzdem abgeschlossen
+        $this->createAggregator()->aggregate($this->now('2026-10-28 00:15:00'));
+
+        $day = $this->readJson('days/2026-10-27.json');
+        self::assertTrue($day['capped']);
+        self::assertCount(StatisticsAggregator::TOP_N + 1, $day['audiences']['ext']['detail']['records']);
+        self::assertCount(StatisticsAggregator::TOP_N + 1, $this->readJson('months/2026-10.json')['audiences']['ext']['detail']['records']);
+    }
+
+    #[Test]
+    public function dayWithPendingRawFileIsNotCappedYet(): void
+    {
+        $records = [];
+        for ($i = 0; $i < StatisticsAggregator::TOP_N + 20; $i++) {
+            $records[] = ['a' => 'detail', 'in' => 0, 'bot' => 0, 'd' => ['id' => 'ID-' . $i]];
+        }
+        $this->writeRaw('2026102722-web1', $records);
+        // 23-Uhr-Datei noch in der Schonfrist
+        $this->writeRaw('2026102723-web1', [['a' => 'start', 'in' => 0, 'bot' => 0]]);
+        $this->createAggregator()->aggregate($this->now('2026-10-28 00:01:00'));
+
+        self::assertArrayNotHasKey('_other', $this->readJson('days/2026-10-27.json')['audiences']['ext']['detail']['records']);
+        self::assertFalse($this->readJson('days/2026-10-27.json')['capped']);
+    }
+
+    #[Test]
+    public function termsOfTheLastMonthAreKeptUntilItsLastHourIsAggregated(): void
+    {
+        $records = array_fill(0, 5, ['a' => 'search', 'in' => 0, 'bot' => 0, 'd' => ['e' => 0, 't' => 'goethe', 'p' => 1, 'n' => 3]]);
+        $this->writeRaw('2026100210-web1', $records);
+        $aggregator = new StatisticsAggregator($this->directory, 7, 5);
+        $aggregator->aggregate($this->now('2026-10-03 12:00:00'));
+
+        // Cron-Lauf um Mitternacht: Die 23-Uhr-Datei ist noch in der Schonfrist, Oktober noch nicht vollständig.
+        $this->writeRaw('2026103123-web1', [['a' => 'start', 'in' => 0, 'bot' => 0]]);
+        $aggregator->aggregate($this->now('2026-11-01 00:00:00'));
+        self::assertSame(['goethe' => 5], $this->readJson('days/2026-10-02.json')['audiences']['ext']['search']['terms']);
+
+        $aggregator->aggregate($this->now('2026-11-01 00:15:00'));
+        self::assertArrayNotHasKey('terms', $this->readJson('days/2026-10-02.json')['audiences']['ext']['search']);
+        $month = $this->readJson('months/2026-10.json')['audiences']['ext'];
+        self::assertSame(['goethe' => 5], $month['search']['terms']);
+        self::assertSame(1, $month['start']['hits']);
+    }
+
     private function createAggregator(): StatisticsAggregator
     {
         return new StatisticsAggregator($this->directory, 90, 5);

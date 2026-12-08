@@ -41,10 +41,20 @@ class StatisticsAggregate extends Command
             return Command::FAILURE;
         }
 
-        $lock = fopen($directory . '/aggregate.lock', 'c');
-        if ($lock === false || !flock($lock, LOCK_EX | LOCK_NB)) {
-            $io->warning('Another aggregation is running.');
-            return Command::SUCCESS;
+        $lock = @fopen($directory . '/aggregate.lock', 'c');
+        if ($lock === false) {
+            $io->error('Cannot open ' . $directory . '/aggregate.lock');
+            return Command::FAILURE;
+        }
+        if (!flock($lock, LOCK_EX | LOCK_NB, $wouldBlock)) {
+            fclose($lock);
+            // Nur ein tatsächlich laufender zweiter Lauf ist kein Fehler.
+            if ($wouldBlock) {
+                $io->warning('Another aggregation is running.');
+                return Command::SUCCESS;
+            }
+            $io->error('Cannot lock ' . $directory . '/aggregate.lock');
+            return Command::FAILURE;
         }
 
         try {

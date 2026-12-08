@@ -30,6 +30,11 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 class StatisticsMiddleware implements MiddlewareInterface
 {
     /**
+     * Aktionen des Baum-Endpunkts (Classes/Ajax/Collection.php); andere Werte werden nicht als Merkmal erfasst.
+     */
+    private const TREE_ACTIONS = ['getNodes', 'searchNodes', 'getAllParents', 'getStructure'];
+
+    /**
      * User-Agents, die sich selbst als Bot, Crawler oder Skript zu erkennen geben.
      */
     private const BOT_PATTERN = '/bot\b|crawl|spider|slurp|scrap|fetch|curl|wget|python|java\/|go-http|libwww|httpclient|okhttp|axios|node-fetch|headless|phantom|lighthouse|monitor|preview|archiver|facebookexternalhit|^$/i';
@@ -151,9 +156,9 @@ class StatisticsMiddleware implements MiddlewareInterface
         }
         if (isset($queryParams['type'], $queryParams['action'], $queryParams['collection'])) {
             $type = $queryParams['type'] === 'classification' ? 'classification' : 'collection';
-            $action = is_scalar($queryParams['action']) ? StatisticsCollector::truncate((string)$queryParams['action']) : '';
+            $action = $queryParams['action'];
 
-            return ['ajax:' . $type, ['m' => $action]];
+            return ['ajax:' . $type, in_array($action, self::TREE_ACTIONS, true) ? ['m' => $action] : []];
         }
 
         return null;
