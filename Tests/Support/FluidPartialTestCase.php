@@ -160,7 +160,11 @@ abstract class FluidPartialTestCase extends UnitTestCase
         return new $className(...$arguments);
     }
 
-    protected function renderPartial(string $partial, array $variables): string
+    /**
+     * @param array $requestAttributes zusätzliche Attribute des Requests, z.B. routing und site für ViewHelper, die
+     *                                 Links aus der aktuellen Anfrage bilden (FacetUriViewHelper::baseFromContext())
+     */
+    protected function renderPartial(string $partial, array $variables, array $requestAttributes = []): string
     {
         // <dla:collection> braucht CollectionService (Datenbank) per Konstruktor-Injektion, siehe FakeCollectionService.
         $GLOBALS['TYPO3_CONF_VARS']['SYS']['Objects'][CollectionViewHelper::class]['className'] = CollectionViewHelperWithFakeService::class;
@@ -176,6 +180,9 @@ abstract class FluidPartialTestCase extends UnitTestCase
         $extbaseParameters = new ExtbaseRequestParameters();
         $extbaseParameters->setControllerExtensionName('DlaOpacNg');
         $request = (new ServerRequest())->withAttribute('extbase', $extbaseParameters);
+        foreach ($requestAttributes as $name => $value) {
+            $request = $request->withAttribute($name, $value);
+        }
         if ((new Typo3Version())->getMajorVersion() < 13) {
             $renderingContext->setRequest(new ExtbaseRequest($request));
         } else {

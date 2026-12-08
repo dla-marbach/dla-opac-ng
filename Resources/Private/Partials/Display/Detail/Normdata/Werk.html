@@ -323,6 +323,8 @@
             <section>
 
                 <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="box_title" />
+                <f:comment>Verknüpfungen als Facetten (dla:searchLink) mit dem ID des Normdatums</f:comment>
+                <f:variable name="entityId" value="{s:data.valueForKey(array:document.fields, key:'id')}"/>
                 <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'id')}" name="id" />
 
                 <article>
@@ -348,18 +350,10 @@
                         </li>
 
 
-                        <s:data.newArray
-                                name="query"
-                                global="1"
-                                keys="{0:'detail_werke_in_handschriften'}"
-                                values="{0:'{id}'}"
-                        />
-                        <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                        <dla:countFromSolr query="{solvedQuery}" />
-
+                        <dla:searchLink facets="{Normdatum: entityId, Medientypen: 'Handschriften'}" as="link"/>
                         <li>
-                            <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                                <f:translate key='Handschriften' extensionName='dla_opac_ng'/> ({solrcount})
+                            <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                                <f:translate key='Handschriften' extensionName='dla_opac_ng'/> ({link.count})
                             </f:link.action>
                         </li>
 
@@ -456,33 +450,17 @@
                         </li>
 
 
-                        <s:data.newArray
-                                name="query"
-                                global="1"
-                                keys="{0:'detail_werke_ueber_handschriften'}"
-                                values="{0:'{id}'}"
-                        />
-                        <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                        <dla:countFromSolr query="{solvedQuery}" />
-
+                        <dla:searchLink facets="{Normdatum: entityId, Medientypen: 'Handschriften'}" as="link"/>
                         <li>
-                            <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                                <f:translate key='Handschriften' extensionName='dla_opac_ng'/> ({solrcount})
+                            <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                                <f:translate key='Handschriften' extensionName='dla_opac_ng'/> ({link.count})
                             </f:link.action>
                         </li>
 
-                        <s:data.newArray
-                                name="query"
-                                global="1"
-                                keys="{0:'detail_werke_ueber_bundo'}"
-                                values="{0:'{id}'}"
-                        />
-                        <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                        <dla:countFromSolr query="{solvedQuery}" />
-
+                        <dla:searchLink facets="{Normdatum: entityId, Medientypen: 'Bilder und Objekte'}" as="link"/>
                         <li>
-                            <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                                <f:translate key='Bilder und Objekte' extensionName='dla_opac_ng'/> ({solrcount})
+                            <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                                <f:translate key='Bilder und Objekte' extensionName='dla_opac_ng'/> ({link.count})
                             </f:link.action>
                         </li>
 

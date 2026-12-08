@@ -56,6 +56,38 @@ class FilterChipsViewHelperTest extends UnitTestCase
     }
 
     #[Test]
+    public function detailLinksShowEntityIdNameAndRelation(): void
+    {
+        $query = ['tx_find_find' => ['q' => [
+            'detail_all' => 'PE00034281',
+            'detail_weitere_gedrucktes' => ['PE00034281', 'Schiller, Friedrich von'],
+            'detail_an_handschriften' => ['', 'Schiller, Friedrich von (1759-1805)␝An'],
+        ]]];
+        $active = ['filterAuthorityRelation_mv' => [
+            'Schiller, Friedrich von (1759-1805)␝Von' => self::active('filterAuthorityRelation_mv', 'Schiller, Friedrich von (1759-1805)␝Von'),
+        ]];
+        $facets = self::FACETS + ['90' => ['id' => 'filterAuthorityRelation_mv']];
+
+        $chips = FilterChipsViewHelper::buildChips('/find', $query, $facets, $active);
+
+        self::assertSame(
+            ['filterAuthorityRelation_mv', 'detail_all', 'detail_weitere_gedrucktes', 'detail_an_handschriften'],
+            array_map(static fn (array $chip): string => $chip['facetId'] ?: $chip['field'], $chips)
+        );
+        self::assertSame('Schiller, Friedrich von (1759-1805)', $chips[0]['name']);
+        self::assertSame('Von', $chips[0]['relation']);
+        self::assertSame(['', 'PE00034281', 'PE00034281', ''], array_column($chips, 'entityId'));
+        self::assertSame('Schiller, Friedrich von (1759-1805)', $chips[3]['name']);
+        self::assertSame('An', $chips[3]['relation']);
+        self::assertSame(
+            '/find?tx_find_find%5Bq%5D%5Bdefault%5D=&tx_find_find%5Bq%5D%5Bdetail_all%5D=PE00034281'
+            . '&tx_find_find%5Bq%5D%5Bdetail_an_handschriften%5D%5B0%5D='
+            . '&tx_find_find%5Bq%5D%5Bdetail_an_handschriften%5D%5B1%5D=Schiller%2C%20Friedrich%20von%20%281759-1805%29%E2%90%9DAn',
+            $chips[2]['uri']
+        );
+    }
+
+    #[Test]
     public function combinedTileValuesBecomeOneChip(): void
     {
         $query = ['tx_find_find' => ['facet' => ['MedientypenHidden' => ['Audio' => '1', 'Video' => '1']]]];

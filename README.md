@@ -91,7 +91,7 @@ anschließend die neuen Dateien committen.
 | Befehl | Ablage in `cassettes/` | Inhalt |
 |---|---|---|
 | `php Tests/Fixtures/Solr/recorder.php [szenario ...]` | `*.json` | Szenarien (Pfad + Query-Parameter) aus [recorder.php](Tests/Fixtures/Solr/recorder.php), ohne Argumente alle; ohne Tunnel mit vorangestelltem `SOLR_RECORD_BASE=http://<solr-host>:8983` |
-| `task test:php:record` | `subqueries/` | fehlende Anfragen beim Ausführen der PHPUnit-Tests, v.a. Unterabfragen der Partials (`dla:countFromSolr`, `dla:fromSolr`) |
+| `task test:php:record` | `subqueries/` | fehlende Anfragen beim Ausführen der PHPUnit-Tests, v.a. Unterabfragen der Partials (`dla:countFromSolr`, `dla:searchLink`, `dla:fromSolr`) |
 | `task solr:record` | `typo3/` | fehlende Anfragen der TYPO3-Instanz beim Aufruf im Browser bzw. mit Playwright; danach mit `task solr:stop solr:start` zurückwechseln |
 
 Hinweise:
