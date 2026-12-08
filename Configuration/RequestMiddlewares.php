@@ -14,6 +14,24 @@ return [
                 'typo3/cms-frontend/site-resolver',
             ],
         ],
+        // Nutzungsstatistik: innerhalb der PoW (abgewiesene Requests zählen nicht), vor den Fragmenten der Instant
+        // Search (aus dem Cache gelieferte Facetten des Startzustands sind keine Suche) und vor den AJAX-Endpunkten,
+        // damit auch deren Aufrufe gezählt werden.
+        'Dla/dla_opac_ng/statistics' => [
+            'target' => \Dla\DlaOpacNg\Middleware\StatisticsMiddleware::class,
+            'after' => [
+                'typo3/cms-frontend/page-resolver',
+                'Dla/dla_opac_ng/proof-of-work',
+            ],
+            'before' => [
+                'Dla/dla_opac_ng/instant-fragment',
+                'Dla/dla_opac_ng/ajax/completion',
+                'Dla/dla_opac_ng/ajax/getentities',
+                'Dla/dla_opac_ng/ajax/watchlistexportcsv',
+                'Dla/dla_opac_ng/ajax/decisiontree',
+                'Dla/dla_opac_ng/ajax/collection',
+            ],
+        ],
         // Fragmente der Instant Search: Seitentyp aus den Query-Argumenten für Links entfernen
         'Dla/dla_opac_ng/instant-fragment' => [
             'target' => \Dla\DlaOpacNg\Middleware\InstantFragmentMiddleware::class,

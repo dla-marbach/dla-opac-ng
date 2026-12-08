@@ -1,6 +1,7 @@
 <?php
 namespace Dla\DlaOpacNg\Controller;
 
+use Dla\DlaOpacNg\Statistics\StatisticsCollector;
 use Dla\DlaOpacNg\Utility\PageRecordUtility;
 use Dla\Find\Utility\FrontendUtility;
 use Psr\Http\Message\ResponseInterface;
@@ -52,6 +53,8 @@ class StartController extends \Dla\Find\Controller\SearchController
 
             return new RedirectResponse($uri, 301);
         }
+
+        GeneralUtility::makeInstance(StatisticsCollector::class)->record(StatisticsCollector::AREA_START);
 
         $page = PageRecordUtility::fromRequest($this->request);
         $startUid = (int)($page['uid'] ?? 0);

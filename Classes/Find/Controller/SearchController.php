@@ -32,6 +32,7 @@ namespace Dla\Find\Controller;
 use Dla\DlaOpacNg\Utility\FacetSelectionUtility;
 use Dla\DlaOpacNg\Utility\PageRecordUtility;
 use Dla\DlaOpacNg\ViewHelpers\FeaturedNormdataViewHelper;
+use Dla\DlaOpacNg\Statistics\StatisticsCollector;
 use Psr\Http\Message\ResponseInterface;
 use Dla\Find\Service\ServiceProviderInterface;
 use Dla\Find\Service\SolrServiceProvider;
@@ -71,6 +72,13 @@ class SearchController extends ActionController
     {
         $arguments = $this->searchProvider->getRequestArguments();
         $detail = $this->searchProvider->getDocumentById($id);
+
+        GeneralUtility::makeInstance(StatisticsCollector::class)->recordDetail(
+            $id,
+            isset($detail['document']),
+            isset($this->requestArguments['underlyingQuery']),
+            isset($this->request->getQueryParams()['tx_web2pdf'])
+        );
 
         if (isset($this->requestArguments['underlyingQuery']) && is_array($this->requestArguments['underlyingQuery'])) {
             $underlyingQueryInfo = $this->requestArguments['underlyingQuery'];
@@ -153,6 +161,8 @@ class SearchController extends ActionController
             $defaultQuery = $this->searchProvider->getDefaultQuery();
             $defaultResultSet = $defaultQuery['results'] ?? null;
 
+            $this->recordSearchStatistics($defaultResultSet?->getNumFound());
+
             // redirect to detail if only one item found and search is configured to redirect
             // (nicht in den Fragmenten der Instant Search: dort bleibt der einzelne Treffer in der Liste)
             if ($defaultResultSet !== null && $defaultResultSet->getNumFound() === 1
@@ -194,6 +204,28 @@ class SearchController extends ActionController
             }
         }
         return $this->htmlResponse();
+    }
+
+    /**
+     * Nutzungsstatistik: Das Facetten-Fragment der Instant Search gehört zur selben Suche wie das Treffer-Fragment
+     * und zählt nicht noch einmal.
+     */
+    protected function recordSearchStatistics(?int $numFound): void
+    {
+        $fragment = (string)($this->settings['fragment'] ?? '');
+        if (SolrServiceProvider::FRAGMENT_FACETS === $fragment) {
+            return;
+        }
+
+        $trigger = StatisticsCollector::TRIGGER_PAGE;
+        if ('' !== $fragment) {
+            $trigger = '' !== $this->request->getHeaderLine('X-Instant-Typing')
+                ? StatisticsCollector::TRIGGER_TYPING
+                : StatisticsCollector::TRIGGER_INSTANT;
+        }
+
+        GeneralUtility::makeInstance(StatisticsCollector::class)
+            ->recordSearch($this->requestArguments, $this->settings, $numFound, $trigger);
     }
 
     /**

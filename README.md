@@ -124,6 +124,48 @@ task solr:stop solr:start
 
 Einmalig für einen Aufruf geht auch `task solr:start SOLR_UPSTREAM=…` (hat Vorrang vor `.devfiles/.env.local`).
 
+## Nutzungsstatistik
+
+Die Extension erfasst eine datensparsame Nutzungsstatistik des Katalogs (keine IP-Adressen, User-Agents, Cookies
+oder URLs) und zeigt sie im Backend-Modul **Web > Katalog-Statistik** an. Die Erfassung schreibt Rohdaten nach
+`var/opac-stats/raw/`, der Befehl `dla_opac_ng:stats:aggregate` fasst sie zu Tages- und Monatsdateien zusammen.
+Was erfasst wird, beschreiben [StatisticsCollector](Classes/Statistics/StatisticsCollector.php) und
+[StatisticsMiddleware](Classes/Middleware/StatisticsMiddleware.php).
+
+### Einrichtung
+
+Umgebungsvariablen (z.B. in der `.env` der TYPO3-Instanz, wie `opacPowEnabled`):
+
+| Variable | Standard | |
+|---|---|---|
+| `opacStatsEnabled` | – | Erfassung einschalten (`1`). Ohne diese Variable wird nichts erfasst; vorhandene Daten bleiben im Backend-Modul sichtbar. |
+| `opacStatsPath` | `var/opac-stats` der Instanz | optional, anderes Verzeichnis, z.B. gemeinsam für mehrere Webserver; nicht im Webroot |
+| `opacStatsTermsMinCount` | `5` | optional, Mindesthäufigkeit von Suchbegriffen im Backend-Modul und in den Monatsdateien |
+| `opacStatsTermsRetentionDays` | `90` | optional, Aufbewahrung der Suchbegriffe in den Tagesdateien (Tage, frühestens bis Monatsende) |
+
+Aggregation alle 15 Minuten ausführen, z.B. per Crontab des Webserver-Benutzers oder als Scheduler-Task „Execute
+console commands“. Bei mehreren Webservern nur auf einem Knoten, alle schreiben in ein gemeinsames `opacStatsPath`.
+Bei 3 Mio. erfassten Aufrufen pro Tag braucht ein Lauf etwa 1 s und bis zu 100 MB Speicher (`memory_limit` der CLI).
+
+```
+*/15 * * * * cd /pfad/zur/instanz && vendor/bin/typo3 dla_opac_ng:stats:aggregate --quiet
+```
+
+Außerdem:
+
+* Redaktionsgruppen das Modul „Katalog-Statistik“ freigeben (Zugriffsrechte > Module).
+* Nach dem Update den TYPO3-Cache leeren.
+* Einen Hinweis auf die anonyme Nutzungsstatistik in die Datenschutzerklärung aufnehmen.
+
+### Lokal testen
+
+In [.devfiles/.env](.devfiles/.env) ist `opacStatsEnabled=1` gesetzt. Nach einigen Aufrufen im Katalog auch die
+laufende Stunde zusammenfassen, danach zeigt das Backend-Modul die Daten:
+
+```
+t3example/vendor/bin/typo3 dla_opac_ng:stats:aggregate --include-current-hour
+```
+
 ## Tests
 
 ### Playwright

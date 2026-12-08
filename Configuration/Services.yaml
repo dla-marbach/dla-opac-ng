@@ -27,6 +27,13 @@ services:
       - name: console.command
         command: 'dla_opac_ng:import'
         description: 'Import new collection hierarchy into database.'
+
+  Dla\DlaOpacNg\Cli\StatisticsAggregate:
+    tags:
+      - name: console.command
+        command: 'dla_opac_ng:stats:aggregate'
+        description: 'Aggregate raw catalogue usage statistics into daily and monthly JSON files.'
+
   # Cache für die Facetten des Startzustands der Instant Search (ext_localconf.php)
   cache.dla_opac_ng_fragments:
     class: TYPO3\CMS\Core\Cache\Frontend\FrontendInterface

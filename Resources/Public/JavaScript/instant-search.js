@@ -219,21 +219,29 @@
         return proofOfWork;
     }
 
-    function fetchFragment(url, type, signal, isRetry) {
+    /**
+     * @param {boolean} typing Suche während der Eingabe: Kopfzeile X-Instant-Typing für die Nutzungsstatistik
+     *                         (StatisticsCollector::TRIGGER_TYPING)
+     */
+    function fetchFragment(url, type, signal, typing, isRetry) {
         if (signal.aborted) {
             return Promise.reject(new Error('aborted'));
         }
         var target = fragmentUrl(url, type);
+        var headers = {'Accept': 'text/html'};
+        if (typing) {
+            headers['X-Instant-Typing'] = '1';
+        }
         return fetch(target, {
             credentials: 'same-origin',
             signal: signal,
-            headers: {'Accept': 'text/html'}
+            headers: headers
         }).then(function (response) {
             if (response.status === 403 && !isRetry && /json/.test(response.headers.get('Content-Type') || '')) {
                 return response.json().then(function (task) {
                     return solveProofOfWork(task, target);
                 }).then(function () {
-                    return fetchFragment(url, type, signal, true);
+                    return fetchFragment(url, type, signal, typing, true);
                 });
             }
             if (!response.ok) {
@@ -629,7 +637,7 @@
         setInert('.ctg-content-column', true);
         setInert('.ctg-facet-colum', true);
 
-        fetchFragment(url, RESULTS_TYPE, signal).then(function (doc) {
+        fetchFragment(url, RESULTS_TYPE, signal, !!options.typing).then(function (doc) {
             var countTemplate = doc.querySelector('template[data-instant-region="count"]');
             if (options.single && countTemplate && countTemplate.getAttribute('data-numfound') === '1') {
                 window.location.assign(url.href);
