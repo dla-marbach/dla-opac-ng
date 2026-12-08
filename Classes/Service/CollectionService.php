@@ -158,6 +158,7 @@ class CollectionService
         $result = $stmt->get_result();
 
         $data = mysqli_fetch_fields($result);
+        $jTree = [];
 
         while ($row = $result->fetch_assoc()) {
             $jTree[] = [
@@ -204,6 +205,7 @@ class CollectionService
         $result = $stmt->get_result();
 
         $data = mysqli_fetch_fields($result);
+        $jTree = [];
 
         while ($row = $result->fetch_assoc()) {
             $jTree[] = [
@@ -241,6 +243,7 @@ class CollectionService
         $result = $stmt->get_result();
 
         $data = mysqli_fetch_fields($result);
+        $jTree = [];
 
         while ($row = $result->fetch_assoc()) {
             $jTree[] = [
