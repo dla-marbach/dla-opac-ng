@@ -127,10 +127,6 @@
 				<source>Searches</source>
 				<target>Suchen</target>
 			</trans-unit>
-			<trans-unit id="js.tile.zeroResults" resname="js.tile.zeroResults">
-				<source>Searches without results</source>
-				<target>Suchen ohne Treffer</target>
-			</trans-unit>
 			<trans-unit id="js.tile.details" resname="js.tile.details">
 				<source>Detail pages</source>
 				<target>Detailseiten</target>
@@ -405,7 +401,7 @@
 			</trans-unit>
 			<trans-unit id="help.audiences" resname="help.audiences">
 				<source>Internal means campus and staff networks. Bots are only recognised if they identify themselves by their user agent; bots that solve the security check count as external. Detail pages are open to search engines and therefore receive many bot requests.</source>
-				<target>Intern sind Zugriffe aus Campus- und Mitarbeitendennetzen. Bots werden nur erkannt, wenn sie sich per User-Agent zu erkennen geben; Bots, die die Sicherheitsprüfung lösen, zählen als extern. Detailseiten sind für Suchmaschinen freigegeben und erhalten deshalb viele Bot-Zugriffe.</target>
+				<target>Intern sind Zugriffe aus Campus- und Mitarbeitendennetzen. Bots werden nur erkannt, wenn sie sich per User-Agent zu erkennen geben; Bots, die die Sicherheitsprüfung lösen, zählen als extern. Detailseiten sind für Suchmaschinen freigegeben und erhalten deshalb viele Bot-Zugriffe; einzelne Datensätze werden für Bots nicht gezählt.</target>
 			</trans-unit>
 			<trans-unit id="help.typing" resname="help.typing">
 				<source>The catalogue shows results while typing. Every pause in typing counts as a search, including intermediate stages such as "goet" before "goethe". Search terms are only shown from a minimum frequency on, which hides rare intermediate stages.</source>
@@ -427,21 +423,9 @@
 				<source>First result page, including searches while typing</source>
 				<target>Erste Ergebnisseite, auch Suchen während der Eingabe</target>
 			</trans-unit>
-			<trans-unit id="js.tile.zeroResultsHint" resname="js.tile.zeroResultsHint">
-				<source>Share of all result lists</source>
-				<target>Anteil an allen Trefferlisten</target>
-			</trans-unit>
 			<trans-unit id="js.tile.detailsHint" resname="js.tile.detailsHint">
 				<source>Views of individual records</source>
 				<target>Aufrufe einzelner Datensätze</target>
-			</trans-unit>
-			<trans-unit id="js.tile.trees" resname="js.tile.trees">
-				<source>Holdings overview &amp; classification</source>
-				<target>Bestandsübersicht &amp; Systematik</target>
-			</trans-unit>
-			<trans-unit id="js.tile.treesHint" resname="js.tile.treesHint">
-				<source>Page views of both tree views</source>
-				<target>Aufrufe beider Baumansichten</target>
 			</trans-unit>
 			<trans-unit id="js.tile.sessions" resname="js.tile.sessions">
 				<source>Browser sessions (approx.)</source>
@@ -566,6 +550,30 @@
 			<trans-unit id="js.column.table" resname="js.column.table">
 				<source>Table</source>
 				<target>Tabelle</target>
+			</trans-unit>
+			<trans-unit id="js.tile.collection" resname="js.tile.collection">
+				<source>Holdings overview</source>
+				<target>Bestandsübersicht</target>
+			</trans-unit>
+			<trans-unit id="js.tile.collectionHint" resname="js.tile.collectionHint">
+				<source>Page views of the holdings overview</source>
+				<target>Aufrufe der Bestandsübersicht</target>
+			</trans-unit>
+			<trans-unit id="js.tile.classification" resname="js.tile.classification">
+				<source>Classification</source>
+				<target>Systematik</target>
+			</trans-unit>
+			<trans-unit id="js.tile.classificationHint" resname="js.tile.classificationHint">
+				<source>Page views of the classification</source>
+				<target>Aufrufe der Systematik</target>
+			</trans-unit>
+			<trans-unit id="js.section.facetValues" resname="js.section.facetValues">
+				<source>Facet values</source>
+				<target>Facettenwerte</target>
+			</trans-unit>
+			<trans-unit id="js.section.facetValuesIntro" resname="js.section.facetValuesIntro">
+				<source>Most frequent values per facet used; "not": value excluded as a filter</source>
+				<target>Häufigste Werte je genutzter Facette; „nicht“: als Filter ausgeschlossener Wert</target>
 			</trans-unit>
 		</body>
 	</file>

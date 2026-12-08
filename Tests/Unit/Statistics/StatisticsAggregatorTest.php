@@ -73,7 +73,8 @@ class StatisticsAggregatorTest extends UnitTestCase
         self::assertSame(['not:Buch' => 1], $internal['facetValues']['Medientypen']);
         self::assertArrayNotHasKey('zeroTerms', $internal);
 
-        self::assertSame(['DE-1' => 1], $day['audiences']['bot']['detail']['records']);
+        // Bots: keine einzelnen Datensätze
+        self::assertArrayNotHasKey('records', $day['audiences']['bot']['detail']);
         self::assertSame(['yes' => 1, 'no' => 1], $day['audiences']['bot']['detail']['found']);
 
         $month = $this->readJson('months/2026-10.json');
@@ -330,6 +331,20 @@ class StatisticsAggregatorTest extends UnitTestCase
         $month = $this->readJson('months/2026-10.json')['audiences']['ext'];
         self::assertSame(['goethe' => 5], $month['search']['terms']);
         self::assertSame(1, $month['start']['hits']);
+    }
+
+    #[Test]
+    public function completedDaysAreNotReadAgainInLaterRuns(): void
+    {
+        $this->writeRaw('2026102710-web1', [['a' => 'start', 'in' => 0, 'bot' => 0]]);
+        $this->createAggregator()->aggregate($this->now('2026-10-28 08:00:00'));
+        self::assertSame('2026-10-27', $this->readJson('state.json')['cappedThrough']);
+
+        // Eine beschädigte Datei vor cappedThrough würde den Lauf abbrechen, wenn sie erneut gelesen würde.
+        file_put_contents($this->directory . '/days/2026-10-27.json', 'kein JSON');
+        $this->createAggregator()->aggregate($this->now('2026-10-29 08:00:00'));
+
+        self::assertSame('kein JSON', file_get_contents($this->directory . '/days/2026-10-27.json'));
     }
 
     private function createAggregator(): StatisticsAggregator

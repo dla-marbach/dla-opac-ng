@@ -145,6 +145,7 @@ Umgebungsvariablen (z.B. in der `.env` der TYPO3-Instanz, wie `opacPowEnabled`):
 
 Aggregation alle 15 Minuten ausführen, z.B. per Crontab des Webserver-Benutzers oder als Scheduler-Task „Execute
 console commands“. Bei mehreren Webservern nur auf einem Knoten, alle schreiben in ein gemeinsames `opacStatsPath`.
+Bei 3 Mio. erfassten Aufrufen pro Tag braucht ein Lauf etwa 1 s und bis zu 100 MB Speicher (`memory_limit` der CLI).
 
 ```
 */15 * * * * cd /pfad/zur/instanz && vendor/bin/typo3 dla_opac_ng:stats:aggregate --quiet

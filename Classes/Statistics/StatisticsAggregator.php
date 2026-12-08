@@ -290,7 +290,7 @@ class StatisticsAggregator
         $data = is_array($record['d'] ?? null) ? $record['d'] : [];
         match ($area) {
             StatisticsCollector::AREA_SEARCH => $this->countSearch($stats, $data),
-            StatisticsCollector::AREA_DETAIL => $this->countDetail($stats, $data),
+            StatisticsCollector::AREA_DETAIL => $this->countDetail($stats, $data, $audience === 'bot'),
             default => $this->countGeneric($stats, $data),
         };
         unset($stats);
@@ -344,12 +344,16 @@ class StatisticsAggregator
         }
     }
 
-    private function countDetail(array &$stats, array $data): void
+    /**
+     * Für Bots keine einzelnen Datensätze: Crawler rufen sehr viele verschiedene Detailseiten auf, das ließe die
+     * Tagesdatei bis zum Kürzen stark wachsen (Speicher beim Zusammenfassen und im Backend-Modul).
+     */
+    private function countDetail(array &$stats, array $data, bool $bot): void
     {
         self::increment($stats, 'found', empty($data['nf']) ? 'yes' : 'no');
         self::increment($stats, 'source', empty($data['u']) ? 'direct' : 'results');
         self::increment($stats, 'format', empty($data['pdf']) ? 'html' : 'pdf');
-        if (isset($data['id'])) {
+        if (isset($data['id']) && !$bot) {
             self::increment($stats, 'records', $data['id']);
         }
     }
@@ -415,21 +419,35 @@ class StatisticsAggregator
     private function finalizeDays(\DateTimeImmutable $now, array $pendingDays): array
     {
         $settledDay = $this->settledUntil($now)->format('Y-m-d');
+        $state = $this->readState();
+        $through = $state['cappedThrough'];
+        $advance = true;
         $months = [];
 
-        foreach (glob($this->directory . '/days/*.json') ?: [] as $dayFile) {
-            $day = basename($dayFile, '.json');
-            if ($day >= $settledDay || isset($pendingDays[$day])) {
+        // Nur Tage nach cappedThrough prüfen (bis dahin sind alle gekürzt), damit nicht jeder Lauf alle Tagesdateien liest
+        foreach ($this->dayFilesAfter($through) as $day => $dayFile) {
+            if ($day >= $settledDay) {
+                break;
+            }
+            if (isset($pendingDays[$day])) {
+                $advance = false;
                 continue;
             }
             $dayData = $this->readJson($dayFile);
-            if ($dayData === null || !empty($dayData['capped'])) {
-                continue;
+            if ($dayData !== null && empty($dayData['capped'])) {
+                self::capDimensions($dayData['audiences']);
+                $dayData['capped'] = true;
+                $this->writeJson($dayFile, $dayData);
+                $months[substr($day, 0, 7)] = substr($day, 0, 7);
             }
-            self::capDimensions($dayData['audiences']);
-            $dayData['capped'] = true;
-            $this->writeJson($dayFile, $dayData);
-            $months[substr($day, 0, 7)] = substr($day, 0, 7);
+            if ($advance) {
+                $through = $day;
+            }
+        }
+
+        if ($through !== $state['cappedThrough']) {
+            $state['cappedThrough'] = $through;
+            $this->writeJson($this->getStateFile(), $state);
         }
 
         return array_values($months);
@@ -455,11 +473,15 @@ class StatisticsAggregator
         }
         $firstOpenMonth = min(array_keys($openMonths));
 
-        foreach (glob($this->directory . '/days/*.json') ?: [] as $dayFile) {
-            $day = basename($dayFile, '.json');
+        $state = $this->readState();
+        $through = $state['prunedThrough'];
+
+        // Nur Tage nach prunedThrough prüfen (bis dahin sind alle bereinigt)
+        foreach ($this->dayFilesAfter($through) as $day => $dayFile) {
             if ($day >= $limit || substr($day, 0, 7) >= $firstOpenMonth) {
-                continue;
+                break;
             }
+            $through = $day;
             $dayData = $this->readJson($dayFile);
             if ($dayData === null || !empty($dayData['termsPruned'])) {
                 continue;
@@ -476,6 +498,51 @@ class StatisticsAggregator
             $dayData['termsPruned'] = true;
             $this->writeJson($dayFile, $dayData);
         }
+
+        if ($through !== $state['prunedThrough']) {
+            $state['prunedThrough'] = $through;
+            $this->writeJson($this->getStateFile(), $state);
+        }
+    }
+
+    /**
+     * Tagesdateien nach einem Datum, aufsteigend.
+     *
+     * @return array<string, string> Tag => Datei
+     */
+    private function dayFilesAfter(string $day): array
+    {
+        $files = [];
+        foreach (glob($this->directory . '/days/*.json') ?: [] as $file) {
+            $fileDay = basename($file, '.json');
+            if ($fileDay > $day) {
+                $files[$fileDay] = $file;
+            }
+        }
+        ksort($files);
+
+        return $files;
+    }
+
+    private function getStateFile(): string
+    {
+        return $this->directory . '/state.json';
+    }
+
+    /**
+     * Fortschritt der Nachbearbeitung: Bis cappedThrough sind alle Tage gekürzt, bis prunedThrough alle bereinigt.
+     *
+     * @return array{cappedThrough: string, prunedThrough: string}
+     */
+    private function readState(): array
+    {
+        $state = is_file($this->getStateFile()) ? json_decode((string)@file_get_contents($this->getStateFile()), true) : [];
+        $state = is_array($state) ? $state : [];
+
+        return [
+            'cappedThrough' => is_string($state['cappedThrough'] ?? null) ? $state['cappedThrough'] : '',
+            'prunedThrough' => is_string($state['prunedThrough'] ?? null) ? $state['prunedThrough'] : '',
+        ];
     }
 
     /**

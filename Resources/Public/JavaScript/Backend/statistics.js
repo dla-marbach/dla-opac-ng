@@ -15,6 +15,7 @@ const ROWS_COLLAPSED = 15;
 /**
  * Tabellen je Abschnitt. area: Bereich in den Daten (sonst rows), id: Merkmal (auch für die Beschriftung der Werte),
  * key: Beschriftung der Tabelle (Standard: id), hint: Erläuterung unter der Überschrift (table.<key>Hint).
+ * tables kann auch eine Funktion der zusammengeführten Daten sein (Facettenwerte: eine Tabelle je Facette).
  * Der letzte Abschnitt enthält Einzelheiten und ist zugeklappt.
  */
 const SECTIONS = [
@@ -24,8 +25,13 @@ const SECTIONS = [
       { area: 'search', id: 'terms', terms: true, hint: true },
       { area: 'search', id: 'zeroTerms', terms: true, hint: true },
       { area: 'search', id: 'facets', hint: true },
-      { area: 'search', id: 'facetValues', facetSelect: true },
     ],
+  },
+  {
+    id: 'facetValues',
+    // je genutzter Facette eine Tabelle
+    tables: (merged) => Object.keys(merged.search?.facetValues || {}).sort()
+      .map((facet) => ({ area: 'search', id: 'facetValues', facet, title: facet })),
   },
   {
     id: 'detail',
@@ -80,7 +86,6 @@ const state = {
   request: 0,
   controller: null,
   audiences: new Set(['ext', 'int']),
-  facet: null,
 };
 
 function t(key, fallback) {
@@ -210,26 +215,22 @@ function valueLabel(dimension, key) {
 // ----------------------------------------------------------------------------------------------------------------
 // Darstellung
 
-/** Kennzahlen: [Schlüssel, Zahl, Anzeige] */
+/** Kennzahlen: [Schlüssel, Zahl] */
 function tiles(merged) {
   const pageViews = PAGE_AREAS.reduce((sum, area) => sum + num(merged[area]?.hits), 0);
-  const results = merged.search?.results || {};
-  const resultsTotal = Object.values(results).reduce((sum, value) => sum + num(value), 0);
-  const trees = num(merged.collection?.hits) + num(merged.classification?.hits);
-
   return [
-    ['pageViews', pageViews, formatNumber(pageViews)],
-    ['newSearches', num(merged.search?.pages?.['1']), formatNumber(num(merged.search?.pages?.['1']))],
-    ['zeroResults', resultsTotal ? num(results['0']) / resultsTotal : null, formatPercent(num(results['0']), resultsTotal)],
-    ['details', num(merged.detail?.hits), formatNumber(num(merged.detail?.hits))],
-    ['trees', trees, formatNumber(trees)],
-    ['sessions', num(state.data.pow?.solved), formatNumber(num(state.data.pow?.solved))],
+    ['pageViews', pageViews],
+    ['newSearches', num(merged.search?.pages?.['1'])],
+    ['details', num(merged.detail?.hits)],
+    ['collection', num(merged.collection?.hits)],
+    ['classification', num(merged.classification?.hits)],
+    ['sessions', num(state.data.pow?.solved)],
   ];
 }
 
 function renderTiles(container, merged) {
-  container.replaceChildren(...tiles(merged).map(([key, , text]) => el('div', { class: 'dla-stats-tile' },
-    el('div', { class: 'dla-stats-tile-value', text }),
+  container.replaceChildren(...tiles(merged).map(([key, value]) => el('div', { class: 'dla-stats-tile' },
+    el('div', { class: 'dla-stats-tile-value', text: formatNumber(value) }),
     el('div', { class: 'dla-stats-tile-label', text: t(`tile.${key}`) }),
     el('div', { class: 'dla-stats-tile-hint', text: t(`tile.${key}Hint`, '') }),
   )));
@@ -336,17 +337,21 @@ function sortRows(rows, definition) {
 }
 
 function tableTitle(definition) {
-  return t(`table.${definition.key || definition.id}`);
+  return definition.title || t(`table.${definition.key || definition.id}`);
 }
 
-/** Zeilen einer Tabelle [Wert, Anzahl], sortiert, ohne leere; bei facetValues für die übergebene Facette */
-function tableRows(definition, merged, facet) {
+function sectionTables(section, merged) {
+  return typeof section.tables === 'function' ? section.tables(merged) : section.tables;
+}
+
+/** Zeilen einer Tabelle [Wert, Anzahl], sortiert, ohne leere */
+function tableRows(definition, merged) {
   const stats = definition.area ? merged[definition.area] || {} : merged;
   let rows;
   if (definition.rows) {
     rows = definition.rows(merged);
-  } else if (definition.facetSelect) {
-    rows = entries(stats.facetValues?.[facet]);
+  } else if (definition.facet !== undefined) {
+    rows = entries(stats.facetValues?.[definition.facet]);
   } else {
     rows = entries(stats[definition.id]);
   }
@@ -367,9 +372,8 @@ function exportCsv() {
 
   rows.push([t('export.meta'), t('export.range'), `${state.data.from} – ${state.data.to}`, '']);
   rows.push([t('export.meta'), t('export.audiences'), audiences.join(', '), '']);
-  for (const [key, value, text] of tiles(merged)) {
-    // Anteil als formatierter Text (Dezimaltrennzeichen der Tabellenkalkulation unbekannt), sonst die Zahl
-    rows.push([t('export.tiles'), t(`tile.${key}`), '', key === 'zeroResults' ? text : value]);
+  for (const [key, value] of tiles(merged)) {
+    rows.push([t('export.tiles'), t(`tile.${key}`), '', value]);
   }
   for (const point of state.data.series || []) {
     for (const area of SERIES_AREAS) {
@@ -380,13 +384,9 @@ function exportCsv() {
     hourTotals(merged).forEach((value, hour) => rows.push([t('chart.hours'), t('chart.hours'), `${hour}:00`, value]));
   }
   for (const section of SECTIONS) {
-    for (const definition of section.tables) {
-      const facets = definition.facetSelect ? Object.keys(merged.search?.facetValues || {}).sort() : [null];
-      for (const facet of facets) {
-        const title = facet === null ? tableTitle(definition) : `${tableTitle(definition)}: ${facet}`;
-        for (const [key, count] of tableRows(definition, merged, facet)) {
-          rows.push([t(`section.${section.id}`), title, valueLabel(definition.id, String(key)), count]);
-        }
+    for (const definition of sectionTables(section, merged)) {
+      for (const [key, count] of tableRows(definition, merged)) {
+        rows.push([t(`section.${section.id}`), tableTitle(definition), valueLabel(definition.id, String(key)), count]);
       }
     }
   }
@@ -405,26 +405,12 @@ function exportCsv() {
 }
 
 function renderTable(definition, merged) {
-  let facetSelect = null;
-  if (definition.facetSelect) {
-    const facets = Object.keys(merged.search?.facetValues || {}).sort();
-    if (!facets.includes(state.facet)) {
-      state.facet = facets[0] || null;
-    }
-    facetSelect = facets.length === 0 ? null : el('select', {
-      class: 'form-select form-select-sm',
-      'aria-label': tableTitle(definition),
-      onchange: (event) => { state.facet = event.target.value; render(); },
-    }, ...facets.map((facet) => el('option', { value: facet, selected: facet === state.facet, text: facet })));
-  }
-
-  const rows = tableRows(definition, merged, state.facet);
+  const rows = tableRows(definition, merged);
   const total = rows.reduce((sum, [, count]) => sum + count, 0);
   const card = el('section', { class: 'dla-stats-card' });
 
   card.append(el('header', { class: 'dla-stats-card-header' },
     el('h3', { text: tableTitle(definition) }),
-    facetSelect,
   ));
 
   if (definition.hint) {
@@ -496,7 +482,10 @@ function render() {
   const sections = root.querySelector('[data-sections]');
   const open = new Set([...sections.querySelectorAll('details[open][data-section]')].map((node) => node.dataset.section));
   sections.replaceChildren(...SECTIONS.map((section) => {
-    const grid = el('div', { class: 'dla-stats-grid-cards' }, ...section.tables.map((definition) => renderTable(definition, merged)));
+    const tables = sectionTables(section, merged);
+    const grid = tables.length
+      ? el('div', { class: 'dla-stats-grid-cards' }, ...tables.map((definition) => renderTable(definition, merged)))
+      : el('p', { class: 'dla-stats-empty', text: t('note.noData') });
     const intro = t(`section.${section.id}Intro`, '');
     if (section.collapsed) {
       return el('details', { class: 'dla-stats-section', 'data-section': section.id, open: open.has(section.id) || null },

@@ -96,9 +96,6 @@
 			<trans-unit id="js.tile.newSearches" resname="js.tile.newSearches">
 				<source>Searches</source>
 			</trans-unit>
-			<trans-unit id="js.tile.zeroResults" resname="js.tile.zeroResults">
-				<source>Searches without results</source>
-			</trans-unit>
 			<trans-unit id="js.tile.details" resname="js.tile.details">
 				<source>Detail pages</source>
 			</trans-unit>
@@ -304,7 +301,7 @@
 				<source>Counted are delivered catalogue pages, not persons: IP addresses, user agents, cookies and URLs are not stored. There are no visitor numbers; solved security checks approximate new browser sessions (the cookie is valid for 24 hours). Requests rejected by the security check are not counted as accesses.</source>
 			</trans-unit>
 			<trans-unit id="help.audiences" resname="help.audiences">
-				<source>Internal means campus and staff networks. Bots are only recognised if they identify themselves by their user agent; bots that solve the security check count as external. Detail pages are open to search engines and therefore receive many bot requests.</source>
+				<source>Internal means campus and staff networks. Bots are only recognised if they identify themselves by their user agent; bots that solve the security check count as external. Detail pages are open to search engines and therefore receive many bot requests; individual records are not counted for bots.</source>
 			</trans-unit>
 			<trans-unit id="help.typing" resname="help.typing">
 				<source>The catalogue shows results while typing. Every pause in typing counts as a search, including intermediate stages such as "goet" before "goethe". Search terms are only shown from a minimum frequency on, which hides rare intermediate stages.</source>
@@ -321,17 +318,8 @@
 			<trans-unit id="js.tile.newSearchesHint" resname="js.tile.newSearchesHint">
 				<source>First result page, including searches while typing</source>
 			</trans-unit>
-			<trans-unit id="js.tile.zeroResultsHint" resname="js.tile.zeroResultsHint">
-				<source>Share of all result lists</source>
-			</trans-unit>
 			<trans-unit id="js.tile.detailsHint" resname="js.tile.detailsHint">
 				<source>Views of individual records</source>
-			</trans-unit>
-			<trans-unit id="js.tile.trees" resname="js.tile.trees">
-				<source>Holdings overview &amp; classification</source>
-			</trans-unit>
-			<trans-unit id="js.tile.treesHint" resname="js.tile.treesHint">
-				<source>Page views of both tree views</source>
 			</trans-unit>
 			<trans-unit id="js.tile.sessions" resname="js.tile.sessions">
 				<source>Browser sessions (approx.)</source>
@@ -425,6 +413,24 @@
 			</trans-unit>
 			<trans-unit id="js.column.table" resname="js.column.table">
 				<source>Table</source>
+			</trans-unit>
+			<trans-unit id="js.tile.collection" resname="js.tile.collection">
+				<source>Holdings overview</source>
+			</trans-unit>
+			<trans-unit id="js.tile.collectionHint" resname="js.tile.collectionHint">
+				<source>Page views of the holdings overview</source>
+			</trans-unit>
+			<trans-unit id="js.tile.classification" resname="js.tile.classification">
+				<source>Classification</source>
+			</trans-unit>
+			<trans-unit id="js.tile.classificationHint" resname="js.tile.classificationHint">
+				<source>Page views of the classification</source>
+			</trans-unit>
+			<trans-unit id="js.section.facetValues" resname="js.section.facetValues">
+				<source>Facet values</source>
+			</trans-unit>
+			<trans-unit id="js.section.facetValuesIntro" resname="js.section.facetValuesIntro">
+				<source>Most frequent values per facet used; "not": value excluded as a filter</source>
 			</trans-unit>
 		</body>
 	</file>
