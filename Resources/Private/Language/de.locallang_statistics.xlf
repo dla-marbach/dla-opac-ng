@@ -79,10 +79,6 @@
 				<source>Page views by hour of day</source>
 				<target>Seitenaufrufe nach Tageszeit</target>
 			</trans-unit>
-			<trans-unit id="privacy" resname="privacy">
-				<source>No IP addresses, user agents or cookies are stored. Accesses rejected by the proof-of-work challenge are not counted. Search terms are only shown if they occur at least %d times in the selected period.</source>
-				<target>Es werden keine IP-Adressen, User-Agents oder Cookies gespeichert. Von der Proof-of-Work-Challenge abgewiesene Zugriffe werden nicht gezählt. Suchbegriffe erscheinen erst, wenn sie im gewählten Zeitraum mindestens %d-mal vorkommen.</target>
-			</trans-unit>
 			<trans-unit id="js.status.loading" resname="js.status.loading">
 				<source>Loading …</source>
 				<target>Wird geladen …</target>
@@ -107,10 +103,6 @@
 				<source>No data</source>
 				<target>Keine Daten</target>
 			</trans-unit>
-			<trans-unit id="js.action.csv" resname="js.action.csv">
-				<source>Download table as CSV</source>
-				<target>Tabelle als CSV herunterladen</target>
-			</trans-unit>
 			<trans-unit id="js.action.showAll" resname="js.action.showAll">
 				<source>Show all %d rows</source>
 				<target>Alle %d Zeilen anzeigen</target>
@@ -131,13 +123,9 @@
 				<source>Page views</source>
 				<target>Seitenaufrufe</target>
 			</trans-unit>
-			<trans-unit id="js.tile.searches" resname="js.tile.searches">
-				<source>Result lists</source>
-				<target>Trefferlisten</target>
-			</trans-unit>
 			<trans-unit id="js.tile.newSearches" resname="js.tile.newSearches">
-				<source>New searches (page 1)</source>
-				<target>Neue Suchen (Seite 1)</target>
+				<source>Searches</source>
+				<target>Suchen</target>
 			</trans-unit>
 			<trans-unit id="js.tile.zeroResults" resname="js.tile.zeroResults">
 				<source>Searches without results</source>
@@ -147,49 +135,17 @@
 				<source>Detail pages</source>
 				<target>Detailseiten</target>
 			</trans-unit>
-			<trans-unit id="js.tile.collection" resname="js.tile.collection">
-				<source>Holdings overview</source>
-				<target>Bestandsübersicht</target>
-			</trans-unit>
-			<trans-unit id="js.tile.classification" resname="js.tile.classification">
-				<source>Classification</source>
-				<target>Systematik</target>
-			</trans-unit>
-			<trans-unit id="js.tile.powSolved" resname="js.tile.powSolved">
-				<source>Challenges solved (≈ new browser sessions)</source>
-				<target>Gelöste Challenges (≈ neue Browser-Sitzungen)</target>
-			</trans-unit>
-			<trans-unit id="js.tile.powIssued" resname="js.tile.powIssued">
-				<source>Challenges issued (incl. rejected bots)</source>
-				<target>Ausgestellte Challenges (inkl. abgewiesener Bots)</target>
-			</trans-unit>
 			<trans-unit id="js.chart.series" resname="js.chart.series">
 				<source>Page views over time</source>
 				<target>Seitenaufrufe im Verlauf</target>
 			</trans-unit>
-			<trans-unit id="js.section.overview" resname="js.section.overview">
-				<source>Overview</source>
-				<target>Überblick</target>
-			</trans-unit>
 			<trans-unit id="js.section.search" resname="js.section.search">
-				<source>Search and result lists</source>
-				<target>Suche und Trefferlisten</target>
+				<source>What is searched?</source>
+				<target>Was wird gesucht?</target>
 			</trans-unit>
 			<trans-unit id="js.section.detail" resname="js.section.detail">
-				<source>Detail pages</source>
-				<target>Detailseiten</target>
-			</trans-unit>
-			<trans-unit id="js.section.collection" resname="js.section.collection">
-				<source>Holdings overview</source>
-				<target>Bestandsübersicht</target>
-			</trans-unit>
-			<trans-unit id="js.section.classification" resname="js.section.classification">
-				<source>Classification</source>
-				<target>Systematik</target>
-			</trans-unit>
-			<trans-unit id="js.section.ajax" resname="js.section.ajax">
-				<source>Dynamic requests (AJAX)</source>
-				<target>Dynamische Abfragen (AJAX)</target>
+				<source>Which records are viewed?</source>
+				<target>Welche Datensätze werden aufgerufen?</target>
 			</trans-unit>
 			<trans-unit id="js.table.areas" resname="js.table.areas">
 				<source>Areas</source>
@@ -248,8 +204,8 @@
 				<target>Treffer pro Seite</target>
 			</trans-unit>
 			<trans-unit id="js.table.entry" resname="js.table.entry">
-				<source>Page (entry point)</source>
-				<target>Seite (Einstieg)</target>
+				<source>Catalogue page (TYPO3)</source>
+				<target>Katalogseite (TYPO3)</target>
 			</trans-unit>
 			<trans-unit id="js.table.terms" resname="js.table.terms">
 				<source>Search terms</source>
@@ -434,6 +390,182 @@
 			<trans-unit id="js.value.lang.en" resname="js.value.lang.en">
 				<source>English</source>
 				<target>Englisch</target>
+			</trans-unit>
+			<trans-unit id="action.export" resname="action.export">
+				<source>Export all (CSV)</source>
+				<target>Alles exportieren (CSV)</target>
+			</trans-unit>
+			<trans-unit id="help.title" resname="help.title">
+				<source>How to read the figures</source>
+				<target>So sind die Zahlen zu lesen</target>
+			</trans-unit>
+			<trans-unit id="help.counting" resname="help.counting">
+				<source>Counted are delivered catalogue pages, not persons: IP addresses, user agents, cookies and URLs are not stored. There are no visitor numbers; solved security checks approximate new browser sessions (the cookie is valid for 24 hours). Requests rejected by the security check are not counted as accesses.</source>
+				<target>Gezählt werden ausgelieferte Katalogseiten, keine Personen: IP-Adressen, User-Agents, Cookies und URLs werden nicht gespeichert. Besucherzahlen gibt es nicht; gelöste Sicherheitsprüfungen entsprechen ungefähr neuen Browser-Sitzungen (das Cookie gilt 24 Stunden). Von der Sicherheitsprüfung abgewiesene Anfragen zählen nicht als Zugriffe.</target>
+			</trans-unit>
+			<trans-unit id="help.audiences" resname="help.audiences">
+				<source>Internal means campus and staff networks. Bots are only recognised if they identify themselves by their user agent; bots that solve the security check count as external. Detail pages are open to search engines and therefore receive many bot requests.</source>
+				<target>Intern sind Zugriffe aus Campus- und Mitarbeitendennetzen. Bots werden nur erkannt, wenn sie sich per User-Agent zu erkennen geben; Bots, die die Sicherheitsprüfung lösen, zählen als extern. Detailseiten sind für Suchmaschinen freigegeben und erhalten deshalb viele Bot-Zugriffe.</target>
+			</trans-unit>
+			<trans-unit id="help.typing" resname="help.typing">
+				<source>The catalogue shows results while typing. Every pause in typing counts as a search, including intermediate stages such as "goet" before "goethe". Search terms are only shown from a minimum frequency on, which hides rare intermediate stages.</source>
+				<target>Der Katalog zeigt schon während der Eingabe Treffer. Jede Tipp-Pause zählt als Suche, auch Zwischenstände wie „goet“ vor „goethe“. Suchbegriffe erscheinen erst ab einer Mindesthäufigkeit, seltene Zwischenstände fallen dadurch heraus.</target>
+			</trans-unit>
+			<trans-unit id="help.referrer" resname="help.referrer">
+				<source>Origin: result lists that are loaded in the background always come from the own website. Where users come from is shown by their first page view, e.g. of the start page.</source>
+				<target>Herkunft: Im Hintergrund nachgeladene Trefferlisten kommen immer von der eigenen Website. Woher Nutzende kommen, zeigt ihr erster Seitenaufruf, z.B. der Startseite.</target>
+			</trans-unit>
+			<trans-unit id="help.periods" resname="help.periods">
+				<source>Periods of up to 92 days are shown per day, longer periods per month. Rankings keep the 500 most frequent values per day; the rest is summed up as "Other", so monthly rankings can slightly underestimate rare values.</source>
+				<target>Zeiträume bis 92 Tage werden tageweise angezeigt, längere monatsweise. Ranglisten behalten pro Tag die 500 häufigsten Werte, der Rest wird unter „Sonstige“ summiert; Monatsranglisten können seltene Werte daher leicht unterschätzen.</target>
+			</trans-unit>
+			<trans-unit id="js.tile.pageViewsHint" resname="js.tile.pageViewsHint">
+				<source>Start page, result lists, detail pages, holdings overview, classification</source>
+				<target>Startseite, Trefferlisten, Detailseiten, Bestandsübersicht, Systematik</target>
+			</trans-unit>
+			<trans-unit id="js.tile.newSearchesHint" resname="js.tile.newSearchesHint">
+				<source>First result page, including searches while typing</source>
+				<target>Erste Ergebnisseite, auch Suchen während der Eingabe</target>
+			</trans-unit>
+			<trans-unit id="js.tile.zeroResultsHint" resname="js.tile.zeroResultsHint">
+				<source>Share of all result lists</source>
+				<target>Anteil an allen Trefferlisten</target>
+			</trans-unit>
+			<trans-unit id="js.tile.detailsHint" resname="js.tile.detailsHint">
+				<source>Views of individual records</source>
+				<target>Aufrufe einzelner Datensätze</target>
+			</trans-unit>
+			<trans-unit id="js.tile.trees" resname="js.tile.trees">
+				<source>Holdings overview &amp; classification</source>
+				<target>Bestandsübersicht &amp; Systematik</target>
+			</trans-unit>
+			<trans-unit id="js.tile.treesHint" resname="js.tile.treesHint">
+				<source>Page views of both tree views</source>
+				<target>Aufrufe beider Baumansichten</target>
+			</trans-unit>
+			<trans-unit id="js.tile.sessions" resname="js.tile.sessions">
+				<source>Browser sessions (approx.)</source>
+				<target>Browser-Sitzungen (ca.)</target>
+			</trans-unit>
+			<trans-unit id="js.tile.sessionsHint" resname="js.tile.sessionsHint">
+				<source>Solved security checks; not affected by the access filter</source>
+				<target>Gelöste Sicherheitsprüfungen; unabhängig vom Filter der Zugriffe</target>
+			</trans-unit>
+			<trans-unit id="js.section.access" resname="js.section.access">
+				<source>Where do accesses come from?</source>
+				<target>Woher kommen die Zugriffe?</target>
+			</trans-unit>
+			<trans-unit id="js.section.trees" resname="js.section.trees">
+				<source>Holdings overview and classification</source>
+				<target>Bestandsübersicht und Systematik</target>
+			</trans-unit>
+			<trans-unit id="js.section.more" resname="js.section.more">
+				<source>Further details</source>
+				<target>Weitere Einzelheiten</target>
+			</trans-unit>
+			<trans-unit id="js.section.moreIntro" resname="js.section.moreIntro">
+				<source>Further characteristics, mainly for checking search functions and technical behaviour.</source>
+				<target>Weitere Merkmale, vor allem zur Prüfung der Suchfunktionen und des technischen Verhaltens.</target>
+			</trans-unit>
+			<trans-unit id="js.table.termsHint" resname="js.table.termsHint">
+				<source>Normalised search terms of new searches (page 1)</source>
+				<target>Normalisierte Suchbegriffe neuer Suchen (Seite 1)</target>
+			</trans-unit>
+			<trans-unit id="js.table.zeroTermsHint" resname="js.table.zeroTermsHint">
+				<source>Candidates for missing records, spelling variants or cross-references</source>
+				<target>Hinweise auf fehlende Datensätze, Schreibvarianten oder fehlende Verweisungen</target>
+			</trans-unit>
+			<trans-unit id="js.table.facetsHint" resname="js.table.facetsHint">
+				<source>How often a filter was active in result lists</source>
+				<target>Wie oft ein Filter in Trefferlisten aktiv war</target>
+			</trans-unit>
+			<trans-unit id="js.table.sourceHint" resname="js.table.sourceHint">
+				<source>Directly: e.g. from search engines, bookmarks or links</source>
+				<target>Direkt: z.B. über Suchmaschinen, Lesezeichen oder Links</target>
+			</trans-unit>
+			<trans-unit id="js.table.refHint" resname="js.table.refHint">
+				<source>Referring website of page views</source>
+				<target>Verweisende Website der Seitenaufrufe</target>
+			</trans-unit>
+			<trans-unit id="js.table.entryHint" resname="js.table.entryHint">
+				<source>TYPO3 page on which the catalogue was called up, e.g. special searches</source>
+				<target>TYPO3-Seite, auf der der Katalog aufgerufen wurde, z.B. Spezialsuchen</target>
+			</trans-unit>
+			<trans-unit id="js.table.triggerHint" resname="js.table.triggerHint">
+				<source>Page load, instant search or instant search while typing</source>
+				<target>Seitenaufruf, Instant Search oder Instant Search während der Eingabe</target>
+			</trans-unit>
+			<trans-unit id="js.table.collectionTerms" resname="js.table.collectionTerms">
+				<source>Search terms in the holdings overview</source>
+				<target>Suchbegriffe in der Bestandsübersicht</target>
+			</trans-unit>
+			<trans-unit id="js.table.classificationTerms" resname="js.table.classificationTerms">
+				<source>Search terms in the classification</source>
+				<target>Suchbegriffe in der Systematik</target>
+			</trans-unit>
+			<trans-unit id="js.table.collectionMode" resname="js.table.collectionMode">
+				<source>Holdings overview: type of use</source>
+				<target>Bestandsübersicht: Art der Nutzung</target>
+			</trans-unit>
+			<trans-unit id="js.table.classificationMode" resname="js.table.classificationMode">
+				<source>Classification: type of use</source>
+				<target>Systematik: Art der Nutzung</target>
+			</trans-unit>
+			<trans-unit id="js.table.pow" resname="js.table.pow">
+				<source>Security check</source>
+				<target>Sicherheitsprüfung</target>
+			</trans-unit>
+			<trans-unit id="js.table.powHint" resname="js.table.powHint">
+				<source>Issued checks include rejected bots</source>
+				<target>Ausgestellte Prüfungen enthalten abgewiesene Bots</target>
+			</trans-unit>
+			<trans-unit id="js.value.pow.solved" resname="js.value.pow.solved">
+				<source>Solved</source>
+				<target>Gelöst</target>
+			</trans-unit>
+			<trans-unit id="js.value.pow.issued" resname="js.value.pow.issued">
+				<source>Issued</source>
+				<target>Ausgestellt</target>
+			</trans-unit>
+			<trans-unit id="js.audience.ext" resname="js.audience.ext">
+				<source>external</source>
+				<target>extern</target>
+			</trans-unit>
+			<trans-unit id="js.audience.int" resname="js.audience.int">
+				<source>internal (campus/staff networks)</source>
+				<target>intern (Campus-/Mitarbeiternetze)</target>
+			</trans-unit>
+			<trans-unit id="js.audience.bot" resname="js.audience.bot">
+				<source>bots (by user agent)</source>
+				<target>Bots (laut User-Agent)</target>
+			</trans-unit>
+			<trans-unit id="js.chart.hours" resname="js.chart.hours">
+				<source>Page views by hour of day</source>
+				<target>Seitenaufrufe nach Tageszeit</target>
+			</trans-unit>
+			<trans-unit id="js.export.meta" resname="js.export.meta">
+				<source>Export</source>
+				<target>Export</target>
+			</trans-unit>
+			<trans-unit id="js.export.range" resname="js.export.range">
+				<source>Period</source>
+				<target>Zeitraum</target>
+			</trans-unit>
+			<trans-unit id="js.export.audiences" resname="js.export.audiences">
+				<source>Accesses</source>
+				<target>Zugriffe</target>
+			</trans-unit>
+			<trans-unit id="js.export.tiles" resname="js.export.tiles">
+				<source>Key figures</source>
+				<target>Kennzahlen</target>
+			</trans-unit>
+			<trans-unit id="js.column.section" resname="js.column.section">
+				<source>Section</source>
+				<target>Abschnitt</target>
+			</trans-unit>
+			<trans-unit id="js.column.table" resname="js.column.table">
+				<source>Table</source>
+				<target>Tabelle</target>
 			</trans-unit>
 		</body>
 	</file>

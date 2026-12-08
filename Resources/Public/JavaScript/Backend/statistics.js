@@ -1,6 +1,6 @@
 /**
  * Backend-Modul »Katalog-Statistik«: lädt die aggregierten JSON-Daten und stellt sie ohne Bibliotheken dar
- * (Kennzahlen, Verlauf als SVG, Tagesprofil, Tabellen mit CSS-Balken und CSV-Download).
+ * (Kennzahlen, Verlauf als SVG, Tagesprofil, Tabellen mit CSS-Balken und Gesamtexport als CSV).
  *
  * Alle Werte aus den Daten (Suchbegriffe, Facettenwerte, IDs) werden ausschließlich per textContent
  * ausgegeben, nie als HTML.
@@ -12,42 +12,62 @@ const PAGE_AREAS = ['start', 'search', 'detail', 'collection', 'classification']
 const SERIES_AREAS = ['search', 'detail', 'collection', 'classification', 'start'];
 const ROWS_COLLAPSED = 15;
 
+/**
+ * Tabellen je Abschnitt. area: Bereich in den Daten (sonst rows), id: Merkmal (auch für die Beschriftung der Werte),
+ * key: Beschriftung der Tabelle (Standard: id), hint: Erläuterung unter der Überschrift (table.<key>Hint).
+ * Der letzte Abschnitt enthält Einzelheiten und ist zugeklappt.
+ */
 const SECTIONS = [
   {
-    id: 'overview',
-    tables: [
-      { id: 'areas', rows: (m) => areaRows(m) },
-      { id: 'lang', rows: (m) => sumDimension(m, PAGE_AREAS, 'lang') },
-      { id: 'ref', rows: (m) => sumDimension(m, PAGE_AREAS, 'ref') },
-    ],
-  },
-  {
     id: 'search',
-    area: 'search',
     tables: [
-      { id: 'fields' }, { id: 'facets' }, { id: 'facetValues', facetSelect: true }, { id: 'results', ordered: true },
-      { id: 'pages', ordered: true }, { id: 'filters', ordered: true }, { id: 'mode' }, { id: 'form' },
-      { id: 'trigger' },      { id: 'sort' }, { id: 'count' }, { id: 'entry' }, { id: 'terms', terms: true }, { id: 'zeroTerms', terms: true },
+      { area: 'search', id: 'terms', terms: true, hint: true },
+      { area: 'search', id: 'zeroTerms', terms: true, hint: true },
+      { area: 'search', id: 'facets', hint: true },
+      { area: 'search', id: 'facetValues', facetSelect: true },
     ],
   },
   {
     id: 'detail',
-    area: 'detail',
-    tables: [{ id: 'source' }, { id: 'found' }, { id: 'format' }, { id: 'records', records: true }, { id: 'entry' }],
-  },
-  {
-    id: 'collection',
-    area: 'collection',
-    tables: [{ id: 'mode' }, { id: 'terms', terms: true }],
-  },
-  {
-    id: 'classification',
-    area: 'classification',
-    tables: [{ id: 'mode' }, { id: 'terms', terms: true }],
-  },
-  {
-    id: 'ajax',
     tables: [
+      { area: 'detail', id: 'records', records: true },
+      { area: 'detail', id: 'source', hint: true },
+    ],
+  },
+  {
+    id: 'access',
+    tables: [
+      { id: 'ref', rows: (m) => sumDimension(m, PAGE_AREAS, 'ref'), hint: true },
+      { id: 'lang', rows: (m) => sumDimension(m, PAGE_AREAS, 'lang') },
+    ],
+  },
+  {
+    id: 'trees',
+    tables: [
+      { area: 'collection', id: 'terms', key: 'collectionTerms', terms: true },
+      { area: 'classification', id: 'terms', key: 'classificationTerms', terms: true },
+    ],
+  },
+  {
+    id: 'more',
+    collapsed: true,
+    tables: [
+      { id: 'areas', rows: (m) => areaRows(m) },
+      { id: 'entry', rows: (m) => sumDimension(m, PAGE_AREAS, 'entry'), hint: true },
+      { area: 'search', id: 'results', order: ['0', '1', '2-10', '11-100', '101-1000', '>1000'] },
+      { area: 'search', id: 'pages', order: ['1', '2', '3-5', '6-10', '11+'] },
+      { area: 'search', id: 'filters', order: ['0', '1', '2', '3', '4+'] },
+      { area: 'search', id: 'mode' },
+      { area: 'search', id: 'form' },
+      { area: 'search', id: 'trigger', hint: true },
+      { area: 'search', id: 'fields' },
+      { area: 'search', id: 'sort' },
+      { area: 'search', id: 'count' },
+      { area: 'detail', id: 'found' },
+      { area: 'detail', id: 'format' },
+      { area: 'collection', id: 'mode', key: 'collectionMode' },
+      { area: 'classification', id: 'mode', key: 'classificationMode' },
+      { id: 'pow', ordered: true, hint: true, rows: () => [['solved', num(state.data.pow?.solved)], ['issued', num(state.data.pow?.issued)]] },
       { id: 'ajaxAreas', rows: (m) => Object.keys(m).filter((a) => a.startsWith('ajax:')).map((a) => [a, num(m[a].hits)]) },
       { id: 'ajaxCollection', rows: (m) => entries(m['ajax:collection']?.mode) },
       { id: 'ajaxClassification', rows: (m) => entries(m['ajax:classification']?.mode) },
@@ -178,7 +198,8 @@ function valueLabel(dimension, key) {
     return t(`area.${key}`, key);
   }
   if (dimension === 'entry') {
-    return `${t('value.page', 'Page')} ${key}`;
+    const title = state.data.pageTitles?.[key];
+    return title ? `${title} (${key})` : `${t('value.page', 'Page')} ${key}`;
   }
   if (dimension === 'facetValues' && key.startsWith('not:')) {
     return `${t('value.not', 'not')} ${key.slice(4)}`;
@@ -189,28 +210,38 @@ function valueLabel(dimension, key) {
 // ----------------------------------------------------------------------------------------------------------------
 // Darstellung
 
-function renderTiles(container, merged) {
+/** Kennzahlen: [Schlüssel, Zahl, Anzeige] */
+function tiles(merged) {
   const pageViews = PAGE_AREAS.reduce((sum, area) => sum + num(merged[area]?.hits), 0);
   const results = merged.search?.results || {};
   const resultsTotal = Object.values(results).reduce((sum, value) => sum + num(value), 0);
-  const pow = state.data.pow || {};
+  const trees = num(merged.collection?.hits) + num(merged.classification?.hits);
 
-  const tiles = [
-    ['tile.pageViews', formatNumber(pageViews)],
-    ['tile.searches', formatNumber(num(merged.search?.hits))],
-    ['tile.newSearches', formatNumber(num(merged.search?.pages?.['1']))],
-    ['tile.zeroResults', formatPercent(num(results['0']), resultsTotal)],
-    ['tile.details', formatNumber(num(merged.detail?.hits))],
-    ['tile.collection', formatNumber(num(merged.collection?.hits))],
-    ['tile.classification', formatNumber(num(merged.classification?.hits))],
-    ['tile.powSolved', formatNumber(num(pow.solved))],
-    ['tile.powIssued', formatNumber(num(pow.issued))],
+  return [
+    ['pageViews', pageViews, formatNumber(pageViews)],
+    ['newSearches', num(merged.search?.pages?.['1']), formatNumber(num(merged.search?.pages?.['1']))],
+    ['zeroResults', resultsTotal ? num(results['0']) / resultsTotal : null, formatPercent(num(results['0']), resultsTotal)],
+    ['details', num(merged.detail?.hits), formatNumber(num(merged.detail?.hits))],
+    ['trees', trees, formatNumber(trees)],
+    ['sessions', num(state.data.pow?.solved), formatNumber(num(state.data.pow?.solved))],
   ];
+}
 
-  container.replaceChildren(...tiles.map(([key, value]) => el('div', { class: 'dla-stats-tile' },
-    el('div', { class: 'dla-stats-tile-value', text: value }),
-    el('div', { class: 'dla-stats-tile-label', text: t(key) }),
+function renderTiles(container, merged) {
+  container.replaceChildren(...tiles(merged).map(([key, , text]) => el('div', { class: 'dla-stats-tile' },
+    el('div', { class: 'dla-stats-tile-value', text }),
+    el('div', { class: 'dla-stats-tile-label', text: t(`tile.${key}`) }),
+    el('div', { class: 'dla-stats-tile-hint', text: t(`tile.${key}Hint`, '') }),
   )));
+}
+
+/** Aufrufe eines Bereichs in einem Tag bzw. Monat der Zeitreihe (gewählte Zugriffsarten) */
+function pointHits(point, area) {
+  let sum = 0;
+  for (const audience of state.audiences) {
+    sum += num(point.hits?.[audience]?.[area]);
+  }
+  return sum;
 }
 
 function renderSeries(container) {
@@ -218,13 +249,7 @@ function renderSeries(container) {
   const width = 800;
   const height = 220;
   const padding = { top: 12, right: 12, bottom: 28, left: 56 };
-  const values = SERIES_AREAS.map((area) => series.map((point) => {
-    let sum = 0;
-    for (const audience of state.audiences) {
-      sum += num(point.hits?.[audience]?.[area]);
-    }
-    return sum;
-  }));
+  const values = SERIES_AREAS.map((area) => series.map((point) => pointHits(point, area)));
   const max = Math.max(1, ...values.flat());
   const x = (i) => padding.left + (series.length > 1 ? i * (width - padding.left - padding.right) / (series.length - 1) : (width - padding.left - padding.right) / 2);
   const y = (v) => padding.top + (height - padding.top - padding.bottom) * (1 - v / max);
@@ -268,13 +293,18 @@ function renderSeries(container) {
   container.replaceChildren(chart, legend);
 }
 
-function renderHours(container, merged) {
+function hourTotals(merged) {
   const hours = new Array(24).fill(0);
   for (const area of PAGE_AREAS) {
     for (const [hour, value] of Object.entries(merged[area]?.hours || {})) {
       hours[Number(hour)] += num(value);
     }
   }
+  return hours;
+}
+
+function renderHours(container, merged) {
+  const hours = hourTotals(merged);
   const max = Math.max(1, ...hours);
   if (state.data.granularity !== 'day') {
     container.replaceChildren(el('p', { class: 'dla-stats-note', text: t('note.hoursDailyOnly') }));
@@ -289,8 +319,13 @@ function renderHours(container, merged) {
   ))));
 }
 
-function sortRows(rows, ordered) {
-  if (ordered) {
+/** Nach Häufigkeit sortieren; Staffelungen (order) und feste Listen (ordered) in ihrer Reihenfolge */
+function sortRows(rows, definition) {
+  if (definition.order) {
+    const index = (key) => (definition.order.includes(key) ? definition.order.indexOf(key) : definition.order.length);
+    return rows.sort((a, b) => index(String(a[0])) - index(String(b[0])));
+  }
+  if (definition.ordered) {
     return rows;
   }
   return rows.sort((a, b) => {
@@ -300,61 +335,101 @@ function sortRows(rows, ordered) {
   });
 }
 
-function downloadCsv(name, rows) {
+function tableTitle(definition) {
+  return t(`table.${definition.key || definition.id}`);
+}
+
+/** Zeilen einer Tabelle [Wert, Anzahl], sortiert, ohne leere; bei facetValues für die übergebene Facette */
+function tableRows(definition, merged, facet) {
+  const stats = definition.area ? merged[definition.area] || {} : merged;
+  let rows;
+  if (definition.rows) {
+    rows = definition.rows(merged);
+  } else if (definition.facetSelect) {
+    rows = entries(stats.facetValues?.[facet]);
+  } else {
+    rows = entries(stats[definition.id]);
+  }
+  return sortRows(rows.filter(([, count]) => count > 0), definition);
+}
+
+/**
+ * Gesamtexport als CSV (Abschnitt; Tabelle; Wert; Anzahl) mit allen Kennzahlen, dem Verlauf, dem Tagesprofil und
+ * allen Tabellen für den gewählten Zeitraum und die gewählten Zugriffsarten.
+ */
+function exportCsv() {
+  if (!state.data) {
+    return;
+  }
+  const merged = mergedAreas();
+  const rows = [];
+  const audiences = ['ext', 'int', 'bot'].filter((audience) => state.audiences.has(audience)).map((audience) => t(`audience.${audience}`));
+
+  rows.push([t('export.meta'), t('export.range'), `${state.data.from} – ${state.data.to}`, '']);
+  rows.push([t('export.meta'), t('export.audiences'), audiences.join(', '), '']);
+  for (const [key, value, text] of tiles(merged)) {
+    // Anteil als formatierter Text (Dezimaltrennzeichen der Tabellenkalkulation unbekannt), sonst die Zahl
+    rows.push([t('export.tiles'), t(`tile.${key}`), '', key === 'zeroResults' ? text : value]);
+  }
+  for (const point of state.data.series || []) {
+    for (const area of SERIES_AREAS) {
+      rows.push([t('chart.series'), t(`area.${area}`, area), point.label, pointHits(point, area)]);
+    }
+  }
+  if (state.data.granularity === 'day') {
+    hourTotals(merged).forEach((value, hour) => rows.push([t('chart.hours'), t('chart.hours'), `${hour}:00`, value]));
+  }
+  for (const section of SECTIONS) {
+    for (const definition of section.tables) {
+      const facets = definition.facetSelect ? Object.keys(merged.search?.facetValues || {}).sort() : [null];
+      for (const facet of facets) {
+        const title = facet === null ? tableTitle(definition) : `${tableTitle(definition)}: ${facet}`;
+        for (const [key, count] of tableRows(definition, merged, facet)) {
+          rows.push([t(`section.${section.id}`), title, valueLabel(definition.id, String(key)), count]);
+        }
+      }
+    }
+  }
+
   // Zellen, die eine Tabellenkalkulation als Formel auswerten würde, als Text kennzeichnen (Suchbegriffe sind Nutzereingaben).
   const neutralize = (value) => (/^[=+\-@\t\r]/.test(value) ? `'${value}` : value);
-  const escape = (value) => `"${neutralize(String(value)).replaceAll('"', '""')}"`;
-  const lines = [[t('column.value'), t('column.count')].map(escape).join(';')]
-    .concat(rows.map(([label, count]) => [escape(label), count].join(';')));
-  const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
-  const link = el('a', { href: URL.createObjectURL(blob), download: `${name}_${state.data.from}_${state.data.to}.csv` });
+  const escape = (value) => (typeof value === 'number' ? String(value) : `"${neutralize(String(value)).replaceAll('"', '""')}"`);
+  const header = [t('column.section'), t('column.table'), t('column.value'), t('column.count')];
+  const lines = [header, ...rows].map((row) => row.map(escape).join(';'));
+  const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const link = el('a', { href: URL.createObjectURL(blob), download: `katalog-statistik_${state.data.from}_${state.data.to}.csv` });
   document.body.append(link);
   link.click();
   link.remove();
   URL.revokeObjectURL(link.href);
 }
 
-function renderTable(sectionId, definition, merged) {
-  const area = SECTIONS.find((section) => section.id === sectionId)?.area;
-  const stats = area ? merged[area] || {} : merged;
-  let rows;
+function renderTable(definition, merged) {
   let facetSelect = null;
-
-  if (definition.rows) {
-    rows = definition.rows(merged);
-  } else if (definition.facetSelect) {
-    const facets = Object.keys(stats.facetValues || {}).sort();
+  if (definition.facetSelect) {
+    const facets = Object.keys(merged.search?.facetValues || {}).sort();
     if (!facets.includes(state.facet)) {
       state.facet = facets[0] || null;
     }
     facetSelect = facets.length === 0 ? null : el('select', {
       class: 'form-select form-select-sm',
-      'aria-label': t('table.facetValues'),
+      'aria-label': tableTitle(definition),
       onchange: (event) => { state.facet = event.target.value; render(); },
     }, ...facets.map((facet) => el('option', { value: facet, selected: facet === state.facet, text: facet })));
-    rows = entries(stats.facetValues?.[state.facet]);
-  } else {
-    rows = entries(stats[definition.id]);
   }
 
-  rows = sortRows(rows.filter(([, count]) => count > 0), definition.ordered);
+  const rows = tableRows(definition, merged, state.facet);
   const total = rows.reduce((sum, [, count]) => sum + count, 0);
-  const csvRows = rows.map(([key, count]) => [valueLabel(definition.id, String(key)), count]);
-  const title = t(`table.${definition.id}`);
   const card = el('section', { class: 'dla-stats-card' });
 
   card.append(el('header', { class: 'dla-stats-card-header' },
-    el('h3', { text: title }),
+    el('h3', { text: tableTitle(definition) }),
     facetSelect,
-    rows.length ? el('button', {
-      type: 'button',
-      class: 'btn btn-default btn-sm',
-      text: 'CSV',
-      title: t('action.csv'),
-      onclick: () => downloadCsv(`${sectionId}-${definition.id}`, csvRows),
-    }) : null,
   ));
 
+  if (definition.hint) {
+    card.append(el('p', { class: 'dla-stats-note', text: t(`table.${definition.key || definition.id}Hint`) }));
+  }
   if (definition.terms) {
     card.append(el('p', { class: 'dla-stats-note', text: t('note.termsThreshold').replace('%d', state.data.termsMinCount) }));
   }
@@ -419,10 +494,23 @@ function render() {
   renderHours(root.querySelector('[data-hours]'), merged);
 
   const sections = root.querySelector('[data-sections]');
-  sections.replaceChildren(...SECTIONS.map((section) => el('section', { class: 'dla-stats-section' },
-    el('h2', { text: t(`section.${section.id}`) }),
-    el('div', { class: 'dla-stats-grid-cards' }, ...section.tables.map((definition) => renderTable(section.id, definition, merged))),
-  )));
+  const open = new Set([...sections.querySelectorAll('details[open][data-section]')].map((node) => node.dataset.section));
+  sections.replaceChildren(...SECTIONS.map((section) => {
+    const grid = el('div', { class: 'dla-stats-grid-cards' }, ...section.tables.map((definition) => renderTable(definition, merged)));
+    const intro = t(`section.${section.id}Intro`, '');
+    if (section.collapsed) {
+      return el('details', { class: 'dla-stats-section', 'data-section': section.id, open: open.has(section.id) || null },
+        el('summary', {}, el('h2', { text: t(`section.${section.id}`) })),
+        intro ? el('p', { class: 'dla-stats-note', text: intro }) : null,
+        grid,
+      );
+    }
+    return el('section', { class: 'dla-stats-section' },
+      el('h2', { text: t(`section.${section.id}`) }),
+      intro ? el('p', { class: 'dla-stats-note', text: intro }) : null,
+      grid,
+    );
+  }));
 }
 
 async function load(from, to) {
@@ -490,6 +578,7 @@ function init() {
     event.preventDefault();
     load(fromInput.value, toInput.value);
   });
+  root.querySelector('[data-export]').addEventListener('click', exportCsv);
   form.querySelectorAll('[name="audience"]').forEach((checkbox) => {
     checkbox.addEventListener('change', () => {
       state.audiences = new Set([...form.querySelectorAll('[name="audience"]:checked')].map((input) => input.value));

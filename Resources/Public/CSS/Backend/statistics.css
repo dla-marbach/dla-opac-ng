@@ -70,7 +70,36 @@
 }
 
 .dla-stats-tile-label {
+    font-weight: bold;
+}
+
+.dla-stats-tile-hint {
     color: var(--dla-stats-muted);
+    font-size: .85em;
+}
+
+.dla-stats-help {
+    margin-bottom: 1.5rem;
+}
+
+.dla-stats-help summary,
+details.dla-stats-section > summary {
+    cursor: pointer;
+}
+
+.dla-stats-help ul {
+    margin: .5rem 0 0;
+    padding-left: 1.25rem;
+    max-width: 60rem;
+}
+
+details.dla-stats-section > summary {
+    margin-top: 2rem;
+}
+
+details.dla-stats-section > summary h2 {
+    display: inline;
+    margin: 0;
 }
 
 .dla-stats-section h2 {

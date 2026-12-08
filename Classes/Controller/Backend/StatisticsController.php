@@ -11,6 +11,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Attribute\AsController;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
+use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Http\JsonResponse;
 use TYPO3\CMS\Core\Page\PageRenderer;
 
@@ -45,7 +46,6 @@ final class StatisticsController
         $view->assignMultiple([
             'dataUrl' => (string)$this->uriBuilder->buildUriFromRoute('dlaopacng_statistics.data'),
             'enabled' => StatisticsConfiguration::isEnabled(),
-            'termsMinCount' => StatisticsConfiguration::getTermsMinCount(),
         ]);
 
         return $view->renderResponse('Backend/Statistics');
@@ -70,8 +70,31 @@ final class StatisticsController
         }
 
         $data = (new StatisticsRepository())->load($from, $to, StatisticsConfiguration::getTermsMinCount());
+        $data['pageTitles'] = $this->pageTitles($data['audiences']);
 
         return new JsonResponse($data, 200, ['Cache-Control' => 'no-store']);
+    }
+
+    /**
+     * Titel der Seiten, auf denen der Katalog aufgerufen wurde (Merkmal entry), für die Anzeige statt der Seiten-ID.
+     *
+     * @return array<string, string>
+     */
+    private function pageTitles(array $audiences): array
+    {
+        $titles = [];
+        foreach ($audiences as $areas) {
+            foreach ($areas as $stats) {
+                foreach (array_keys(is_array($stats['entry'] ?? null) ? $stats['entry'] : []) as $uid) {
+                    if (!isset($titles[$uid]) && ctype_digit((string)$uid)) {
+                        $page = BackendUtility::getRecord('pages', (int)$uid, 'title');
+                        $titles[$uid] = is_array($page) ? (string)$page['title'] : '';
+                    }
+                }
+            }
+        }
+
+        return array_filter($titles, static fn(string $title): bool => $title !== '');
     }
 
     private function parseDate(mixed $value, \DateTimeZone $timezone): ?\DateTimeImmutable

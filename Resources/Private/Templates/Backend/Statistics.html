@@ -29,6 +29,7 @@
                 <input type="date" name="to" class="form-control form-control-sm" required>
             </label>
             <button type="submit" class="btn btn-primary btn-sm"><f:translate key="LLL:EXT:dla_opac_ng/Resources/Private/Language/locallang_statistics.xlf:action.load" /></button>
+            <button type="button" class="btn btn-default btn-sm" data-export><f:translate key="LLL:EXT:dla_opac_ng/Resources/Private/Language/locallang_statistics.xlf:action.export" /></button>
             <fieldset class="dla-stats-audiences">
                 <legend><f:translate key="LLL:EXT:dla_opac_ng/Resources/Private/Language/locallang_statistics.xlf:audience.legend" /></legend>
                 <label><input type="checkbox" name="audience" value="ext" checked> <f:translate key="LLL:EXT:dla_opac_ng/Resources/Private/Language/locallang_statistics.xlf:audience.ext" /></label>
@@ -38,6 +39,17 @@
         </form>
 
         <p class="dla-stats-range"><span data-range-info></span> <span class="dla-stats-status" data-status role="status"></span></p>
+
+        <details class="dla-stats-help">
+            <summary><f:translate key="LLL:EXT:dla_opac_ng/Resources/Private/Language/locallang_statistics.xlf:help.title" /></summary>
+            <ul>
+                <li><f:translate key="LLL:EXT:dla_opac_ng/Resources/Private/Language/locallang_statistics.xlf:help.counting" /></li>
+                <li><f:translate key="LLL:EXT:dla_opac_ng/Resources/Private/Language/locallang_statistics.xlf:help.audiences" /></li>
+                <li><f:translate key="LLL:EXT:dla_opac_ng/Resources/Private/Language/locallang_statistics.xlf:help.typing" /></li>
+                <li><f:translate key="LLL:EXT:dla_opac_ng/Resources/Private/Language/locallang_statistics.xlf:help.referrer" /></li>
+                <li><f:translate key="LLL:EXT:dla_opac_ng/Resources/Private/Language/locallang_statistics.xlf:help.periods" /></li>
+            </ul>
+        </details>
 
         <div class="dla-stats-tiles" data-tiles></div>
 
@@ -54,9 +66,6 @@
 
         <div data-sections></div>
 
-        <p class="dla-stats-note">
-            <f:translate key="LLL:EXT:dla_opac_ng/Resources/Private/Language/locallang_statistics.xlf:privacy" arguments="{0: termsMinCount}" />
-        </p>
     </div>
 </f:section>
 
