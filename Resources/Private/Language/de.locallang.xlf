@@ -1,21 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <xliff version="1.0">
-    <file source-language="en" datatype="plaintext" original="messages" product-name="flux" date="2014-01-05T14:38:32+01:00">
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" product-name="flux" date="2014-01-05T14:38:32+01:00">
         <header/>
         <body>
-            <trans-unit id="Missing type in configuration for queryField %s.">
-                <source>Error: Missing type in configuration for queryField »%s«.</source>
-                <target>Fehler: Fehlender type in der Konfiguration für queryField »%s«.</target>
-            </trans-unit>
 
-            <trans-unit id="extended Search">
-                <source>extended Search</source>
-                <target>erweiterte Suche</target>
-            </trans-unit>
-            <trans-unit id="basic Search">
-                <source>basic Search</source>
-                <target>einfache Suche</target>
-            </trans-unit>
             <trans-unit id="Search">
                 <source>Search</source>
                 <target>Suchen</target>
@@ -116,6 +104,38 @@
                 <source>remove filter “%s”</source>
                 <target>Filter „%s“ aufheben</target>
             </trans-unit>
+            <trans-unit id="collection.search">
+                <source>Show in catalogue</source>
+                <target>Im Katalog anzeigen</target>
+            </trans-unit>
+            <trans-unit id="search.input">
+                <source>Search the catalogue</source>
+                <target>Katalog durchsuchen</target>
+            </trans-unit>
+            <trans-unit id="search.facet.toggle">
+                <source>Show values</source>
+                <target>Werte anzeigen</target>
+            </trans-unit>
+            <trans-unit id="search.submit">
+                <source>Search</source>
+                <target>Suchen</target>
+            </trans-unit>
+            <trans-unit id="search.facet.range.from">
+                <source>From (year)</source>
+                <target>Von (Jahr)</target>
+            </trans-unit>
+            <trans-unit id="search.facet.range.to">
+                <source>To (year)</source>
+                <target>Bis (Jahr)</target>
+            </trans-unit>
+            <trans-unit id="exclude filter %s">
+                <source>exclude “%s”</source>
+                <target>„%s“ ausschließen</target>
+            </trans-unit>
+            <trans-unit id="facet value %s %s">
+                <source>%s (%s results)</source>
+                <target>%s (%s Treffer)</target>
+            </trans-unit>
             <trans-unit id="show all">
                 <source>show more</source>
                 <target>mehr zeigen</target>
@@ -137,6 +157,14 @@
             <trans-unit id="Re-run the query with escaped terms.">
                 <source>Re-run the query with escaped terms.</source>
                 <target>Abfrage mit maskierten Steuerzeichen wiederholen.</target>
+            </trans-unit>
+            <trans-unit id="search.reset">
+                <source>Clear search</source>
+                <target>Suche leeren</target>
+            </trans-unit>
+            <trans-unit id="search.unavailable">
+                <source>The catalogue search is currently unavailable. Please try again later.</source>
+                <target>Die Katalogsuche ist zurzeit nicht verfügbar. Bitte versuchen Sie es später noch einmal.</target>
             </trans-unit>
             <trans-unit id="Your query took too long.">
                 <source>Your query took too long and was cancelled. Try re-running the query or using a simpler one. If
@@ -1117,41 +1145,21 @@
                 <source>Watchlist</source>
                 <target>Merkliste</target>
             </trans-unit>
-            <trans-unit id="Feedback">
-                <source>Feedback</source>
-                <target>Feedback</target>
-            </trans-unit>
             <trans-unit id="Mein Konto">
                 <source>My account</source>
                 <target>Mein Konto</target>
-            </trans-unit>
-            <trans-unit id="Gesamtbestand">
-                <source>Complete Holdings</source>
-                <target>Gesamtbestand</target>
-            </trans-unit>
-            <trans-unit id="Audio &amp; Video">
-                <target>Audio &amp; Video</target>
-                <source>Audio &amp; Video</source>
             </trans-unit>
             <trans-unit id="Namen &amp; Werke">
                 <source>Names &amp; Works</source>
                 <target>Namen &amp; Werke</target>
             </trans-unit>
-            <trans-unit id="Jetzt suchen">
-                <source>Search now</source>
-                <target>Jetzt suchen</target>
-            </trans-unit>
-            <trans-unit id="Expertensuche">
-                <source>Extended Search</source>
-                <target>Erweiterte Suche</target>
+            <trans-unit id="Feedback">
+                <source>Feedback</source>
+                <target>Feedback</target>
             </trans-unit>
             <trans-unit id="Bestandsübersicht">
                 <source>Overview of the Holdings</source>
                 <target>Bestandsübersicht</target>
-            </trans-unit>
-            <trans-unit id="Suchverlauf">
-                <source>Search history</source>
-                <target>Suchverlauf</target>
             </trans-unit>
             <trans-unit id="Hilfe und Auskunft">
                 <source>Help and information</source>
@@ -1236,38 +1244,499 @@
                 <target>schließen</target>
             </trans-unit>
 
-            <!-- Resources/Private/Templates/Start/Start.html -->
             <trans-unit id="Hilfe &amp; Auskunft">
                 <source>Help &amp; Information</source>
                 <target>Hilfe &amp; Auskunft</target>
             </trans-unit>
 
+            <trans-unit id="search.fieldselector.not_date">
+                <source>Not dated</source>
+                <target>Ohne Datum</target>
+            </trans-unit>
+
+            <trans-unit id="search.facet.FormUndInhalt">
+                <source>Form and Content</source>
+                <target>Form und Inhalt</target>
+            </trans-unit>
+            <trans-unit id="search.facet.Medientypen">
+                <source>Media type</source>
+                <target>Medientyp</target>
+            </trans-unit>
+            <trans-unit id="search.facet.Zugang">
+                <source>Digital media</source>
+                <target>Digitale Medien</target>
+            </trans-unit>
+            <trans-unit id="search.featuredNormdata">
+                <source>Tip: relevant names &amp; works</source>
+                <target>Tipp: Relevante Namen &amp; Werke</target>
+            </trans-unit>
+            <trans-unit id="search.featuredNormdata.names">
+                <source>Names</source>
+                <target>Namen</target>
+            </trans-unit>
+            <trans-unit id="search.featuredNormdata.works">
+                <source>Works</source>
+                <target>Werke</target>
+            </trans-unit>
+            <trans-unit id="search.featuredNormdata.filter.PE">
+                <source>Filter by this person</source>
+                <target>Nach dieser Person filtern</target>
+            </trans-unit>
+            <trans-unit id="search.featuredNormdata.filter.KS">
+                <source>Filter by this corporate body</source>
+                <target>Nach dieser Körperschaft filtern</target>
+            </trans-unit>
+            <trans-unit id="search.featuredNormdata.filter.AK">
+                <source>Filter by this work</source>
+                <target>Nach diesem Werk filtern</target>
+            </trans-unit>
+            <trans-unit id="search.entity.PE">
+                <source>Person</source>
+                <target>Person</target>
+            </trans-unit>
+            <trans-unit id="search.entity.KS">
+                <source>Corporate body</source>
+                <target>Körperschaft</target>
+            </trans-unit>
+            <trans-unit id="search.entity.AK">
+                <source>Work</source>
+                <target>Werk</target>
+            </trans-unit>
+            <trans-unit id="search.extended.field">
+                <source>Search field</source>
+                <target>Suchfeld</target>
+            </trans-unit>
+            <trans-unit id="search.extended.term">
+                <source>Search term</source>
+                <target>Suchbegriff</target>
+            </trans-unit>
+            <trans-unit id="search.extended.datePlaceholder">
+                <source>e.g. 1900 or 1900-05-01</source>
+                <target>z. B. 1900 oder 1900-05-01</target>
+            </trans-unit>
+            <trans-unit id="search.extended.add">
+                <source>Add field</source>
+                <target>Feld hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="search.extended.remove">
+                <source>Remove field</source>
+                <target>Feld entfernen</target>
+            </trans-unit>
+            <trans-unit id="search.extended.noDate">
+                <source>Only records without date</source>
+                <target>Nur Datensätze ohne Datum</target>
+            </trans-unit>
+            <trans-unit id="search.extended.close">
+                <source>Clear and close advanced search</source>
+                <target>Erweiterte Suche leeren und schließen</target>
+            </trans-unit>
+            <trans-unit id="search.completion.status">
+                <source>Completion: %s. Press Tab to accept.</source>
+                <target>Ergänzung: %s. Mit Tab übernehmen.</target>
+            </trans-unit>
+            <trans-unit id="search.more">
+                <source>Load more</source>
+                <target>Mehr laden</target>
+            </trans-unit>
+            <trans-unit id="search.more.loading">
+                <source>Loading …</source>
+                <target>Lädt …</target>
+            </trans-unit>
+            <trans-unit id="search.more.retry">
+                <source>Load more (try again)</source>
+                <target>Mehr laden (erneut versuchen)</target>
+            </trans-unit>
+            <!-- Sprache für Zahlen im JavaScript (Intl.NumberFormat), siehe data-instant-locale -->
+            <trans-unit id="search.locale">
+                <source>en</source>
+                <target>de</target>
+            </trans-unit>
+            <trans-unit id="search.facet.decisiontree.all">
+                <source>All</source>
+                <target>Alle</target>
+            </trans-unit>
+            <trans-unit id="search.filter">
+                <source>Filter</source>
+                <target>Filter</target>
+            </trans-unit>
+            <trans-unit id="search.filter.close">
+                <source>Close filters</source>
+                <target>Filter schließen</target>
+            </trans-unit>
+            <trans-unit id="search.filter.show">
+                <source>Show %s results</source>
+                <target>%s Treffer anzeigen</target>
+            </trans-unit>
+            <trans-unit id="search.more.info">
+                <source>%1$s of %2$s results shown</source>
+                <target>%1$s von %2$s Treffern angezeigt</target>
+            </trans-unit>
+            <trans-unit id="search.extended">
+                <source>Advanced search</source>
+                <target>Erweiterte Suche</target>
+            </trans-unit>
+            <trans-unit id="search.pageTitle">
+                <source>Catalogue: %s</source>
+                <target>Katalog: %s</target>
+            </trans-unit>
+            <trans-unit id="search.filters">
+                <source>Active filters</source>
+                <target>Aktive Filter</target>
+            </trans-unit>
+            <trans-unit id="search.filters.excluded">
+                <source>not %s</source>
+                <target>nicht %s</target>
+            </trans-unit>
+            <trans-unit id="search.filters.reset">
+                <source>clear all filters</source>
+                <target>alle Filter aufheben</target>
+            </trans-unit>
+            <trans-unit id="search.filters.selection">
+                <source>Selection</source>
+                <target>Auswahl</target>
+            </trans-unit>
+            <trans-unit id="search.facet.MedientypenHidden">
+                <source>Media type</source>
+                <target>Medientyp</target>
+            </trans-unit>
+            <trans-unit id="search.facet.DatenbestandHidden">
+                <source>Dataset</source>
+                <target>Datenbestand</target>
+            </trans-unit>
+            <trans-unit id="search.facet.Digital">
+                <source>Digital media</source>
+                <target>Digitale Medien</target>
+            </trans-unit>
+            <trans-unit id="search.resultCount">
+                <source>results</source>
+                <target>Treffer</target>
+            </trans-unit>
+            <trans-unit id="search.download">
+                <source>Download results</source>
+                <target>Trefferliste herunterladen</target>
+            </trans-unit>
             <trans-unit id="search.fieldselector.author">
                 <source>Person/Corporation</source>
                 <target>Person/Körperschaft</target>
             </trans-unit>
             <trans-unit id="search.fieldselector.author_von">
                 <target>Person/Körperschaft Von</target>
-                <source>Person/Corporation Von</source>
+                <source>Person/Corporation (by)</source>
             </trans-unit>
             <trans-unit id="search.fieldselector.author_an">
                 <target>Person/Körperschaft An</target>
-                <source>Person/Corporation An</source>
+                <source>Person/Corporation (to)</source>
             </trans-unit>
             <trans-unit id="search.fieldselector.author_ueber">
-                <source>Person/Corporation Über</source>
+                <source>Person/Corporation (about)</source>
                 <target>Person/Körperschaft Über</target>
             </trans-unit>
             <trans-unit id="search.fieldselector.author_unter">
                 <target>Person/Körperschaft Unter</target>
-                <source>Person/Corporation Unter</source>
+                <source>Person/Corporation (at)</source>
+            </trans-unit>
+            <trans-unit id="search.relation.An">
+                <target>An</target>
+                <source>To</source>
+            </trans-unit>
+            <trans-unit id="search.relation.Unter">
+                <target>Unter</target>
+                <source>Under</source>
+            </trans-unit>
+            <trans-unit id="search.relation.Von">
+                <target>Von</target>
+                <source>By</source>
+            </trans-unit>
+            <trans-unit id="search.relation.Über">
+                <target>Über</target>
+                <source>About</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_an_handschriften">
+                <target>Handschriften an</target>
+                <source>Manuscripts to</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ueber_bestaende">
+                <target>Bestände über</target>
+                <source>Holdings about</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_unter_bestaende">
+                <target>Bestände unter</target>
+                <source>Holdings under</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_weitere_gedrucktes">
+                <target>Mögliche weitere Treffer, Gedrucktes</target>
+                <source>Possible further hits, printed works</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_weitere_handschriften">
+                <target>Mögliche weitere Treffer, Handschriften</target>
+                <source>Possible further hits, manuscripts</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_weitere_bundo">
+                <target>Mögliche weitere Treffer, Bilder und Objekte</target>
+                <source>Possible further hits, pictures and objects</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_weitere_aundv">
+                <target>Mögliche weitere Treffer, Audio und Video</target>
+                <source>Possible further hits, audio and video</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_weitere_bestaende">
+                <target>Mögliche weitere Treffer, Bestände</target>
+                <source>Possible further hits, holdings</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_weitere_daten">
+                <target>Mögliche weitere Treffer, Daten</target>
+                <source>Possible further hits, information</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_all">
+                <target>Alles zu</target>
+                <source>Everything about</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_von_gedrucktes">
+                <target>Gedrucktes von</target>
+                <source>Printed Works by</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_von_handschriften">
+                <target>Handschriften von</target>
+                <source>Manuscripts by</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_von_bundo">
+                <target>Bilder und Objekte von</target>
+                <source>Pictures and Objects by</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_von_aundv">
+                <target>Audio und Video von</target>
+                <source>Audio and Video by</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_an_gedrucktes">
+                <target>Gedrucktes an</target>
+                <source>Printed Works to</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_an_bundo">
+                <target>Bilder und Objekte an</target>
+                <source>Pictures and Objects to</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_an_aundv">
+                <target>Audio und Video an</target>
+                <source>Audio and Video to</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_ueber_gedrucktes">
+                <target>Gedrucktes über</target>
+                <source>Printed Works about</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_ueber_handschriften">
+                <target>Handschriften über</target>
+                <source>Manuscripts about</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_ueber_bundo">
+                <target>Bilder und Objekte über</target>
+                <source>Pictures and Objects about</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_ueber_aundv">
+                <target>Audio und Video über</target>
+                <source>Audio and Video about</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_ueber_bestaende">
+                <target>Bestände über</target>
+                <source>Holdings about</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_unter_bestaende">
+                <target>Bestände unter</target>
+                <source>Holdings under</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_unter_bundo">
+                <target>Bilder und Objekte unter</target>
+                <source>Pictures and Objects under</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_weitere_gedrucktes">
+                <target>Mögliche weitere Treffer, Gedrucktes</target>
+                <source>Possible further hits, printed works</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_weitere_handschriften">
+                <target>Mögliche weitere Treffer, Handschriften</target>
+                <source>Possible further hits, manuscripts</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_weitere_bundo">
+                <target>Mögliche weitere Treffer, Bilder und Objekte</target>
+                <source>Possible further hits, pictures and objects</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_weitere_aundv">
+                <target>Mögliche weitere Treffer, Audio und Video</target>
+                <source>Possible further hits, audio and video</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_weitere_bestaende">
+                <target>Mögliche weitere Treffer, Bestände</target>
+                <source>Possible further hits, holdings</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_weitere_daten">
+                <target>Mögliche weitere Treffer, Daten</target>
+                <source>Possible further hits, information</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_all">
+                <target>Alles zu</target>
+                <source>Everything about</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_werke_in_gedrucktes">
+                <target>Primäre Quellen, Gedrucktes</target>
+                <source>Primary sources, printed works</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_werke_in_aundv">
+                <target>Primäre Quellen, Audio und Video</target>
+                <source>Primary sources, audio and video</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_werke_translation_gedrucktes">
+                <target>Übersetzungen, Gedrucktes</target>
+                <source>Translations, printed works</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_werke_translation_handschriften">
+                <target>Übersetzungen, Handschriften</target>
+                <source>Translations, manuscripts</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_werke_translation_aundv">
+                <target>Übersetzungen, Audio und Video</target>
+                <source>Translations, audio and video</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_werke_ueber_gedrucktes">
+                <target>Sekundäre Quellen, Gedrucktes</target>
+                <source>Secondary sources, printed works</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_werke_ueber_aundv">
+                <target>Sekundäre Quellen, Audio und Video</target>
+                <source>Secondary sources, audio and video</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_werke_weitere_gedrucktes">
+                <target>Mögliche weitere Treffer, Gedrucktes</target>
+                <source>Possible further hits, printed works</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_werke_weitere_handschriften">
+                <target>Mögliche weitere Treffer, Handschriften</target>
+                <source>Possible further hits, manuscripts</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_werke_weitere_aundv">
+                <target>Mögliche weitere Treffer, Audio und Video</target>
+                <source>Possible further hits, audio and video</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_werke_rezension_gedrucktes">
+                <target>Rezensionen, Gedrucktes</target>
+                <source>Reviews, printed works</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_werke_rezension_handschriften">
+                <target>Rezensionen, Handschriften</target>
+                <source>Reviews, manuscripts</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_werke_rezension_aundv">
+                <target>Rezensionen, Audio und Video</target>
+                <source>Reviews, audio and video</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_werke_all">
+                <target>Alles zu</target>
+                <source>Everything about</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_sb_schlagwort_gedrucktes">
+                <target>Schlagwort, Gedrucktes</target>
+                <source>Subject, printed works</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_sb_schlagwort_bundo">
+                <target>Schlagwort, Bilder und Objekte</target>
+                <source>Subject, pictures and objects</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_sb_schlagwort_handschriften">
+                <target>Schlagwort, Handschriften</target>
+                <source>Subject, manuscripts</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_sb_schlagwort_aundv">
+                <target>Schlagwort, Audio und Video</target>
+                <source>Subject, audio and video</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_sb_schlagwort_bestaende">
+                <target>Schlagwort, Bestände</target>
+                <source>Subject, holdings</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_sb_all">
+                <target>Alles zu</target>
+                <source>Everything about</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_kette_gedrucktes">
+                <target>Gedrucktes von</target>
+                <source>Printed Works by</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_kette_aundv">
+                <target>Audio und Video von</target>
+                <source>Audio and Video by</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_kette_exemplare">
+                <target>Provenienzexemplare von</target>
+                <source>Provenance copies by</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_kette_all">
+                <target>Alles zu</target>
+                <source>Everything about</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_fs_systematikketten">
+                <target>Systematikketten zu</target>
+                <source>Classification chains for</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_fs_pnormdaten">
+                <target>Personen zu</target>
+                <source>Persons for</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_fs_ksnormdaten">
+                <target>Körperschaften zu</target>
+                <source>Corporate bodies for</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_fs_autorenschemaketten">
+                <target>Autorenschemaketten zu</target>
+                <source>Author schema chains for</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_fs_bibliographieketten">
+                <target>Bibliographieketten zu</target>
+                <source>Bibliography chains for</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_fs_all">
+                <target>Alles zu</target>
+                <source>Everything about</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_ks_rightcolumn">
+                <target>Werke von</target>
+                <source>Works by</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.detail_pe_rightcolumn">
+                <target>Werke von</target>
+                <source>Works by</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.relation_article">
+                <target>Enthaltene Beiträge</target>
+                <source>Contained articles</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.relation_volume">
+                <target>Enthaltene Bände</target>
+                <source>Contained volumes</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.relation_review">
+                <target>Rezensionen zu</target>
+                <source>Reviews of</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.relation_volume_and_booklet">
+                <target>Enthaltene Bände und Hefte</target>
+                <source>Contained volumes and issues</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.relation_subinventory">
+                <target>Teilbestände</target>
+                <source>Sub-holdings</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.relation_subinventory_hs">
+                <target>Teilbestände</target>
+                <source>Sub-holdings</source>
+            </trans-unit>
+            <trans-unit id="search.fieldselector.relation_inside_biokey">
+                <target>Darin</target>
+                <source>Contained</source>
             </trans-unit>
             <trans-unit id="search.fieldselector.title">
                 <source>Title</source>
                 <target>Titel</target>
             </trans-unit>
             <trans-unit id="search.fieldselector.title_ueber">
-                <source>Title Über</source>
+                <source>Title (about)</source>
                 <target>Titel Über</target>
             </trans-unit>
             <trans-unit id="search.fieldselector.date">
@@ -1275,11 +1744,11 @@
                 <target>Jahr/Datum</target>
             </trans-unit>
             <trans-unit id="search.fieldselector.date_von">
-                <source>Time/Date Von</source>
+                <source>Time/Date (from)</source>
                 <target>Zeit/Datum Von</target>
             </trans-unit>
             <trans-unit id="search.fieldselector.date_bis">
-                <source>Time/Date Bis</source>
+                <source>Time/Date (until)</source>
                 <target>Zeit/Datum Bis</target>
             </trans-unit>
             <trans-unit id="search.fieldselector.new_von">
@@ -1318,26 +1787,9 @@
                 <source>Free Search</source>
                 <target>Freie Suche</target>
             </trans-unit>
-            <trans-unit id="search.fieldselector.not_date">
-                <source>Not dated</source>
-                <target>Ohne Datum</target>
-            </trans-unit>
             <trans-unit id="search.fieldselector.label_not_date">
                 <source>Only without dates</source>
                 <target>Nur ohne Datum</target>
-            </trans-unit>
-
-            <trans-unit id="search.facet.active_facets">
-                <source>Active facets</source>
-                <target>Aktive Facetten</target>
-            </trans-unit>
-            <trans-unit id="search.facet.reset_facets">
-                <source>Reset facets</source>
-                <target>alle Filter zurücksetzen</target>
-            </trans-unit>
-            <trans-unit id="search.facet.FormUndInhalt">
-                <source>Form and Content</source>
-                <target>Form und Inhalt</target>
             </trans-unit>
             <trans-unit id="search.facet.Medium">
                 <source>Medium</source>
@@ -1689,10 +2141,6 @@
                 <source>Your order has been sent.</source>
             </trans-unit>
 
-            <trans-unit id="Eingabe zurücksetzen">
-                <source>Reset entry</source>
-                <target>Eingabe zurücksetzen</target>
-            </trans-unit>
             <trans-unit id="Unter">
                 <source>Under</source>
                 <target>Unter</target>

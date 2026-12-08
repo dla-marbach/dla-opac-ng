@@ -75,10 +75,31 @@
         }
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
-        var containers = document.querySelectorAll('div.dla-mediaplayer[data-mediaplayer-type]');
+    function init(root) {
+        var containers = (root || document).querySelectorAll('div.dla-mediaplayer[data-mediaplayer-type]');
         for (var i = 0; i < containers.length; i++) {
             initMediaplayer(containers[i]);
         }
+    }
+
+    // Player innerhalb von root entfernen, bevor der Inhalt ersetzt wird (Instant Search)
+    function dispose(root) {
+        if (typeof videojs === 'undefined' || !root) {
+            return;
+        }
+        var players = videojs.getPlayers();
+        Object.keys(players).forEach(function (id) {
+            var player = players[id];
+            if (player && !player.isDisposed() && root.contains(player.el())) {
+                player.dispose();
+            }
+        });
+    }
+
+    // für nachgeladene Inhalte (Instant Search)
+    window.DlaMediaplayer = { init: init, dispose: dispose };
+
+    document.addEventListener('DOMContentLoaded', function () {
+        init(document);
     });
 })();

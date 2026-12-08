@@ -23,7 +23,7 @@ if (!is_dir($cassetteDir) && !mkdir($cassetteDir, 0777, true) && !is_dir($casset
 }
 
 // Szenarien orientieren sich an den echten Query-Mustern aus
-// Classes/Service/EntityService.php, Classes/Ajax/Autocomplete.php und Classes/Ajax/Decisiontree.php
+// Classes/Service/EntityService.php und Classes/Ajax/Decisiontree.php
 $scenarios = [
     'entity-single-found' => [
         'path' => '/solr/internformat/select',
@@ -59,23 +59,6 @@ $scenarios = [
             'fq' => 'NOT source:(AU OR MM)',
             'q' => 'goethe',
             'rows' => '0',
-        ],
-    ],
-    // suggest.dictionary wird von der Anwendung zweimal gesendet (mySuggester + text), daher als Array
-    'autocomplete-goethe' => [
-        'path' => '/solr/internformat/suggest',
-        'query' => [
-            'suggest' => 'true',
-            'suggest.dictionary' => ['mySuggester', 'text'],
-            'suggest.q' => 'goethe',
-        ],
-    ],
-    'autocomplete-empty' => [
-        'path' => '/solr/internformat/suggest',
-        'query' => [
-            'suggest' => 'true',
-            'suggest.dictionary' => ['mySuggester', 'text'],
-            'suggest.q' => 'zzznoresultzzz',
         ],
     ],
 ];
@@ -143,6 +126,21 @@ foreach ($detailDocuments as $name => $id) {
 $scenarios['resultlist-goethe'] = [
     'path' => '/solr/internformat/select',
     'query' => $solariumDefaults + ['q' => 'goethe', 'rows' => '5'],
+];
+
+// Facetten für "Tipp: Relevante Namen & Werke" (setup.ts, entitiesName und entitiesWork; Felder aus
+// dla-opac-transform, erst nach dem Neuindexieren vorhanden).
+$scenarios['featured-normdata-goethe'] = [
+    'path' => '/solr/internformat/select',
+    'query' => $solariumDefaults + [
+        'q' => 'goethe',
+        'rows' => '0',
+        'facet' => 'true',
+        'facet.field' => ['searchEntityName_id_mv', 'searchEntityWork_id_mv'],
+        'facet.limit' => '11',
+        'facet.mincount' => '1',
+        'facet.sort' => 'count',
+    ],
 ];
 
 

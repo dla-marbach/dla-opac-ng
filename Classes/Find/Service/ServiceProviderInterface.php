@@ -44,8 +44,6 @@ interface ServiceProviderInterface
 
     public function getRequestArguments();
 
-    public function isExtendedSearch();
-
     /**
      * @param $query
      *
@@ -79,11 +77,4 @@ interface ServiceProviderInterface
      * @return mixed
      */
     public function setRequestArguments($requestArguments);
-
-    /**
-     * @param $settings
-     *
-     * @return mixed
-     */
-    public function suggestQuery($settings);
 }

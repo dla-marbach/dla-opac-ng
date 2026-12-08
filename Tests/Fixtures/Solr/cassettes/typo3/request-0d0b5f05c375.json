@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "corazar unzeiten 1993",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 1
+            },
+            "suggest": {
+                "text": {
+                    "corazar unzeiten 1993": {
+                        "numFound": 5,
+                        "suggestions": [
+                            {
+                                "term": "1993",
+                                "weight": 409340895346158,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993,1",
+                                "weight": 1899894450973,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993,5",
+                                "weight": 138174141888,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1993.01.14",
+                                "weight": 138174141888,
+                                "payload": ""
+                            },
+                            {
+                                "term": "19930",
+                                "weight": 138174141888,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

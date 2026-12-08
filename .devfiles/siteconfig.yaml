@@ -20,16 +20,24 @@ languages:
     locale: en_US.utf8
     hreflang: ''
     base: /en/
-    websiteTitle: 'Catalog - DLA Marbach'
+    websiteTitle: 'DLA Marbach'
     navigationTitle: English
     fallbackType: strict
     fallbacks: ''
     flag: en-us-gb
     languageId: 1
 rootPageId: 1
-websiteTitle: 'Katalog - DLA Marbach'
+websiteTitle: 'DLA Marbach'
 
 routeEnhancers:
+  # wie auf der Website (dla-t3-www): Seitentyp aus der Endung der URL, Seiten enden auf "/"
+  PageTypeSuffix:
+    type: PageType
+    default: /
+    index: ''
+    map:
+      /: 0
+      sitemap.xml: 1533906435
   Find:
     type: Extbase
     extension: Find

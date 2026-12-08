@@ -1,0 +1,35 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "dreigroschenoper",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "text": {
+                    "dreigroschenoper": {
+                        "numFound": 1,
+                        "suggestions": [
+                            {
+                                "term": "dreigroschenoper",
+                                "weight": 89381398034446,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

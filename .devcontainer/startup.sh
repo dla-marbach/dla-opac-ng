@@ -5,7 +5,7 @@ set -euo pipefail
 sudo rm -f /etc/apt/sources.list.d/yarn.list || true
 
 # go-task
-curl -fsSL https://github.com/go-task/task/releases/latest/download/task_linux_amd64.tar.gz \
+curl -fsSL https://github.com/go-task/task/releases/latest/download/task_linux_$(dpkg --print-architecture).tar.gz \
   | sudo tar -xz -C /usr/local/bin task
 
 # PHP 8.3, Composer, Apache, MariaDB und TYPO3-Instanz (siehe Taskfile.yml)

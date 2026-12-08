@@ -12,6 +12,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use TYPO3\CMS\Core\Http\HtmlResponse;
+use TYPO3\CMS\Core\Http\JsonResponse;
 use TYPO3\CMS\Core\Http\RedirectResponse;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
@@ -57,7 +58,9 @@ class ProofOfWorkMiddleware implements MiddlewareInterface
         ServerRequestInterface $request,
         RequestHandlerInterface $handler
     ): ResponseInterface {
-        if (!$this->isSearchResultRequest($request)) {
+        // Fragmente der Instant Search auch ohne Parameter des Such-Plugins prüfen (sie führen trotzdem eine
+        // Suche aus)
+        if (!$this->isSearchResultRequest($request) && !InstantFragmentMiddleware::isFragmentRequest($request)) {
             return $handler->handle($request);
         }
 
@@ -79,6 +82,13 @@ class ProofOfWorkMiddleware implements MiddlewareInterface
             if (is_array($body) && $this->verifyProofOfWork($body)) {
                 return $this->createSuccessResponse($request);
             }
+        }
+
+        // Fragmente der Instant Search werden per fetch() geladen und können die Prüfung nicht anzeigen:
+        // Antwort mit 403 und der Aufgabe als JSON, instant-search.js löst sie im Hintergrund und sendet die
+        // Lösung per POST an dieselbe URL (setzt das Cookie wie die Seite mit der Sicherheitsprüfung)
+        if (InstantFragmentMiddleware::isFragmentRequest($request)) {
+            return $this->createChallengeJson();
         }
 
         return $this->createChallengePage($request);
@@ -211,14 +221,41 @@ class ProofOfWorkMiddleware implements MiddlewareInterface
     }
 
     /**
-     * Generate a fresh challenge and return the challenge HTML page.
+     * Generate a fresh signed challenge (counted as issued in the usage statistics).
+     *
+     * @return array{0: string, 1: string} challenge (Base64) and signature (hex)
      */
-    private function createChallengePage(ServerRequestInterface $request): ResponseInterface
+    private function createChallenge(): array
     {
         $this->recordStatistics('pow:issued');
 
         $challenge = base64_encode(time() . ':' . bin2hex(random_bytes(16)));
-        $mac       = hash_hmac('sha256', $challenge, $this->getSecretKey());
+        return [$challenge, hash_hmac('sha256', $challenge, $this->getSecretKey())];
+    }
+
+    /**
+     * Challenge for fetch() requests of the instant search (no HTML page).
+     */
+    private function createChallengeJson(): ResponseInterface
+    {
+        [$challenge, $mac] = $this->createChallenge();
+
+        return new JsonResponse([
+            'challenge' => $challenge,
+            'signature' => $mac,
+            'difficulty' => self::DIFFICULTY,
+        ], 403, [
+            'Cache-Control' => 'no-store',
+            'X-Robots-Tag' => 'noindex, nofollow',
+        ]);
+    }
+
+    /**
+     * Generate a fresh challenge and return the challenge HTML page.
+     */
+    private function createChallengePage(ServerRequestInterface $request): ResponseInterface
+    {
+        [$challenge, $mac] = $this->createChallenge();
 
         $html = $this->renderChallengeHtml(
             // htmlspecialchars is safe here: challenge is Base64 and mac is hex,

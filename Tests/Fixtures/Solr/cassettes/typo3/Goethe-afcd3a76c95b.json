@@ -1,0 +1,567 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Goethe",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "filterCollection_mv:(\"COTTA:Cotta-Archiv (Verlagsproduktion / Stiftung der Stuttgarter Zeitung)\")"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 656,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "AK01181102",
+                        "display": "Bericht der fünften Generalversammlung der Goethe-Gesellschaft am 31. Mai 1890 : [Sonderdruck]",
+                        "displayAddition1": "[S.l.], 1890 - o.A.",
+                        "displayName": "Suphan, Bernhard (1845-1911)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK01182300",
+                        "display": "Cornelia, die Schwester Goethes : mit ihren z. Teil ungedruckten Briefen u. Tagebuchblättern, einem Bildnis u. einem Facsimile",
+                        "displayAddition1": "Frankfurt a.M. : Literarische Anstalt, Rütten & Loening, 1903 - 290 Seiten",
+                        "displayName": "Witkowski, Georg (1863-1939); Goethe, Cornelia (1750-1777)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            false,
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK01004173",
+                        "display": "De fragmento Vegoiae, cuius sit momenti in tractandis antiquitatibus juris Romani dissertatio : [Hochschulschrift]",
+                        "displayAddition1": "Stuttgart et Tubingae : Cotta, 1845 - 38 Seiten",
+                        "displayName": "Goethe, Wolfgang von (1820-1883)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK01004175",
+                        "display": "Erlinde - 2. Aufl.",
+                        "displayAddition1": "Stuttgart [u.a.] : Cotta, 1851 - 238 Seiten",
+                        "displayName": "Goethe, Wolfgang von (1820-1883)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK01480098",
+                        "display": "Chaos. - [1] ([1829/30]), 1-23u.25-52",
+                        "displayAddition1": "Weimar : [s.n.], [1.]1829/30 - 2.1831/32[?]., [1829/30]",
+                        "displayName": "Goethe, Ottilie von (1796-1872)",
+                        "filterMedium_mv": [
+                            "Zeitschriftenband"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK01046432",
+                        "display": "Erwin und Elmire : ein Schauspiel mit Gesang",
+                        "displayAddition1": "Bern : Walthard, 1776 - 58 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00987119",
+                        "display": "Sechszehn Tafeln zu Goethe's Farbenlehre und Siebenundzwanzig Tafeln zu Dessen Beiträge zur Optik nebst Erklärung : als Nachtrag für die Besitzer von Goethe's sämmtlichen Werken zu allen erschienenen Ausgaben",
+                        "displayAddition1": "Stuttgart & Tübingen : Cotta, 1842 - 24 Seiten , XVI, [10] Blatt",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00987212",
+                        "display": "Positiones iuris : [Hochschulschrift]",
+                        "displayAddition1": "Argentorati : Heitz, 1771 - 12 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00987229",
+                        "display": "Die Vögel : nach dem Aristophanes - Ächte Ausg.",
+                        "displayAddition1": "Leipzig : Göschen, 1787 - 64 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00987389",
+                        "display": "[Briefe in den Jahren 1768 bis 1832] Goethes Briefe in den Jahren 1768 bis 1832 : ein Supplementband zu des Dichters sämmtlichen Werken : [Brief(e)]",
+                        "displayAddition1": "Leipzig : Wunder, 1837 - 511 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00990839",
+                        "display": "Scherz, List und Rache : ein Singspiel - Ächte Ausg.",
+                        "displayAddition1": "Leipzig : Göschen, 1790 - 96 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00990907",
+                        "display": "Was wir bringen : Vorspiel, bey Eröffnung des neuen Schauspielhauses zu Lauchstädt",
+                        "displayAddition1": "Tübingen : Cotta, 1802 - 80 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            false,
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00990908",
+                        "display": "Scherz, List und Rache : ein Singspiel in 2 Aufzügen",
+                        "displayAddition1": "Wien : Wallishauser, 1800 - o.A.",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00991040",
+                        "display": "[Neueste Gedichte] Göthe's neueste Gedichte",
+                        "displayAddition1": "Berlin : Unger, 1800 - 380 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00991041",
+                        "display": "[Gedichte] Goethe's Gedichte",
+                        "displayAddition1": "Tübingen : Cotta, 1812 - 408 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00991143",
+                        "display": "West-östlicher Divan - Faksimile der Erstausgabe von 1819 : [Faksimile]",
+                        "displayAddition1": "Stuttgart : J.G. Cotta'sche Buchhandlung Nachfolger GmbH, März 1982 - 556 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            false,
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00991170",
+                        "display": "Die Mitschuldigen : ein Lustspiel - Ächte Ausg.",
+                        "displayAddition1": "Leipzig : Göschen, 1787 - 128 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00991174",
+                        "display": "Goetz von Berlichingen mit der eisernen Hand : ein Schauspiel",
+                        "displayAddition1": "[Frankfurt am Main] : [Selbstverl.], 1773 - 206 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00991176",
+                        "display": "Götz von Berlichingen mit der eisernen Hand : ein Schauspiel - 2. Aufl.",
+                        "displayAddition1": "Frankfurt am Mayn : Eichenberg, 1774 - 192 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00991178",
+                        "display": "Götz von Berlichingen mit der eisernen Hand : ein Schauspiel - 3. Aufl.",
+                        "displayAddition1": "Frankfurt ; Leipzig, 1775 - 157 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00991181",
+                        "display": "Goetz von Berlichingen mit der eisernen Hand : ein Schauspiel - [Nachdr. der 2. Ausg., Frankfurt am Main, 1774]",
+                        "displayAddition1": "[S.l.], 1787 - 192 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00991182",
+                        "display": "Goetz von Berlichingen mit der eisernen Hand : ein Schauspiel - Ächte Ausg. [i.e. Nachdr. aus dem 19. Jhd.]",
+                        "displayAddition1": "Leipzig : Goeschen, 1787 [i.e. nach 1800] - 221 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00991183",
+                        "display": "Götz von Berlichingen mit der eisernen Hand : ein Schauspiel - Ächte Ausg.",
+                        "displayAddition1": "Leipzig : Goeschen, 1787 - 240 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00991184",
+                        "display": "Theater. - 5. Götz von Berlichingen - Neueste Aufl.",
+                        "displayAddition1": "Wien : Bauer, 1816 - 189 Seiten",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    },
+                    {
+                        "id": "AK00991186",
+                        "display": "Götz von Berlichingen mit der eisernen Hand : ein Schauspiel - Ächte Ausg.",
+                        "displayAddition1": "Leipzig : Göschen, 1836 - o.A.",
+                        "displayName": "Goethe, Johann Wolfgang von (1749-1832)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true
+                        ]
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK01181102": {
+                    "display": [
+                        "Bericht der fünften Generalversammlung der \\ueeeeGoethe\\ueeef-Gesellschaft am 31. Mai 1890 : [Sonderdruck]"
+                    ]
+                },
+                "AK01182300": {
+                    "displayName": [
+                        "Witkowski, Georg (1863-1939); \\ueeeeGoethe\\ueeef, Cornelia (1750-1777)"
+                    ]
+                },
+                "AK01004173": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Wolfgang von (1820-1883)"
+                    ]
+                },
+                "AK01004175": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Wolfgang von (1820-1883)"
+                    ]
+                },
+                "AK01480098": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Ottilie von (1796-1872)"
+                    ]
+                },
+                "AK01046432": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00987119": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00987212": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00987229": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00987389": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00990839": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00990907": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00990908": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00991040": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00991041": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00991143": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00991170": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00991174": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00991176": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00991178": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00991181": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00991182": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00991183": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00991184": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                },
+                "AK00991186": {
+                    "displayName": [
+                        "\\ueeeeGoethe\\ueeef, Johann Wolfgang von (1749-1832)"
+                    ]
+                }
+            }
+        }
+    }
+}

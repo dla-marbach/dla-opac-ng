@@ -1,0 +1,592 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "schiller",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "NOT filterFormContent_mv:(\"Brief\")",
+                "NOT filterType_mv:(\"Gedrucktes\")"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 10001,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "BF00012726",
+                        "display": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "displayAddition1": "63 Kästen, mit den Kryptonachlässen",
+                        "displayName": "Schiller, Friedrich von (1759-1805)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00024546",
+                        "display": "A:Schiller-Nationalmuseum - [Bestand, Archiv]",
+                        "displayName": "Schiller-Nationalmuseum (1922-1955)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00013084",
+                        "display": "A:Schiller, Friedrich von°Schiller, Carl von - [Kryptobestand, Teilnachlass]",
+                        "displayAddition1": "3 Kästen",
+                        "displayName": "Schiller, Carl von (1793-1857)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00013085",
+                        "display": "A:Schiller, Friedrich von°Schiller, Charlotte von - [Kryptobestand, Teilnachlass]",
+                        "displayAddition1": "1 Kasten",
+                        "displayName": "Schiller, Charlotte von (1766-1826)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BI00032137",
+                        "display": "Bildkonvolut Familie Carl von Schiller [Nachlass]",
+                        "displayAddition2": "Inventarnummer: B 2024.F",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032138",
+                        "display": "Gemäldekonvolut Familie Carl von Schiller [Gemäldekonvolut]",
+                        "displayAddition2": "Inventarnummer: B 2024.F 1",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032139",
+                        "display": "Konvolut Erinnerungsstücke Familie Carl von Schiller [Konvolut Erinnerungsstücke]",
+                        "displayAddition2": "Inventarnummer: B 2024.F 2",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032192",
+                        "display": "Graphik-Sammlung Familie Carl von Schiller [Graphik-Sammlung]",
+                        "displayAddition2": "Inventarnummer: B 2024.F 3",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "AK01870837",
+                        "display": "[Wiedereröffnung des Schiller-Nationalmuseums]",
+                        "displayAddition1": "Erschienen in: Baden-Württemberg aktuell. - [2025.10.30]. [SWR aktuell Baden-Württemberg 30.10.2025].. - [Stuttgart] : SWR, 2025 - 1 Online-Ressource (Videodatei, 29 min)",
+                        "displayName": "Schöneberger, Christoph",
+                        "filterMedium_mv": [
+                            "Videodatei",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "id": "AK01872835",
+                        "display": "Wiedersehen mit Schiller - Das Schiller-Nationalmuseum neu eröffnet",
+                        "displayAddition1": "Erschienen in: [SWR Kultur 16.11.2025].. - [Stuttgart] : SWR, @ 2025 - 1 Online-Ressource (Videodatei, 30 min)",
+                        "displayName": "Vialkowitsch, Niko",
+                        "filterMedium_mv": [
+                            "Videodatei",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "id": "BI00009390",
+                        "display": "Teetisch aus Schillers Haushalt [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20110617-142",
+                            "D20110617-143"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-142.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-143.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01498403",
+                            "MM01498404"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-142.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20110617%2fD20110617-143.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "Um 1790",
+                        "displayAddition2": "Inventarnummer: 5080",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nDie Benutzung ist leider nicht möglich. Bei Fragen wenden Sie sich bitte an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00011916",
+                        "display": "Zylindersekretär aus dem Besitz von Friedrich Schiller [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "C20040305-36"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fC20040305%2fC20040305-36.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM00024393"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fC20040305%2fC20040305-36.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "1789",
+                        "displayAddition2": "Inventarnummer: 5078",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00015349",
+                        "display": "Zylindersekretär aus dem Besitz von Charlotte Schiller [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20141008-111",
+                            "D20141008-118"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20141008%2fD20141008-111.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20141008%2fD20141008-118.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01513515",
+                            "MM01513516"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20141008%2fD20141008-111.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20141008%2fD20141008-118.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "spätes 18. Jh.",
+                        "displayAddition2": "Inventarnummer: 6464",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "HS00888909",
+                        "display": "Schiller, Johann Caspar: Auszug aus dem Familienregister [Dokumente]",
+                        "displayAddition1": "1902",
+                        "displayAddition2": "A:Schiller, Friedrich von°Schiller, Johann Caspar - [Kryptobestand, Teilnachlass]",
+                        "displayName": "Schiller, Johann Caspar (1723-1796) [Dokumentierte Person]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nNur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "HS00501165",
+                        "display": "Schiller, Friedrich von: Urkundliche Erklärung der Eltern beim Eintritt Friedrich Schillers in die herzogliche Militär-Akademie [Dokumente]",
+                        "displayAddition1": "23.09.1774",
+                        "displayAddition2": "A:Schiller, Friedrich von/Carlsschule - [Standortkonvolut, Sammlung]",
+                        "displayName": "Schiller, Friedrich von (1759-1805) [Dokumentierte Person]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00009381",
+                        "display": "Schemel aus dem Besitz von Schillers Familie (?) [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "campus",
+                            "campus"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20110617-135",
+                            "D20110617-136"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20110617%2fD20110617-135.jpg/full/full/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20110617%2fD20110617-136.jpg/full/full/0/default.jpg?media_access=campus"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01498365",
+                            "MM01498366"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20110617%2fD20110617-135.jpg/full/!480,480/0/default.jpg?media_access=campus",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f1%2fD20110617%2fD20110617-136.jpg/full/!480,480/0/default.jpg?media_access=campus"
+                        ],
+                        "displayAddition2": "Inventarnummer: II 0006",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nDie Benutzung ist leider nicht möglich. Bei Fragen wenden Sie sich bitte an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00011915",
+                        "display": "Kommode (Modell) [Gegenstand]",
+                        "digitalObject_accessLevel_mv": [
+                            "public",
+                            "public",
+                            "public",
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "D20121203-140",
+                            "D20121203-200",
+                            "D20121203-201",
+                            "D20121203-203"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "jpg",
+                            "jpg",
+                            "jpg",
+                            "jpg"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20121203%2fD20121203-140.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20121203%2fD20121203-200.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20121203%2fD20121203-201.jpg/full/full/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20121203%2fD20121203-203.jpg/full/full/0/default.jpg?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01499375",
+                            "MM01499389",
+                            "MM01499390",
+                            "MM01499391"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20121203%2fD20121203-140.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20121203%2fD20121203-200.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20121203%2fD20121203-201.jpg/full/!480,480/0/default.jpg?media_access=public",
+                            "https://digital.dla-marbach.de/iiif/2/0%2f2%2fD20121203%2fD20121203-203.jpg/full/!480,480/0/default.jpg?media_access=public"
+                        ],
+                        "displayAddition1": "Mitte/späteres 18. Jh.",
+                        "displayAddition2": "Inventarnummer: 6736",
+                        "filterDigital": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032313",
+                        "display": "Gemäldekonvolut Familie Luise Franckh [Gemäldekonvolut]",
+                        "displayAddition2": "Inventarnummer: B 2024.G 1",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032314",
+                        "display": "Konvolut Erinnerungsstücke Familie Louise Franckh [Konvolut Erinnerungsstücke]",
+                        "displayAddition2": "Inventarnummer: B 2024.G 2",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032530",
+                        "display": "Graphik-Sammlung Familie Louise Franckh [Graphik-Sammlung]",
+                        "displayAddition2": "Inventarnummer: B 2024.G 3",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "AK00824437",
+                        "display": "\"Vitrinentexte\" zur Ausstellung \"Erinnerungsstücke - von Lessing bis Uwe Johnson \". - Teil 2.",
+                        "displayAddition1": "Marbach a. N. : Schiller-Nationalmuseum, 2001 - 1 CD (54 Min.)",
+                        "displayName": "Schiller-Nationalmuseum (1922-1955)",
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "id": "AK01382384",
+                        "display": "Schiller-Nationalmuseum Marbach : [Imagefilm]",
+                        "displayAddition1": "Erschienen in: Deutsches Literaturmuseum Marbach : [Imagefilm]. \\ Deutsches Literaturarchiv Marbach. - [Stuttgart] : Fast Forward Aerial, [2014] - 1 CD-ROM (3 Min.)",
+                        "filterMedium_mv": [
+                            "CD-ROM",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "id": "HS01023910",
+                        "display": "Schiller-Nationalmuseum: Vorschriften für Reproduktion u. Ausleihe [Dokumente]",
+                        "displayAddition2": "A:Fischer, Samuel Verlag/Almanache - [Standortkonvolut, Archiv]",
+                        "displayName": "Schiller-Nationalmuseum (1922-1955) [Dokumentierte Körperschaft]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00889094",
+                        "display": "Schiller-Nationalmuseum <Marbach, Neckar>: Diplom für historische Literatur Obstbau, verliehen vom Zentralverband Gartenbau [Dokumente]",
+                        "displayAddition1": "1977",
+                        "displayAddition2": "A:Schiller-Nationalmuseum - [Bestand, Archiv]",
+                        "displayName": "Schiller-Nationalmuseum (1922-1955) [Dokumentierte Körperschaft]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00889097",
+                        "display": "Schiller-Nationalmuseum <Marbach, Neckar>: Gästebuch 1954-1958 [Dokumente]",
+                        "displayAddition2": "A:Schiller-Nationalmuseum - [Bestand, Archiv]",
+                        "displayName": "Schiller-Nationalmuseum (1922-1955) [Dokumentierte Körperschaft]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    }
+                ]
+            },
+            "highlighting": {
+                "BF00012726": {
+                    "display": [
+                        "A:\\ueeeeSchiller\\ueeef, Friedrich von - [Bestand, Sammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805)"
+                    ]
+                },
+                "BF00024546": {
+                    "display": [
+                        "A:\\ueeeeSchiller\\ueeef-Nationalmuseum - [Bestand, Archiv]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef-Nationalmuseum (1922-1955)"
+                    ]
+                },
+                "BF00013084": {
+                    "display": [
+                        "A:\\ueeeeSchiller\\ueeef, Friedrich von°\\ueeeeSchiller\\ueeef, Carl von - [Kryptobestand, Teilnachlass]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Carl von (1793-1857)"
+                    ]
+                },
+                "BF00013085": {
+                    "display": [
+                        "A:\\ueeeeSchiller\\ueeef, Friedrich von°\\ueeeeSchiller\\ueeef, Charlotte von - [Kryptobestand, Teilnachlass]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Charlotte von (1766-1826)"
+                    ]
+                },
+                "BI00032137": {
+                    "display": [
+                        "Bildkonvolut Familie Carl von \\ueeeeSchiller\\ueeef [Nachlass]"
+                    ]
+                },
+                "BI00032138": {
+                    "display": [
+                        "Gemäldekonvolut Familie Carl von \\ueeeeSchiller\\ueeef [Gemäldekonvolut]"
+                    ]
+                },
+                "BI00032139": {
+                    "display": [
+                        "Konvolut Erinnerungsstücke Familie Carl von \\ueeeeSchiller\\ueeef [Konvolut Erinnerungsstücke]"
+                    ]
+                },
+                "BI00032192": {
+                    "display": [
+                        "Graphik-Sammlung Familie Carl von \\ueeeeSchiller\\ueeef [Graphik-Sammlung]"
+                    ]
+                },
+                "AK01870837": {
+                    "display": [
+                        "[Wiedereröffnung des \\ueeeeSchiller\\ueeef-Nationalmuseums]"
+                    ]
+                },
+                "AK01872835": {
+                    "display": [
+                        "Wiedersehen mit \\ueeeeSchiller\\ueeef - Das \\ueeeeSchiller\\ueeef-Nationalmuseum neu eröffnet"
+                    ]
+                },
+                "BI00009390": [],
+                "BI00011916": {
+                    "display": [
+                        "Zylindersekretär aus dem Besitz von Friedrich \\ueeeeSchiller\\ueeef [Gegenstand]"
+                    ]
+                },
+                "BI00015349": {
+                    "display": [
+                        "Zylindersekretär aus dem Besitz von Charlotte \\ueeeeSchiller\\ueeef [Gegenstand]"
+                    ]
+                },
+                "HS00888909": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Johann Caspar: Auszug aus dem Familienregister [Dokumente]"
+                    ],
+                    "displayAddition2": [
+                        "A:Schiller, Friedrich von°\\ueeeeSchiller\\ueeef, Johann Caspar - [Kryptobestand, Teilnachlass]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Johann Caspar (1723-1796) [Dokumentierte Person]"
+                    ]
+                },
+                "HS00501165": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von: Urkundliche Erklärung der Eltern beim Eintritt Friedrich Schillers in die herzogliche Militär-Akademie [Dokumente]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805) [Dokumentierte Person]"
+                    ]
+                },
+                "BI00009381": [],
+                "BI00011915": [],
+                "BI00032313": [],
+                "BI00032314": [],
+                "BI00032530": [],
+                "AK00824437": {
+                    "displayAddition1": [
+                        "Marbach a. N. : \\ueeeeSchiller\\ueeef-Nationalmuseum, 2001 - 1 CD (54 Min.)"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef-Nationalmuseum (1922-1955)"
+                    ]
+                },
+                "AK01382384": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef-Nationalmuseum Marbach : [Imagefilm]"
+                    ]
+                },
+                "HS01023910": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef-Nationalmuseum: Vorschriften für Reproduktion u. Ausleihe [Dokumente]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef-Nationalmuseum (1922-1955) [Dokumentierte Körperschaft]"
+                    ]
+                },
+                "HS00889094": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef-Nationalmuseum <Marbach, Neckar>: Diplom für historische Literatur Obstbau, verliehen vom Zentralverband Gartenbau [Dokumente]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef-Nationalmuseum (1922-1955) [Dokumentierte Körperschaft]"
+                    ]
+                },
+                "HS00889097": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef-Nationalmuseum <Marbach, Neckar>: Gästebuch 1954-1958 [Dokumente]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef-Nationalmuseum (1922-1955) [Dokumentierte Körperschaft]"
+                    ]
+                }
+            }
+        }
+    }
+}

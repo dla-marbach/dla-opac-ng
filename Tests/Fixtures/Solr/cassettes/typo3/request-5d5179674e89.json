@@ -1,0 +1,40 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "schachnovelle",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 1
+            },
+            "suggest": {
+                "text": {
+                    "schachnovelle": {
+                        "numFound": 2,
+                        "suggestions": [
+                            {
+                                "term": "schachnovelle",
+                                "weight": 43827110630416,
+                                "payload": ""
+                            },
+                            {
+                                "term": "schachnovellen",
+                                "weight": 431794193403,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

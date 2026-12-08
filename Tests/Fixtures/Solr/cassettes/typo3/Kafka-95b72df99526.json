@@ -1,0 +1,38 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Kafka",
+            "start": "0",
+            "rows": "1",
+            "fl": "filterDatePoint_mv",
+            "sort": "field(filterDatePoint_mv,min) asc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "filterType_mv:(\"Gedrucktes\")",
+                "filterDatePoint_mv:[* TO *]"
+            ]
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 7814,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "filterDatePoint_mv": [
+                            "1889-01-01T00:00:00Z"
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}

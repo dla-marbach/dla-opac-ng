@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "kafka",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "text": {
+                    "kafka": {
+                        "numFound": 5,
+                        "suggestions": [
+                            {
+                                "term": "kafka",
+                                "weight": 2316359950511043,
+                                "payload": ""
+                            },
+                            {
+                                "term": "kafkas",
+                                "weight": 522686871114478,
+                                "payload": ""
+                            },
+                            {
+                                "term": "kafka's",
+                                "weight": 91324471904760,
+                                "payload": ""
+                            },
+                            {
+                                "term": "kafkaeske",
+                                "weight": 3886147740628,
+                                "payload": ""
+                            },
+                            {
+                                "term": "kafkaesken",
+                                "weight": 2158970967015,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

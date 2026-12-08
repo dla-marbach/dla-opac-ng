@@ -1,6 +1,9 @@
 <?php
 defined('TYPO3') or die();
 
+// Die Plugins sind eigene Inhaltselemente (CType = Plugin-Signatur), weil TYPO3 v14 den CType "list" mit
+// list_type nicht mehr kennt.
+
 // Such-Plugin aus der ehemaligen Extension dla/find. Extension- und Plugin-Name "Find" bleiben
 // erhalten, damit Plugin-Signatur (find_find), URL-Parameter (tx_find_find) und TypoScript
 // (plugin.tx_find) unverändert funktionieren.
@@ -8,11 +11,12 @@ defined('TYPO3') or die();
     'Find',
     'Find',
     [
-        \Dla\Find\Controller\SearchController::class => 'index, detail, suggest',
+        \Dla\Find\Controller\SearchController::class => 'index, detail',
     ],
     [
-        \Dla\Find\Controller\SearchController::class => 'index, detail, suggest',
-    ]
+        \Dla\Find\Controller\SearchController::class => 'index, detail',
+    ],
+    \TYPO3\CMS\Extbase\Utility\ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
 );
 
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
@@ -23,7 +27,8 @@ defined('TYPO3') or die();
     ],
     [
         \Dla\DlaOpacNg\Controller\StartController::class => 'start',
-    ]
+    ],
+    \TYPO3\CMS\Extbase\Utility\ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
 );
 
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
@@ -34,7 +39,8 @@ defined('TYPO3') or die();
     ],
     [
         \Dla\DlaOpacNg\Controller\CollectionController::class => 'index',
-    ]
+    ],
+    \TYPO3\CMS\Extbase\Utility\ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
 );
 
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
@@ -45,7 +51,8 @@ defined('TYPO3') or die();
     ],
     [
         \Dla\DlaOpacNg\Controller\ClassificationController::class => 'index',
-    ]
+    ],
+    \TYPO3\CMS\Extbase\Utility\ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
 );
 
 // Alle tx_find_find Parameter von der cHash Generierung ausschließen, um unnötige page level locks zu vermeiden.
@@ -58,3 +65,13 @@ $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'] = array_mer
         '^tx_web2pdf', // alle Parameter, die mit tx_web2pdf beginnen (PDF-Link auf Detailseiten)
     ]
 );
+
+// Facetten des Startzustands der Instant Search (ein Eintrag je Katalogseite und Sprache, siehe
+// \Dla\DlaOpacNg\Middleware\InstantFragmentMiddleware): Dateien in var/cache, keine Datenbanktabelle nötig.
+// Gruppe pages: wird mit dem Frontend-Cache geleert (z.B. nach einem neuen Solr-Index).
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['caching']['cacheConfigurations'][\Dla\DlaOpacNg\Middleware\InstantFragmentMiddleware::CACHE] ??= [
+    'frontend' => \TYPO3\CMS\Core\Cache\Frontend\VariableFrontend::class,
+    'backend' => \TYPO3\CMS\Core\Cache\Backend\FileBackend::class,
+    'groups' => ['pages'],
+    'options' => ['defaultLifetime' => 3600],
+];

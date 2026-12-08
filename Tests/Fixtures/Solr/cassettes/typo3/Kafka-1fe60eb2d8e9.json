@@ -1,0 +1,559 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Kafka",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "filterType_mv:(\"Gedrucktes\")"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 7960,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "AK00578647",
+                        "display": "Zamek : román",
+                        "displayAddition1": "Praha : Odeon, 1969 - 411 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924); Kafka, Vladimír (1931-1970)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00979956",
+                        "display": "Briefe 1902 - 1924 - 7. - 9. Tsd., Lizenzausg. : [Brief(e)]",
+                        "displayAddition1": "Frankfurt am Main : S. Fischer, 1966 - 530 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00980009",
+                        "display": "Der Prozess : Roman - 22. - 26. Tsd., Lizenzausg.",
+                        "displayAddition1": "Frankfurt am Main : S. Fischer, 1958 - 325 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00980022",
+                        "display": "Das Schloß : Roman - 9. - 13. Tsd., Lizenzausg.",
+                        "displayAddition1": "Frankfurt am Main : S. Fischer, [1955] - 496 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01015570",
+                        "display": "Kafka : [Aufsatzsammlung]",
+                        "displayAddition1": "Erschienen in: Der Deutschunterricht : Beiträge zu seiner Praxis und wissenschaftlichen Grundlegung. - 61 (2009), 6 : Kafka : zum Andenken an Detlef Kremer (1953-2009). - Seite 2-61",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01017323",
+                        "display": "Auf der Galerie und andere Erzählungen - 1. Aufl. : [Werke Sammlung]",
+                        "displayAddition1": "Hamburg : Literatur-Quickie, Probsthayn & Gerlach, 2010 - 18 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01026730",
+                        "display": "Vor dem Gesetz. Davanti alla legge : [Übersetzung deutschspr. Literatur]",
+                        "displayAddition1": "Erschienen in: Franz Kafka: Davanti alla legge : [traduzione con testo a fronte]. \\ Barnaba Maj. - Bologna : CLUEB, 2008 - 98 Seiten; Seite 19-35",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01863073",
+                        "display": "Der Prozess - 1. Auflage",
+                        "displayAddition1": "Hamburg : Nikol Verlag, 2025 - 280 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltstext"
+                        ],
+                        "website_url_mv": [
+                            "https://deposit.dnb.de/cgi-bin/dokserv?id=c88ff37f4c9b4a7da54cbaf6ffaa74d9"
+                        ]
+                    },
+                    {
+                        "id": "AK01863709",
+                        "display": "In der Strafkolonie : [Werke Sammlung]",
+                        "displayAddition1": "Köln : Anaconda, © 2011 - 127 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltstext"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=3624965&prov=M&dok_var=1&dok_ext=htm"
+                        ]
+                    },
+                    {
+                        "id": "AK01868604",
+                        "display": "Tiergeschichten - 1. Auflage : [Werke Sammlung]",
+                        "displayAddition1": "München : Anaconda, © 2026 - 159 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltstext",
+                            "Inhaltsverzeichnis"
+                        ],
+                        "website_url_mv": [
+                            "https://deposit.dnb.de/cgi-bin/dokserv?id=dd30410b2ccd42a187b1e72d9d799f8b",
+                            "https://d-nb.info/1380090326/04"
+                        ]
+                    },
+                    {
+                        "id": "AK01870127",
+                        "display": "Der Prozess : Roman - 1. Auflage",
+                        "displayAddition1": "Embrach : Prong Press, August 2026 - 356 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltstext"
+                        ],
+                        "website_url_mv": [
+                            "https://services.dnb.de/plus/idn/1348797010/blurb"
+                        ]
+                    },
+                    {
+                        "id": "AK01847447",
+                        "display": "Der Heizer, Das Urteil, In der Strafkolonie : Erzählungen : Text und Materialien - 1. Auflage : [Werke Sammlung]",
+                        "displayAddition1": "Hollfeld : Bange Verlag, 2024 - 94 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltstext"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=708556fb965243659a6361853e485f68&prov=M&dok_var=1&dok_ext=htm"
+                        ]
+                    },
+                    {
+                        "id": "AK01848522",
+                        "display": "Die Verwandlung des Gregor Ducksa : Schauspiel in zwei Akten, zum Großteil frei erfunden, jedoch entfernt angelehnt an die Erzählung von Franz Kafka, \"Die Verwandlung\" ... : [Comic, Bildergeschichte]",
+                        "displayAddition1": "Erschienen in: Grrr! : [Comic, Bildergeschichte]. \\ Walt Disney ; Übersetzung: Alexandra Ardelt, Gerlinde Schurr. - Leinfelden-Echterdingen : Ehapa Verlag GmbH, 1992 - 254 Seiten; Seite 5-50",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01852618",
+                        "display": "Fünf Erzählungen : Urteil, Heizer, Strafkolonie, Landarzt, Hungerkünstler : [Werke Sammlung]",
+                        "displayAddition1": "Oebisfelde : Alfa-Veda, 2025 - 138 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924); Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01807031",
+                        "display": "Das Urteil : Erzählungen",
+                        "displayAddition1": "Frankfurt am Main : FISCHER Taschenbuch, [2023] - 109 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltstext",
+                            "Inhaltsverzeichnis"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=a1bd684e0e044af5bc1556a04773dbf9&prov=M&dok_var=1&dok_ext=htm",
+                            "https://d-nb.info/1285992040/04"
+                        ]
+                    },
+                    {
+                        "id": "AK01807032",
+                        "display": "Der Prozess : Roman",
+                        "displayAddition1": "Frankfurt am Main : FISCHER Taschenbuch, © 2023 - 301 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltstext",
+                            "Inhaltsverzeichnis"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=353fc51aa77b42c4936f26aa6a03916e&prov=M&dok_var=1&dok_ext=htm",
+                            "https://d-nb.info/1285984293/04"
+                        ]
+                    },
+                    {
+                        "id": "AK01807033",
+                        "display": "Das Schloss : Roman",
+                        "displayAddition1": "Frankfurt am Main : FISCHER Taschenbuch, © 2023 - 414 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltstext",
+                            "Inhaltsverzeichnis"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=234a23d413df40b7becee0fb4a721c8a&prov=M&dok_var=1&dok_ext=htm",
+                            "https://d-nb.info/1285982886/04"
+                        ]
+                    },
+                    {
+                        "id": "AK01807036",
+                        "display": "Der Verschollene : Roman",
+                        "displayAddition1": "Frankfurt am Main : FISCHER Taschenbuch, [2023] - 349 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltsverzeichnis",
+                            "Inhaltstext"
+                        ],
+                        "website_url_mv": [
+                            "https://d-nb.info/1285997719/04",
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=f45e31db319e476caa62f51f31664596&prov=M&dok_var=1&dok_ext=htm"
+                        ]
+                    },
+                    {
+                        "id": "AK01814086",
+                        "display": "Der Verschollene : Roman",
+                        "displayAddition1": "Husum/Nordsee : Hamburger Lesehefte Verlag, 2022 - 240 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01818832",
+                        "display": "Sudetenland : europäische Kulturzeitschrift ; Vierteljahresschrift für Literatur und Kunst. - 67 (2024), 1 : Unausweichlich: Kafka : [Aufsatzsammlung]",
+                        "displayAddition1": "2024 - 79 Seiten",
+                        "filterMedium_mv": [
+                            "Zeitschriftenheft"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01820517",
+                        "display": "Die Erzählungen und andere ausgewählte Prosa - Lizenzausgabe : [Werke Sammlung]",
+                        "displayAddition1": "Frankfurt am Main : S. Fischer, © 2024 - 522 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltsverzeichnis"
+                        ],
+                        "website_url_mv": [
+                            "https://d-nb.info/1306459281/04"
+                        ]
+                    },
+                    {
+                        "id": "AK01821544",
+                        "display": "Neue Rundschau. - 135 (2024), 1 : Kafka, Kafka, Kafka, Kafka, Kafka : [Aufsatzsammlung]",
+                        "displayAddition1": "Frankfurt am Main : S. Fischer Verlag GmbH, 2024 - 195 Seiten",
+                        "filterMedium_mv": [
+                            "Zeitschriftenheft"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01821735",
+                        "display": "Literaturkritik.de : Rezensionsforum für Literatur und Kulturwissenschaften. - 26 (2024), 1 : Schwerpunkt : Vor Franz Kafkas 100. Todestag im Jahr 2024 : [Aufsatzsammlung]",
+                        "displayAddition1": "2024 - 290 Seiten",
+                        "filterMedium_mv": [
+                            "Zeitschriftenheft"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01841220",
+                        "display": "Nur weg von hier : aus Kafkas Nachlass : [Textsammlung (Anthologie u.a.m.)]",
+                        "displayAddition1": "Erschienen in: Marginalien : Zeitschrift für Buchkunst und Bibliophilie. - (2024), 2 = 253 u. Beil.. - 8 Seiten, nach Seite 80",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01823313",
+                        "display": "[Aufbau <Zürich>] Aufbau : das jüdische Magazin. - 91 (2024), 2 : Hiob und Ikone : Franz Kafka - zum 100. Todestag aktueller denn je : [Aufsatzsammlung]",
+                        "displayAddition1": "2024 - 31 Seiten",
+                        "filterMedium_mv": [
+                            "Zeitschriftenheft"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK00578647": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924); \\ueeeeKafka\\ueeef, Vladimír (1931-1970)"
+                    ]
+                },
+                "AK00979956": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00980009": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK00980022": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01015570": {
+                    "displayAddition1": [
+                        "Erschienen in: Der Deutschunterricht : Beiträge zu seiner Praxis und wissenschaftlichen Grundlegung. - 61 (2009), 6 : \\ueeeeKafka\\ueeef : zum Andenken an Detlef Kremer (1953-2009). - Seite 2-61"
+                    ],
+                    "display": [
+                        "\\ueeeeKafka\\ueeef : [Aufsatzsammlung]"
+                    ]
+                },
+                "AK01017323": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01026730": {
+                    "displayAddition1": [
+                        "Erschienen in: Franz \\ueeeeKafka\\ueeef: Davanti alla legge : [traduzione con testo a fronte]. \\ Barnaba Maj. - Bologna : CLUEB, 2008 - 98 Seiten; Seite 19-35"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01863073": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01863709": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01868604": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01870127": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01847447": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01848522": {
+                    "display": [
+                        "Die Verwandlung des Gregor Ducksa : Schauspiel in zwei Akten, zum Großteil frei erfunden, jedoch entfernt angelehnt an die Erzählung von Franz \\ueeeeKafka\\ueeef, \"Die Verwandlung\" ... : [Comic, Bildergeschichte]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01852618": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924); \\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01807031": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01807032": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01807033": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01807036": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01814086": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01818832": {
+                    "display": [
+                        ". - 67 (2024), 1 : Unausweichlich: \\ueeeeKafka\\ueeef : [Aufsatzsammlung]"
+                    ]
+                },
+                "AK01820517": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01821544": {
+                    "display": [
+                        "Neue Rundschau. - 135 (2024), 1 : \\ueeeeKafka\\ueeef, \\ueeeeKafka\\ueeef, \\ueeeeKafka\\ueeef, \\ueeeeKafka\\ueeef, \\ueeeeKafka\\ueeef : [Aufsatzsammlung]"
+                    ]
+                },
+                "AK01821735": [],
+                "AK01841220": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, Franz (1883-1924)"
+                    ]
+                },
+                "AK01823313": {
+                    "display": [
+                        ". - 91 (2024), 2 : Hiob und Ikone : Franz \\ueeeeKafka\\ueeef - zum 100. Todestag aktueller denn je : [Aufsatzsammlung]"
+                    ]
+                }
+            }
+        }
+    }
+}

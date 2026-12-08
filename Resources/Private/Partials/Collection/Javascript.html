@@ -97,8 +97,15 @@
                 // liElement.append(html);
             } else {
                 liElement.children('ul').toggle();
+                markExpanded(liElement);
             }
         });
+    }
+
+    /** Zustand des Aufklapp-Schalters (aria-expanded) aus der Sichtbarkeit der Unterliste */
+    function markExpanded(liElement) {
+        liElement.children('article').find('.childElement.children')
+            .attr('aria-expanded', String(liElement.children('ul').is(':visible')));
     }
 
     function getChildNodes(id, child = "",expand = 0) {
@@ -135,6 +142,7 @@
                     }
                 } else {
                     $('#' + id).append(jsonToHtml(data));
+                    markExpanded($('#' + id));
 
                     // delayed scroll to entry
                     if ($('#record_id').data('record')) {
@@ -203,10 +211,11 @@
 
         if (item.facet_value != '') {
             var findListUrl = String($('#collectiontree').data('find-list-url') || '');
+            var searchLabel = String($('#collectiontree').data('search-label') || '').replace(/"/g, '&quot;');
             var facetQuery = 'tx_find_find%5Bfacet%5D%5BSammlung%5D%5B' + encodeURIComponent(item.facet_value) + '%5D=1';
             var facetUrl = appendQueryToUrl(findListUrl, facetQuery);
             var linkAndActions = '<span class="bt-actions">' +
-                '<a href="' + facetUrl + '" class="bt-search" target="_blank" rel="noopener noreferrer nofollow">' +
+                '<a href="' + facetUrl + '" class="bt-search" target="_blank" rel="noopener noreferrer nofollow" title="' + searchLabel + '" aria-label="' + searchLabel + '">' +
                 '<span class="icon bel-lupe"></span>' +
                 '</a>' +
                 '</span>';
@@ -226,7 +235,9 @@
             constants.liElements += '<li id="' + item.uid + '">' +
                 '<article id="' + item.record_id + '">' +
                 '<span class="bt-content">' +
-                '<a class="childElement ' + addClass + '" href="#">' +
+                // Schalter zum Aufklappen, benannt nach dem Eintrag (Zustand in aria-expanded, siehe markExpanded)
+                '<a class="childElement ' + addClass + '" href="#"' +
+                (addClass ? ' role="button" aria-expanded="false" aria-label="' + $('<div/>').text(item.title).html().replace(/"/g, '&quot;') + '"' : ' aria-hidden="true" tabindex="-1"') + '>' +
                 '<span class="icon bel-pfeil-u01">' +
                 '' +
                 '</span>' +

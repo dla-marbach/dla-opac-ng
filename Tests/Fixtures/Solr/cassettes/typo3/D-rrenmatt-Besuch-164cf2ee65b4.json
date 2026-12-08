@@ -1,0 +1,164 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "\"Dürrenmatt Besuch\"",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 8,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "AK00810279",
+                        "display": "Friedrich Dürrenmatt : [Besuch der alten Dame]",
+                        "displayAddition1": "Erschienen in: Eckart : Blätter für evangelische Geisteskultur. - 28 (1959), Seite 385-388",
+                        "displayName": "Drese, Claus Helmut (1922-2011)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00810276",
+                        "display": "Hamburger Theaterbrief : [Zu Calderon, Der standhafte Prinz. Josef Conrad, Geheimagent. Friedrich Dürrenmatt, Besuch der alten Dame. u.a.]",
+                        "displayAddition1": "Erschienen in: Wort in der Zeit : österreichische Literaturzeitschrift. - 3 (1957), Seite 360-363",
+                        "displayName": "Bachmann, Claus Henning",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00810275",
+                        "display": "Dichter, nicht Richter : Die großen Wiener Bühnen. [Theaterbericht. u.a. zu.Friedrich Dürrenmatt, Besuch der alten Dame. Jean Anouihl, Ornifle oder der erzürnte Himmel.]",
+                        "displayAddition1": "Erschienen in: Wort in der Zeit : österreichische Literaturzeitschrift. - 2 (1956), Seite 626-630",
+                        "displayName": "Winter, Hanns",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00707846",
+                        "display": "The Old Lady's Day of Judgment : Notes on a Mysterious Relationship Between Friedrich Dürrenmatt and Ödön von Horváth. [Zu Dürrenmatt;\"Besuch der alten Dame\"und Horváth:\"Zur schönen Aussicht\"ä und \"Der jüngste Tag\".]",
+                        "displayAddition1": "Erschienen in: The Germanic review : literature, culture, theory. - 51 (1976), Seite 312-322",
+                        "displayName": "Winston, Krishna",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00810283",
+                        "display": "Dürrenmatts \"Besuch der alten Dame\": : A study in the grotesque",
+                        "displayAddition1": "Erschienen in: Monatshefte für deutschen Unterricht, deutsche Sprache und Literatur : official organ of the German Section of the Modern Language Association of the Central West and South. - 53 (1961), Seite 9-14",
+                        "displayName": "Reed, Eugene E.",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00804991",
+                        "display": "Die kollektivierte Figur : [Friedrich] Dürrenmatts 'Besuch der alten Dame' als moderner Text",
+                        "displayAddition1": "Erschienen in: Sprachkunst : Beiträge zur Literaturwissenschaft. - 15 (1984), Seite 352-357",
+                        "displayName": "Andreotti, Mario",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00675436",
+                        "display": "Dramaturgische Probleme in [Max] Frischs 'Andorra' und [Friedrich] Dürrenmatts 'Besuch der alten Dame'",
+                        "displayAddition1": "Erschienen in: Akten des V. Internationalen Germanisten-Kongresses, Cambridge 1975 : [Konferenzschrift]. - (1976), Seite 425-431",
+                        "displayName": "Wysling, Hans (1926-1995)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00810278",
+                        "display": "Nicht böse, nur schwache Menschen : Zur Auff. von Friedrich Dürrenmatts \"Besuch der Alten Dame\"",
+                        "displayAddition1": "Erschienen in: Die Volksbühne : Zeitschr. für d. hannoversche Kulturleben. - 9 (1957/58), Seite 299-305",
+                        "displayName": "Jenke, Manfred",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK00810279": {
+                    "display": [
+                        "Friedrich \\ueeeeDürrenmatt : [Besuch\\ueeef der alten Dame]"
+                    ]
+                },
+                "AK00810276": {
+                    "display": [
+                        "Josef Conrad, Geheimagent. Friedrich \\ueeeeDürrenmatt, Besuch\\ueeef der alten Dame. u.a.]"
+                    ]
+                },
+                "AK00810275": {
+                    "display": [
+                        "[Theaterbericht. u.a. zu.Friedrich \\ueeeeDürrenmatt, Besuch\\ueeef der alten Dame. Jean Anouihl, Ornifle oder der erzürnte Himmel.]"
+                    ]
+                },
+                "AK00707846": {
+                    "display": [
+                        "The Old Lady's Day of Judgment : Notes on a Mysterious Relationship Between Friedrich Dürrenmatt and Ödön von Horváth. [Zu \\ueeeeDürrenmatt;\"Besuch\\ueeef der alten Dame\"und Horváth:\"Zur schönen Aussicht\"ä und \"Der jüngste Tag\".]"
+                    ]
+                },
+                "AK00810283": [],
+                "AK00804991": [],
+                "AK00675436": [],
+                "AK00810278": []
+            }
+        }
+    }
+}

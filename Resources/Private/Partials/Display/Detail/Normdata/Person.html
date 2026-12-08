@@ -2,13 +2,13 @@
 {namespace dla=Dla\DlaOpacNg\ViewHelpers}
 {namespace s=Dla\Find\ViewHelpers}
 
-<div class="ctg-detailview-head" xmlns:f="http://www.w3.org/1999/html">
+<div class="ctg-detailview-head">
     <div class="ctg-dvh-main">
         <div class="ctg-ri-icon">
             <f:render partial="Display/Detail/MediatypeIcon" arguments="{filterType_mv:document.filterType_mv, filterMultipart:document.filterMultipart, filterDigital:document.filterDigital}" />
         </div>
         <div class="ctg-ri-text">
-            <h2>
+            <h1 class="ctg-detail-title">
                 <f:render
                         partial="Display/Field/Inline"
                         arguments="{
@@ -18,7 +18,7 @@
                         field:settings.standardFields.display,
                         separator:''
                     }"/>
-            </h2>
+            </h1>
             <p>
                 <f:if condition="{s:data.valueForKey(array:document.fields, key:settings.standardFields.displayName)}">
                     <f:render
@@ -412,7 +412,7 @@
                     rows="5" />
             <f:for each="{solr}" as="solrResult">
                 <li>
-                    <f:link.action action="detail" arguments="{id:'{solrResult.id}'}" title="{solrResult.display}" class="internal">
+                    <f:link.action action="detail" arguments="{id:'{solrResult.id}'}" title="{solrResult.display}" class="internal" aria-hidden="true" tabindex="-1">
                         <span class="icon bel-mag"></span>
                     </f:link.action>
                     <f:link.action action="detail" arguments="{id:'{solrResult.id}'}" title="{solrResult.display}" class="internal">
@@ -427,7 +427,7 @@
                 <f:then>
                     <f:comment><li><a title=""><span class="icon bel-pfeil-u02"></span></a><a title="">weitere 6</a></li></f:comment>
                     <li>
-                        <f:link.action action="index" arguments="{q:{raw: 'classification_id_mv:({classification_id_mv_query})'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                        <f:link.action action="index" arguments="{q:{raw: 'classification_id_mv:({classification_id_mv_query})'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}" aria-hidden="true" tabindex="-1">
                             <span class="icon bel-lupe"></span>
                         </f:link.action>
                         <f:link.action action="index" arguments="{q:{raw: 'classification_id_mv:({classification_id_mv_query})'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}">
@@ -452,92 +452,44 @@
         <section>
 
             <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'title')}" name="box_title" />
+            <f:comment>Verknüpfungen als Facetten (dla:searchLink) mit dem Namen des Normdatums</f:comment>
+            <f:variable name="entityName" value="{s:data.valueForKey(array:document.fields, key:'display')}"/>
 
             <article>
                 <i><strong><f:translate key='normdata.von' extensionName='dla_opac_ng'/></strong> {box_title} ...</i>
                 <ul class="list-links">
-                    <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="display" />
-                    <v:variable.set value="{display}␝Von" name="display" />
-                    <s:data.newArray
-                            name="query"
-                            global="1"
-                            keys="{0:'detail_von_gedrucktes'}"
-                            values="{0:'{display}'}"
-                    />
-                    <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                    <dla:countFromSolr query="{solvedQuery}" />
-
+                    <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝Von', Medientypen: 'Gedrucktes'}" as="link"/>
                     <li>
-                        <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                            <f:translate key='Gedrucktes' extensionName='dla_opac_ng'/> ({solrcount})
+                        <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                            <f:translate key='Gedrucktes' extensionName='dla_opac_ng'/> ({link.count})
                         </f:link.action>
                     </li>
 
-                    <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="display" />
-                    <v:variable.set value="{display}␝Von" name="display" />                    
-                    <s:data.newArray
-                            name="query"
-                            global="1"
-                            keys="{0:'detail_von_handschriften'}"
-                            values="{0:'{display}'}"
-                    />
-                    <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                    <dla:countFromSolr query="{solvedQuery}" />
-
+                    <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝Von', Medientypen: 'Handschriften'}" as="link"/>
                     <li>
-                        <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                            <f:translate key='Handschriften' extensionName='dla_opac_ng'/> ({solrcount})
+                        <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                            <f:translate key='Handschriften' extensionName='dla_opac_ng'/> ({link.count})
                         </f:link.action>
                     </li>
 
-                    <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="display" />
-                    <v:variable.set value="{display}␝Von" name="display" />                    
-                    <s:data.newArray
-                            name="query"
-                            global="1"
-                            keys="{0:'detail_von_bundo'}"
-                            values="{0:'{display}'}"
-                    />
-                    <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                    <dla:countFromSolr query="{solvedQuery}" />
-
+                    <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝Von', Medientypen: 'Bilder und Objekte'}" as="link"/>
                     <li>
-                        <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                            <f:translate key='Bilder und Objekte' extensionName='dla_opac_ng'/> ({solrcount})
+                        <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                            <f:translate key='Bilder und Objekte' extensionName='dla_opac_ng'/> ({link.count})
                         </f:link.action>
                     </li>
 
-                    <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="display" />
-                    <v:variable.set value="{display}␝Von" name="display" />                    
-                    <s:data.newArray
-                            name="query"
-                            global="1"
-                            keys="{0:'detail_von_aundv'}"
-                            values="{0:'{display}'}"
-                    />
-                    <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                    <dla:countFromSolr query="{solvedQuery}" />
-
+                    <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝Von', MedientypenHidden: {0: 'Audio', 1: 'Video'}}" as="link"/>
                     <li>
-                        <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                            <f:translate key='Audio und Video' extensionName='dla_opac_ng'/> ({solrcount})
+                        <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                            <f:translate key='Audio und Video' extensionName='dla_opac_ng'/> ({link.count})
                         </f:link.action>
                     </li>
 
-                    <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="display" />
-                    <v:variable.set value="{display}␝Von" name="display" />                    
-                    <s:data.newArray
-                            name="query"
-                            global="1"
-                            keys="{0:'detail_daten'}"
-                            values="{0:'{display}'}"
-                    />
-                    <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                    <dla:countFromSolr query="{solvedQuery}" />
-
+                    <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝Von', Medientypen: 'Daten'}" as="link"/>
                     <li>
-                        <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                            <f:translate key='Daten' extensionName='dla_opac_ng'/> ({solrcount})
+                        <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                            <f:translate key='Daten' extensionName='dla_opac_ng'/> ({link.count})
                         </f:link.action>
                     </li>
 
@@ -549,21 +501,10 @@
                 <i><strong><f:translate key='normdata.an' extensionName='dla_opac_ng'/></strong> {box_title} ...</i>
                 <ul class="list-links">
 
-                    <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="display" />
-                    <v:variable.set value="{display}␝An" name="display" />                    
-
-                    <s:data.newArray
-                            name="query"
-                            global="1"
-                            keys="{0:'detail_an_gedrucktes'}"
-                            values="{0:'{display}'}"
-                    />
-                    <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                    <dla:countFromSolr query="{solvedQuery}" />
-
+                    <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝An', Medientypen: 'Gedrucktes'}" as="link"/>
                     <li>
-                        <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                            <f:translate key='Gedrucktes' extensionName='dla_opac_ng'/> ({solrcount})
+                        <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                            <f:translate key='Gedrucktes' extensionName='dla_opac_ng'/> ({link.count})
                         </f:link.action>
                     </li>
 
@@ -587,55 +528,25 @@
                     </li>
 
 
-                    <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="display" />
-                    <v:variable.set value="{display}␝An" name="display" />                    
-                    <s:data.newArray
-                            name="query"
-                            global="1"
-                            keys="{0:'detail_an_bundo'}"
-                            values="{0:'{display}'}"
-                    />
-                    <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                    <dla:countFromSolr query="{solvedQuery}" />
-
+                    <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝An', Medientypen: 'Bilder und Objekte'}" as="link"/>
                     <li>
-                        <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                            <f:translate key='Bilder und Objekte' extensionName='dla_opac_ng'/> ({solrcount})
+                        <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                            <f:translate key='Bilder und Objekte' extensionName='dla_opac_ng'/> ({link.count})
                         </f:link.action>
                     </li>
 
 
-                    <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="display" />
-                    <v:variable.set value="{display}␝An" name="display" />                    
-                    <s:data.newArray
-                            name="query"
-                            global="1"
-                            keys="{0:'detail_an_aundv'}"
-                            values="{0:'{display}'}"
-                    />
-                    <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                    <dla:countFromSolr query="{solvedQuery}" />
-
+                    <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝An', MedientypenHidden: {0: 'Audio', 1: 'Video'}}" as="link"/>
                     <li>
-                        <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                            <f:translate key='Audio und Video' extensionName='dla_opac_ng'/> ({solrcount})
+                        <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                            <f:translate key='Audio und Video' extensionName='dla_opac_ng'/> ({link.count})
                         </f:link.action>
                     </li>
 
-                    <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="display" />
-                    <v:variable.set value="{display}␝An" name="display" />                    
-                    <s:data.newArray
-                            name="query"
-                            global="1"
-                            keys="{0:'detail_daten'}"
-                            values="{0:'{display}'}"
-                    />
-                    <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                    <dla:countFromSolr query="{solvedQuery}" />
-
+                    <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝An', Medientypen: 'Daten'}" as="link"/>
                     <li>
-                        <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                            <f:translate key='Daten' extensionName='dla_opac_ng'/> ({solrcount})
+                        <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                            <f:translate key='Daten' extensionName='dla_opac_ng'/> ({link.count})
                         </f:link.action>
                     </li>                    
                 </ul>
@@ -644,109 +555,50 @@
             <article>
                 <i><strong><f:translate key='normdata.über' extensionName='dla_opac_ng'/></strong> {box_title} ...</i>
                 <ul class="list-links">
-                    <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="display" />
-                    <v:variable.set value="{display}␝Über" name="display" />
-                    <s:data.newArray
-                            name="query"
-                            global="1"
-                            keys="{0:'detail_ueber_gedrucktes'}"
-                            values="{0:'{display}'}"
-                    />
-                    <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                    <dla:countFromSolr query="{solvedQuery}" />
-
+                    <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝Über', Medientypen: 'Gedrucktes', Datenbestand: 'Bibliotheksmaterialien'}" as="link"/>
                     <li>
-                        <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                            <f:translate key='Gedrucktes' extensionName='dla_opac_ng'/> ({solrcount})
+                        <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                            <f:translate key='Gedrucktes' extensionName='dla_opac_ng'/> ({link.count})
                         </f:link.action>
                     </li>
 
 
-                    <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="display" />
-                    <v:variable.set value="{display}␝Über" name="display" />
-                    <s:data.newArray
-                            name="query"
-                            global="1"
-                            keys="{0:'detail_ueber_handschriften'}"
-                            values="{0:'{display}'}"
-                    />
-                    <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                    <dla:countFromSolr query="{solvedQuery}" />
-
+                    <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝Über', Medientypen: 'Handschriften', Datenbestand: 'Handschriften Einzelnachweise'}" as="link"/>
                     <li>
-                        <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                            <f:translate key='Handschriften' extensionName='dla_opac_ng'/> ({solrcount})
+                        <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                            <f:translate key='Handschriften' extensionName='dla_opac_ng'/> ({link.count})
                         </f:link.action>
                     </li>
 
 
-                    <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="display" />
-                    <v:variable.set value="{display}␝Über" name="display" />
-                    <s:data.newArray
-                            name="query"
-                            global="1"
-                            keys="{0:'detail_ueber_bundo'}"
-                            values="{0:'{display}'}"
-                    />
-                    <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                    <dla:countFromSolr query="{solvedQuery}" />
-
+                    <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝Über', Medientypen: 'Bilder und Objekte'}" as="link"/>
                     <li>
-                        <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                            <f:translate key='Bilder und Objekte' extensionName='dla_opac_ng'/> ({solrcount})
+                        <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                            <f:translate key='Bilder und Objekte' extensionName='dla_opac_ng'/> ({link.count})
                         </f:link.action>
                     </li>
 
 
-                    <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="display" />
-                    <v:variable.set value="{display}␝Über" name="display" />
-                    <s:data.newArray
-                            name="query"
-                            global="1"
-                            keys="{0:'detail_ueber_aundv'}"
-                            values="{0:'{display}'}"
-                    />
-                    <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                    <dla:countFromSolr query="{solvedQuery}" />
-
+                    <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝Über', MedientypenHidden: {0: 'Audio', 1: 'Video'}}" as="link"/>
                     <li>
-                        <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                            <f:translate key='Audio und Video' extensionName='dla_opac_ng'/> ({solrcount})
+                        <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                            <f:translate key='Audio und Video' extensionName='dla_opac_ng'/> ({link.count})
                         </f:link.action>
                     </li>
 
 
-                    <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="display" />
-                    <v:variable.set value="{display}␝Über" name="display" />
-                    <s:data.newArray
-                            name="query"
-                            global="1"
-                            keys="{0:'detail_daten'}"
-                            values="{0:'{display}'}"
-                    />
-                    <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                    <dla:countFromSolr query="{solvedQuery}" />
-
+                    <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝Über', Medientypen: 'Daten'}" as="link"/>
                     <li>
-                        <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                            <f:translate key='Daten' extensionName='dla_opac_ng'/> ({solrcount})
+                        <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                            <f:translate key='Daten' extensionName='dla_opac_ng'/> ({link.count})
                         </f:link.action>
                     </li>
 
 
-                    <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'id')}" name="id" />
-                    <s:data.newArray
-                            name="query"
-                            global="1"
-                            keys="{0:'detail_ueber_bestaende'}"
-                            values="{0:'{id}'}"
-                    />
-                    <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                    <dla:countFromSolr query="{solvedQuery}" />
-
+                    <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝Über', Datenbestand: 'Nachlässe und Spezialsammlungen'}" as="link"/>
                     <li>
-                        <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                            <f:translate key='Bestände' extensionName='dla_opac_ng'/> ({solrcount})
+                        <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                            <f:translate key='Bestände' extensionName='dla_opac_ng'/> ({link.count})
                         </f:link.action>
                     </li>
                 </ul>
@@ -757,54 +609,24 @@
                 <ul class="list-links">
                     <ul class="list-links">
 
-                        <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'id')}" name="id" />
-                        <s:data.newArray
-                                name="query"
-                                global="1"
-                                keys="{0:'detail_unter_bestaende'}"
-                                values="{0:'{id}'}"
-                        />
-                        <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                        <dla:countFromSolr query="{solvedQuery}" />
-
+                        <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝Unter', Datenbestand: 'Nachlässe und Spezialsammlungen'}" as="link"/>
                         <li>
-                            <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                                <f:translate key='Bestände' extensionName='dla_opac_ng'/> ({solrcount})
+                            <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                                <f:translate key='Bestände' extensionName='dla_opac_ng'/> ({link.count})
                             </f:link.action>
                         </li>
 
-                        <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="display" />
-                        <v:variable.set value="{display}␝Unter" name="display" />
-                        <s:data.newArray
-                                name="query"
-                                global="1"
-                                keys="{0:'detail_unter_bundo'}"
-                                values="{0:'{display}'}"
-                        />
-                        <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                        <dla:countFromSolr query="{solvedQuery}" />
-
+                        <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝Unter', Medientypen: 'Bilder und Objekte'}" as="link"/>
                         <li>
-                            <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                                <f:translate key='Bilder und Objekte' extensionName='dla_opac_ng'/> ({solrcount})
+                            <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                                <f:translate key='Bilder und Objekte' extensionName='dla_opac_ng'/> ({link.count})
                             </f:link.action>
                         </li>
 
-                        <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'display')}" name="display" />
-                        <v:variable.set value="{display}␝Unter" name="display" />
-                        <s:data.newArray
-                                name="query"
-                                global="1"
-                                keys="{0:'detail_unter_exemplare'}"
-                                values="{0:'{display}'}"
-                        />
-
-                        <dla:solveQuery array="{query}" as="solvedQuery" settings="{settings}" />
-                        <dla:countFromSolr query="{solvedQuery}" />
-
+                        <dla:searchLink facets="{filterAuthorityRelation_mv: '{entityName}␝Unter', Datenbestand: 'Bibliotheksmaterialien'}" as="link"/>
                         <li>
-                            <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                                <f:translate key='Provenienzexemplare' extensionName='dla_opac_ng'/> ({solrcount})
+                            <f:link.action action="index" arguments="{link.arguments}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                                <f:translate key='Provenienzexemplare' extensionName='dla_opac_ng'/> ({link.count})
                             </f:link.action>
                         </li>
 

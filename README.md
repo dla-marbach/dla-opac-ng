@@ -4,12 +4,16 @@ TYPO3-Extension für den Katalog des Deutschen Literaturarchivs Marbach https://
 
 Das integrierte Such-Plugin basiert auf subugoe/typo3-find (siehe [Herkunft und Credits](#herkunft-und-credits)).
 
+Unterstützt werden TYPO3 12.4, 13.4 und 14.3 (siehe [TYPO3-Versionen](#typo3-versionen)); das Produktivsystem läuft mit
+TYPO3 12.4.
+
 ## Installation
 
 Die Entwicklungsumgebung (Ubuntu 24.04) wird mit [Task](https://taskfile.dev) eingerichtet ([Taskfile.yml](Taskfile.yml)):
 PHP 8.3, Composer, Apache (mit PHP-FPM) und MariaDB (wie im Produktivsystem 11.8, sonst die Version der
 Distribution) werden per `apt` installiert, eine bereits auf Port 3306 laufende Datenbank wird verwendet.
-In einem Codespace geschieht das automatisch ([.devcontainer/startup.sh](.devcontainer/startup.sh)), sonst mit:
+In einem Codespace und lokal im Devcontainer (VS Code mit Docker, „Reopen in Container“) geschieht das automatisch
+([.devcontainer/startup.sh](.devcontainer/startup.sh)), sonst mit:
 
 ```
 task install
@@ -17,10 +21,10 @@ task install
 
 | Task | |
 |---|---|
-| `task install` | PHP/Composer/Apache/MariaDB installieren (falls nötig), TYPO3 in `t3example/` aufsetzen, Extension einbinden und starten |
-| `task start` / `task stop` | MariaDB, Solr-Mock-Server, PHP-FPM und Apache starten bzw. Solr-Mock-Server, PHP-FPM und Apache stoppen (MariaDB läuft weiter); im Codespace startet `task start` automatisch |
+| `task install` | PHP/Composer/Apache/MariaDB installieren (falls nötig), TYPO3 in `t3example/` aufsetzen, Extension einbinden und starten; andere TYPO3-Version als 12 mit `task install TYPO3_VERSION=13` bzw. `TYPO3_VERSION=14` |
+| `task start` / `task stop` | MariaDB, Solr-Mock-Server, PHP-FPM und Apache starten bzw. Solr-Mock-Server, PHP-FPM und Apache stoppen (MariaDB läuft weiter); im Codespace und Devcontainer startet `task start` automatisch |
 | `task cache` | TYPO3-Cache leeren, nötig nach Änderungen z.B. an TypoScript, `Configuration/Services.yaml` oder `ext_localconf.php` |
-| `task reinstall` | TYPO3-Instanz und Datenbank löschen und neu aufsetzen |
+| `task reinstall` | TYPO3-Instanz und Datenbank löschen und neu aufsetzen, z.B. `task reinstall TYPO3_VERSION=14` für eine andere TYPO3-Version |
 
 Die Extension ist per Composer-Path-Repository eingebunden (`t3example/packages/dla-dla_opac_ng` ist ein Symlink auf
 dieses Repository), Änderungen am Code wirken also direkt. Konfiguration: [.devfiles/apache.conf](.devfiles/apache.conf),
@@ -36,6 +40,8 @@ Anweisungen für KI-Agenten stehen in [AGENTS.md](AGENTS.md).
 ## GUIs
 
 Katalog: [http://127.0.0.1/katalog](http://127.0.0.1/katalog)
+* Die Seite enthält zwei HTML-Inhaltselemente als Ersatz für die DCEs des Produktivsystems, englische Übersetzungen
+  der Katalogseiten liegen unter http://127.0.0.1/en/catalogue
 * Trefferliste: http://127.0.0.1/find
 * Bestandsübersicht: http://127.0.0.1/bestandsuebersicht
 * Thematischer Sucheinstieg: http://127.0.0.1/systematik
@@ -56,6 +62,13 @@ Umgebungsvariablen konfiguriert:
 | `SOLR_CORE` | `internformat` | Name des Cores |
 | `SOLR_TIMEOUT` | `10` | optional, Timeout in Sekunden (Standard: 10) |
 
+Trefferlisten verwenden den Request-Handler `/instant` aus `config/solr/configset/solrconfig.xml` in dla-opac-transform;
+die Solr-Konfiguration muss vor einer neuen Version dieser Extension eingespielt sein.
+
+Die Facetten der Katalog-Startseite (Fragment ohne Suche und Filter) werden je Sprache eine Stunde
+zwischengespeichert (Cache `dla_opac_ng_fragments`, Gruppe `pages`). Nach einem neuen Solr-Index sofort
+aktualisieren: `vendor/bin/typo3 cache:flush --group pages`.
+
 ### Solr-Mock-Server
 
 In der Entwicklungsumgebung und in den PHPUnit-Tests wird statt eines echten Solr der Solr-Mock-Server
@@ -65,18 +78,20 @@ die dauerhaft im Repository liegen. So funktionieren Instanz und Tests auch ohne
 und Claude), allerdings nur für bereits aufgezeichnete Anfragen. Unbekannte Anfragen beantwortet er mit HTTP 404
 und protokolliert sie in `Tests/Fixtures/Solr/missing-requests.log`.
 
-Die TYPO3-Instanz nutzt den Mock-Server auf Port 8984 (`task start`). Besteht ein [Tunnel](#tunnel-zum-solr) zum
-echten Solr auf `127.0.0.1:8983`, reicht er alle Anfragen unverändert dorthin durch (Antwort-Header
-`X-Solr-Mock: proxy`), ohne dass umgeschaltet werden muss. Die PHPUnit-Tests starten einen eigenen Mock-Server.
+Die TYPO3-Instanz nutzt den Mock-Server auf Port 8984 (`task start`). Ist der
+[echte Solr erreichbar](#zugriff-auf-den-echten-solr), reicht er alle Anfragen unverändert dorthin durch
+(Antwort-Header `X-Solr-Mock: proxy`), ohne dass umgeschaltet werden muss. Die PHPUnit-Tests starten einen eigenen
+Mock-Server.
 
 ### Cassetten aufnehmen
 
-Neue Cassetten lassen sich nur bei bestehendem Tunnel aufnehmen; anschließend die neuen Dateien committen.
+Neue Cassetten lassen sich nur mit [Zugriff auf den echten Solr](#zugriff-auf-den-echten-solr) aufnehmen;
+anschließend die neuen Dateien committen.
 
 | Befehl | Ablage in `cassettes/` | Inhalt |
 |---|---|---|
-| `php Tests/Fixtures/Solr/recorder.php [szenario ...]` | `*.json` | Szenarien (Pfad + Query-Parameter) aus [recorder.php](Tests/Fixtures/Solr/recorder.php), ohne Argumente alle |
-| `task test:php:record` | `subqueries/` | fehlende Anfragen beim Ausführen der PHPUnit-Tests, v.a. Unterabfragen der Partials (`dla:countFromSolr`, `dla:fromSolr`) |
+| `php Tests/Fixtures/Solr/recorder.php [szenario ...]` | `*.json` | Szenarien (Pfad + Query-Parameter) aus [recorder.php](Tests/Fixtures/Solr/recorder.php), ohne Argumente alle; ohne Tunnel mit vorangestelltem `SOLR_RECORD_BASE=http://<solr-host>:8983` |
+| `task test:php:record` | `subqueries/` | fehlende Anfragen beim Ausführen der PHPUnit-Tests, v.a. Unterabfragen der Partials (`dla:countFromSolr`, `dla:searchLink`, `dla:fromSolr`) |
 | `task solr:record` | `typo3/` | fehlende Anfragen der TYPO3-Instanz beim Aufruf im Browser bzw. mit Playwright; danach mit `task solr:stop solr:start` zurückwechseln |
 
 Hinweise:
@@ -86,14 +101,28 @@ Hinweise:
 * Nach Änderungen an den `queryFields` in [Configuration/TypoScript/setup.ts](Configuration/TypoScript/setup.ts) den
   Ordner `subqueries/` vorher löschen, damit keine veralteten Cassetten zurückbleiben.
 
-### Tunnel zum Solr
+### Zugriff auf den echten Solr
 
-Der Tunnel wird vom lokalen PC aus (mit aktiver VPN-Verbindung zum DLA-Testsystem) per GitHub CLI
+Der Solr-Server ist nur im DLA-Netz bzw. per VPN erreichbar; `<solr-host>` steht im Folgenden für seine Adresse.
+Mock-Server und `task test:php:record` fragen den echten Solr unter `SOLR_UPSTREAM` ab (Standard:
+`http://127.0.0.1:8983`, also ein Tunnel auf Port 8983).
+
+**Codespace:** Der Tunnel wird vom lokalen PC aus (mit aktiver VPN-Verbindung) per GitHub CLI
 [gh](https://cli.github.com) in den Codespace aufgebaut und endet dort auf `127.0.0.1:8983`:
 
 ```
-gh codespace ssh -- -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -R 127.0.0.1:8983:serene.dla-marbach.de:8983
+gh codespace ssh -- -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -R 127.0.0.1:8983:<solr-host>:8983
 ```
+
+**Lokaler Devcontainer:** Der Container nutzt die VPN-Verbindung des Rechners, ein Tunnel ist nicht nötig. Die
+Adresse in der nicht versionierten Datei `.devfiles/.env.local` eintragen und den Mock-Server neu starten:
+
+```
+echo 'SOLR_UPSTREAM=http://<solr-host>:8983' > .devfiles/.env.local
+task solr:stop solr:start
+```
+
+Einmalig für einen Aufruf geht auch `task solr:start SOLR_UPSTREAM=…` (hat Vorrang vor `.devfiles/.env.local`).
 
 ## Nutzungsstatistik
 
@@ -206,6 +235,9 @@ task test -- -g "robots"                                     # einzelner Test
 BASE_URL=https://www.dla-marbach.de task test -- -g "robots" # Vergleich mit dem Produktivsystem
 ```
 
+Die Instant Search lädt Treffer und Facetten per JavaScript nach; währenddessen trägt `#content-area` das Attribut
+`aria-busy="true"`. Tests warten darauf statt auf `networkidle`.
+
 ### PHPUnit
 
 Die PHPUnit-Tests (`Tests/Unit`, Tests des Such-Plugins in `Tests/Find/Unit`) brauchen weder TYPO3-Instanz noch
@@ -215,16 +247,20 @@ CI ([.github/workflows/phpunit.yml](.github/workflows/phpunit.yml)):
 ```
 task test:php
 task test:php -- --filter MediaPlayer   # einzelne Tests
+task test:php TYPO3_VERSION=14          # mit einer anderen TYPO3-Version als 12 (installiert vendor/ neu)
 ```
+
+Die CI führt die Tests mit allen unterstützten TYPO3-Versionen jeweils unter PHP 8.3 und 8.4 aus.
 
 [Tests/Unit/Partials](Tests/Unit/Partials) rendert einzelne Fluid-Partials aus
 [Resources/Private/Partials](Resources/Private/Partials) und prüft das erzeugte HTML:
 
 * [Tests/Support/FluidPartialTestCase.php](Tests/Support/FluidPartialTestCase.php) baut einen minimalen
-  Fluid-`RenderingContext` ohne TYPO3-Bootstrap. `f:translate` (immer Default-Sprache) und `f:link.action`
-  (Platzhalter-Link `#test-link`) sind dafür durch Test-Varianten in
+  Fluid-`RenderingContext` ohne TYPO3-Bootstrap. `f:translate` (immer Default-Sprache, direkt aus den XLIFF-Dateien)
+  und `f:link.action` (Platzhalter-Link `#test-link`) sind dafür durch Test-Varianten in
   [Tests/Support/FluidViewHelperOverrides](Tests/Support/FluidViewHelperOverrides) ersetzt. Tests schlagen fehl,
   wenn eine Solr-Anfrage ohne Cassette ankommt (sonst würde z.B. `dla:countFromSolr` still `0` anzeigen).
+  Mit TYPO3 v14 prüft Fluid dabei wie im Betrieb die Typen der ViewHelper-Argumente strikt.
 * [Tests/Support/SolrFixture.php](Tests/Support/SolrFixture.php) liefert echte Solarium-Dokumente bzw.
   Trefferlisten aus den Cassetten (`detail-*.json`, `resultlist-*.json`), die echte TypoScript-Konfiguration
   (`SolrFixture::settings()`, u.a. `queryFields`) und setzt `SOLR_HOST`/`SOLR_CORE` auf den Mock-Server.
@@ -233,7 +269,10 @@ task test:php -- --filter MediaPlayer   # einzelne Tests
 
 ## Datenbankdump für TYPO3-Grundkonfiguration
 
-Bei der Installation (task install) wird ein Datenbank-Dump [.devfiles/init.sql](.devfiles/init.sql) eingespielt. Bei einer neuen TYPO3-Version muss dieser Dump ggf. manuell neu erstellt werden.
+Bei der Installation (task install) wird ein Datenbank-Dump [.devfiles/init.sql](.devfiles/init.sql) eingespielt. Der Dump
+stammt aus TYPO3 v12; `task install` passt die Tabellen anschließend an die installierte TYPO3-Version an
+([.devfiles/update-schema.php](.devfiles/update-schema.php)) und führt die Upgrade-Wizards aus (`typo3 upgrade:run`).
+Für eine TYPO3-Version, bei der das nicht mehr genügt, muss der Dump manuell neu erstellt werden.
 
 ### TYPO3-Grundkonfiguration ohne Datenbankdump
 
@@ -249,15 +288,14 @@ Bei der Installation (task install) wird ein Datenbank-Dump [.devfiles/init.sql]
 3. Menü Page: Neue Seite auf Start ziehen und `Katalog` nennen
 
   * Katalog anklicken und "Create new content" auswählen
-  * Plugin TYPO3 Find auswählen
-  * Reiter Plugin im Pulldown "DlaStart" auswählen
+  * Reiter Plugins: "DlaStart" auswählen (Startseite des Katalogs mit Suchschlitz; die Facetten lädt das JavaScript nach)
   * Speichern
   * Kontextmenü im Seitenbaum für diese Seite aufrufen und Enable auswählen
 
 4. Menü Page: Neue Unterseite von Katalog und `Find` nennen
 
   * find anklicken und "Create new content" auswählen
-  * Plugin TYPO3 Find auswählen
+  * Reiter Plugins: "TYPO3 Find" auswählen
   * Speichern
   * Edit page properties > URL Segment /katalog entfernen
   * Kontextmenü im Seitenbaum für diese Seite aufrufen und Enable auswählen
@@ -265,8 +303,7 @@ Bei der Installation (task install) wird ein Datenbank-Dump [.devfiles/init.sql]
 5. Menü Page: Neue Unterseite von Katalog und `Bestandsübersicht` nennen
 
   * Bestandsuebersicht anklicken und "Create new content" auswählen
-  * Plugin TYPO3 Find auswählen
-  * Reiter Plugin im Pulldown "DlaCollection" auswählen
+  * Reiter Plugins: "DlaCollection" auswählen
   * Speichern
   * Edit page properties > URL Segment /katalog entfernen
   * Kontextmenü im Seitenbaum für diese Seite aufrufen und Enable auswählen
@@ -274,8 +311,7 @@ Bei der Installation (task install) wird ein Datenbank-Dump [.devfiles/init.sql]
 6. Menü Page: Neue Unterseite von Katalog und `Systematik` nennen
 
   * Systematik anklicken und "Create new content" auswählen
-  * Plugin TYPO3 Find auswählen
-  * Reiter Plugin im Pulldown "DlaClassification" auswählen
+  * Reiter Plugins: "DlaClassification" auswählen
   * Speichern
   * Edit page properties > URL Segment /katalog entfernen
   * Kontextmenü im Seitenbaum für diese Seite aufrufen und Enable auswählen
@@ -291,6 +327,9 @@ Bei der Installation (task install) wird ein Datenbank-Dump [.devfiles/init.sql]
   * Edit the whole Typoscript record
   * Reiter Advanced Options / Include TypoScript sets auswählen: Alle Fluid Items und "Find configuration for DLA Catalog (dla_opac_ng)"
   * Reiter General im Bereich Setup einfügen:
+
+    `site.min.css` ist eine Kopie des Stylesheets der Website (Site-Package, nicht in diesem Repository), damit
+    die lokale Instanz wie die Produktion aussieht; bei Änderungen an der Website von dort aktualisieren.
 
     ```
     page.5 > // Flux-Renderer überschreiben, sonst Ausgabe doppelt
@@ -356,6 +395,13 @@ Bei der Installation (task install) wird ein Datenbank-Dump [.devfiles/init.sql]
 ```
 task db:export
 ```
+
+## TYPO3-Versionen
+
+Die Extension läuft mit TYPO3 12.4, 13.4 und 14.3. Entwickelt und getestet wird mit PHP 8.3, die CI prüft zusätzlich
+PHP 8.4. TYPO3 14.3 setzt PHP 8.3 voraus, weil erst `fluidtypo3/vhs` 8 TYPO3 v14 unterstützt. Entwicklungsinstanz und
+PHPUnit-Tests verwenden ohne weitere Angabe TYPO3 12, mit `TYPO3_VERSION=13` bzw. `TYPO3_VERSION=14` eine andere
+Version (siehe [Installation](#installation) und [PHPUnit](#phpunit)).
 
 ## Herkunft und Credits
 

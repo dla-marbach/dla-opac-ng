@@ -1,0 +1,351 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Hyperio",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 545,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "AK00248446",
+                        "display": "Miniaturbücher des Hyperion-Verlages : Titelverzeichnis und Preiskatalog",
+                        "displayAddition1": "Stuttgart : Sammlerkreis Miniaturbuch, 2005 - 66 Seiten",
+                        "displayName": "Fritsch, Heinz; Sammlerkreis Miniaturbuch (1994-)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01144377",
+                        "display": "Theater : Rudolf Beers Karriere",
+                        "displayAddition1": "Erschienen in: Die literarische Welt : unabhängiges Organ für das deutsche Schrifttum. - 1 (1925),Nr.8, Seite 3",
+                        "displayName": "Hyperion",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00699754",
+                        "display": "Hyperions Schicksalslied",
+                        "displayAddition1": "Erschienen in: Manuskripte <Graz> : Zeitschrift für Literatur, Kunst, Kritik. - 48 (2008), 180. - Seite 63",
+                        "displayName": "Hölderlin, Friedrich (1770-1843)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "BF00016323",
+                        "display": "Z:Hyperion (4n2) - [Zeitungsausschnittsammlung der Mediendokumentation]",
+                        "displayAddition1": "1 Mappe",
+                        "displayName": "Hyperion <Zeitschrift, München> (1908-1910)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Mediendokumentation.\nE-Mail: mediendokumentation@dla-marbach.de"
+                    },
+                    {
+                        "id": "HS01049358",
+                        "display": "Hyperion-Verlag an Zeitler, Julius [Briefe]",
+                        "displayAddition1": "28.05.1913",
+                        "displayAddition2": "A:Zeitler, Julius - [Bestand, Nachlass]",
+                        "displayName": "Hyperion-Verlag (1906-) [Verfasser]; Zeitler, Julius (1874-1943) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS01049360",
+                        "display": "Hyperionverlag <Berlin> an Zeitler, Julius [Briefe]",
+                        "displayAddition1": "1914",
+                        "displayAddition2": "A:Zeitler, Julius - [Bestand, Nachlass]",
+                        "displayName": "Hyperionverlag <Berlin> [Verfasser]; Zeitler, Julius (1874-1943) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00744700",
+                        "display": "Hyperionverlag <Berlin> an Ernst, Paul [Briefe]",
+                        "displayAddition1": "08.07.1915",
+                        "displayAddition2": "A:Ernst, Paul - [Bestand, Nachlass]",
+                        "displayName": "Hyperionverlag <Berlin> [Verfasser]; Ernst, Paul (1866-1933) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00744701",
+                        "display": "Hyperionverlag <Berlin> an Ernst, Paul [Briefe]",
+                        "displayAddition1": "30.08.1915",
+                        "displayAddition2": "A:Ernst, Paul - [Bestand, Nachlass]",
+                        "displayName": "Hyperionverlag <Berlin> [Verfasser]; Ernst, Paul (1866-1933) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00744702",
+                        "display": "Hyperionverlag <Berlin> an Ernst, Paul [Briefe]",
+                        "displayAddition1": "1916",
+                        "displayAddition2": "A:Ernst, Paul - [Bestand, Nachlass]",
+                        "displayName": "Hyperionverlag <Berlin> [Verfasser]; Ernst, Paul (1866-1933) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00744703",
+                        "display": "Hyperionverlag <Berlin> an Ernst, Paul [Briefe]",
+                        "displayAddition1": "26.07.1917",
+                        "displayAddition2": "A:Ernst, Paul - [Bestand, Nachlass]",
+                        "displayName": "Hyperionverlag <Berlin> [Verfasser]; Ernst, Paul (1866-1933) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00744704",
+                        "display": "Hyperionverlag <Berlin> an Ernst, Paul [Briefe]",
+                        "displayAddition1": "17.09.1917",
+                        "displayAddition2": "A:Ernst, Paul - [Bestand, Nachlass]",
+                        "displayName": "Hyperionverlag <Berlin> [Verfasser]; Ernst, Paul (1866-1933) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00744738",
+                        "display": "Zimmermann, Joachim: Konvolut 2 Verlagsverträge mit dem Hyperionverlag [Dokumente]",
+                        "displayAddition1": "1913",
+                        "displayAddition2": "A:Wolff, Kurt - [Bestand, Sammlung]",
+                        "displayName": "Zimmermann, Joachim [Dokumentierte Person]; Hyperionverlag <Berlin> [Dokumentierte Körperschaft]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nNur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "HS00744740",
+                        "display": "Hyperionverlag <Berlin> an Zimmermann, Joachim [Briefe]",
+                        "displayAddition1": "11.05.1915",
+                        "displayAddition2": "A:Wolff, Kurt - [Bestand, Sammlung]",
+                        "displayName": "Hyperionverlag <Berlin> [Verfasser]; Zimmermann, Joachim [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nNur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "HS00754172",
+                        "display": "Kaus, Otto: Konvolut 2 Verlagsverträge mit dem Hyperionverlag [Dokumente]",
+                        "displayAddition1": "1914",
+                        "displayAddition2": "A:Wolff, Kurt - [Bestand, Sammlung]",
+                        "displayName": "Kaus, Otto [Dokumentierte Person]; Hyperion-Verlag (1906-) [Dokumentierte Körperschaft]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nNur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "HS00698840",
+                        "display": "Kahn, Harry: Konvolut 3 Verlagsverträge mit dem Hyperionverlag [Dokumente]",
+                        "displayAddition1": "1913 - 1914",
+                        "displayAddition2": "A:Wolff, Kurt - [Bestand, Sammlung]",
+                        "displayName": "Kahn, Harry (1883-1970) [Dokumentierte Person]; Hyperionverlag <Berlin> [Dokumentierte Körperschaft]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "HS00568654",
+                        "display": "Wolfskehl, Karl an Hyperion-Verlag [Briefe]",
+                        "displayAddition1": "1930",
+                        "displayAddition2": "D:Wolfskehl, Karl - [Depositum in der A-Reihe, Teilnachlass]",
+                        "displayName": "Wolfskehl, Karl (1869-1948) [Verfasser/in]; Hyperion-Verlag (1906-) [Adressat]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00952488",
+                        "display": "Zweig, Arnold: Konvolut 2 Verlagsverträge mit dem Hyperionverlag [Dokumente]",
+                        "displayAddition1": "1914",
+                        "displayAddition2": "A:Wolff, Kurt - [Bestand, Sammlung]",
+                        "displayName": "Zweig, Arnold (1887-1968) [Dokumentierte Person]; Hyperionverlag <Berlin> [Dokumentierte Körperschaft]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "HS00859853",
+                        "display": "Pritzel, Lotte: Verlagsvertrag mit dem Hyperionverlag [Dokumente]",
+                        "displayAddition1": "01.03.1920",
+                        "displayAddition2": "A:Wolff, Kurt - [Bestand, Sammlung]",
+                        "displayName": "Pritzel, Lotte [Dokumentierte Person]; Hyperion-Verlag (1906-) [Dokumentierte Körperschaft]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nNur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "HS00022453",
+                        "display": "Hyperion Books <New York, NY>: Grundsatzerklärung [Verschiedenes]",
+                        "displayAddition2": "A:Sternberger, Dolf - [Bestand, Nachlass]",
+                        "displayName": "Hyperion Books <New York, NY> [Verfasser]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00008850",
+                        "display": "Albert Langen <München> an Hyperionverlag <Berlin> [Briefe]",
+                        "displayAddition1": "1914",
+                        "displayAddition2": "A:Langen-Müller°Braun - [Kryptobestand, Archiv]",
+                        "displayName": "Albert Langen <München> (1893-1931) [Verfasser]; Hyperionverlag <Berlin> [Adressat]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00008971",
+                        "display": "Hyperionverlag <Berlin> an Albert Langen <München> [Briefe]",
+                        "displayAddition1": "1914",
+                        "displayAddition2": "A:Langen-Müller°Braun - [Kryptobestand, Archiv]",
+                        "displayName": "Hyperionverlag <Berlin> [Verfasser]; Albert Langen <München> (1893-1931) [Adressat]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00744713",
+                        "display": "Hyperionverlag <Berlin> an Scholz, Wilhelm von [Briefe]",
+                        "displayAddition1": "01.07.1914",
+                        "displayAddition2": "A:Scholz, Wilhelm von - [Bestand, Nachlass]",
+                        "displayName": "Hyperionverlag <Berlin> [Verfasser]; Scholz, Wilhelm von (1874-1969) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00889606",
+                        "display": "Schlieffen, Anna von: Verlagsvertrag mit dem Hyperionverlag [Dokumente]",
+                        "displayAddition1": "01.07.1920",
+                        "displayAddition2": "A:Wolff, Kurt - [Bestand, Sammlung]",
+                        "displayName": "Schlieffen, Anna von (1875-) [Dokumentierte Person]; Hyperion-Verlag (1906-) [Dokumentierte Körperschaft]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "HS01370986",
+                        "display": "Hyperion-Verlag an Rilke, Rainer Maria [Briefe]",
+                        "displayAddition1": "13.03.1920",
+                        "displayAddition2": "A:Rilke-Archiv Gernsbach - [Bestand, Teilnachlass]",
+                        "displayName": "Hyperion-Verlag (1906-) [Verfasser]; Rilke, Rainer Maria (1875-1926) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "HS00026356",
+                        "display": "Hyperion-Verlag an Kästner, Erich [Briefe]",
+                        "displayAddition1": "1957",
+                        "displayAddition2": "A:Kästner, Erich - [Bestand, Nachlass]",
+                        "displayName": "Luft, Hermann [Verfasser/in]; Hyperion-Verlag (1906-) [Verfasser]; Kästner, Erich (1899-1974) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Nur mit Einverständnis der beteiligten Personen ausleihbar!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK00248446": [],
+                "AK01144377": [],
+                "AK00699754": [],
+                "BF00016323": [],
+                "HS01049358": [],
+                "HS01049360": [],
+                "HS00744700": [],
+                "HS00744701": [],
+                "HS00744702": [],
+                "HS00744703": [],
+                "HS00744704": [],
+                "HS00744738": [],
+                "HS00744740": [],
+                "HS00754172": [],
+                "HS00698840": [],
+                "HS00568654": [],
+                "HS00952488": [],
+                "HS00859853": [],
+                "HS00022453": [],
+                "HS00008850": [],
+                "HS00008971": [],
+                "HS00744713": [],
+                "HS00889606": [],
+                "HS01370986": [],
+                "HS00026356": []
+            }
+        }
+    }
+}

@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "schachnovelle zwe",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 1
+            },
+            "suggest": {
+                "text": {
+                    "schachnovelle zwe": {
+                        "numFound": 5,
+                        "suggestions": [
+                            {
+                                "term": "zwei",
+                                "weight": 1700750968976213,
+                                "payload": ""
+                            },
+                            {
+                                "term": "zweig",
+                                "weight": 451570367460984,
+                                "payload": ""
+                            },
+                            {
+                                "term": "zweite",
+                                "weight": 448547808107162,
+                                "payload": ""
+                            },
+                            {
+                                "term": "zweiter",
+                                "weight": 202079682512660,
+                                "payload": ""
+                            },
+                            {
+                                "term": "zweiten",
+                                "weight": 201129735287173,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

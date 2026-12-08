@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "schachn",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 1
+            },
+            "suggest": {
+                "text": {
+                    "schachn": {
+                        "numFound": 5,
+                        "suggestions": [
+                            {
+                                "term": "schachnovelle",
+                                "weight": 43827110630416,
+                                "payload": ""
+                            },
+                            {
+                                "term": "schachner",
+                                "weight": 4965633224135,
+                                "payload": ""
+                            },
+                            {
+                                "term": "schachnowitz",
+                                "weight": 863588386806,
+                                "payload": ""
+                            },
+                            {
+                                "term": "schachne",
+                                "weight": 647691290104,
+                                "payload": ""
+                            },
+                            {
+                                "term": "schachno",
+                                "weight": 431794193403,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "1962",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 1
+            },
+            "suggest": {
+                "text": {
+                    "1962": {
+                        "numFound": 5,
+                        "suggestions": [
+                            {
+                                "term": "1962",
+                                "weight": 2629626637825007,
+                                "payload": ""
+                            },
+                            {
+                                "term": "19628",
+                                "weight": 863588386806,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1962.2432",
+                                "weight": 647691290104,
+                                "payload": ""
+                            },
+                            {
+                                "term": "19626",
+                                "weight": 647691290104,
+                                "payload": ""
+                            },
+                            {
+                                "term": "1962.3640",
+                                "weight": 431794193403,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

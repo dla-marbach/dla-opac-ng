@@ -1,0 +1,536 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Kafka Franz",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": [
+                "NOT source:(AU OR BE OR MM)",
+                "((display:(Prozess) AND source:(AK OR BI OR BF OR HS OR dbis OR ezb)) OR (work_display_mv:(Prozess) AND source:(AK OR BI OR HS)) OR titleOther_text_mv:(Prozess) OR titleMain_comment:(Prozess) OR titleOther_comment_mv:(Prozess) OR titleOriginal:(Prozess))"
+            ],
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 458,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "AK00980009",
+                        "display": "Der Prozess : Roman - 22. - 26. Tsd., Lizenzausg.",
+                        "displayAddition1": "Frankfurt am Main : S. Fischer, 1958 - 325 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01863073",
+                        "display": "Der Prozess - 1. Auflage",
+                        "displayAddition1": "Hamburg : Nikol Verlag, 2025 - 280 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltstext"
+                        ],
+                        "website_url_mv": [
+                            "https://deposit.dnb.de/cgi-bin/dokserv?id=c88ff37f4c9b4a7da54cbaf6ffaa74d9"
+                        ]
+                    },
+                    {
+                        "id": "AK01870127",
+                        "display": "Der Prozess : Roman - 1. Auflage",
+                        "displayAddition1": "Embrach : Prong Press, August 2026 - 356 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltstext"
+                        ],
+                        "website_url_mv": [
+                            "https://services.dnb.de/plus/idn/1348797010/blurb"
+                        ]
+                    },
+                    {
+                        "id": "AK01807032",
+                        "display": "Der Prozess : Roman",
+                        "displayAddition1": "Frankfurt am Main : FISCHER Taschenbuch, © 2023 - 301 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltstext",
+                            "Inhaltsverzeichnis"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=353fc51aa77b42c4936f26aa6a03916e&prov=M&dok_var=1&dok_ext=htm",
+                            "https://d-nb.info/1285984293/04"
+                        ]
+                    },
+                    {
+                        "id": "HS00213991",
+                        "display": "Kafka, Franz: Der Proceß [Prosa]",
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "HS00213991"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/viewer/fullscreen/HS00213991/?media_access=public&media_thumbnail=HS00213991_0003.tif&media_license=CC0"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01568870"
+                        ],
+                        "digitalObject_thumbnail_mv": [
+                            "https://digital.dla-marbach.de/viewer/api/v1/records/HS00213991/files/images/HS00213991_0003.tif/full/!480,480/0/default.jpg"
+                        ],
+                        "displayAddition1": "1914 - 1915",
+                        "displayAddition2": "A:Kafka, Franz - [Bestand, Sammlung]",
+                        "displayName": "Kafka, Franz (1883-1924) [Verfasser/in]",
+                        "filterDigital": true,
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Benutzung nur bedingt möglich!\nFür nähere Angaben wenden Sie sich bitte an die Auskunft des Deutschen Literaturarchivs Marbach:\nTelefon: +49 7144 848 425\nE-Mail: auskunft-handschriften@dla-marbach.de"
+                    },
+                    {
+                        "id": "AK01578770",
+                        "display": "Der Proceß : Textausgabe mit Material",
+                        "displayAddition1": "Hallbergmoos : Stark, © 2015 - 352 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltsverzeichnis",
+                            "Inhaltstext"
+                        ],
+                        "website_url_mv": [
+                            "https://d-nb.info/1067258523/04",
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=5155520&prov=M&dok_var=1&dok_ext=htm"
+                        ]
+                    },
+                    {
+                        "id": "AK00578617",
+                        "display": "Der Prozeß : Roman - 61. - 100. Tsd.",
+                        "displayAddition1": "Frankfurt am Main [u.a.] : Fischer-Bücherei, 1960 - 170 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00578619",
+                        "display": "Der Prozess : Roman - 1. Aufl.",
+                        "displayAddition1": "Leipzig : Reclam, 1987 - 228 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00321548",
+                        "display": "Der Proceß : Roman ; in der Fassung der Handschrift - Limitierte Sonderausg.",
+                        "displayAddition1": "Frankfurt am Main : Fischer-Taschenbuch-Verl., 2007 - 297 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.d-nb.de/cgi-bin/dokserv?id=2855041&prov=M&dok%5Fvar=1&dok%5Fext=htm"
+                        ]
+                    },
+                    {
+                        "id": "AK00332994",
+                        "display": "Der Proceß - Sonderausg.",
+                        "displayAddition1": "Frankfurt am Main : S. Fischer, 2007 - 312 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.d-nb.de/cgi-bin/dokserv?id=2965436&prov=M&dok%5Fvar=1&dok%5Fext=htm*3Inhaltstext"
+                        ]
+                    },
+                    {
+                        "id": "AK00216959",
+                        "display": "Der Prozeß : Roman - 1. Aufl.",
+                        "displayAddition1": "Berlin : Aufbau-Taschenbuch-Verl., 2003 - 265 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00039196",
+                        "display": "Der Prozess : Roman",
+                        "displayAddition1": "Erschienen in: Erzählungen - 1. Aufl. : [Werke Sammlung].. - Berlin : Rütten & Loening, 1965 - 821 Seiten; Seite 239-451",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00082035",
+                        "display": "Der Proceß : Roman ; in der Fassung der Handschrift",
+                        "displayAddition1": "Frankfurt am Main : Fischer-Taschenbuch-Verl., 1999 - 290 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00175198",
+                        "display": "Process. Zamok : Roman : [Übersetzung deutschspr. Literatur]",
+                        "displayAddition1": "Moskau : Izdat. Raduga, 1989 - 570 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00128068",
+                        "display": "Franz Kafka: Der Prozess : [Rezension]",
+                        "displayAddition1": "Erschienen in: Literaturclub. - 2002.06.04. : [Literatursendung]. - (2002)",
+                        "filterMedium_mv": [
+                            "Videokassette",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "id": "AK00128564",
+                        "display": "Der Proceß : Roman - Limitierte Sonderausg.",
+                        "displayAddition1": "Frankfurt am Main : Fischer-Taschenbuch-Verl., 2002 - 297 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00133560",
+                        "display": "[Der Process, Ausz.] Faksimile : [Faksimile]",
+                        "displayAddition1": "Erschienen in: Literaturbote. - 13 (1998), 51. - Seite [U3]",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00712933",
+                        "display": "Leistungskurs Literatur : [Franz] Kafkas 'Prozeß'. Werk, Wirkung, Wertung. [Von] Gerhard Borcherding [u.a.]",
+                        "displayAddition1": "Erschienen in: Diskussion Deutsch : Zeitschrift für Deutschlehrer aller Schulformen in Ausbildung und Praxis. - 10 (1979), Seite 617-647",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00713726",
+                        "display": "[Der Prozeß, Manuskript, Ausz.] Franz Kafkas Handschrift : Anfang des Schlußkapitels aus dem Roman \"Ein Prozeß\"",
+                        "displayAddition1": "Erschienen in: Athena. - 2 (1947/48), H. 7, Seite 42",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00715689",
+                        "display": "[Der Prozess, Ausz.] Fahrt zur Mutter",
+                        "displayAddition1": "Erschienen in: Die Sammlung : literarische Monatsschrift. - 1 (1933), Seite 77-79",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00243634",
+                        "display": "Der Prozeß : Roman - 1. Aufl. dieser Ausg.",
+                        "displayAddition1": "Frankfurt am Main : Suhrkamp, 2005 - 278 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00234290",
+                        "display": "Der Prozess : Roman ; CD-ROM für PC und Mac",
+                        "displayAddition1": "[Mainz-Kostheim] : Probst, [ca. 2003] - 1 CD-ROM (152 Seiten im PDF-Format)",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "CD-ROM"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "id": "AK00001780",
+                        "display": "Der Process : Roman",
+                        "displayAddition1": "Stuttgart : Reclam, 1995 - 249 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00195720",
+                        "display": "Der Prozess : Roman",
+                        "displayAddition1": "Berlin : Aufbau-Taschenbuch-Verl., 1995 - 236 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01208811",
+                        "display": "Der Prozeß - Belegex.",
+                        "displayAddition1": "München : PersonalNovel, 2010 - 213 Seiten",
+                        "displayName": "Kafka, Franz (1883-1924)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    }
+                ]
+            },
+            "highlighting": {
+                "AK00980009": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK01863073": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK01870127": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK01807032": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "HS00213991": {
+                    "display": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef: Der Proceß [Prosa]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924) [Verfasser/in]"
+                    ]
+                },
+                "AK01578770": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK00578617": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK00578619": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK00321548": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK00332994": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK00216959": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK00039196": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK00082035": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK00175198": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK00128068": {
+                    "display": [
+                        "\\ueeeeFranz\\ueeef \\ueeeeKafka\\ueeef: Der Prozess : [Rezension]"
+                    ]
+                },
+                "AK00128564": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK00133560": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK00712933": [],
+                "AK00713726": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK00715689": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK00243634": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK00234290": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK00001780": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK00195720": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                },
+                "AK01208811": {
+                    "displayName": [
+                        "\\ueeeeKafka\\ueeef, \\ueeeeFranz\\ueeef (1883-1924)"
+                    ]
+                }
+            }
+        }
+    }
+}

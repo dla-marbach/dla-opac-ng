@@ -6,7 +6,10 @@ namespace Dla\DlaOpacNg\Tests\Unit\Middleware;
 
 use Dla\DlaOpacNg\Middleware\ProofOfWorkMiddleware;
 use Dla\DlaOpacNg\Statistics\RawLogWriter;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
+use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use TYPO3\CMS\Core\Http\ServerRequest;
@@ -29,6 +32,7 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
         $this->setEnvironmentVariable('campusRanges', '10.0.0.0/8');
         $this->setEnvironmentVariable('sandboxRanges', '192.168.0.0/16');
         $this->setEnvironmentVariable('staffRanges', '172.16.0.0/12');
+        $GLOBALS['TYPO3_CONF_VARS']['SYS']['encryptionKey'] = 'test-key';
     }
 
     protected function tearDown(): void
@@ -36,13 +40,12 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
         foreach ($this->previousEnv as $envName => $value) {
             $this->restoreEnvironmentVariable($envName, $value);
         }
+        unset($GLOBALS['TYPO3_CONF_VARS']['SYS']['encryptionKey']);
 
         parent::tearDown();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function singleForwardedForAddressMatchingCampusRangeIsWhitelisted(): void
     {
         $request = $this->createRequestWithServerParams([
@@ -53,9 +56,7 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
         self::assertTrue($this->invokeIsWhitelistedIp($request));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function firstForwardedForAddressIsUsedWhenMultipleAddressesArePresent(): void
     {
         $this->setEnvironmentVariable('sandboxRanges', '');
@@ -68,9 +69,7 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
         self::assertTrue($this->invokeIsWhitelistedIp($request));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function remoteAddrIsUsedWhenForwardedForHeaderIsAbsent(): void
     {
         $request = $this->createRequestWithServerParams([
@@ -80,9 +79,7 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
         self::assertTrue($this->invokeIsWhitelistedIp($request));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function remoteAddrIsUsedWhenForwardedForHeaderIsEmpty(): void
     {
         $request = $this->createRequestWithServerParams([
@@ -93,9 +90,7 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
         self::assertTrue($this->invokeIsWhitelistedIp($request));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function forwardedForHeaderIsIgnoredForDirectPublicRequests(): void
     {
         $request = $this->createRequestWithServerParams([
@@ -106,9 +101,7 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
         self::assertFalse($this->invokeIsWhitelistedIp($request));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function invalidForwardedForEntryFallsBackToRemoteAddr(): void
     {
         $request = $this->createRequestWithServerParams([
@@ -120,8 +113,90 @@ class ProofOfWorkMiddlewareTest extends UnitTestCase
     }
 
     /**
-     * @test
+     * Fragmente der Instant Search werden per fetch() geladen: ohne gültiges Cookie kurze Antwort mit 403
+     * statt der Seite mit der Sicherheitsprüfung, die Anfrage erreicht TYPO3 nicht.
      */
+    public static function fragmentRequestProvider(): array
+    {
+        return [
+            'Treffer mit Suchanfrage' => [['type' => '2026120401', 'tx_find_find' => ['q' => ['default' => 'Kafka']]]],
+            'Facetten mit Suchanfrage' => [['type' => '2026120402', 'tx_find_find' => ['q' => ['default' => 'Kafka']]]],
+            'Treffer ohne Parameter des Such-Plugins' => [['type' => '2026120401']],
+            'Facetten ohne Parameter des Such-Plugins' => [['type' => '2026120402']],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('fragmentRequestProvider')]
+    public function fragmentRequestWithoutCookieIsRejectedWith403(array $queryParams): void
+    {
+        $this->setEnvironmentVariable('opacPowEnabled', '1');
+        $request = (new ServerRequest('http://example.org/find', 'GET', 'php://input', [], ['REMOTE_ADDR' => '203.0.113.5']))
+            ->withQueryParams($queryParams);
+
+        $handler = $this->createMock(RequestHandlerInterface::class);
+        $handler->expects(self::never())->method('handle');
+
+        $response = (new ProofOfWorkMiddleware())->process($request, $handler);
+
+        self::assertSame(403, $response->getStatusCode());
+        self::assertSame('no-store', $response->getHeaderLine('Cache-Control'));
+        // Aufgabe für instant-search.js, Signatur wie auf der Seite mit der Sicherheitsprüfung
+        $challenge = json_decode((string)$response->getBody(), true);
+        self::assertSame(4, $challenge['difficulty']);
+        self::assertSame(hash_hmac('sha256', $challenge['challenge'], 'test-key'), $challenge['signature']);
+    }
+
+    #[Test]
+    public function solvedChallengePostedToFragmentUrlSetsCookieAndRedirectsBack(): void
+    {
+        $this->setEnvironmentVariable('opacPowEnabled', '1');
+        $queryParams = ['type' => '2026120401', 'tx_find_find' => ['q' => ['default' => 'Kafka']]];
+        $handler = $this->createMock(RequestHandlerInterface::class);
+        $handler->expects(self::never())->method('handle');
+        $middleware = new ProofOfWorkMiddleware();
+
+        $challenge = json_decode((string)$middleware->process(
+            (new ServerRequest('http://example.org/find', 'GET', 'php://input', [], ['REMOTE_ADDR' => '203.0.113.5']))
+                ->withQueryParams($queryParams),
+            $handler
+        )->getBody(), true);
+        $nonce = 0;
+        while (!str_starts_with(hash('sha256', $challenge['challenge'] . ':' . $nonce), '0000')) {
+            $nonce++;
+        }
+
+        $response = $middleware->process(
+            (new ServerRequest('http://example.org/find?type=2026120401', 'POST', 'php://input', [], ['REMOTE_ADDR' => '203.0.113.5']))
+                ->withQueryParams($queryParams)
+                ->withParsedBody([
+                    'pow_challenge' => $challenge['challenge'],
+                    'pow_signature' => $challenge['signature'],
+                    'pow_nonce' => (string)$nonce,
+                ]),
+            $handler
+        );
+
+        self::assertSame(302, $response->getStatusCode());
+        self::assertSame('/find?type=2026120401', $response->getHeaderLine('Location'));
+        self::assertStringStartsWith('dla_pow=', $response->getHeaderLine('Set-Cookie'));
+    }
+
+    #[Test]
+    public function fragmentRequestIsPassedThroughWhenProofOfWorkIsDisabled(): void
+    {
+        $this->setEnvironmentVariable('opacPowEnabled', '0');
+        $request = (new ServerRequest('http://example.org/find', 'GET', 'php://input', [], ['REMOTE_ADDR' => '203.0.113.5']))
+            ->withQueryParams(['type' => '2026120401', 'tx_find_find' => ['q' => ['default' => 'Kafka']]]);
+
+        $response = $this->createStub(ResponseInterface::class);
+        $handler = $this->createMock(RequestHandlerInterface::class);
+        $handler->expects(self::once())->method('handle')->willReturn($response);
+
+        self::assertSame($response, (new ProofOfWorkMiddleware())->process($request, $handler));
+    }
+
+    #[Test]
     public function challengeIsCountedOnlyAsPowEventAndNotAsAccess(): void
     {
         $this->setEnvironmentVariable('opacPowEnabled', '1');

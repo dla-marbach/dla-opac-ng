@@ -1,0 +1,473 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "Physiker",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 950,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "HS00542598",
+                        "display": "Howe, Günter: Parallelen zwischen der Theologie von Karl Barth und der heutigen Physik [Prosa]",
+                        "displayAddition2": "A:Gadamer, Hans-Georg - [Bestand, Nachlass]",
+                        "displayName": "Howe, Günter (1908-1968) [Verfasser/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00542577",
+                        "display": "Gadamer, Hans-Georg: Notizen zum Tagungsthema \"Geschichte der Natur\" des 7. Göttinger Gesprächs zwischen Physikern und Theologen [Verschiedenes]",
+                        "displayAddition1": "1956",
+                        "displayAddition2": "A:Gadamer, Hans-Georg - [Bestand, Nachlass]",
+                        "displayName": "Gadamer, Hans-Georg (1900-2002) [Verfasser/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00542604",
+                        "display": "Weizsäcker, Carl Friedrich von: Versuch einer Geschichtskonstruktion [Prosa]",
+                        "displayAddition2": "A:Gadamer, Hans-Georg - [Bestand, Nachlass]",
+                        "displayName": "Weizsäcker, Carl Friedrich von (1912-2007) [Verfasser/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "HS00542574",
+                        "display": "Howe, Günter an Gadamer, Hans-Georg [Briefe]",
+                        "displayAddition1": "1955 - 1956",
+                        "displayAddition2": "A:Gadamer, Hans-Georg - [Bestand, Nachlass]",
+                        "displayName": "Howe, Günter (1908-1968) [Verfasser/in]; Gadamer, Hans-Georg (1900-2002) [Adressat/in]",
+                        "filterSource": "Handschriften Einzelnachweise",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ]
+                    },
+                    {
+                        "id": "AK01020965",
+                        "display": "Physiker über Physiker",
+                        "displayAddition1": "Berlin : Akad.-Verl.",
+                        "filterMedium_mv": [
+                            "Mehrteiliges Werk"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "Bitte wählen Sie über den Reiter 'Details' ein Heft oder einen Band aus (über den Link Enthaltene Bände und Hefte)."
+                    },
+                    {
+                        "id": "AK01741974",
+                        "display": "Die Physiker",
+                        "displayAddition1": "Erschienen in: Die Physiker : [Comic, Bildergeschichte]. \\ Friedrich Dürrenmatt ; eine Graphic Novel von Benjamin Gottwald. - Frankfurt am Main : Büchergilde Gutenberg, 2018 - 191 Seiten; S. 110-190",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01553365",
+                        "display": "Die Physiker",
+                        "displayAddition1": "[Berlin] : belvedere edition GmbH, ©2014 - 1 DVD-Video (106 min)",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Fritsch, Herbert (1951-); Harfouch, Corinna (1954-); Koch, Wolfram; Breitfuß, Gottfried; Schönhofer, Peter",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "id": "AK00330966",
+                        "display": "Die Physiker",
+                        "displayAddition1": "Stuttgart : SDR, [1964] - 1 Videokassette (VHS, 122 Min.)",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Giehse, Therese (1898-1975); Knuth, Gustav (1901-1987); Ehrhardt, Kurt (1900-1971); Umgelter, Fritz (1922-1981)",
+                        "filterMedium_mv": [
+                            "Videokassette"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "id": "AK00106058",
+                        "display": "Die Physiker",
+                        "displayAddition1": "Erschienen in: Theater-Tondokumente. - (2001)",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Horwitz, Kurt (1897-1974); Blech, Hans Christian (1915-1993); Knuth, Gustav (1901-1987); Lingen, Theo (1903-1978); Neue Schauspiel-AG <Zürich>",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "id": "AK00818879",
+                        "display": "Die Physiker",
+                        "displayAddition1": "Lausanne : Gonin, 1969 - 112 Seiten",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Erni, Hans",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00381064",
+                        "display": "Die Physiker",
+                        "displayAddition1": "[S.l.] : ARD DVD, 2008 - 1 DVD-Video (122 Min.)",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Giehse, Therese (1898-1975); Knuth, Gustav (1901-1987); Lowitz, Siegfried (1914-1999); Umgelter, Fritz (1922-1981)",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "id": "AK00256981",
+                        "display": "Die Physiker",
+                        "displayAddition1": "[Zürich] : SR DRS, 1963 - 1 Tonkassette (DAT, 105 Min.)",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Hoffmann, Alfons; Blech, Hans Christian (1915-1993); Jäger, Hanns Ernst (1910-1973); Hübner, Bruno (1899-1983)",
+                        "filterMedium_mv": [
+                            "Audiokassette"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "id": "AK01395359",
+                        "display": "Die Physiker",
+                        "displayAddition1": "[Mainz] : ZDF, 2014 - 1 DVD-Video (115 Min.)",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Fritsch, Herbert (1951-); Schönhofer, Peter; Stuber, Michel; Eggimann, Joel; Birchler, Cyrill; Schauspielhaus Zürich (1998-)",
+                        "filterMedium_mv": [
+                            "Video-DVD"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "id": "AK01160506",
+                        "display": "Das Physiker Whitehead",
+                        "displayAddition1": "Erschienen in: Die Kreatur : eine Zeitschrift. - 2 (1927/28), Seite 356-363",
+                        "displayName": "Bergmann, Hugo",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00986327",
+                        "display": "Die Physiker : Hörspiel",
+                        "displayAddition1": "Basel : Christoph-Merian-Verl., 2009 - 2 CDs (99 Min.)",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Hoffmann, Alfons; Hoffmann, Amido (1927-2003); Breidenbach, Tilli; Blech, Hans Christian (1915-1993)",
+                        "filterMedium_mv": [
+                            "Audio-CD"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "id": "AK00953174",
+                        "display": "Die Physiker : [Auszug]",
+                        "displayAddition1": "Erschienen in: Mehr als 70 : Stimmen aus dem Schauspielhaus Zürich : [Textsammlung (Anthologie u.a.m.)]. - (2008)",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Horwitz, Kurt (1897-1974); Knuth, Gustav (1901-1987); Tanner, Fred; Blech, Hans Christian (1915-1993)",
+                        "filterMedium_mv": [
+                            "Audio-CD",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Audio"
+                        ]
+                    },
+                    {
+                        "id": "AK01099210",
+                        "display": "Goethe als Physiker : [Aufsatz]",
+                        "displayAddition1": "Erschienen in: Der Gral : katholische Monatsschrift für Dichtung und Leben. - 26 (1931/32), Seite 503-508",
+                        "displayName": "Maring, Albert",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01765470",
+                        "display": "Friedrich Dürrenmatt: Die Physiker",
+                        "displayAddition1": "Ditzingen : Reclam, 2022 - 124 Seiten",
+                        "displayName": "Leis, Mario (1963-); Ladenthin, Volker (1953-)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "website_description_mv": [
+                            "Inhaltstext",
+                            "Inhaltsverzeichnis"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=82ad4091dfd24435a43f0f0bd050a2cc&prov=M&dok_var=1&dok_ext=htm",
+                            "https://d-nb.info/1233131885/04"
+                        ]
+                    },
+                    {
+                        "id": "AK00001643",
+                        "display": "Friedrich Dürrenmatt, Die Physiker",
+                        "displayAddition1": "Stuttgart : Reclam, 1991 - 243 Seiten",
+                        "displayName": "Ritter, Alexander",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01356552",
+                        "display": "Werkausgabe. - 7. Die Physiker",
+                        "displayAddition1": "Zürich : Arche, 1980 - 93 Seiten",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01639175",
+                        "display": "Die Physiker : [Comic, Bildergeschichte]",
+                        "displayAddition1": "Frankfurt am Main : Büchergilde Gutenberg, 2018 - 191 Seiten",
+                        "displayName": "Dürrenmatt, Friedrich (1921-1990); Gottwald, Benjamin (1987-)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00957655",
+                        "display": "Aufstand der Physiker : Erzählungen",
+                        "displayAddition1": "München : Desch, 1968 - 183 Seiten",
+                        "displayName": "Münster, Clemens (1906-1998)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00161408",
+                        "display": "Friedrich Dürrenmatt, Die Physiker - [Nachdr.]",
+                        "displayAddition1": "Stuttgart : Reclam, 2002 - 76 Seiten",
+                        "displayName": "Payrhuber, Franz-Josef (1942-2017)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00132991",
+                        "display": "Dürrenmatts \"Physiker\" : Textreihen und Deutungsansätze",
+                        "displayAddition1": "Erschienen in: Der Deutschunterricht : Beiträge zu seiner Praxis und wissenschaftlichen Grundlegung. - 54 (2002), 3 : Sprachbewußtsein. - Seite 90-95",
+                        "displayName": "Grimm, Gunter (1945-)",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00819240",
+                        "display": "Friedrich Dürrenmatt, \"Die Physiker\" : Materialien",
+                        "displayAddition1": "Stuttgart : Klett, 1980 - 45 Seiten",
+                        "displayName": "Arnold, Heinz Ludwig (1940-2011)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    }
+                ]
+            },
+            "highlighting": {
+                "HS00542598": [],
+                "HS00542577": [],
+                "HS00542604": [],
+                "HS00542574": [],
+                "AK01020965": {
+                    "display": [
+                        "\\ueeeePhysiker\\ueeef über \\ueeeePhysiker\\ueeef"
+                    ]
+                },
+                "AK01741974": {
+                    "displayAddition1": [
+                        "Erschienen in: Die \\ueeeePhysiker\\ueeef : [Comic, Bildergeschichte]. \\ Friedrich Dürrenmatt ; eine Graphic Novel von Benjamin Gottwald. - Frankfurt am Main : Büchergilde Gutenberg, 2018 - 191 Seiten; S. 110-190"
+                    ],
+                    "display": [
+                        "Die \\ueeeePhysiker\\ueeef"
+                    ]
+                },
+                "AK01553365": {
+                    "display": [
+                        "Die \\ueeeePhysiker\\ueeef"
+                    ]
+                },
+                "AK00330966": {
+                    "display": [
+                        "Die \\ueeeePhysiker\\ueeef"
+                    ]
+                },
+                "AK00106058": {
+                    "display": [
+                        "Die \\ueeeePhysiker\\ueeef"
+                    ]
+                },
+                "AK00818879": {
+                    "display": [
+                        "Die \\ueeeePhysiker\\ueeef"
+                    ]
+                },
+                "AK00381064": {
+                    "display": [
+                        "Die \\ueeeePhysiker\\ueeef"
+                    ]
+                },
+                "AK00256981": {
+                    "display": [
+                        "Die \\ueeeePhysiker\\ueeef"
+                    ]
+                },
+                "AK01395359": {
+                    "display": [
+                        "Die \\ueeeePhysiker\\ueeef"
+                    ]
+                },
+                "AK01160506": {
+                    "display": [
+                        "Das \\ueeeePhysiker\\ueeef Whitehead"
+                    ]
+                },
+                "AK00986327": {
+                    "display": [
+                        "Die \\ueeeePhysiker\\ueeef : Hörspiel"
+                    ]
+                },
+                "AK00953174": {
+                    "display": [
+                        "Die \\ueeeePhysiker\\ueeef : [Auszug]"
+                    ]
+                },
+                "AK01099210": {
+                    "display": [
+                        "Goethe als \\ueeeePhysiker\\ueeef : [Aufsatz]"
+                    ]
+                },
+                "AK01765470": {
+                    "display": [
+                        "Friedrich Dürrenmatt: Die \\ueeeePhysiker\\ueeef"
+                    ]
+                },
+                "AK00001643": {
+                    "display": [
+                        "Friedrich Dürrenmatt, Die \\ueeeePhysiker\\ueeef"
+                    ]
+                },
+                "AK01356552": {
+                    "display": [
+                        "Werkausgabe. - 7. Die \\ueeeePhysiker\\ueeef"
+                    ]
+                },
+                "AK01639175": {
+                    "display": [
+                        "Die \\ueeeePhysiker\\ueeef : [Comic, Bildergeschichte]"
+                    ]
+                },
+                "AK00957655": {
+                    "display": [
+                        "Aufstand der \\ueeeePhysiker\\ueeef : Erzählungen"
+                    ]
+                },
+                "AK00161408": {
+                    "display": [
+                        "Friedrich Dürrenmatt, Die \\ueeeePhysiker\\ueeef - [Nachdr.]"
+                    ]
+                },
+                "AK00132991": {
+                    "display": [
+                        "Dürrenmatts \"\\ueeeePhysiker\\ueeef\" : Textreihen und Deutungsansätze"
+                    ]
+                },
+                "AK00819240": {
+                    "display": [
+                        "Friedrich Dürrenmatt, \"Die \\ueeeePhysiker\\ueeef\" : Materialien"
+                    ]
+                }
+            }
+        }
+    }
+}

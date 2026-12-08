@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/select",
+        "query": {
+            "q": "id:(\"PE00001106\" OR \"KS00000156\" OR \"AK01707911\")",
+            "rows": "3",
+            "fl": "id,display,displayName,displayAddition1,displayAddition2,linkCommonsImage_file_mv,linkCommonsImage_rights_mv"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0,
+                "params": {
+                    "q": "id:(\"PE00001106\" OR \"KS00000156\" OR \"AK01707911\")",
+                    "fl": "id,display,displayName,displayAddition1,displayAddition2,linkCommonsImage_file_mv,linkCommonsImage_rights_mv",
+                    "rows": "3"
+                }
+            },
+            "response": {
+                "numFound": 3,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "AK01707911",
+                        "display": "Cortázar, Julio (1914-1984). Deshoras (Zusammenstellung : 1982)",
+                        "displayAddition1": "1982",
+                        "displayName": "Cortázar, Julio (1914-1984)"
+                    },
+                    {
+                        "id": "KS00000156",
+                        "display": "Suhrkamp",
+                        "displayAddition1": "Berlin",
+                        "displayAddition2": "Verlag"
+                    },
+                    {
+                        "id": "PE00001106",
+                        "display": "Cortázar, Julio (1914-1984)",
+                        "displayAddition1": "Schriftsteller, Übersetzer",
+                        "linkCommonsImage_file_mv": [
+                            "Cort%C3%A1zar.jpg"
+                        ],
+                        "linkCommonsImage_rights_mv": [
+                            "Sara Facio | Wikimedia Commons | Public domain"
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}

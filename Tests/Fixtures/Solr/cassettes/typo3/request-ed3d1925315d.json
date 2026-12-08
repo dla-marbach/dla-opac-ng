@@ -1,0 +1,55 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/suggest",
+        "query": {
+            "suggest": "true",
+            "suggest.dictionary": "text",
+            "suggest.q": "hyperio",
+            "suggest.count": "5"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "responseHeader": {
+                "status": 0,
+                "QTime": 0
+            },
+            "suggest": {
+                "text": {
+                    "hyperio": {
+                        "numFound": 5,
+                        "suggestions": [
+                            {
+                                "term": "hyperion",
+                                "weight": 158036674785542,
+                                "payload": ""
+                            },
+                            {
+                                "term": "hyperions",
+                                "weight": 7988192577957,
+                                "payload": ""
+                            },
+                            {
+                                "term": "hyperionverlag",
+                                "weight": 5829221610942,
+                                "payload": ""
+                            },
+                            {
+                                "term": "hyperiondruck",
+                                "weight": 215897096701,
+                                "payload": ""
+                            },
+                            {
+                                "term": "hyperionis",
+                                "weight": 215897096701,
+                                "payload": ""
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

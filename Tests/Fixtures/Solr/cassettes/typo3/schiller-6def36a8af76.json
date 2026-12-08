@@ -1,0 +1,639 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "/solr/internformat/instant",
+        "query": {
+            "omitHeader": "true",
+            "wt": "json",
+            "json.nl": "flat",
+            "q": "schiller",
+            "start": "0",
+            "rows": "25",
+            "fl": "id,display,displayAddition1,displayAddition2,displayName,filterType_mv,filterMultipart,filterDigital,digitalObject_thumbnail_mv,filterMedium_mv,usageRestrictionNote,website_url_mv,website_description_mv,digitalObject_id_mv,digitalObject_display_mv,digitalObject_hyperlink_mv,digitalObject_accessLevel_mv,digitalObject_fileExtension_mv,item_provenance_mv,filterSource,gnd_id_mv",
+            "sort": "score desc",
+            "fq": "NOT source:(AU OR BE OR MM)",
+            "hl": "true",
+            "hl.fl": "displayAddition1,display,displayAddition2,displayName",
+            "hl.fragsize": "100",
+            "hl.simple.pre": "\\ueeee",
+            "hl.simple.post": "\\ueeef"
+        }
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "response": {
+                "numFound": 41686,
+                "start": 0,
+                "numFoundExact": true,
+                "docs": [
+                    {
+                        "id": "BF00012726",
+                        "display": "A:Schiller, Friedrich von - [Bestand, Sammlung]",
+                        "displayAddition1": "63 Kästen, mit den Kryptonachlässen",
+                        "displayName": "Schiller, Friedrich von (1759-1805)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00024546",
+                        "display": "A:Schiller-Nationalmuseum - [Bestand, Archiv]",
+                        "displayName": "Schiller-Nationalmuseum (1922-1955)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00013084",
+                        "display": "A:Schiller, Friedrich von°Schiller, Carl von - [Kryptobestand, Teilnachlass]",
+                        "displayAddition1": "3 Kästen",
+                        "displayName": "Schiller, Carl von (1793-1857)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00013085",
+                        "display": "A:Schiller, Friedrich von°Schiller, Charlotte von - [Kryptobestand, Teilnachlass]",
+                        "displayAddition1": "1 Kasten",
+                        "displayName": "Schiller, Charlotte von (1766-1826)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Handschriften"
+                        ],
+                        "usageRestrictionNote": "Für nähere Angaben wenden Sie sich bitte an die Auskunft.\nE-Mail: auskunft-handschriften@dla-marbach.de\nTelefon: +49 7144 848 425"
+                    },
+                    {
+                        "id": "BF00019269",
+                        "display": "G:Schiller-Bibliothek I / II (Teilbibliothek des Autors und seiner Familie) - [Geschlossener Bestand der Bibliothek, Teilnachlass, Spezialsammlung]",
+                        "digitalObject_accessLevel_mv": [
+                            "public"
+                        ],
+                        "digitalObject_display_mv": [
+                            "Schiller (Schiller-Bibliothek I / II (Teilbibliothek des Autors und seiner Familie) Standortliste"
+                        ],
+                        "digitalObject_fileExtension_mv": [
+                            "pdf"
+                        ],
+                        "digitalObject_hyperlink_mv": [
+                            "https://digital.dla-marbach.de/files/dbst02/public/2024/20240222/20240222-0001.pdf?media_access=public"
+                        ],
+                        "digitalObject_id_mv": [
+                            "MM01514986"
+                        ],
+                        "displayAddition1": "204 Bände",
+                        "displayName": "Schiller, Friedrich von (1759-1805); Schwäbischer Schillerverein (1895-1947); Deutsches Literaturarchiv Marbach. Bibliothek (2005-)",
+                        "filterMultipart": true,
+                        "filterSource": "Nachlässe und Spezialsammlungen",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nBenutzung bedingt möglich nach vorheriger Terminabsprache. Bitte nehmen Sie Kontakt zu uns auf.\nE-Mail: bibliothek@dla-marbach.de\nTelefon: +49 7144 848 317"
+                    },
+                    {
+                        "id": "AK00380875",
+                        "display": "Literaturreisen - Der Main - 1. Aufl. : [Textsammlung (Anthologie u.a.m.)]",
+                        "displayAddition1": "Stuttgart ; Dresden : Klett, 1994 - 258 Seiten",
+                        "displayName": "Schiller, Doris; Schiller, Dieter",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "item_provenance_mv": [
+                            true,
+                            false
+                        ],
+                        "website_description_mv": [
+                            "Rezension"
+                        ],
+                        "website_url_mv": [
+                            "http://www.bsz-bw.de/cgi-bin/ekz.cgi?SWB03727365"
+                        ]
+                    },
+                    {
+                        "id": "BI00032137",
+                        "display": "Bildkonvolut Familie Carl von Schiller [Nachlass]",
+                        "displayAddition2": "Inventarnummer: B 2024.F",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032138",
+                        "display": "Gemäldekonvolut Familie Carl von Schiller [Gemäldekonvolut]",
+                        "displayAddition2": "Inventarnummer: B 2024.F 1",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032139",
+                        "display": "Konvolut Erinnerungsstücke Familie Carl von Schiller [Konvolut Erinnerungsstücke]",
+                        "displayAddition2": "Inventarnummer: B 2024.F 2",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "BI00032192",
+                        "display": "Graphik-Sammlung Familie Carl von Schiller [Graphik-Sammlung]",
+                        "displayAddition2": "Inventarnummer: B 2024.F 3",
+                        "filterMultipart": true,
+                        "filterSource": "Bilder und Objekte",
+                        "filterType_mv": [
+                            "Bilder und Objekte"
+                        ],
+                        "usageRestrictionNote": "bedingt benutzbar\nDie Benutzung ist nach vorheriger Terminabsprache bedingt möglich. Bitte wenden Sie sich nach der Bestellung an das Referat Bilder und Objekte.\nE-Mail: bilder-und-objekte@dla-marbach.de"
+                    },
+                    {
+                        "id": "AK00274405",
+                        "display": "Diskussionen um den Freiheitsbegriff im englischen Exil 1944/45",
+                        "displayAddition1": "Erschienen in: [Exil <Frankfurt, M.>] Exil : Forschung, Erkenntnisse, Ergebnisse : Migration heute. - 11 (1991), Seite 93-99",
+                        "displayName": "Schiller, Dieter",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00275747",
+                        "display": "Rosa Luxemburg in der Schiller-Debatte des Jahres 1905 : zu ideologischen Grundfragen der Erbe-Rezeption in der deutschen Sozialdemokratie ; [Aufsatz]",
+                        "displayAddition1": "Erschienen in: Weimarer Beiträge : Zeitschrift für Literaturwissenschaft, Ästhetik und Kulturwissenschaften. - 23 (1977), 8, Seite 5-24",
+                        "displayName": "Schiller, Dieter",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00276197",
+                        "display": "Jahrbücher zur Schiller-Stiftung",
+                        "displayAddition1": "Dresden : Kuntze, 1.1857; damit Ersch. eingest..",
+                        "displayName": "Schiller-Stiftung",
+                        "filterMedium_mv": [
+                            "Zeitschrift"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "Bitte wählen Sie über den Reiter 'Details' ein Heft oder einen Band aus (über den Link Enthaltene Bände und Hefte)."
+                    },
+                    {
+                        "id": "AK00277839",
+                        "display": "Die Schiller-Geschlechter Deutschlands mit besonderer Berücksichtigung der Schwäbischen Schiller und des Stammbaums des Dichters Friedrich von Schiller : Festschrift zum 150. Geburtstage des Dichters : [Festschrift]",
+                        "displayAddition1": "Stuttgart : Hoffmann, 1909 - 366 Seiten",
+                        "displayName": "Schiller, Richard; Schiller, Friedrich von (1759-1805)",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK00278457",
+                        "display": "Schiller, Pappritz, Trummer, Clemens, meine vier Urgroßeltern mit ihrer Nachkommenschaft",
+                        "displayAddition1": "Görlitz : Starke, 1913 - IX, 87 Seiten",
+                        "displayName": "Schiller, Richard",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01886320",
+                        "display": "Schiller-Museum Bauerbach öffnet wieder nach umfangreicher Sanierung",
+                        "displayAddition1": "Erschienen in: Bibliotheksdienst. - 54 (2020), 9, Seite 730-732",
+                        "displayAddition2": "Schiller-Bibliographie",
+                        "filterMedium_mv": [
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ]
+                    },
+                    {
+                        "id": "AK01870837",
+                        "display": "[Wiedereröffnung des Schiller-Nationalmuseums]",
+                        "displayAddition1": "Erschienen in: Baden-Württemberg aktuell. - [2025.10.30]. [SWR aktuell Baden-Württemberg 30.10.2025].. - [Stuttgart] : SWR, 2025 - 1 Online-Ressource (Videodatei, 29 min)",
+                        "displayName": "Schöneberger, Christoph",
+                        "filterMedium_mv": [
+                            "Videodatei",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "id": "AK01872835",
+                        "display": "Wiedersehen mit Schiller - Das Schiller-Nationalmuseum neu eröffnet",
+                        "displayAddition1": "Erschienen in: [SWR Kultur 16.11.2025].. - [Stuttgart] : SWR, @ 2025 - 1 Online-Ressource (Videodatei, 30 min)",
+                        "displayName": "Vialkowitsch, Niko",
+                        "filterMedium_mv": [
+                            "Videodatei",
+                            "Beitrag"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Video"
+                        ]
+                    },
+                    {
+                        "id": "AK01771628",
+                        "display": "Geschichten aus dem alten Pitaval - Neuausgabe,",
+                        "displayAddition1": "Berlin : Edition Holbach, 2020 - 229 Seiten",
+                        "displayAddition2": "Schiller-Bibliographie",
+                        "displayName": "Schiller, Friedrich",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!"
+                    },
+                    {
+                        "id": "AK01775013",
+                        "display": "Das traurige Schicksal des Jakob le Brun - 2. Auflage",
+                        "displayAddition1": "Berlin : epubli, 2020 - 56 Seiten",
+                        "displayAddition2": "Schiller-Bibliographie",
+                        "displayName": "Schiller, Friedrich",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "website_description_mv": [
+                            "Inhaltstext",
+                            "Inhaltstext",
+                            "Unbekannt",
+                            "Unbekannt",
+                            "Unbekannt"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=17c984e0df6149728819bc0cbc207c7c&prov=M&dok_var=1&dok_ext=htm",
+                            "http://www.epubli.de/shop/isbn/9783752958713",
+                            "http://www.epubli.de",
+                            "http://www.epubli.de/shop/isbn/9783752958713",
+                            "http://www.epubli.de"
+                        ]
+                    },
+                    {
+                        "id": "AK01775014",
+                        "display": "Das ungleiche Ehepaar - 1. Auflage",
+                        "displayAddition1": "Berlin : epubli, 2020 - 36 Seiten",
+                        "displayAddition2": "Schiller-Bibliographie",
+                        "displayName": "Schiller, Friedrich",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "website_description_mv": [
+                            "Inhaltstext",
+                            "Inhaltstext",
+                            "Unbekannt",
+                            "Unbekannt"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=01510e615a704f299ecf22fd8a07a7e6&prov=M&dok_var=1&dok_ext=htm",
+                            "http://www.epubli.de/shop/isbn/9783752958768",
+                            "http://www.epubli.de/shop/isbn/9783752958768",
+                            "http://www.epubli.de"
+                        ]
+                    },
+                    {
+                        "id": "AK01775015",
+                        "display": "Der Geisterseher : aus den Memoiren des Grafen von O** - 2. Auflage",
+                        "displayAddition1": "Berlin : epubli, 2020 - 116 Seiten",
+                        "displayAddition2": "Schiller-Bibliographie",
+                        "displayName": "Schiller, Friedrich",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "website_description_mv": [
+                            "Inhaltstext",
+                            "Inhaltstext",
+                            "Unbekannt",
+                            "Unbekannt"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=7a67dd0a0dcc4cd2b11b696f74030814&prov=M&dok_var=1&dok_ext=htm",
+                            "http://www.epubli.de/shop/isbn/9783752958423",
+                            "http://www.epubli.de",
+                            "http://www.epubli.de/shop/isbn/9783752958423"
+                        ]
+                    },
+                    {
+                        "id": "AK01775018",
+                        "display": "Der Handelsvertrag mit Gott - 1. Auflage",
+                        "displayAddition1": "Berlin : epubli, 2020 - 40 Seiten",
+                        "displayAddition2": "Schiller-Bibliographie",
+                        "displayName": "Schiller, Friedrich",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "website_description_mv": [
+                            "Inhaltstext",
+                            "Inhaltstext",
+                            "Unbekannt",
+                            "Unbekannt"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=5d60e1411df2453a98417530c7dea971&prov=M&dok_var=1&dok_ext=htm",
+                            "http://www.epubli.de/shop/isbn/9783752958737",
+                            "http://www.epubli.de/shop/isbn/9783752958737",
+                            "http://www.epubli.de"
+                        ]
+                    },
+                    {
+                        "id": "AK01775036",
+                        "display": "Geschichte der Marquise von Gange - 3. Auflage",
+                        "displayAddition1": "Berlin : epubli, 2020 - 44 Seiten",
+                        "displayAddition2": "Schiller-Bibliographie",
+                        "displayName": "Schiller, Friedrich",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "website_description_mv": [
+                            "Inhaltstext",
+                            "Inhaltstext",
+                            "Unbekannt",
+                            "Unbekannt"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=1a16066bde1f4af29bd686a5f86b9a85&prov=M&dok_var=1&dok_ext=htm",
+                            "http://www.epubli.de/shop/isbn/9783752958621",
+                            "http://www.epubli.de",
+                            "http://www.epubli.de/shop/isbn/9783752958621"
+                        ]
+                    },
+                    {
+                        "id": "AK01775039",
+                        "display": "Geschichte des Herrn von La Pivardière - 2. Auflage",
+                        "displayAddition1": "Berlin : epubli, 2020 - 60 Seiten",
+                        "displayAddition2": "Schiller-Bibliographie",
+                        "displayName": "Schiller, Friedrich",
+                        "filterMedium_mv": [
+                            "Buch"
+                        ],
+                        "filterSource": "Bibliotheksmaterialien",
+                        "filterType_mv": [
+                            "Gedrucktes"
+                        ],
+                        "usageRestrictionNote": "nicht benutzbar\nnur bibliographischer Nachweis, nicht im Bestand des DLA!",
+                        "website_description_mv": [
+                            "Inhaltstext",
+                            "Inhaltstext",
+                            "Unbekannt",
+                            "Unbekannt"
+                        ],
+                        "website_url_mv": [
+                            "http://deposit.dnb.de/cgi-bin/dokserv?id=27d149b530fa4a4e8287c79938421424&prov=M&dok_var=1&dok_ext=htm",
+                            "http://www.epubli.de/shop/isbn/9783752958690",
+                            "http://www.epubli.de/shop/isbn/9783752958690",
+                            "http://www.epubli.de"
+                        ]
+                    }
+                ]
+            },
+            "highlighting": {
+                "BF00012726": {
+                    "display": [
+                        "A:\\ueeeeSchiller\\ueeef, Friedrich von - [Bestand, Sammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805)"
+                    ]
+                },
+                "BF00024546": {
+                    "display": [
+                        "A:\\ueeeeSchiller\\ueeef-Nationalmuseum - [Bestand, Archiv]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef-Nationalmuseum (1922-1955)"
+                    ]
+                },
+                "BF00013084": {
+                    "display": [
+                        "A:\\ueeeeSchiller\\ueeef, Friedrich von°\\ueeeeSchiller\\ueeef, Carl von - [Kryptobestand, Teilnachlass]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Carl von (1793-1857)"
+                    ]
+                },
+                "BF00013085": {
+                    "display": [
+                        "A:\\ueeeeSchiller\\ueeef, Friedrich von°\\ueeeeSchiller\\ueeef, Charlotte von - [Kryptobestand, Teilnachlass]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Charlotte von (1766-1826)"
+                    ]
+                },
+                "BF00019269": {
+                    "display": [
+                        "G:\\ueeeeSchiller\\ueeef-Bibliothek I / II (Teilbibliothek des Autors und seiner Familie) - [Geschlossener Bestand der Bibliothek, Teilnachlass, Spezialsammlung]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich von (1759-1805); Schwäbischer Schillerverein (1895-1947); Deutsches Literaturarchiv Marbach. "
+                    ]
+                },
+                "AK00380875": {
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Doris; \\ueeeeSchiller\\ueeef, Dieter"
+                    ]
+                },
+                "BI00032137": {
+                    "display": [
+                        "Bildkonvolut Familie Carl von \\ueeeeSchiller\\ueeef [Nachlass]"
+                    ]
+                },
+                "BI00032138": {
+                    "display": [
+                        "Gemäldekonvolut Familie Carl von \\ueeeeSchiller\\ueeef [Gemäldekonvolut]"
+                    ]
+                },
+                "BI00032139": {
+                    "display": [
+                        "Konvolut Erinnerungsstücke Familie Carl von \\ueeeeSchiller\\ueeef [Konvolut Erinnerungsstücke]"
+                    ]
+                },
+                "BI00032192": {
+                    "display": [
+                        "Graphik-Sammlung Familie Carl von \\ueeeeSchiller\\ueeef [Graphik-Sammlung]"
+                    ]
+                },
+                "AK00274405": {
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Dieter"
+                    ]
+                },
+                "AK00275747": {
+                    "display": [
+                        "Rosa Luxemburg in der \\ueeeeSchiller\\ueeef-Debatte des Jahres 1905 : zu ideologischen Grundfragen der Erbe-Rezeption in der deutschen Sozialdemokratie ; [Aufsatz]"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Dieter"
+                    ]
+                },
+                "AK00276197": {
+                    "display": [
+                        "Jahrbücher zur \\ueeeeSchiller\\ueeef-Stiftung"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef-Stiftung"
+                    ]
+                },
+                "AK00277839": {
+                    "display": [
+                        "Die \\ueeeeSchiller\\ueeef-Geschlechter Deutschlands mit besonderer Berücksichtigung der Schwäbischen \\ueeeeSchiller\\ueeef und des Stammbaums des Dichters Friedrich von \\ueeeeSchiller\\ueeef : Festschrift zum 150. "
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Richard; \\ueeeeSchiller\\ueeef, Friedrich von (1759-1805)"
+                    ]
+                },
+                "AK00278457": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef, Pappritz, Trummer, Clemens, meine vier Urgroßeltern mit ihrer Nachkommenschaft"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Richard"
+                    ]
+                },
+                "AK01886320": {
+                    "display": [
+                        "\\ueeeeSchiller\\ueeef-Museum Bauerbach öffnet wieder nach umfangreicher Sanierung"
+                    ],
+                    "displayAddition2": [
+                        "\\ueeeeSchiller\\ueeef-Bibliographie"
+                    ]
+                },
+                "AK01870837": {
+                    "display": [
+                        "[Wiedereröffnung des \\ueeeeSchiller\\ueeef-Nationalmuseums]"
+                    ]
+                },
+                "AK01872835": {
+                    "display": [
+                        "Wiedersehen mit \\ueeeeSchiller\\ueeef - Das \\ueeeeSchiller\\ueeef-Nationalmuseum neu eröffnet"
+                    ]
+                },
+                "AK01771628": {
+                    "displayAddition2": [
+                        "\\ueeeeSchiller\\ueeef-Bibliographie"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich"
+                    ]
+                },
+                "AK01775013": {
+                    "displayAddition2": [
+                        "\\ueeeeSchiller\\ueeef-Bibliographie"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich"
+                    ]
+                },
+                "AK01775014": {
+                    "displayAddition2": [
+                        "\\ueeeeSchiller\\ueeef-Bibliographie"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich"
+                    ]
+                },
+                "AK01775015": {
+                    "displayAddition2": [
+                        "\\ueeeeSchiller\\ueeef-Bibliographie"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich"
+                    ]
+                },
+                "AK01775018": {
+                    "displayAddition2": [
+                        "\\ueeeeSchiller\\ueeef-Bibliographie"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich"
+                    ]
+                },
+                "AK01775036": {
+                    "displayAddition2": [
+                        "\\ueeeeSchiller\\ueeef-Bibliographie"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich"
+                    ]
+                },
+                "AK01775039": {
+                    "displayAddition2": [
+                        "\\ueeeeSchiller\\ueeef-Bibliographie"
+                    ],
+                    "displayName": [
+                        "\\ueeeeSchiller\\ueeef, Friedrich"
+                    ]
+                }
+            }
+        }
+    }
+}

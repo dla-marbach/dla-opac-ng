@@ -1,3 +1,4 @@
+{namespace s=Dla\Find\ViewHelpers}
 {namespace dla=Dla\DlaOpacNg\ViewHelpers}
 
 <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'personBy_id_mv')}" name="personBy_id_mv" />
@@ -44,7 +45,7 @@
                     <v:variable.set value="{s:data.valueForKey(array:document.fields, key:'id')}" name="id" />
                     <f:if condition="{solrResult.id}!={id}">
                         <li>
-                            <f:link.action action="index" arguments="{q:{raw: 'personBy_id_mv:({person_query}) AND personBy_role_mv:(\"Urheber/in\") AND filterType_mv:(\"Bilder und Objekte\")'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                            <f:link.action action="index" arguments="{q:{raw: 'personBy_id_mv:({person_query}) AND personBy_role_mv:(\"Urheber/in\") AND filterType_mv:(\"Bilder und Objekte\")'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}" aria-hidden="true" tabindex="-1">
                                 <span class="icon bel-lupe"></span>
                             </f:link.action>
                             <f:link.action action="index" arguments="{q:{raw: 'personBy_id_mv:({person_query}) AND personBy_role_mv:(\"Urheber/in\") AND filterType_mv:(\"Bilder und Objekte\")'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}">
@@ -186,7 +187,7 @@
             <f:then>
                 <f:comment><li><a title=""><span class="icon bel-pfeil-u02"></span></a><a title="">weitere 6</a></li></f:comment>
                 <li>
-                    <f:link.action action="index" arguments="{q:{raw: '{query}'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}">
+                    <f:link.action action="index" arguments="{q:{raw: '{query}'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}" aria-hidden="true" tabindex="-1">
                         <span class="icon bel-lupe"></span>
                     </f:link.action>
                     <f:link.action action="index" arguments="{q:{raw: '{query}'}}" title="{solr.display}" class="internal" additionalAttributes="{rel: 'nofollow'}">

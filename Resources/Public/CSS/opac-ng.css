@@ -12,9 +12,7 @@ a:visited {
     /*padding: 0;*/
 }
 
-.watchlist-container.hidden,
-.extended-search.hidden,
-.btn-default.hidden {
+.watchlist-container.hidden {
     display: none;
 }
 
@@ -43,13 +41,12 @@ canvas#myChart {
     background: #dadada !important;
 }
 
-.histogram-slider-input {
-    width: 50px !important;
-    display: inline !important;
-}
-
-.histogram-input-right {
-    float:right;
+/* Jahresfelder der Facette Zeit nebeneinander (Histogramslider.html) */
+.histogram-inputs .histogram-slider-input {
+    width: 4.5rem;
+    height: 2rem;
+    margin: 0;
+    text-align: center;
 }
 
 #myHistogram {
@@ -65,16 +62,13 @@ canvas#myChart {
 }
 
 .histogram-inputs {
-    padding-top:10px;
-    padding-bottom: 50px;
+    display: flex;
+    justify-content: space-between;
+    padding: .6rem 0 .2rem;
 }
 
 .noUi-connect-active {
     background-color:#b61f24 !important;
-}
-
-.ctg-facet li em {
-    padding-left: 5px;
 }
 
 .image-container {
@@ -86,31 +80,6 @@ canvas#myChart {
 .tx_find em.highlight {
     font-style: normal !important;
     color: #c50017 !important;
-}
-
-ul.token-input-list {
-    display: inline-block;
-}
-section.active-facets {
-    background-color: #b51f23;
-    color: white;
-}
-
-section.active-facets h3 {
-    color: white;
-}
-
-section.active-facets a {
-    color: white;
-}
-
-section.active-facets a:hover {
-    color: #aeaeae;
-    text-decoration: underline;
-}
-
-.active-facet-container {
-    padding-top:0px !important;
 }
 
 .add-watchlist-button-marked {
@@ -131,7 +100,7 @@ section.active-facets a:hover {
     box-sizing: border-box;
 }
 
-.watchlist-container h1 {
+.watchlist-container h2 {
     margin: 0 0 0.75rem;
     padding-right: 2.5rem;
     font-size: 1.4rem;
@@ -203,77 +172,6 @@ ul#watchlist-list li a {
     display: inline-block;
 }
 
-.extended-search {
-}
-
-.extended-search-container {
-    display: table;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 0.5rem;
-}
-
-.extended-search-container-button {
-    display: table;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.extended-search-container-button button {
-    padding: 10px 20px 10px 10px;
-    background-color: #b61f24;
-    color: #FFF;
-    text-decoration: none;
-    font-size: 1rem;
-}
-
-.extended-search-fields {
-    display: table-cell;
-    vertical-align: top;
-}
-
-.extended-search-fields select:hover {
-    background-color: #b61f24;
-}
-
-.extended-search-fields select {
-    background-color: #b61f24;
-    color: white;
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
-}
-
-.extended-search-input {
-    display: table-cell;
-    width: 70%;
-}
-
-.extended-search-input input {
-    border-bottom-right-radius: 5px !important;
-    border-top-right-radius: 5px !important;
-}
-
-#extended-search-checkbox-no-date {
-    height: 32px;
-    width: 32px;
-    display: inline-block;
-    vertical-align: bottom;
-    border: 1px solid #FFF;
-    color: rgba(0, 0, 0, 0.75);
-    margin: 0;
-}
-
-.no-date-label {
-    display: inline-block;
-    color: #FFFFFF;
-    background-color: #b61f24;
-    border: 1px solid #FFFFFF;
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
-    padding: 5px;
-    width: 233px;
-}
-
 .ctg-catalog-title a {
     color: #fff;
     text-decoration: none;
@@ -284,34 +182,6 @@ ul#watchlist-list li a {
     text-decoration: underline;
 }
 
-.active-facet-hr {
-    margin: 0.5rem;
-}
-
-.active-facet-reset {
-    margin-bottom:10px;
-}
-
-ul.token-input-list {
-    display: inline-block;
-}
-
-#beta-button {
-    /*position: absolute;*/
-    top: 10px;
-    right: 30px;
-    background-color: #c50017;
-    color: white;
-    padding: 10px;
-    border-radius: 5px;
-    display: none;
-}
-
-#beta-button a {
-    color: white;
-    text-decoration: none;
-}
-
 .copy-details {
     display: table-row;
 }
@@ -320,16 +190,22 @@ ul.token-input-list {
     margin-left: 0.5rem;
 }
 
-ul.rolerelation {
-    margin-bottom: 1rem !important;
+/* Unterwerte hierarchischer Facetten (decisiontree.js): Auswahlkreise auf derselben Höhe wie in den übrigen Facetten */
+/* spezifischer als .ctg-facet ul (catalog.css) */
+.ctg-facet ul.rolerelation {
+    margin: .3rem 0 .6rem;
 }
 
 ul.rolerelation li {
-    margin-left: 1rem;
+    display: flex;
+    align-items: flex-start;
+    margin-left: -.5rem;
 }
 
-.rolerelation hr {
-    border-width: 2px 0 0;
+/* Trennlinie zwischen den beiden Unterfeldern (als li, in ul ist kein hr erlaubt) */
+.ctg-facet ul.rolerelation li.rolerelation-separator {
+    margin: .35rem 0 .35rem -.5rem;
+    border-top: 1px solid #dadada;
 }
 
 a.activeFacet {
@@ -339,7 +215,6 @@ a.activeFacet {
 a.facetText {
     width:100%;
 }
-
 
 .order-overlay {
     display: none;
@@ -432,10 +307,6 @@ a.facetText {
     margin-left: 1.5rem;
     margin-bottom: 1rem;
     width: 96%;
-}
-
-.extended-search {
-    margin-top: 1rem;
 }
 
 .detail-images-row {
@@ -666,7 +537,6 @@ span.icon.bel-link01 {
     color: #1a1a1a;
     outline: none;
 }
-
 
 .dataservice-flyout-info {
     margin-top: 6px;
