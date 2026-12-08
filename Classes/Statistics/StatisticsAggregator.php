@@ -84,10 +84,7 @@ class StatisticsAggregator
 
         $filesByDay = [];
         foreach ($this->findRawFiles($now, $includeCurrentHour) as $file => $hourInfo) {
-            $file = $this->claimRawFile($file);
-            if ($file !== null) {
-                $filesByDay[$hourInfo['day']][$file] = $hourInfo['hour'];
-            }
+            $filesByDay[$hourInfo['day']][$this->claimRawFile($file)] = $hourInfo['hour'];
         }
         ksort($filesByDay);
 
@@ -120,10 +117,14 @@ class StatisticsAggregator
         $result['files'] = count($processed);
 
         $pendingDays = $this->findPendingDays();
-        foreach ($this->finalizeDays($now, $pendingDays) as $month) {
+        [$finalizedMonths, $cappedThrough] = $this->finalizeDays($now, $pendingDays);
+        foreach ($finalizedMonths as $month) {
             $this->rebuildMonth($month);
             $result['months'][$month] = $month;
         }
+        // Erst nach dem Monatsaufbau quittieren: Bricht er ab, prüft der nächste Lauf dieselben Tage erneut und baut
+        // ihre Monate nach.
+        $this->saveState('cappedThrough', $cappedThrough);
         $result['months'] = array_values($result['months']);
 
         $this->pruneTerms($now, $pendingDays);
@@ -413,8 +414,11 @@ class StatisticsAggregator
      * Schließt Tage ab, deren Stunden alle verarbeitet sind: Erst dann wird auf TOP_N Werte je Merkmal gekürzt.
      * Bis dahin bleiben die Zähler exakt, sonst hinge die Rangliste davon ab, wann aggregiert wurde.
      *
+     * Liefert die Monate aller geprüften Tage (auch bereits gekürzter: ein abgebrochener Monatsaufbau wird so
+     * nachgeholt) und das neue cappedThrough, das der Aufrufer nach dem Monatsaufbau speichert.
+     *
      * @param array<string, true> $pendingDays Tage mit noch nicht verarbeiteten Rohdateien
-     * @return string[] Monate der abgeschlossenen Tage
+     * @return array{0: string[], 1: string}
      */
     private function finalizeDays(\DateTimeImmutable $now, array $pendingDays): array
     {
@@ -438,19 +442,14 @@ class StatisticsAggregator
                 self::capDimensions($dayData['audiences']);
                 $dayData['capped'] = true;
                 $this->writeJson($dayFile, $dayData);
-                $months[substr($day, 0, 7)] = substr($day, 0, 7);
             }
+            $months[substr($day, 0, 7)] = substr($day, 0, 7);
             if ($advance) {
                 $through = $day;
             }
         }
 
-        if ($through !== $state['cappedThrough']) {
-            $state['cappedThrough'] = $through;
-            $this->writeJson($this->getStateFile(), $state);
-        }
-
-        return array_values($months);
+        return [array_values($months), $through];
     }
 
     /**
@@ -499,8 +498,14 @@ class StatisticsAggregator
             $this->writeJson($dayFile, $dayData);
         }
 
-        if ($through !== $state['prunedThrough']) {
-            $state['prunedThrough'] = $through;
+        $this->saveState('prunedThrough', $through);
+    }
+
+    private function saveState(string $key, string $value): void
+    {
+        $state = $this->readState();
+        if ($state[$key] !== $value) {
+            $state[$key] = $value;
             $this->writeJson($this->getStateFile(), $state);
         }
     }
@@ -550,7 +555,7 @@ class StatisticsAggregator
      * dieselbe Stunde schreiben, legen wieder eine neue Datei an, die ein späterer Lauf verarbeitet.
      * Bereits umbenannte Dateien (aus abgebrochenen Läufen) werden unverändert übernommen.
      */
-    private function claimRawFile(string $file): ?string
+    private function claimRawFile(string $file): string
     {
         if (str_contains(basename($file), '+')) {
             return $file;
@@ -558,7 +563,8 @@ class StatisticsAggregator
 
         $claimed = substr($file, 0, -strlen('.ndjson')) . '+' . dechex(time()) . bin2hex(random_bytes(4)) . '.ndjson';
         if (!@rename($file, $claimed)) {
-            return null;
+            // Abbrechen statt still zu überspringen (z.B. fehlende Schreibrechte), damit der Befehl scheitert
+            throw new \RuntimeException('Cannot claim statistics file ' . $file, 1793000005);
         }
 
         // Auf einen gerade laufenden Schreibzugriff warten (RawLogWriter schreibt unter LOCK_EX).

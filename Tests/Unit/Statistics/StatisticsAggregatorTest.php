@@ -347,6 +347,69 @@ class StatisticsAggregatorTest extends UnitTestCase
         self::assertSame('kein JSON', file_get_contents($this->directory . '/days/2026-10-27.json'));
     }
 
+    #[Test]
+    public function abortedMonthRebuildAfterCappingIsRepeatedInTheNextRun(): void
+    {
+        $records = [];
+        for ($i = 0; $i < StatisticsAggregator::TOP_N + 20; $i++) {
+            $records[] = ['a' => 'detail', 'in' => 0, 'bot' => 0, 'd' => ['id' => 'ID-' . $i]];
+        }
+        $this->writeRaw('2026102722-web1', $records);
+        $this->createAggregator()->aggregate($this->now('2026-10-27 23:30:00'));
+
+        // Kürzen am nächsten Tag, der Monatsaufbau danach bricht ab
+        $failing = new class ($this->directory, 90, 5) extends StatisticsAggregator {
+            public function rebuildMonth(string $month): void
+            {
+                throw new \RuntimeException('Abbruch', 1793000099);
+            }
+        };
+        try {
+            $failing->aggregate($this->now('2026-10-28 00:15:00'));
+            self::fail('Exception expected');
+        } catch (\RuntimeException) {
+        }
+        self::assertTrue($this->readJson('days/2026-10-27.json')['capped']);
+        self::assertFileDoesNotExist($this->directory . '/state.json');
+
+        // Der nächste Lauf ohne neue Rohdaten baut den Monat nach
+        $recording = new class ($this->directory, 90, 5) extends StatisticsAggregator {
+            public array $rebuilt = [];
+
+            public function rebuildMonth(string $month): void
+            {
+                $this->rebuilt[] = $month;
+                parent::rebuildMonth($month);
+            }
+        };
+        $recording->aggregate($this->now('2026-10-28 00:30:00'));
+
+        self::assertSame(['2026-10'], $recording->rebuilt);
+        self::assertSame('2026-10-27', $this->readJson('state.json')['cappedThrough']);
+        self::assertSame(StatisticsAggregator::OTHER_KEY, array_key_last($this->readJson('months/2026-10.json')['audiences']['ext']['detail']['records']));
+    }
+
+    #[Test]
+    public function rawFileThatCannotBeClaimedAbortsTheRun(): void
+    {
+        $this->writeRaw('2026102710-web1', [['a' => 'start', 'in' => 0, 'bot' => 0]]);
+        // Rohdatenverzeichnis schreibgeschützt: Umbenennen scheitert (als root nicht prüfbar)
+        chmod($this->directory . '/raw', 0555);
+        if (is_writable($this->directory . '/raw')) {
+            chmod($this->directory . '/raw', 0775);
+            self::markTestSkipped('Schreibschutz wirkt nicht (root)');
+        }
+        try {
+            $this->createAggregator()->aggregate($this->now('2026-10-27 16:00:00'));
+            self::fail('Exception expected');
+        } catch (\RuntimeException $exception) {
+            self::assertSame(1793000005, $exception->getCode());
+        } finally {
+            chmod($this->directory . '/raw', 0775);
+        }
+        self::assertFileExists($this->directory . '/raw/2026102710-web1.ndjson');
+    }
+
     private function createAggregator(): StatisticsAggregator
     {
         return new StatisticsAggregator($this->directory, 90, 5);

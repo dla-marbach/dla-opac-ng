@@ -18,6 +18,7 @@ class StatisticsCollectorTest extends UnitTestCase
             ['id' => 'author', 'type' => 'Text'],
         ],
         'extendedSearch' => ['fields' => [10 => ['id' => 'author'], 20 => ['id' => 'title']]],
+        'facets' => [10 => ['id' => 'Medientypen'], 20 => ['id' => 'Digital']],
     ];
 
     #[Test]
@@ -60,6 +61,20 @@ class StatisticsCollectorTest extends UnitTestCase
         self::assertSame(1234, $search['n']);
         self::assertSame(0, $search['x']);
         self::assertSame('page', $search['v']);
+    }
+
+    #[Test]
+    public function unknownFacetsAreIgnored(): void
+    {
+        $collector = new StatisticsCollector();
+        $collector->recordSearch([
+            'q' => ['default' => 'Kafka'],
+            'facet' => ['Digital' => ['ja' => '1'], 'beliebig123' => ['x' => '1']],
+        ], self::SETTINGS, 5);
+        self::assertSame(['Digital' => ['ja' => 1]], $collector->pull()['search']['f']);
+
+        $collector->recordSearch(['q' => ['default' => 'Kafka'], 'facet' => ['beliebig123' => ['x' => '1']]], self::SETTINGS, 5);
+        self::assertArrayNotHasKey('f', $collector->pull()['search']);
     }
 
     #[Test]

@@ -92,7 +92,7 @@ class StatisticsCollector implements SingletonInterface
             }
         }
 
-        $facets = $this->describeFacets($arguments['facet'] ?? []);
+        $facets = $this->describeFacets($arguments['facet'] ?? [], $settings['facets'] ?? []);
         if ($facets !== []) {
             $data['f'] = $facets;
         }
@@ -197,20 +197,27 @@ class StatisticsCollector implements SingletonInterface
     }
 
     /**
-     * Facettenfilter »facet[<id>][<term>]=1|not« als [id => [term => 1|'not']].
+     * Facettenfilter »facet[<id>][<term>]=1|not« als [id => [term => 1|'not']]. Nur konfigurierte Facetten
+     * (settings.facets): Unbekannte IDs ignoriert der Suchanbieter, sie verfälschten sonst die Statistik.
      *
      * @return array<string, array<string, int|string>>
      */
-    private function describeFacets(mixed $facets): array
+    private function describeFacets(mixed $facets, mixed $facetSettings): array
     {
-        if (!is_array($facets)) {
+        if (!is_array($facets) || !is_array($facetSettings)) {
             return [];
+        }
+        $configured = [];
+        foreach ($facetSettings as $config) {
+            if (is_array($config) && isset($config['id']) && is_scalar($config['id'])) {
+                $configured[(string)$config['id']] = true;
+            }
         }
 
         $result = [];
         $filters = 0;
         foreach ($facets as $facetId => $selection) {
-            if (!is_array($selection)) {
+            if (!is_array($selection) || !isset($configured[(string)$facetId])) {
                 continue;
             }
             foreach ($selection as $term => $mode) {
