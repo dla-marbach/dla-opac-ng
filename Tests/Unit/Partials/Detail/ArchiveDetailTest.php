@@ -13,6 +13,7 @@ use PHPUnit\Framework\Attributes\Test;
 class ArchiveDetailTest extends FluidPartialTestCase
 {
     private const INVENTORY = 'BF00025111';
+    private const INVENTORY_LIBRARY = 'BF00019453';
     private const MANUSCRIPT = 'HS00067821';
     private const IMAGE = 'BI00028331';
     private const IMAGE_SLIDESHOW = 'BI00005210';
@@ -27,8 +28,24 @@ class ArchiveDetailTest extends FluidPartialTestCase
         self::assertStringContainsString('COTTA:Briefe - [Bestand des Cotta-Archivs, Archiv]', $text);
         self::assertStringContainsString('Type of Holding Archiv , Bestand des Cotta-Archivs', $text);
         self::assertStringContainsString('Signature COTTA:Briefe Extent 583 Kästen', $text);
-        self::assertStringContainsString('Titles In diesem Bestand 39424 Einzelobjekte', $text);
+        // Handschriften sind direkt verknüpft: Einzelobjekte und Titel sind gleich viele, also keine Titelzahl in Klammern
+        self::assertStringContainsString('Titles 39424 individual objects in this holding', $text);
+        self::assertStringNotContainsString('titles)', $text);
         self::assertStringNotContainsString('Unterbestände', $text);
+    }
+
+    #[Test]
+    public function inventoryDetailsShowItemCountAndTitleCountForLibraryHolding(): void
+    {
+        $html = $this->renderDetailPartial('Display/Detail/Inventory/Details', self::INVENTORY_LIBRARY);
+        $text = self::visibleText($html);
+
+        // Bibliotheksbestand: angezeigt werden die Exemplare (wie in Kallias), der Link führt zur Titeltrefferliste
+        self::assertStringContainsString('Titles 8696 individual objects in this holding (8503 titles)', $text);
+        self::assertStringContainsString(
+            'data-arguments="' . htmlspecialchars('{"q":{"relation_subinventory_hs":"' . self::INVENTORY_LIBRARY . '"}}') . '"',
+            $html
+        );
     }
 
     #[Test]

@@ -558,6 +558,11 @@
 <dla:countFromSolr query="{solvedQuery}" />
 
 <f:if condition="{solrcount}>0">
+    <f:comment>Angezeigt wird die Anzahl der Einzelobjekte (wie in Kallias: Exemplare, Handschriften, Bilder), verlinkt ist
+        die Titeltrefferliste. Weichen beide ab (mehrere Exemplare je Titel), steht die Titelzahl in Klammern dahinter.</f:comment>
+    <s:data.newArray name="objectQuery" global="1" keys="{0:'relation_subinventory_objects'}" values="{0:'{id}'}" />
+    <dla:solveQuery array="{objectQuery}" as="solvedObjectQuery" settings="{settings}" />
+    <dla:countFromSolr query="{solvedObjectQuery}" as="objectcount" additionalFilters="0" />
     <div class="ctg-dtvt-row">
         <div class="ctg-dtvt-label">
             <f:translate key='Beziehungen' extensionName='dla_opac_ng'/>
@@ -565,7 +570,10 @@
         <div class="ctg-dtvt-content">
 
             <f:link.action action="index" arguments="{q:query}" class="internal" additionalAttributes="{rel: 'nofollow'}">
-                <span style="">In diesem Bestand {solrcount} Einzelobjekte</span>
+                <span><f:if condition="{objectcount} > 0 && {objectcount} != {solrcount}">
+                    <f:then><f:translate key="inventory.objectsWithTitles" extensionName="dla_opac_ng" arguments="{0: objectcount, 1: solrcount}"/></f:then>
+                    <f:else><f:translate key="inventory.objects" extensionName="dla_opac_ng" arguments="{0: solrcount}"/></f:else>
+                </f:if></span>
                 <f:render
                         partial="Display/Field/Inline"
                         arguments="{

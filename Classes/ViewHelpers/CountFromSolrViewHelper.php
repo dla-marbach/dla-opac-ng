@@ -54,6 +54,8 @@ class CountFromSolrViewHelper extends AbstractViewHelper {
         parent::initializeArguments();
         $this->registerArgument('query', 'mixed', 'Solr querystring or array of query fields and their query values.', TRUE);
         $this->registerArgument('activeFacets',  'array', 'Array with active facets', FALSE);
+        $this->registerArgument('as', 'string', 'Name der Template-Variable für die Anzahl', FALSE, 'solrcount');
+        $this->registerArgument('additionalFilters', 'boolean', 'Globale Filter aus TypoScript (additionalFilters) anwenden; FALSE zählt z.B. auch Exemplare (source:AU)', FALSE, TRUE);
     }
 
     /**
@@ -113,10 +115,11 @@ class CountFromSolrViewHelper extends AbstractViewHelper {
     }
 
     private function setSolrCount($resultValue) {
-        if ($this->templateVariableContainer->exists("solrcount")) {
-            $this->templateVariableContainer->remove("solrcount");
+        $name = $this->arguments['as'] ?? 'solrcount';
+        if ($this->templateVariableContainer->exists($name)) {
+            $this->templateVariableContainer->remove($name);
         }
-        $this->templateVariableContainer->add("solrcount", $resultValue);
+        $this->templateVariableContainer->add($name, $resultValue);
     }
 
     /**
@@ -161,7 +164,9 @@ class CountFromSolrViewHelper extends AbstractViewHelper {
     private function createQuery ($query) {
 
         $queryObject = $this->solr->createSelect();
-        $this->addTypoScriptFilters($queryObject);
+        if ($this->arguments['additionalFilters'] ?? true) {
+            $this->addTypoScriptFilters($queryObject);
+        }
 
         $queryObject->setQuery($query);
 
