@@ -26,6 +26,9 @@ namespace Dla\DlaOpacNg\Statistics;
  *     }
  *   }
  *
+ * Suchen während der Eingabe, die nur Zwischenstände waren, zählen nicht (siehe TYPING_WINDOW); ihre Anzahl steht
+ * im Bereich »search« unter »typingSuperseded«.
+ *
  * Alle Zahlen sind additiv: Mehrere Webserver und mehrere Läufe werden einfach aufsummiert. Über
  * »sources« wird jede Rohdatei nur einmal gezählt, auch wenn ein Lauf vor dem Löschen abbricht.
  */
@@ -53,6 +56,15 @@ class StatisticsAggregator
      * damit späte Schreibzugriffe laufender Requests nicht verloren gehen.
      */
     private const GRACE_PERIOD = 120;
+
+    /**
+     * Suchen während der Eingabe (Instant Search) zählen nur, wenn in den nächsten so vielen Zeilen derselben Rohdatei
+     * keine Suche folgt, die sie fortsetzt (siehe continuesTyping()). Zwischenstände wie »goet« vor »goethe« werden
+     * so herausgerechnet, damit die Suchen mit der bisherigen Suche (Absenden mit Enter) vergleichbar bleiben. Die
+     * Rohdaten enthalten keine Uhrzeit, das Fenster ist daher eine Anzahl Zeilen: In verkehrsreichen Stunden liegen
+     * die Tipp-Pausen einer Person viele Zeilen auseinander.
+     */
+    private const TYPING_WINDOW = 50;
 
     /**
      * Rohdatei »YYYYMMDDHH-<host>.ndjson« bzw. die zur Verarbeitung umbenannte Generation
@@ -270,17 +282,103 @@ class StatisticsAggregator
         }
 
         $records = 0;
+        // Suchen während der Eingabe, die noch als Zwischenstand herausfallen können (Zeilennummer => Datensatz)
+        $typing = [];
         while (($line = fgets($handle)) !== false) {
             $record = json_decode($line, true);
             if (!is_array($record) || !isset($record['a']) || !is_string($record['a'])) {
                 continue;
             }
-            $this->countRecord($dayData, $record, $hour);
             $records++;
+
+            if ($record['a'] === StatisticsCollector::AREA_SEARCH) {
+                foreach ($typing as $number => $previous) {
+                    if (self::continuesTyping($previous, $record)) {
+                        $this->countSupersededTyping($dayData, $previous);
+                        unset($typing[$number]);
+                    }
+                }
+            }
+            foreach ($typing as $number => $previous) {
+                if ($number > $records - self::TYPING_WINDOW) {
+                    break;
+                }
+                $this->countRecord($dayData, $previous, $hour);
+                unset($typing[$number]);
+            }
+
+            if (self::isTypingSearch($record)) {
+                $typing[$records] = $record;
+            } else {
+                $this->countRecord($dayData, $record, $hour);
+            }
         }
         fclose($handle);
 
+        foreach ($typing as $previous) {
+            $this->countRecord($dayData, $previous, $hour);
+        }
+
         return $records;
+    }
+
+    private static function isTypingSearch(array $record): bool
+    {
+        return $record['a'] === StatisticsCollector::AREA_SEARCH
+            && is_array($record['d'] ?? null)
+            && ($record['d']['v'] ?? null) === StatisticsCollector::TRIGGER_TYPING;
+    }
+
+    /**
+     * Ob eine Suche während der Eingabe ein Zwischenstand war: Kurz darauf (TYPING_WINDOW) folgt eine Suche auf der
+     * ersten Ergebnisseite mit denselben Merkmalen, deren Suchbegriff im Hauptsuchfeld den bisherigen fortsetzt oder
+     * kürzt (»goet« vor »goethe«), z.B. die nächste Tipp-Pause oder das Absenden. Tipp-Suchen in der erweiterten
+     * Suche zählen weiter einzeln. Die Rohdaten enthalten keine Kennung: Gleiche
+     * Netz-, Bot-, Sprach- und Seitenmerkmale machen es nur wahrscheinlich, dass beide Suchen von derselben Person
+     * stammen.
+     */
+    private static function continuesTyping(array $typing, array $next): bool
+    {
+        foreach (['in', 'st', 'bot', 'l', 'pid'] as $flag) {
+            if (($typing[$flag] ?? null) !== ($next[$flag] ?? null)) {
+                return false;
+            }
+        }
+
+        $previous = $typing['d'];
+        $data = is_array($next['d'] ?? null) ? $next['d'] : [];
+        if ((int)($data['p'] ?? 1) !== 1) {
+            return false;
+        }
+        foreach (['e', 'x', 's', 'f'] as $key) {
+            if (($previous[$key] ?? null) != ($data[$key] ?? null)) {
+                return false;
+            }
+        }
+        // Nur Suchen allein im Hauptsuchfeld (»default«, siehe StatisticsCollector::recordSearch()): Von weiteren
+        // Suchfeldern speichert die Statistik nur die Namen, nicht die Eingaben. Zwei verschiedene Autorensuchen
+        // wären sonst nicht zu unterscheiden.
+        foreach ([$previous, $data] as $search) {
+            if ((array)($search['qf'] ?? []) !== ['default'] || (string)($search['t'] ?? '') === '') {
+                return false;
+            }
+        }
+
+        $previousTerm = (string)$previous['t'];
+        $term = (string)$data['t'];
+
+        return str_starts_with($term, $previousTerm) || str_starts_with($previousTerm, $term);
+    }
+
+    /**
+     * Herausgerechnete Zwischenstände nur als Anzahl, zur Kontrolle der Regel (JSON-Export).
+     */
+    private function countSupersededTyping(array &$dayData, array $record): void
+    {
+        $stats = &$dayData['audiences'][self::audience($record)][StatisticsCollector::AREA_SEARCH];
+        $stats ??= ['hits' => 0, 'hours' => array_fill(0, 24, 0)];
+        $stats['typingSuperseded'] = ($stats['typingSuperseded'] ?? 0) + 1;
+        unset($stats);
     }
 
     private function countRecord(array &$dayData, array $record, int $hour): void

@@ -147,6 +147,13 @@ Umgebungsvariablen (z.B. in der `.env` der TYPO3-Instanz, wie `opacPowEnabled`):
 Die Zugriffsarten im Backend-Modul ergeben sich aus den Netzbereichen der Proof-of-Work-Whitelist: Mitarbeiter/-innen
 aus `staffRanges`, Benutzer aus `campusRanges` und `sandboxRanges` (ohne `staffRanges`), alle übrigen sind extern.
 
+Suchen während der Eingabe (Instant Search) zählen ohne Zwischenstände wie „goet“ vor „goethe“: Die Aggregation
+verwirft eine solche Suche, wenn in den nächsten 50 Zeilen derselben Rohdatei eine Suche mit denselben Merkmalen
+folgt, die ihren Suchbegriff fortsetzt (Näherung, siehe `TYPING_WINDOW` in
+[StatisticsAggregator](Classes/Statistics/StatisticsAggregator.php)). Das gilt nur für Suchen allein im
+Hauptsuchfeld; von weiteren Suchfeldern speichert die Statistik nur die Namen, deren Tipp-Suchen zählen weiter einzeln.
+Die Anzahl der verworfenen Suchen steht im JSON-Export unter `typingSuperseded`.
+
 Aggregation alle 15 Minuten ausführen, z.B. per Crontab des Webserver-Benutzers oder als Scheduler-Task „Execute
 console commands“. Bei mehreren Webservern nur auf einem Knoten, alle schreiben in ein gemeinsames `opacStatsPath`.
 Bei 3 Mio. erfassten Aufrufen pro Tag braucht ein Lauf etwa 1 s und bis zu 100 MB Speicher (`memory_limit` der CLI).

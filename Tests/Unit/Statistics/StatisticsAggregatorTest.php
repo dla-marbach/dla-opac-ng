@@ -58,11 +58,12 @@ class StatisticsAggregatorTest extends UnitTestCase
         $search = $day['audiences']['ext']['search'];
         self::assertSame(2, $search['hits']);
         self::assertSame(2, $search['hours'][14]);
-        self::assertSame(['1' => 1, '3-5' => 1], $search['pages']);
-        self::assertSame(['text' => 1, 'browse' => 1], $search['mode']);
+        // Reihenfolge egal: Suchen während der Eingabe werden erst nach dem Fenster (TYPING_WINDOW) gezählt
+        self::assertEquals(['1' => 1, '3-5' => 1], $search['pages']);
+        self::assertEquals(['text' => 1, 'browse' => 1], $search['mode']);
         // ohne Auslöser (v): ganze Seite
-        self::assertSame(['typing' => 1, 'page' => 1], $search['trigger']);
-        self::assertSame(['0' => 1, '>1000' => 1], $search['results']);
+        self::assertEquals(['typing' => 1, 'page' => 1], $search['trigger']);
+        self::assertEquals(['0' => 1, '>1000' => 1], $search['results']);
         self::assertSame(['schiller' => 1], $search['terms']);
         self::assertSame(['schiller' => 1], $search['zeroTerms']);
         self::assertSame(['Buch' => 1], $search['facetValues']['Medientypen']);
@@ -460,6 +461,91 @@ class StatisticsAggregatorTest extends UnitTestCase
         file_put_contents($this->directory . '/raw-archive/2026102717-web1+abc.ndjson', '');
         $this->createAggregator()->aggregate($this->now('2026-10-27 17:00:00'));
         self::assertSame([], glob($this->directory . '/raw-archive/*'));
+    }
+
+    #[Test]
+    public function intermediateStagesOfSearchesWhileTypingAreNotCounted(): void
+    {
+        $other = ['a' => 'detail', 'r' => 'int', 'in' => 1, 'st' => 0, 'bot' => 0, 'd' => ['id' => 'DE-1', 'u' => 1, 'pdf' => 0]];
+        $this->writeRaw('2026102714-web1', [
+            // Tippen bis »goethe«, dazwischen Zugriffe anderer, dann Wechsel zu »kafka«
+            $this->search('typing', 'g'),
+            $other,
+            $this->search('typing', 'goet'),
+            $this->search('typing', 'goethe'),
+            $this->search('typing', 'k'),
+            $this->search('typing', 'kafka'),
+            // Korrektur mit der Rücktaste
+            $this->search('typing', 'rilkee'),
+            $this->search('typing', 'rilke'),
+            // Absenden vor der nächsten Tipp-Pause: das Absenden zählt
+            $this->search('typing', 'hess'),
+            $this->search('instant', 'hesse'),
+        ]);
+
+        $this->createAggregator()->aggregate($this->now('2026-10-27 16:00:00'));
+
+        $search = $this->readJson('days/2026-10-27.json')['audiences']['int']['search'];
+        // g, goet, k, rilkee und hess waren Zwischenstände
+        self::assertSame(4, $search['hits']);
+        self::assertEquals(['goethe' => 1, 'kafka' => 1, 'rilke' => 1, 'hesse' => 1], $search['terms']);
+        self::assertEquals(['typing' => 3, 'instant' => 1], $search['trigger']);
+        self::assertSame(5, $search['typingSuperseded']);
+    }
+
+    #[Test]
+    public function searchesWhileTypingFollowedByOtherSearchesAreCounted(): void
+    {
+        $lines = [
+            // danach ein Filter, die nächste Seite, eine andere Sortierung
+            $this->search('typing', 'goethe'),
+            $this->search('instant', 'goethe', ['f' => ['Medientypen' => ['Buch' => 1]]]),
+            $this->search('typing', 'schiller'),
+            $this->search('instant', 'schiller', ['p' => 2]),
+            $this->search('typing', 'kafka'),
+            $this->search('instant', 'kafka', ['s' => 'title asc']),
+            // gleicher Begriff, aber aus einem anderen Netz
+            $this->search('typing', 'rilke'),
+            $this->search('typing', 'rilke m', ['in' => 0]),
+            // erweiterte Suche: Eingaben in weiteren Feldern speichert die Statistik nicht, z.B. »goethe«, dann »kafka«
+            $this->search('typing', null, ['qf' => ['author'], 'x' => 1]),
+            $this->search('typing', null, ['qf' => ['author'], 'x' => 1]),
+            $this->search('typing', 'faust', ['qf' => ['default', 'author'], 'x' => 1]),
+            $this->search('typing', 'faust', ['qf' => ['default', 'author'], 'x' => 1]),
+            // Fortsetzung erst außerhalb des Fensters
+            $this->search('typing', 'mann'),
+        ];
+        for ($i = 0; $i < 50; $i++) {
+            $lines[] = ['a' => 'start', 'r' => 'int', 'in' => 1, 'st' => 0, 'bot' => 0];
+        }
+        $lines[] = $this->search('typing', 'mann thomas');
+        $this->writeRaw('2026102714-web1', $lines);
+
+        $this->createAggregator()->aggregate($this->now('2026-10-27 16:00:00'));
+
+        $audiences = $this->readJson('days/2026-10-27.json')['audiences'];
+        // alle Suchen außer »rilke m« (anderes Netz) aus dem Campusnetz
+        self::assertSame(13, $audiences['int']['search']['hits']);
+        self::assertArrayNotHasKey('typingSuperseded', $audiences['int']['search']);
+        self::assertSame(1, $audiences['ext']['search']['hits']);
+    }
+
+    private function search(string $trigger, ?string $term, array $changes = []): array
+    {
+        $record = ['a' => 'search', 'pid' => 12, 'l' => 'de', 'r' => 'int', 'in' => 1, 'st' => 0, 'bot' => 0,
+            'd' => ['e' => 0, 'v' => $trigger, 'qf' => ['default'], 'x' => 0, 't' => $term, 'p' => 1, 'c' => 20, 'n' => 10]];
+        if ($term === null) {
+            unset($record['d']['t']);
+        }
+        foreach ($changes as $key => $value) {
+            if (in_array($key, ['in', 'st', 'bot', 'l', 'pid', 'r'], true)) {
+                $record[$key] = $value;
+            } else {
+                $record['d'][$key] = $value;
+            }
+        }
+
+        return $record;
     }
 
     private function createAggregator(): StatisticsAggregator
