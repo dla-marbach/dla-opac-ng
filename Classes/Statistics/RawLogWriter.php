@@ -44,9 +44,17 @@ class RawLogWriter
             return false;
         }
 
+        $data = $line . "\n";
         $written = false;
         if (flock($handle, LOCK_EX)) {
-            $written = fwrite($handle, $line . "\n") !== false;
+            $stat = @fstat($handle);
+            // Bei vollem Datenträger meldet fwrite() einen Fehler, den TYPO3 je nach exceptionalErrors als Exception
+            // weiterreicht. Nur eine vollständig geschriebene Zeile zählt.
+            $written = @fwrite($handle, $data) === strlen($data);
+            if (!$written && is_array($stat)) {
+                // Unvollständige Zeile entfernen, sonst verschmilzt sie mit der nächsten zu ungültigem JSON.
+                @ftruncate($handle, $stat['size']);
+            }
             flock($handle, LOCK_UN);
         }
         fclose($handle);
