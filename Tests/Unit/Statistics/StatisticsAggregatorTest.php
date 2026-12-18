@@ -455,7 +455,9 @@ class StatisticsAggregatorTest extends UnitTestCase
         $aggregator->aggregate($this->now('2026-10-27 16:45:00'));
         self::assertSame(1, $this->readJson('days/2026-10-27.json')['audiences']['ext']['start']['hits']);
 
-        // Ohne Aufbewahrung (Ende des Testbetriebs) wird das Archiv geleert
+        // Ohne Aufbewahrung (Ende des Testbetriebs) wird das Archiv geleert, auch Dateien der laufenden Stunde
+        // (archiviert mit --include-current-hour)
+        file_put_contents($this->directory . '/raw-archive/2026102717-web1+abc.ndjson', '');
         $this->createAggregator()->aggregate($this->now('2026-10-27 17:00:00'));
         self::assertSame([], glob($this->directory . '/raw-archive/*'));
     }

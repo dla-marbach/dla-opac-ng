@@ -558,13 +558,14 @@ class StatisticsAggregator
      */
     private function pruneRawArchive(\DateTimeImmutable $now): void
     {
-        $limit = $now->setTimezone(StatisticsConfiguration::getTimezone())
-            ->modify('-' . max(0, $this->rawRetentionDays) . ' days')
+        // Ohne Aufbewahrung unabhängig von der Stunde löschen, auch mit --include-current-hour archivierte Dateien
+        $limit = $this->rawRetentionDays < 1 ? null : $now->setTimezone(StatisticsConfiguration::getTimezone())
+            ->modify('-' . $this->rawRetentionDays . ' days')
             ->format('YmdH');
 
         foreach (glob($this->directory . '/' . self::RAW_ARCHIVE_DIRECTORY . '/*.ndjson') ?: [] as $file) {
             if (preg_match(self::RAW_FILE_PATTERN, basename($file), $matches) === 1
-                && $matches[1] . $matches[2] . $matches[3] . $matches[4] < $limit
+                && ($limit === null || $matches[1] . $matches[2] . $matches[3] . $matches[4] < $limit)
             ) {
                 @unlink($file);
             }
