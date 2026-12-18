@@ -41,6 +41,16 @@ class StatisticsCollector implements SingletonInterface
     private const MAX_FACET_FILTERS = 20;
 
     /**
+     * Felder der erweiterten Suche, falls settings.extendedSearch.fields fehlt (Version 7.0: Auswahlfelder des
+     * Formulars »Erweiterte Suche« in Partials/Form/Form.html, dieselben IDs wie unter dem Suchschlitz der
+     * Instant Search). So ist »erweitert« in beiden Suchen gleich bestimmt: Die Suche nutzt eines dieser Felder.
+     */
+    private const DEFAULT_EXTENDED_SEARCH_FIELDS = [
+        'author', 'author_von', 'author_an', 'author_ueber', 'author_unter', 'title', 'title_ueber', 'date', 'date_von',
+        'date_bis', 'new_von', 'new_bis', 'place', 'numbers', 'id', 'classification', 'signatur', 'exemplar', 'searchall',
+    ];
+
+    /**
      * @var array<string, array>
      */
     private array $entries = [];
@@ -146,19 +156,23 @@ class StatisticsCollector implements SingletonInterface
     }
 
     /**
-     * Felder der erweiterten Suche unter dem Suchschlitz (settings.extendedSearch.fields, not_date für
-     * „ohne Datum“, siehe instant-search.js).
+     * Felder der erweiterten Suche unter dem Suchschlitz (settings.extendedSearch.fields, sonst
+     * DEFAULT_EXTENDED_SEARCH_FIELDS) und not_date für „ohne Datum“ (instant-search.js bzw. dla-opac-ng.js).
      *
      * @return string[]
      */
     private static function extendedSearchFields(array $settings): array
     {
-        $fields = ['not_date'];
+        $fields = [];
         foreach ((array)($settings['extendedSearch']['fields'] ?? []) as $field) {
             if (is_array($field) && isset($field['id']) && is_scalar($field['id'])) {
                 $fields[] = self::truncate((string)$field['id']);
             }
         }
+        if ($fields === []) {
+            $fields = self::DEFAULT_EXTENDED_SEARCH_FIELDS;
+        }
+        $fields[] = 'not_date';
 
         return $fields;
     }

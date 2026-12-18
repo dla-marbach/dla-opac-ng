@@ -27,6 +27,11 @@ class StatisticsConfiguration
     public const DEFAULT_TERMS_RETENTION_DAYS = 90;
 
     /**
+     * Standard-Aufbewahrungsdauer (Tage) für verarbeitete Rohdateien: 0 = sofort löschen.
+     */
+    public const DEFAULT_RAW_RETENTION_DAYS = 0;
+
+    /**
      * Erfassung nur, wenn opacStatsEnabled exakt "1" ist (wie opacPowEnabled).
      */
     public static function isEnabled(): bool
@@ -42,6 +47,14 @@ class StatisticsConfiguration
     public static function getTermsRetentionDays(): int
     {
         return self::getPositiveInt('opacStatsTermsRetentionDays', self::DEFAULT_TERMS_RETENTION_DAYS);
+    }
+
+    /**
+     * Aufbewahrung verarbeiteter Rohdateien in raw-archive/ (Tage), z.B. für den Testbetrieb; 0 = sofort löschen.
+     */
+    public static function getRawRetentionDays(): int
+    {
+        return self::getPositiveInt('opacStatsRawRetentionDays', self::DEFAULT_RAW_RETENTION_DAYS);
     }
 
     /**

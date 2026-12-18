@@ -37,7 +37,7 @@ class StatisticsMiddlewareTest extends UnitTestCase
         putenv('opacStatsEnabled=1');
         putenv('campusRanges=10.0.0.0/8');
         putenv('sandboxRanges');
-        putenv('staffRanges');
+        putenv('staffRanges=10.9.0.0/16');
     }
 
     protected function tearDown(): void
@@ -68,6 +68,7 @@ class StatisticsMiddlewareTest extends UnitTestCase
             'a' => 'detail',
             'r' => 'int',
             'in' => 0,
+            'st' => 0,
             'bot' => 0,
             'd' => ['id' => 'DE-1', 'u' => 1, 'pdf' => 0],
         ]], $lines);
@@ -80,13 +81,16 @@ class StatisticsMiddlewareTest extends UnitTestCase
     public function internalNetworksAndBotsAreFlagged(): void
     {
         $this->process($this->createRequest('10.1.2.3', self::BROWSER), 200, $this->recordStart());
+        $this->process($this->createRequest('10.9.2.3', self::BROWSER), 200, $this->recordStart());
         $this->process($this->createRequest('203.0.113.7', 'curl/8.5.0'), 200, $this->recordStart());
         $this->process($this->createRequest('203.0.113.7', 'Mozilla/5.0 (compatible; Googlebot/2.1)'), 200, $this->recordStart());
 
         $lines = $this->readLines();
-        self::assertSame([1, 0, 0], array_column($lines, 'in'));
-        self::assertSame([0, 1, 1], array_column($lines, 'bot'));
-        self::assertSame(['none', 'none', 'none'], array_column($lines, 'r'));
+        self::assertSame([1, 1, 0, 0], array_column($lines, 'in'));
+        // Mitarbeiternetz (staffRanges) innerhalb des Campusnetzes
+        self::assertSame([0, 1, 0, 0], array_column($lines, 'st'));
+        self::assertSame([0, 0, 1, 1], array_column($lines, 'bot'));
+        self::assertSame(['none', 'none', 'none', 'none'], array_column($lines, 'r'));
     }
 
     #[Test]
@@ -121,8 +125,22 @@ class StatisticsMiddlewareTest extends UnitTestCase
         $this->process($request, 200, static function (): void {
         });
 
+        // Autocomplete und Normdatensatz der bisherigen Suche (Version 7.0)
+        $request = $this->createRequest('203.0.113.7', self::BROWSER)
+            ->withQueryParams(['q' => 'geheime eingabe', 'autocomplete' => '1']);
+        $this->process($request, 200, static function (): void {
+        });
+        $request = $this->createRequest('203.0.113.7', self::BROWSER)
+            ->withQueryParams(['q' => 'DE-1', 'getEntity' => '1']);
+        $this->process($request, 200, static function (): void {
+        });
+
         $lines = $this->readLines();
-        self::assertSame(['ajax:completion', 'ajax:classification', 'ajax:collection'], array_column($lines, 'a'));
+        self::assertSame(
+            ['ajax:completion', 'ajax:classification', 'ajax:collection', 'ajax:autocomplete', 'ajax:entity'],
+            array_column($lines, 'a')
+        );
+        self::assertStringNotContainsString('geheime eingabe', (string)json_encode($lines));
         self::assertSame(['m' => 'getNodes'], $lines[1]['d']);
         self::assertArrayNotHasKey('d', $lines[0]);
         // unbekannte Aktion: nur der Endpunkt

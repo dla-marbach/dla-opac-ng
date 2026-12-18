@@ -410,9 +410,59 @@ class StatisticsAggregatorTest extends UnitTestCase
         self::assertFileExists($this->directory . '/raw/2026102710-web1.ndjson');
     }
 
+    #[Test]
+    public function staffNetworkIsCountedSeparatelyFromOtherCampusNetworks(): void
+    {
+        $this->writeRaw('2026102714-web1', [
+            ['a' => 'start', 'in' => 1, 'st' => 0, 'bot' => 0],
+            ['a' => 'start', 'in' => 1, 'st' => 1, 'bot' => 0],
+            ['a' => 'start', 'in' => 1, 'st' => 1, 'bot' => 0],
+            // vor der Trennung erfasst: ganzes Campusnetz
+            ['a' => 'start', 'in' => 1, 'bot' => 0],
+            ['a' => 'start', 'in' => 1, 'st' => 1, 'bot' => 1],
+        ]);
+
+        $this->createAggregator()->aggregate($this->now('2026-10-27 16:00:00'));
+
+        $audiences = $this->readJson('days/2026-10-27.json')['audiences'];
+        self::assertSame(2, $audiences['int']['start']['hits']);
+        self::assertSame(2, $audiences['staff']['start']['hits']);
+        self::assertSame(1, $audiences['bot']['start']['hits']);
+        self::assertArrayNotHasKey('ext', $audiences);
+    }
+
+    #[Test]
+    public function processedRawFilesAreArchivedForTheRetentionPeriod(): void
+    {
+        mkdir($this->directory . '/raw-archive');
+        file_put_contents($this->directory . '/raw-archive/2026092714-web1+abc.ndjson', '');
+        file_put_contents($this->directory . '/raw-archive/2026092716-web1+abc.ndjson', '');
+        $this->writeRaw('2026102714-web1', [['a' => 'start', 'in' => 0, 'bot' => 0]]);
+
+        $aggregator = new StatisticsAggregator($this->directory, 90, 5, 30);
+        $result = $aggregator->aggregate($this->now('2026-10-27 16:30:00'));
+
+        self::assertSame(1, $result['files']);
+        self::assertSame([], glob($this->directory . '/raw/*'));
+        $archived = array_map('basename', glob($this->directory . '/raw-archive/*.ndjson'));
+        // älter als 30 Tage gelöscht, die gerade verarbeitete Datei unter ihrem Verarbeitungsnamen archiviert
+        self::assertCount(2, $archived);
+        self::assertSame('2026092716-web1+abc.ndjson', $archived[0]);
+        self::assertMatchesRegularExpression('/^2026102714-web1\+[0-9a-f]+\.ndjson$/', $archived[1]);
+        self::assertSame(['{"a":"start","in":0,"bot":0}'], file($this->directory . '/raw-archive/' . $archived[1], FILE_IGNORE_NEW_LINES));
+
+        // Archivierte Dateien werden nicht noch einmal gezählt
+        $aggregator->aggregate($this->now('2026-10-27 16:45:00'));
+        self::assertSame(1, $this->readJson('days/2026-10-27.json')['audiences']['ext']['start']['hits']);
+
+        // Ohne Aufbewahrung (Ende des Testbetriebs) wird das Archiv geleert
+        $this->createAggregator()->aggregate($this->now('2026-10-27 17:00:00'));
+        self::assertSame([], glob($this->directory . '/raw-archive/*'));
+    }
+
     private function createAggregator(): StatisticsAggregator
     {
-        return new StatisticsAggregator($this->directory, 90, 5);
+        return new StatisticsAggregator($this->directory, 90, 5, 0);
     }
 
     private function now(string $time): \DateTimeImmutable

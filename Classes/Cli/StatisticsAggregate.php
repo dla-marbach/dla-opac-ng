@@ -22,7 +22,7 @@ class StatisticsAggregate extends Command
     {
         $this
             ->setDescription('Aggregate raw catalogue usage statistics into daily and monthly JSON files.')
-            ->setHelp('Processes all completed hours from var/opac-stats/raw/ (or opacStatsPath) and deletes them afterwards.')
+            ->setHelp('Processes all completed hours from var/opac-stats/raw/ (or opacStatsPath) and deletes them afterwards (or moves them to raw-archive/ for opacStatsRawRetentionDays days).')
             ->addOption(
                 'include-current-hour',
                 null,
