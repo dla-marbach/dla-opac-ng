@@ -29,6 +29,7 @@ namespace Dla\Find\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use Dla\DlaOpacNg\Statistics\StatisticsCollector;
 use Dla\DlaOpacNg\Utility\PageRecordUtility;
 use Psr\Http\Message\ResponseInterface;
 use Dla\Find\Service\ServiceProviderInterface;
@@ -68,6 +69,13 @@ class SearchController extends ActionController
     {
         $arguments = $this->searchProvider->getRequestArguments();
         $detail = $this->searchProvider->getDocumentById($id);
+
+        GeneralUtility::makeInstance(StatisticsCollector::class)->recordDetail(
+            $id,
+            isset($detail['document']),
+            isset($this->requestArguments['underlyingQuery']),
+            isset($this->request->getQueryParams()['tx_web2pdf'])
+        );
 
         if (isset($this->requestArguments['underlyingQuery']) && is_array($this->requestArguments['underlyingQuery'])) {
             $underlyingQueryInfo = $this->requestArguments['underlyingQuery'];
@@ -144,6 +152,10 @@ class SearchController extends ActionController
             $this->addStandardAssignments();
             $defaultQuery = $this->searchProvider->getDefaultQuery();
             $defaultResultSet = $defaultQuery['results'] ?? null;
+
+            // Nutzungsstatistik: Jede Trefferliste ist ein Seitenaufruf (StatisticsCollector::TRIGGER_PAGE)
+            GeneralUtility::makeInstance(StatisticsCollector::class)
+                ->recordSearch($this->requestArguments, $this->settings, $defaultResultSet?->getNumFound());
 
             // redirect to detail if only one item found and search is configured to redirect
             if ($defaultResultSet !== null && $defaultResultSet->getNumFound() === 1) {
