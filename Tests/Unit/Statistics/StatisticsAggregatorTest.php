@@ -507,6 +507,11 @@ class StatisticsAggregatorTest extends UnitTestCase
             // gleicher Begriff, aber aus einem anderen Netz
             $this->search('typing', 'rilke'),
             $this->search('typing', 'rilke m', ['in' => 0]),
+            // erweiterte Suche: Eingaben in weiteren Feldern speichert die Statistik nicht, z.B. »goethe«, dann »kafka«
+            $this->search('typing', null, ['qf' => ['author'], 'x' => 1]),
+            $this->search('typing', null, ['qf' => ['author'], 'x' => 1]),
+            $this->search('typing', 'faust', ['qf' => ['default', 'author'], 'x' => 1]),
+            $this->search('typing', 'faust', ['qf' => ['default', 'author'], 'x' => 1]),
             // Fortsetzung erst außerhalb des Fensters
             $this->search('typing', 'mann'),
         ];
@@ -520,15 +525,18 @@ class StatisticsAggregatorTest extends UnitTestCase
 
         $audiences = $this->readJson('days/2026-10-27.json')['audiences'];
         // alle Suchen außer »rilke m« (anderes Netz) aus dem Campusnetz
-        self::assertSame(9, $audiences['int']['search']['hits']);
+        self::assertSame(13, $audiences['int']['search']['hits']);
         self::assertArrayNotHasKey('typingSuperseded', $audiences['int']['search']);
         self::assertSame(1, $audiences['ext']['search']['hits']);
     }
 
-    private function search(string $trigger, string $term, array $changes = []): array
+    private function search(string $trigger, ?string $term, array $changes = []): array
     {
         $record = ['a' => 'search', 'pid' => 12, 'l' => 'de', 'r' => 'int', 'in' => 1, 'st' => 0, 'bot' => 0,
             'd' => ['e' => 0, 'v' => $trigger, 'qf' => ['default'], 'x' => 0, 't' => $term, 'p' => 1, 'c' => 20, 'n' => 10]];
+        if ($term === null) {
+            unset($record['d']['t']);
+        }
         foreach ($changes as $key => $value) {
             if (in_array($key, ['in', 'st', 'bot', 'l', 'pid', 'r'], true)) {
                 $record[$key] = $value;

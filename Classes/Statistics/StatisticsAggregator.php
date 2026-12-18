@@ -331,8 +331,9 @@ class StatisticsAggregator
 
     /**
      * Ob eine Suche während der Eingabe ein Zwischenstand war: Kurz darauf (TYPING_WINDOW) folgt eine Suche auf der
-     * ersten Ergebnisseite mit denselben Merkmalen, deren Suchbegriff den bisherigen fortsetzt oder kürzt (»goet« vor
-     * »goethe«), z.B. die nächste Tipp-Pause oder das Absenden. Die Rohdaten enthalten keine Kennung: Gleiche
+     * ersten Ergebnisseite mit denselben Merkmalen, deren Suchbegriff im Hauptsuchfeld den bisherigen fortsetzt oder
+     * kürzt (»goet« vor »goethe«), z.B. die nächste Tipp-Pause oder das Absenden. Tipp-Suchen in der erweiterten
+     * Suche zählen weiter einzeln. Die Rohdaten enthalten keine Kennung: Gleiche
      * Netz-, Bot-, Sprach- und Seitenmerkmale machen es nur wahrscheinlich, dass beide Suchen von derselben Person
      * stammen.
      */
@@ -354,16 +355,17 @@ class StatisticsAggregator
                 return false;
             }
         }
-        $previousFields = (array)($previous['qf'] ?? []);
-        $fields = (array)($data['qf'] ?? []);
-        sort($previousFields);
-        sort($fields);
-        if ($previousFields !== $fields) {
-            return false;
+        // Nur Suchen allein im Hauptsuchfeld (»default«, siehe StatisticsCollector::recordSearch()): Von weiteren
+        // Suchfeldern speichert die Statistik nur die Namen, nicht die Eingaben. Zwei verschiedene Autorensuchen
+        // wären sonst nicht zu unterscheiden.
+        foreach ([$previous, $data] as $search) {
+            if ((array)($search['qf'] ?? []) !== ['default'] || (string)($search['t'] ?? '') === '') {
+                return false;
+            }
         }
 
-        $previousTerm = (string)($previous['t'] ?? '');
-        $term = (string)($data['t'] ?? '');
+        $previousTerm = (string)$previous['t'];
+        $term = (string)$data['t'];
 
         return str_starts_with($term, $previousTerm) || str_starts_with($previousTerm, $term);
     }
