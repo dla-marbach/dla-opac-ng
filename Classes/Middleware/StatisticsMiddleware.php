@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Dla\DlaOpacNg\Middleware;
 
-use Dla\DlaOpacNg\Ajax\Completion;
 use Dla\DlaOpacNg\Statistics\RawLogWriter;
 use Dla\DlaOpacNg\Statistics\StatisticsCollector;
 use Dla\DlaOpacNg\Statistics\StatisticsConfiguration;
@@ -33,6 +32,12 @@ class StatisticsMiddleware implements MiddlewareInterface
      * Aktionen des Baum-Endpunkts (Classes/Ajax/Collection.php); andere Werte werden nicht als Merkmal erfasst.
      */
     private const TREE_ACTIONS = ['getNodes', 'searchNodes', 'getAllParents', 'getStructure'];
+
+    /**
+     * Parameter der Wortergänzung im Suchschlitz (Classes/Ajax/Completion.php, Completion::PARAMETER); als Text, damit
+     * die Middleware auch ohne diese Klasse (Version 7.0 mit Autocomplete) läuft.
+     */
+    private const COMPLETION_PARAMETER = 'tx_dlaopacng_completion';
 
     /**
      * User-Agents, die sich selbst als Bot, Crawler oder Skript zu erkennen geben.
@@ -94,7 +99,8 @@ class StatisticsMiddleware implements MiddlewareInterface
 
     /**
      * Merkmale, die für alle Bereiche erfasst werden: Seite (pid), Sprache, Herkunft (Referrer-Kategorie),
-     * intern/extern und Bot. Keine IP-Adresse, kein User-Agent, keine URL.
+     * intern/extern (in: Campus-, Sandbox- oder Mitarbeiternetz; st: Mitarbeiternetz) und Bot. Keine IP-Adresse,
+     * kein User-Agent, keine URL.
      */
     private function describeRequest(ServerRequestInterface $request): array
     {
@@ -111,7 +117,9 @@ class StatisticsMiddleware implements MiddlewareInterface
         }
 
         $flags['r'] = $this->classifyReferrer($request);
-        $flags['in'] = ClientIpUtility::isWhitelisted($request->getServerParams()) ? 1 : 0;
+        $serverParams = $request->getServerParams();
+        $flags['in'] = ClientIpUtility::isWhitelisted($serverParams) ? 1 : 0;
+        $flags['st'] = $flags['in'] === 1 && ClientIpUtility::isStaff($serverParams) ? 1 : 0;
         $flags['bot'] = preg_match(self::BOT_PATTERN, $request->getHeaderLine('User-Agent')) === 1 ? 1 : 0;
 
         return $flags;
@@ -135,18 +143,24 @@ class StatisticsMiddleware implements MiddlewareInterface
 
     /**
      * Erkennt die AJAX-Endpunkte des Katalogs anhand derselben Parameter wie die jeweiligen Middlewares
-     * in Classes/Ajax/. Gezählt wird nur der Endpunkt (bei der Baumansicht zusätzlich Typ und Aktion),
-     * keine Eingaben.
+     * in Classes/Ajax/ (Wortergänzung der Instant Search bzw. Autocomplete und Normdatensatz der bisherigen Suche).
+     * Gezählt wird nur der Endpunkt (bei der Baumansicht zusätzlich Typ und Aktion), keine Eingaben.
      *
      * @return array{0: string, 1: array}|null
      */
     private function detectAjaxArea(array $queryParams): ?array
     {
-        if (isset($queryParams[Completion::PARAMETER]) && is_string($queryParams[Completion::PARAMETER])) {
+        if (isset($queryParams[self::COMPLETION_PARAMETER]) && is_string($queryParams[self::COMPLETION_PARAMETER])) {
             return ['ajax:completion', []];
+        }
+        if (isset($queryParams['q'], $queryParams['autocomplete'])) {
+            return ['ajax:autocomplete', []];
         }
         if (isset($queryParams['q'], $queryParams['p'], $queryParams['decisiontree'])) {
             return ['ajax:decisiontree', []];
+        }
+        if (isset($queryParams['q'], $queryParams['getEntity'])) {
+            return ['ajax:entity', []];
         }
         if (isset($queryParams['q'], $queryParams['getEntities'])) {
             return ['ajax:entities', []];

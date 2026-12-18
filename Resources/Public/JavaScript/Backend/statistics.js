@@ -85,7 +85,7 @@ const state = {
   data: null,
   request: 0,
   controller: null,
-  audiences: new Set(['ext', 'int']),
+  audiences: new Set(['ext', 'int', 'staff']),
 };
 
 function t(key, fallback) {
@@ -169,7 +169,7 @@ function mergeCounts(target, source) {
   return target;
 }
 
-/** Bereiche der gewählten Zielgruppen (extern, intern, Bots) zusammenfassen. */
+/** Bereiche der gewählten Zielgruppen (extern, Campusnetz, Mitarbeiternetz, Bots) zusammenfassen. */
 function mergedAreas() {
   const merged = dict();
   for (const [audience, areas] of Object.entries(state.data.audiences || {})) {
@@ -368,7 +368,7 @@ function exportCsv() {
   }
   const merged = mergedAreas();
   const rows = [];
-  const audiences = ['ext', 'int', 'bot'].filter((audience) => state.audiences.has(audience)).map((audience) => t(`audience.${audience}`));
+  const audiences = ['ext', 'int', 'staff', 'bot'].filter((audience) => state.audiences.has(audience)).map((audience) => t(`audience.${audience}`));
 
   rows.push([t('export.meta'), t('export.range'), `${state.data.from} – ${state.data.to}`, '']);
   rows.push([t('export.meta'), t('export.audiences'), audiences.join(', '), '']);

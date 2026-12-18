@@ -13,6 +13,11 @@ class ClientIpUtility
      */
     private const WHITELIST_ENV_VARS = ['campusRanges', 'sandboxRanges', 'staffRanges'];
 
+    /**
+     * Umgebungsvariable mit den Netzbereichen der Mitarbeiterinnen und Mitarbeiter (Teil der Whitelist).
+     */
+    private const STAFF_ENV_VAR = 'staffRanges';
+
     public static function resolveClientIp(array $serverParams, string $defaultRemoteAddr = ''): string
     {
         $remoteAddr = (string)($serverParams['REMOTE_ADDR'] ?? $defaultRemoteAddr);
@@ -32,7 +37,22 @@ class ClientIpUtility
      */
     public static function isWhitelisted(array $serverParams): bool
     {
-        $ranges = self::getWhitelistedIpRanges();
+        return self::isInRanges($serverParams, self::getWhitelistedIpRanges());
+    }
+
+    /**
+     * Liegt der Client im Mitarbeiternetz (staffRanges)?
+     */
+    public static function isStaff(array $serverParams): bool
+    {
+        return self::isInRanges($serverParams, self::getIpRanges([self::STAFF_ENV_VAR]));
+    }
+
+    /**
+     * @param string[] $ranges
+     */
+    private static function isInRanges(array $serverParams, array $ranges): bool
+    {
         if ($ranges === []) {
             return false;
         }
@@ -52,9 +72,18 @@ class ClientIpUtility
      */
     public static function getWhitelistedIpRanges(): array
     {
+        return self::getIpRanges(self::WHITELIST_ENV_VARS);
+    }
+
+    /**
+     * @param string[] $envVars
+     * @return string[]
+     */
+    private static function getIpRanges(array $envVars): array
+    {
         $ranges = [];
 
-        foreach (self::WHITELIST_ENV_VARS as $rangeVar) {
+        foreach ($envVars as $rangeVar) {
             $rawValue = getenv($rangeVar);
             if ($rawValue === false || $rawValue === '') {
                 continue;

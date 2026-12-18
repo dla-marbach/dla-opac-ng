@@ -6,7 +6,8 @@ namespace Dla\DlaOpacNg\Statistics;
 
 /**
  * Fasst die Rohdateien (raw/YYYYMMDDHH-<host>.ndjson) zu Tagesdateien (days/YYYY-MM-DD.json) und
- * Monatsdateien (months/YYYY-MM.json) zusammen und löscht die verarbeiteten Rohdateien.
+ * Monatsdateien (months/YYYY-MM.json) zusammen und löscht die verarbeiteten Rohdateien bzw. verschiebt sie für
+ * die eingestellte Aufbewahrungsdauer nach raw-archive/ (opacStatsRawRetentionDays).
  *
  * Aufbau einer Tages- bzw. Monatsdatei:
  *   {
@@ -15,7 +16,7 @@ namespace Dla\DlaOpacNg\Statistics;
  *     "capped": true,                               (nur Tagesdateien: abgeschlossen, auf TOP_N gekürzt)
  *     "pow": {"issued": n, "solved": n},
  *     "audiences": {
- *       "ext" | "int" | "bot": {
+ *       "ext" | "int" | "staff" | "bot": {         (extern, Campusnetz, Mitarbeiternetz, Bots)
  *         "<Bereich>": {
  *           "hits": n, "hours": [24 Werte] (Tagesdateien) | "days": {"01": n, ...} (Monatsdateien),
  *           "lang": {...}, "ref": {...}, "entry": {"<pid>": n},
@@ -43,6 +44,11 @@ class StatisticsAggregator
     public const TERM_DIMENSIONS = ['terms', 'zeroTerms'];
 
     /**
+     * Verarbeitete Rohdateien während der Aufbewahrungsdauer (opacStatsRawRetentionDays).
+     */
+    public const RAW_ARCHIVE_DIRECTORY = 'raw-archive';
+
+    /**
      * Eine Rohdatei wird erst verarbeitet, wenn ihre Stunde seit dieser Zeit (Sekunden) vorbei ist,
      * damit späte Schreibzugriffe laufender Requests nicht verloren gehen.
      */
@@ -65,11 +71,18 @@ class StatisticsAggregator
 
     private int $termsMinCount;
 
-    public function __construct(?string $directory = null, ?int $termsRetentionDays = null, ?int $termsMinCount = null)
-    {
+    private int $rawRetentionDays;
+
+    public function __construct(
+        ?string $directory = null,
+        ?int $termsRetentionDays = null,
+        ?int $termsMinCount = null,
+        ?int $rawRetentionDays = null
+    ) {
         $this->directory = rtrim($directory ?? StatisticsConfiguration::getStorageDirectory(), '/');
         $this->termsRetentionDays = $termsRetentionDays ?? StatisticsConfiguration::getTermsRetentionDays();
         $this->termsMinCount = $termsMinCount ?? StatisticsConfiguration::getTermsMinCount();
+        $this->rawRetentionDays = $rawRetentionDays ?? StatisticsConfiguration::getRawRetentionDays();
     }
 
     /**
@@ -109,12 +122,13 @@ class StatisticsAggregator
             $this->rebuildMonth($month);
         }
 
-        // Rohdateien erst löschen, wenn Tages- und Monatsdateien geschrieben sind. Bricht ein Lauf vorher ab,
-        // zählt der nächste die Dateien nicht erneut (»sources«), baut aber die Monate neu auf.
+        // Rohdateien erst löschen bzw. archivieren, wenn Tages- und Monatsdateien geschrieben sind. Bricht ein Lauf
+        // vorher ab, zählt der nächste die Dateien nicht erneut (»sources«), baut aber die Monate neu auf.
         foreach ($processed as $file) {
-            @unlink($file);
+            $this->removeRawFile($file);
         }
         $result['files'] = count($processed);
+        $this->pruneRawArchive($now);
 
         $pendingDays = $this->findPendingDays();
         [$finalizedMonths, $cappedThrough] = $this->finalizeDays($now, $pendingDays);
@@ -278,7 +292,7 @@ class StatisticsAggregator
             return;
         }
 
-        $audience = !empty($record['bot']) ? 'bot' : (!empty($record['in']) ? 'int' : 'ext');
+        $audience = self::audience($record);
         $stats = &$dayData['audiences'][$audience][$area];
         $stats ??= ['hits' => 0, 'hours' => array_fill(0, 24, 0)];
 
@@ -295,6 +309,22 @@ class StatisticsAggregator
             default => $this->countGeneric($stats, $data),
         };
         unset($stats);
+    }
+
+    /**
+     * Zugriffsart: Bots (User-Agent), Mitarbeiternetz (staff), übrige Campusnetze (int) oder extern. Rohdaten ohne
+     * »st« (vor der Trennung erfasst) zählen vollständig als »int«.
+     */
+    private static function audience(array $record): string
+    {
+        if (!empty($record['bot'])) {
+            return 'bot';
+        }
+        if (!empty($record['in'])) {
+            return !empty($record['st']) ? 'staff' : 'int';
+        }
+
+        return 'ext';
     }
 
     private function countSearch(array &$stats, array $data): void
@@ -499,6 +529,47 @@ class StatisticsAggregator
         }
 
         $this->saveState('prunedThrough', $through);
+    }
+
+    /**
+     * Löscht eine verarbeitete Rohdatei oder verschiebt sie während der Aufbewahrungsdauer nach raw-archive/.
+     */
+    private function removeRawFile(string $file): void
+    {
+        if ($this->rawRetentionDays < 1) {
+            @unlink($file);
+            return;
+        }
+
+        $archive = $this->directory . '/' . self::RAW_ARCHIVE_DIRECTORY;
+        if (!is_dir($archive) && !@mkdir($archive, 0775, true) && !is_dir($archive)) {
+            throw new \RuntimeException('Cannot create statistics directory ' . $archive, 1793000006);
+        }
+        // Scheitert das Verschieben, bleibt die Datei in raw/ und wird im nächsten Lauf (ohne erneute Zählung,
+        // siehe »sources«) noch einmal archiviert.
+        if (!@rename($file, $archive . '/' . basename($file))) {
+            throw new \RuntimeException('Cannot archive statistics file ' . $file, 1793000007);
+        }
+    }
+
+    /**
+     * Löscht archivierte Rohdateien, deren Stunde länger als die Aufbewahrungsdauer zurückliegt (ohne Aufbewahrung:
+     * alle, z.B. nach dem Ende des Testbetriebs).
+     */
+    private function pruneRawArchive(\DateTimeImmutable $now): void
+    {
+        // Ohne Aufbewahrung unabhängig von der Stunde löschen, auch mit --include-current-hour archivierte Dateien
+        $limit = $this->rawRetentionDays < 1 ? null : $now->setTimezone(StatisticsConfiguration::getTimezone())
+            ->modify('-' . $this->rawRetentionDays . ' days')
+            ->format('YmdH');
+
+        foreach (glob($this->directory . '/' . self::RAW_ARCHIVE_DIRECTORY . '/*.ndjson') ?: [] as $file) {
+            if (preg_match(self::RAW_FILE_PATTERN, basename($file), $matches) === 1
+                && ($limit === null || $matches[1] . $matches[2] . $matches[3] . $matches[4] < $limit)
+            ) {
+                @unlink($file);
+            }
+        }
     }
 
     private function saveState(string $key, string $value): void

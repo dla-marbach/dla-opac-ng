@@ -142,6 +142,10 @@ Umgebungsvariablen (z.B. in der `.env` der TYPO3-Instanz, wie `opacPowEnabled`):
 | `opacStatsPath` | `var/opac-stats` der Instanz | optional, anderes Verzeichnis, z.B. gemeinsam für mehrere Webserver; nicht im Webroot |
 | `opacStatsTermsMinCount` | `5` | optional, Mindesthäufigkeit von Suchbegriffen im Backend-Modul und in den Monatsdateien |
 | `opacStatsTermsRetentionDays` | `90` | optional, Aufbewahrung der Suchbegriffe in den Tagesdateien (Tage, frühestens bis Monatsende) |
+| `opacStatsRawRetentionDays` | `0` | optional, verarbeitete Rohdateien so viele Tage in `raw-archive/` aufbewahren (z.B. `180` im Testbetrieb); `0` löscht sie sofort und leert ein vorhandenes Archiv |
+
+Die Zugriffsarten im Backend-Modul ergeben sich aus den Netzbereichen der Proof-of-Work-Whitelist: Mitarbeiter/-innen
+aus `staffRanges`, Benutzer aus `campusRanges` und `sandboxRanges` (ohne `staffRanges`), alle übrigen sind extern.
 
 Aggregation alle 15 Minuten ausführen, z.B. per Crontab des Webserver-Benutzers oder als Scheduler-Task „Execute
 console commands“. Bei mehreren Webservern nur auf einem Knoten, alle schreiben in ein gemeinsames `opacStatsPath`.

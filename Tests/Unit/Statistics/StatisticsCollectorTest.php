@@ -92,6 +92,21 @@ class StatisticsCollectorTest extends UnitTestCase
     }
 
     #[Test]
+    public function extendedSearchFieldsOfTheFormerSearchAreUsedWithoutExtendedSearchSettings(): void
+    {
+        $settings = self::SETTINGS;
+        unset($settings['extendedSearch']);
+        $settings['queryFields'][] = ['id' => 'signatur', 'type' => 'Text'];
+
+        $collector = new StatisticsCollector();
+        $collector->recordSearch(['q' => ['default' => 'Kafka']], $settings, 5);
+        self::assertSame(0, $collector->pull()['search']['x']);
+
+        $collector->recordSearch(['q' => ['default' => 'Kafka', 'signatur' => 'A:Kafka']], $settings, 5);
+        self::assertSame(1, $collector->pull()['search']['x']);
+    }
+
+    #[Test]
     public function effectiveResultsPerPageIsRecorded(): void
     {
         $collector = new StatisticsCollector();

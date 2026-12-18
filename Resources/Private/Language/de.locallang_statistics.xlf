@@ -64,8 +64,12 @@
 				<target>extern</target>
 			</trans-unit>
 			<trans-unit id="audience.int" resname="audience.int">
-				<source>internal (campus/staff networks)</source>
-				<target>intern (Campus-/Mitarbeiternetze)</target>
+				<source>users (campus network)</source>
+				<target>Benutzer (Campusnetz)</target>
+			</trans-unit>
+			<trans-unit id="audience.staff" resname="audience.staff">
+				<source>staff (staff network)</source>
+				<target>Mitarbeiter/-innen (Mitarbeiternetz)</target>
 			</trans-unit>
 			<trans-unit id="audience.bot" resname="audience.bot">
 				<source>bots (by user agent)</source>
@@ -271,6 +275,14 @@
 				<source>Word completion in the search slot</source>
 				<target>Wortergänzung im Suchschlitz</target>
 			</trans-unit>
+			<trans-unit id="js.area.ajax:autocomplete" resname="js.area.ajax:autocomplete">
+				<source>Autocomplete (former search)</source>
+				<target>Autovervollständigung (bisherige Suche)</target>
+			</trans-unit>
+			<trans-unit id="js.area.ajax:entity" resname="js.area.ajax:entity">
+				<source>Authority record (former search)</source>
+				<target>Normdatensatz (bisherige Suche)</target>
+			</trans-unit>
 			<trans-unit id="js.area.ajax:decisiontree" resname="js.area.ajax:decisiontree">
 				<source>Facet search (decision tree)</source>
 				<target>Facettensuche (Entscheidungsbaum)</target>
@@ -400,12 +412,12 @@
 				<target>Gezählt werden ausgelieferte Katalogseiten, keine Personen: IP-Adressen, User-Agents, Cookies und URLs werden nicht gespeichert. Besucherzahlen gibt es nicht; gelöste Sicherheitsprüfungen entsprechen ungefähr neuen Browser-Sitzungen (das Cookie gilt 24 Stunden). Von der Sicherheitsprüfung abgewiesene Anfragen zählen nicht als Zugriffe.</target>
 			</trans-unit>
 			<trans-unit id="help.audiences" resname="help.audiences">
-				<source>Internal means campus and staff networks. Bots are only recognised if they identify themselves by their user agent; bots that solve the security check count as external. Detail pages are open to search engines and therefore receive many bot requests.</source>
-				<target>Intern sind Zugriffe aus Campus- und Mitarbeitendennetzen. Bots werden nur erkannt, wenn sie sich per User-Agent zu erkennen geben; Bots, die die Sicherheitsprüfung lösen, zählen als extern. Detailseiten sind für Suchmaschinen freigegeben und erhalten deshalb viele Bot-Zugriffe; einzelne Datensätze werden für Bots nicht gezählt.</target>
+				<source>Users are accesses from the campus and sandbox networks outside the staff network, staff are accesses from the staff network. Bots are only recognised if they identify themselves by their user agent; bots that solve the security check count as external. Detail pages are open to search engines and therefore receive many bot requests; individual records are not counted for bots.</source>
+				<target>Benutzer sind Zugriffe aus dem Campus- und dem Sandbox-Netz außerhalb des Mitarbeiternetzes, Mitarbeiter/-innen Zugriffe aus dem Mitarbeiternetz. Bots werden nur erkannt, wenn sie sich per User-Agent zu erkennen geben; Bots, die die Sicherheitsprüfung lösen, zählen als extern. Detailseiten sind für Suchmaschinen freigegeben und erhalten deshalb viele Bot-Zugriffe; einzelne Datensätze werden für Bots nicht gezählt.</target>
 			</trans-unit>
 			<trans-unit id="help.typing" resname="help.typing">
-				<source>The catalogue shows results while typing. Every pause in typing counts as a search, including intermediate stages such as "goet" before "goethe". Search terms are only shown from a minimum frequency on, which hides rare intermediate stages.</source>
-				<target>Der Katalog zeigt schon während der Eingabe Treffer. Jede Tipp-Pause zählt als Suche, auch Zwischenstände wie „goet“ vor „goethe“. Suchbegriffe erscheinen erst ab einer Mindesthäufigkeit, seltene Zwischenstände fallen dadurch heraus.</target>
+				<source>With the instant search, the catalogue shows results while typing. Every pause in typing counts as a search, including intermediate stages such as "goet" before "goethe" (see "Triggered by"). Search terms are only shown from a minimum frequency on, which hides rare intermediate stages.</source>
+				<target>Mit der Instant Search zeigt der Katalog schon während der Eingabe Treffer. Jede Tipp-Pause zählt als Suche, auch Zwischenstände wie „goet“ vor „goethe“ (siehe „Ausgelöst durch“). Suchbegriffe erscheinen erst ab einer Mindesthäufigkeit, seltene Zwischenstände fallen dadurch heraus.</target>
 			</trans-unit>
 			<trans-unit id="help.referrer" resname="help.referrer">
 				<source>Origin: result lists that are loaded in the background always come from the own website. Where users come from is shown by their first page view, e.g. of the start page.</source>
@@ -420,8 +432,8 @@
 				<target>Startseite, Trefferlisten, Detailseiten, Bestandsübersicht, Systematik</target>
 			</trans-unit>
 			<trans-unit id="js.tile.newSearchesHint" resname="js.tile.newSearchesHint">
-				<source>First result page, including searches while typing</source>
-				<target>Erste Ergebnisseite, auch Suchen während der Eingabe</target>
+				<source>First result page, with the instant search including searches while typing</source>
+				<target>Erste Ergebnisseite, mit der Instant Search auch Suchen während der Eingabe</target>
 			</trans-unit>
 			<trans-unit id="js.tile.detailsHint" resname="js.tile.detailsHint">
 				<source>Views of individual records</source>
@@ -516,8 +528,12 @@
 				<target>extern</target>
 			</trans-unit>
 			<trans-unit id="js.audience.int" resname="js.audience.int">
-				<source>internal (campus/staff networks)</source>
-				<target>intern (Campus-/Mitarbeiternetze)</target>
+				<source>users (campus network)</source>
+				<target>Benutzer (Campusnetz)</target>
+			</trans-unit>
+			<trans-unit id="js.audience.staff" resname="js.audience.staff">
+				<source>staff (staff network)</source>
+				<target>Mitarbeiter/-innen (Mitarbeiternetz)</target>
 			</trans-unit>
 			<trans-unit id="js.audience.bot" resname="js.audience.bot">
 				<source>bots (by user agent)</source>

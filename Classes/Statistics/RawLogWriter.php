@@ -10,7 +10,7 @@ namespace Dla\DlaOpacNg\Statistics;
  * Eine Datei pro Stunde und Webserver (raw/YYYYMMDDHH-<host>.ndjson). Die Stunde steckt im Dateinamen,
  * die Zeilen selbst enthalten nur Bereich, Merkmale und Flags – keine IP-Adresse, keinen User-Agent,
  * keine Cookie-Werte und keine URL. Der Aggregator (dla_opac_ng:stats:aggregate) verarbeitet nur
- * abgeschlossene Stunden und löscht die Dateien danach.
+ * abgeschlossene Stunden und löscht die Dateien danach (bzw. archiviert sie, siehe opacStatsRawRetentionDays).
  */
 class RawLogWriter
 {

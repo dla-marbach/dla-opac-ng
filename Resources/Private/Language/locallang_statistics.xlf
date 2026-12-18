@@ -49,7 +49,10 @@
 				<source>external</source>
 			</trans-unit>
 			<trans-unit id="audience.int" resname="audience.int">
-				<source>internal (campus/staff networks)</source>
+				<source>users (campus network)</source>
+			</trans-unit>
+			<trans-unit id="audience.staff" resname="audience.staff">
+				<source>staff (staff network)</source>
 			</trans-unit>
 			<trans-unit id="audience.bot" resname="audience.bot">
 				<source>bots (by user agent)</source>
@@ -204,6 +207,12 @@
 			<trans-unit id="js.area.ajax:completion" resname="js.area.ajax:completion">
 				<source>Word completion in the search slot</source>
 			</trans-unit>
+			<trans-unit id="js.area.ajax:autocomplete" resname="js.area.ajax:autocomplete">
+				<source>Autocomplete (former search)</source>
+			</trans-unit>
+			<trans-unit id="js.area.ajax:entity" resname="js.area.ajax:entity">
+				<source>Authority record (former search)</source>
+			</trans-unit>
 			<trans-unit id="js.area.ajax:decisiontree" resname="js.area.ajax:decisiontree">
 				<source>Facet search (decision tree)</source>
 			</trans-unit>
@@ -301,10 +310,10 @@
 				<source>Counted are delivered catalogue pages, not persons: IP addresses, user agents, cookies and URLs are not stored. There are no visitor numbers; solved security checks approximate new browser sessions (the cookie is valid for 24 hours). Requests rejected by the security check are not counted as accesses.</source>
 			</trans-unit>
 			<trans-unit id="help.audiences" resname="help.audiences">
-				<source>Internal means campus and staff networks. Bots are only recognised if they identify themselves by their user agent; bots that solve the security check count as external. Detail pages are open to search engines and therefore receive many bot requests; individual records are not counted for bots.</source>
+				<source>Users are accesses from the campus and sandbox networks outside the staff network, staff are accesses from the staff network. Bots are only recognised if they identify themselves by their user agent; bots that solve the security check count as external. Detail pages are open to search engines and therefore receive many bot requests; individual records are not counted for bots.</source>
 			</trans-unit>
 			<trans-unit id="help.typing" resname="help.typing">
-				<source>The catalogue shows results while typing. Every pause in typing counts as a search, including intermediate stages such as "goet" before "goethe". Search terms are only shown from a minimum frequency on, which hides rare intermediate stages.</source>
+				<source>With the instant search, the catalogue shows results while typing. Every pause in typing counts as a search, including intermediate stages such as "goet" before "goethe" (see "Triggered by"). Search terms are only shown from a minimum frequency on, which hides rare intermediate stages.</source>
 			</trans-unit>
 			<trans-unit id="help.referrer" resname="help.referrer">
 				<source>Origin: result lists that are loaded in the background always come from the own website. Where users come from is shown by their first page view, e.g. of the start page.</source>
@@ -316,7 +325,7 @@
 				<source>Start page, result lists, detail pages, holdings overview, classification</source>
 			</trans-unit>
 			<trans-unit id="js.tile.newSearchesHint" resname="js.tile.newSearchesHint">
-				<source>First result page, including searches while typing</source>
+				<source>First result page, with the instant search including searches while typing</source>
 			</trans-unit>
 			<trans-unit id="js.tile.detailsHint" resname="js.tile.detailsHint">
 				<source>Views of individual records</source>
@@ -388,7 +397,10 @@
 				<source>external</source>
 			</trans-unit>
 			<trans-unit id="js.audience.int" resname="js.audience.int">
-				<source>internal (campus/staff networks)</source>
+				<source>users (campus network)</source>
+			</trans-unit>
+			<trans-unit id="js.audience.staff" resname="js.audience.staff">
+				<source>staff (staff network)</source>
 			</trans-unit>
 			<trans-unit id="js.audience.bot" resname="js.audience.bot">
 				<source>bots (by user agent)</source>
